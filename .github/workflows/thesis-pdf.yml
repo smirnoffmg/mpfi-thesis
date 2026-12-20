@@ -12,7 +12,12 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+# Two same-day runs would both delete and recreate one release.
+concurrency:
+  group: thesis-pdf
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -29,8 +34,10 @@ jobs:
       - name: Name the PDF by date
         id: name
         run: |
-          file="MPFI-thesis_$(TZ=Europe/Moscow date +%F)_${GITHUB_SHA::7}.pdf"
+          day="$(TZ=Europe/Moscow date +%F)"
+          file="MPFI-thesis_${day}_${GITHUB_SHA::7}.pdf"
           mv thesis/main.pdf "$file"
+          echo "day=$day" >> "$GITHUB_OUTPUT"
           echo "file=$file" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v7
@@ -38,3 +45,17 @@ jobs:
           path: ${{ steps.name.outputs.file }}
           archive: false
           retention-days: 90
+
+      # One release per day: a later build that day replaces it, so the tag points at the PDF's commit.
+      - name: Publish the daily release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: thesis-${{ steps.name.outputs.day }}
+          FILE: ${{ steps.name.outputs.file }}
+        run: |
+          gh release delete "$TAG" --cleanup-tag --yes || true
+          gh release create "$TAG" "$FILE" \
+            --target "$GITHUB_SHA" \
+            --title "ВКР MPFI — ${{ steps.name.outputs.day }}" \
+            --notes "Полный текст ВКР, собран из ${GITHUB_SHA::7}." \
+            --latest
