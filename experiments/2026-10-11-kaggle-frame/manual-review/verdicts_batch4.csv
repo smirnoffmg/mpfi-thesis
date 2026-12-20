@@ -1,0 +1,42 @@
+slug,verdict,reason,task,domain,data_use,evidence
+godaddy-microbusiness-density-forecasting,exclude,not_iid,regression,торговля и маркетинг,research_ok,"Помесячный прогноз «microbusiness_density» по округам вперёд («this is a forecasting competition»), топ-решения на лагах и ARIMA."
+march-machine-learning-mania-2023,exclude,duplicate,binary,спорт и игры,competition_only,"Тот же датасет игр NCAA (Kenneth Massey), продлённый на год; оригинал — march-machine-learning-mania-2016. Правила: «Competition Use Only»."
+icr-identify-age-related-conditions,exclude,data_use,binary,медицина и биология,competition_only,"Табличные анонимизированные признаки (~600 строк) подходили бы, но правила: «Custom - Competition Use Only»."
+child-mind-institute-detect-sleep-states,exclude,non_tabular,other,медицина и биология,research_ok,"Ряды «wrist-worn accelerometer data», задача — детекция событий onset/wakeup во временном ряде."
+neurips-2023-machine-unlearning,exclude,non_tabular,other,ИТ и интернет,api_only,Задача «forget images» в обученной модели; «hidden dataset which is completely unavailable for download».
+predict-energy-behavior-of-prosumers,exclude,not_iid,regression,наука и инженерия,competition_only,"Почасовой прогноз выработки/потребления «using the time series API», лаги цели по тем же объектам."
+ai-village-capture-the-flag-defcon31,exclude,non_tabular,other,ИТ и интернет,research_ok,"CTF-головоломки через внешний API: файлы png, wav, npz, модель skops; не табличная задача предсказания."
+optiver-trading-at-the-close,exclude,not_iid,regression,финансы и страхование,competition_only,"Прогноз движения цен акций по временным корзинам, «forecasting competition using the time series API»; правила «COMPETITION USE ONLY»."
+llm-detect-ai-generated-text,exclude,non_tabular,binary,ИТ и интернет,research_ok,"Около 10 000 эссе, классификация свободного текста (human vs LLM)."
+santa-2023,exclude,non_tabular,other,прочее,research_ok,"Перестановочные головоломки, «solve each of the given permutation puzzles in the fewest number of moves» — оптимизация."
+lmsys-chatbot-arena,exclude,non_tabular,multiclass,ИТ и интернет,research_ok,"Пары промпт/ответы LLM, предсказать предпочтение судьи — свободный текст."
+pii-detection-removal-from-educational-data,exclude,non_tabular,other,ИТ и интернет,research_ok,"22 000 студенческих эссе, разметка PII по токенам (NER)."
+arc-prize-2024,exclude,non_tabular,other,ИТ и интернет,research_ok,"Абстрактные задачи на сетках (JSON), сгенерировать выходную сетку."
+march-machine-learning-mania-2024,exclude,duplicate,binary,спорт и игры,research_ok,"Тот же датасет игр NCAA (Kenneth Massey), продлённый на год; оригинал — march-machine-learning-mania-2016."
+equity-post-HCT-survival-predictions,exclude,task,other,медицина и биология,competition_only,"Цензурированный «time-to-event» (efs, efs_time), метрика C-index — анализ выживаемости; к тому же данные «synthetically generated» (SurvivalGAN)."
+neurips-open-polymer-prediction-2025,exclude,non_tabular,regression,наука и инженерия,research_ok,"Вход — строка SMILES (структура полимера), признаки надо строить RDKit/GNN; цели из «molecular dynamics simulation»."
+llms-you-cant-please-them-all,exclude,non_tabular,other,ИТ и интернет,competition_only,"Только список тем эссе, «There is no training data»; нужно сгенерировать тексты для LLM-судей."
+llm-classification-finetuning,exclude,non_tabular,multiclass,ИТ и интернет,research_ok,"Те же диалоги ChatBot Arena, что в lmsys-chatbot-arena (свободный текст); ещё и дубль."
+wsdm-cup-multilingual-chatbot-arena,exclude,non_tabular,binary,ИТ и интернет,research_ok,"Многоязычные диалоги ChatBot Arena, предсказать победившую модель по тексту ответов."
+santa-2024,exclude,non_tabular,other,прочее,research_ok,Перемешивать слова в строке «text» для минимизации perplexity — оптимизация над текстом.
+arc-prize-2025,exclude,non_tabular,other,ИТ и интернет,research_ok,Абстрактные задачи ARC-AGI на сетках (JSON).
+march-machine-learning-mania-2025,exclude,duplicate,binary,спорт и игры,research_ok,"Тот же датасет игр NCAA (Kenneth Massey), продлённый на год; оригинал — march-machine-learning-mania-2016."
+mitsui-commodity-prediction-challenge,exclude,not_iid,regression,финансы и страхование,competition_only,"Прогноз доходностей «multiple target financial time series» через API; среди топ-ноутбуков «LBProbe», «LEADERBOARD PROBING»."
+google-code-golf-2025,exclude,non_tabular,other,ИТ и интернет,research_ok,"400 задач ARC на сетках, написать кратчайшую программу — не предсказание по таблице."
+meta-kaggle-hackathon,exclude,task,other,ИТ и интернет,research_ok,Хакатон-анализ Meta Kaggle без метрики и целевой переменной; данные соревнования не предоставлены.
+google-gemma-3n-hackathon,exclude,task,other,ИТ и интернет,unclear,"Хакатон по Gemma 3n без метрики, «No dataset is provided for this competition»."
+bigquery-ai-hackathon,exclude,task,other,ИТ и интернет,unclear,"Хакатон BigQuery AI без метрики, «Data is not provided for this competition»."
+hull-tactical-market-prediction,exclude,not_iid,regression,финансы и страхование,competition_only,"Прогноз дневной доходности S&P 500 — один временной ряд, фаза «forecasting» через API."
+nfl-big-data-bowl-2026-prediction,exclude,non_tabular,regression,спорт и игры,research_ok,"Трекинг игроков NFL Next Gen Stats по кадрам, предсказать траектории; топ-решения GNN/GRU."
+nfl-big-data-bowl-2026-analytics,exclude,non_tabular,other,спорт и игры,research_ok,"Те же трекинговые данные по кадрам, аналитический конкурс без метрики."
+cafa-6-protein-function-prediction,exclude,non_tabular,multilabel,медицина и биология,research_ok,"Аминокислотные последовательности (FASTA) и граф Gene Ontology, предсказать термины GO."
+neurogolf-2026,exclude,non_tabular,other,ИТ и интернет,research_ok,"400 задач ARC на сетках, построить минимальную нейросеть ONNX."
+med-gemma-impact-challenge,exclude,task,other,медицина и биология,unclear,"Хакатон MedGemma без метрики, «a Hackathon with no provided dataset»."
+santa-2025,exclude,task,other,прочее,research_ok,"Упаковка ёлок в минимальный квадрат — чистая оптимизация, данных-признаков нет."
+gemini-3,exclude,task,other,ИТ и интернет,unclear,"Хакатон «Vibe Code with Gemini 3 Pro» без метрики, данные не предоставлены."
+kaggle-measuring-agi,exclude,task,other,ИТ и интернет,unclear,"Хакатон по построению бенчмарков LLM, «a Hackathon with no provided dataset»."
+nvidia-nemotron-model-reasoning-challenge,exclude,non_tabular,other,ИТ и интернет,research_ok,"Логические головоломки текстом («prompt»/«answer»), дообучение LLM."
+march-machine-learning-mania-2026,exclude,duplicate,binary,спорт и игры,research_ok,"Тот же датасет игр NCAA (Kenneth Massey), продлённый на год; оригинал — march-machine-learning-mania-2016. В топе «[LB 0.0] Leak Submit» — утечка на публичном LB."
+gemma-4-good-hackathon,exclude,task,other,ИТ и интернет,unclear,"Хакатон Gemma 4 без метрики, «a hackathon with no provided dataset»."
+ai-agent-security-multi-step-tool-attacks,exclude,task,other,ИТ и интернет,research_ok,Red-team: построить «AttackAlgorithm» против агента с инструментами; данных-таблицы нет.
+autonomous-agent-prediction-beta,exclude,synthetic,binary,прочее,research_ok,«eighteen synthetic datasets simulating a binary classification task» — мета-соревнование AutoML-агентов.

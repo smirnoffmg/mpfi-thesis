@@ -1,0 +1,167 @@
+% Приложение А. Описание данных эксперимента.
+% Фрагмент для \input: заголовок \section даёт основной документ.
+\setcounter{equation}{0}
+\renewcommand{\theequation}{\Asbuk{section}.\arabic{equation}}
+\setcounter{table}{0}
+\renewcommand{\thetable}{\Asbuk{section}.\arabic{table}}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{\Asbuk{section}.\arabic{figure}}
+\renewcommand{\arraystretch}{1.1}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\-}
+\makeatother
+
+В приложении описаны наборы данных НИР~3: откуда они взяты, как собраны, сколько в них записей, что значат основные поля и на каком шаге методики они используются. Все файлы лежат в открытом репозитории \url{https://github.com/smirnoffmg/mpfi-thesis}; пути ниже даны от его корня. Объёмы посчитаны по файлам репозитория.
+
+Первичные данные собраны в исследовании: вердикты отбора, журнал сверки переноса, адаптеры решений и результаты экспериментов. Вторичные данные взяты из открытых источников Kaggle: снимок метаданных Meta Kaggle, публичные ноутбуки участников и данные соревнований. Данные соревнований в репозиторий не входят, порядок их получения описан в конце приложения.
+
+\begin{table}[H]
+\caption{Наборы данных НИР 3}
+\label{tab:g-datasets}
+\centering
+\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{4.2cm}|}
+\hline
+\textbf{Набор} & \textbf{Путь в репозитории} & \textbf{Объём} & \textbf{Шаг методики и результат} \\ \hline
+Рамка Meta Kaggle & \path{data/frame/frame.csv} & 12\,483 строки & отбор соревнований по метаданным (разд. 5.4.3); 188 к ручному отбору \\ \hline
+Вердикты ручного отбора & \path{data/frame/review.csv}, \path{verdicts.csv} & по 188 строк & ручной отбор (разд. 5.4.3); 26 «включить», 6 «неясно» \\ \hline
+Проверки по данным и выборка & \path{data/frame/data_checks.csv}, \path{sample.csv} & по 32 строки & проверка по скачанным данным (разд. 5.4.3--5.4.4); 26 соревнований \\ \hline
+Список решений & \path{data/solutions/solutions.csv} & 721 строка & отбор решений (разд. 5.4.5); 721 решение \\ \hline
+Журнал сверки переноса & \path{data/transfer/ledger.csv}, \path{copies.csv} & 692 и 148 строк & перенос в адаптеры (разд. 5.5); 456 решений прошли сверку \\ \hline
+Адаптеры решений & \path{data/kaggle-pipelines/} & 640 каталогов & перенос и прогоны CES (разд. 5.3, 5.5) \\ \hline
+Результаты экспериментов & \path{experiments/} & 14 каталогов & мера CES и прототип MPFI (разд. 5.2.5, 5.3) \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection*{Рамка Meta Kaggle и вердикты отбора}
+
+\textbf{Источник.} Meta Kaggle~--- официальная выгрузка метаданных Kaggle, набор \texttt{kaggle/meta-kaggle}, версия 2347, снимок от 11.10.2026. Из снимка взяты файлы \texttt{Competitions.csv}, \texttt{CompetitionTags.csv} и \texttt{Tags.csv}. Их хэши SHA-256 записаны в \path{data/frame/meta-kaggle-manifest.json}; хэш \texttt{Competitions.csv} начинается с \texttt{07cea947}. Сам снимок (\texttt{Competitions.csv}~--- 173~МБ) в репозиторий не входит: его можно скачать с Kaggle и сверить по хэшу.
+
+\textbf{Сборка рамки.} Скрипт \texttt{kaggle-frame} обработал все 12\,483 соревнования снимка и записал для каждого код первого нарушенного автоматического условия. Условия проверяются по метаданным и по API Kaggle: категория соревнования, завершённость, теги модальности, метрика, серия синтетических данных, размер и число файлов, число публичных Python-ноутбуков. Соревнования без нарушений (188) получили пустой код и пошли в ручной отбор (табл.~\ref{tab:g-rules}). Результат ручной проверки 30 случайно выбранных автоматических исключений (seed 20261011) записан в \path{data/frame/audit.csv}.
+
+\begin{table}[H]
+\caption{Автоматический отсев рамки: коды поля \texttt{rule} в \texttt{frame.csv}}
+\label{tab:g-rules}
+\centering
+\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{8.8cm}|r|}
+\hline
+\textbf{Код} & \textbf{Условие} & \textbf{Соревнований} \\ \hline
+\texttt{wrong\_category} & категория вне рамки (Community, Analytics, InClass) & 11\,764 \\ \hline
+\texttt{non\_tabular\_tag} & тег модальности (изображения, текст, звук, сигналы, симуляции) без тега tabular & 213 \\ \hline
+\texttt{few\_notebooks} & меньше 20 публичных Python-ноутбуков & 101 \\ \hline
+\texttt{synthetic\_series} & выпуск синтетической серии Playground & 80 \\ \hline
+\texttt{too\_large} & несжатые данные больше 3 ГБ & 76 \\ \hline
+\texttt{ranking\_metric} & ранжирующая метрика (MAP@K, NDCG, AP@K, Recall@K) & 24 \\ \hline
+\texttt{no\_files} & API не отдаёт файлов данных & 19 \\ \hline
+\texttt{not\_finished} & соревнование ещё идёт & 11 \\ \hline
+\texttt{too\_many\_files} & больше 500 файлов данных & 7 \\ \hline
+пусто & все автоматические условия выполнены & 188 \\ \hline
+\multicolumn{2}{|r|}{\textbf{Всего}} & \textbf{12\,483} \\ \hline
+\end{tabular}
+\end{table}
+
+Основные поля \texttt{frame.csv} (12 столбцов): \texttt{slug}~--- идентификатор соревнования на Kaggle; \texttt{title}, \texttt{category}, \texttt{deadline}, \texttt{metric}, \texttt{tags}~--- поля Meta Kaggle; \texttt{uncompressed\_mb} и \texttt{n\_files}~--- размер и число файлов данных по API; \texttt{python\_notebooks}~--- число публичных Python-ноутбуков; \texttt{rule}~--- код отсева; \texttt{in\_old\_list}~--- соревнование было в списке из 60 кандидатов от 03.10.2026 (60 строк). Сам список (\texttt{kaggle\_competitions.csv} рабочей копии) составлен до рамки 11.10.2026 и в репозиторий не входит.
+
+\textbf{Ручной отбор.} Файл \path{data/frame/review.csv} (188 строк, 21 столбец) содержит данные, доступные разметчику: описание данных, лицензию, расширения файлов, заголовки популярных ноутбуков и предложение правил Kaggle об использовании данных. Разметчик~--- агенты на основе Claude~--- проверил условия по описанию соревнования; каждый вердикт с доводом проверен автором. Перед разметкой разметчик прошёл контрольный набор из 10 соревнований с известным ответом (эксперимент E63, \path{experiments/2026-10-12-control-set/}). Вердикты переразметки 12.10.2026 (E64, \path{experiments/2026-10-12-rereview/}) сведены в \path{data/frame/verdicts.csv}: 188 строк, 6 столбцов.
+
+Поля \texttt{verdicts.csv}: \texttt{verdict}~--- \texttt{include} (26), \texttt{exclude} (156) или \texttt{unclear} (6); \texttt{reason}~--- код нарушенного или сомнительного условия (в скобках число строк вместе с «неясно»): данные не табличные (\texttt{non\_tabular}, 78), оценка зависит от времени или групп (\texttt{not\_iid}, 48), задача не подходит (\texttt{task}, 24), источник не описан (\texttt{undocumented}, 5), повтор набора (\texttt{duplicate}, 4), синтетические данные (\texttt{synthetic}, 3); \texttt{task} и \texttt{domain}~--- тип задачи и предметная область; \texttt{data\_use}~--- пункт правил об использовании данных (\texttt{research\_ok}~--- 93, \texttt{competition\_only}~--- 66, \texttt{unclear}~--- 28, \texttt{api\_only}~--- 1). Пункт правил записан у каждого соревнования, условием отбора он не служит.
+
+\subsection*{Выборка 26 соревнований}
+
+\textbf{Сборка.} Скрипт \texttt{kaggle-frame check-data} скачал данные 32 соревнований (26 «включить» и 6 «неясно») и проверил их по правилам, записанным до скачивания (E65, \path{experiments/2026-10-12-check-data/}): число строк обучающей таблицы, разнородность признаков, отсутствие более позднего периода в тесте, нетривиальность задачи для одного дерева решений. Итог лежит в \path{data/frame/data_checks.csv} (32 строки, 13 столбцов). Скрипт \path{experiments/2026-10-12-check-data/build_sample.py} сводит проверки и вердикты в \path{data/frame/sample.csv} (32 строки, 9 столбцов); на опубликованных файлах он воспроизводит \texttt{sample.csv} байт в байт.
+
+Из 32 соревнований исключены шесть: три с обучающей таблицей меньше 3000 строк, два с признаками одного вида и одно с тестом позже обучения по времени. В выборку вошли 26 соревнований, завершённых в 2011--2019 годах: 12 бинарных классификаций, 9 регрессий, 3 многоклассовые и 2 порядковые классификации. Финансы и страхование~--- 12 соревнований, наука и инженерия~--- 5, торговля и маркетинг, общество и госуправление, транспорт и логистика~--- по 2, медицина и биология, ИТ и интернет, прочее~--- по 1. Обучающие таблицы содержат от 3000 до 55\,423\,856 строк.
+
+\begin{table}[H]
+\caption{Поля \texttt{sample.csv} и \texttt{data\_checks.csv}}
+\label{tab:g-sample}
+\centering
+\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{11.4cm}|}
+\hline
+\textbf{Поле} & \textbf{Значение} \\ \hline
+\texttt{slug} & идентификатор соревнования на Kaggle \\ \hline
+\texttt{manual\_verdict} & вердикт ручного отбора: \texttt{include} или \texttt{unclear} \\ \hline
+\texttt{task}, \texttt{domain} & тип задачи (\texttt{binary}, \texttt{regression}, \texttt{multiclass}, \texttt{ordinal}) и предметная область \\ \hline
+\texttt{rows}, \texttt{target} & строк в обучающей таблице до обрезки до 100\,000 и целевая переменная \\ \hline
+\texttt{tree\_score} & точность (для регрессии $R^2$) одного дерева решений с настройками по умолчанию на 10-кратной кросс-валидации \\ \hline
+\texttt{data\_verdict}, \texttt{reason} & итог проверки по данным: \texttt{include} (26) или \texttt{exclude} (6) с причиной \\ \hline
+\texttt{train\_file}, \texttt{enough\_rows}, \texttt{kinds}, \texttt{heterogeneous}, \texttt{later\_period}, \texttt{trivial} & поля \texttt{data\_checks.csv}: файл обучающей таблицы и результаты отдельных проверок \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection*{Список 721 решения}
+
+\textbf{Источник.} Решение~--- публичный Python-ноутбук соревнования на Kaggle. Голоса за ноутбуки сняты 13.10.2026.
+
+\textbf{Сбор} (E68, \path{experiments/2026-10-13-collect-solutions/}). Ноутбуки каждого соревнования упорядочены по убыванию голосов и просмотрены не дальше 200-го. Ноутбук подходит, если импортирует scikit-learn, XGBoost, LightGBM или CatBoost, вызывает \texttt{fit} или \texttt{train} и пишет посылку через \texttt{to\_csv}. От автора берётся один ноутбук; ноутбук, код которого после нормализации \texttt{ast.unparse} совпадает с уже взятым, снимается. Отбор идёт до 30 решений на соревнование.
+
+\textbf{Файл со списком}~--- \path{data/solutions/solutions.csv}: 721 строка, 7 столбцов. По 30 решений набрано в 22 соревнованиях, в остальных четырёх~--- от 11 до 25. Число просмотренных и подходящих ноутбуков по соревнованиям записано в \path{data/solutions/solutions_summary.json}. Поля: \texttt{competition}~--- соревнование; \texttt{rank}~--- место ноутбука в списке по голосам; \texttt{ref}~--- идентификатор ноутбука на Kaggle (\texttt{владелец/имя}); \texttt{author}~--- отображаемое имя автора; \texttt{votes}~--- голоса на 13.10.2026 (от 0 до 9298); \texttt{loc}~--- строк кода после склейки ячеек (медиана 134); \texttt{dropped\_cells}~--- ячейки, которые не разбираются как код Python и отброшены при склейке (48 на все решения). Тексты 721 ноутбука в репозиторий не входят; их можно скачать по полю \texttt{ref}. Ноутбуки 640 решений, дошедших до переноса, лежат в \texttt{data/kaggle-pipelines/solutions/}\textit{решение}\texttt{/original/}.
+
+Итоговая модель каждого решения определена подсчётом \path{experiments/2026-10-31-model-families/} (\texttt{frame.json}, 721 запись): модель определилась у 620 решений, деревья решений и их ансамбли~--- у 492.
+
+\subsection*{Журнал сверки переноса}
+
+\textbf{Сборка.} Перенос шёл в два этапа. Для G-исследования из 26 соревнований случайно выбраны 15 (seed 20261020), в каждом решения выстроены в случайном порядке (E70). Порядок и статусы записаны в \path{experiments/2026-10-20-g-study-transfer/draws.csv}: 426 строк, принято 21 решение, исключено 8, остальные 397 остались в резерве. Скрипт \texttt{draw.py} на опубликованном \texttt{solutions.csv} воспроизводит порядок жеребьёвки. Остальные 692 решения (721 без 29 с вердиктом E70) перенесены 31.10--06.11.2026 32 партиями. Черновик адаптера писал Claude Code, адаптер принимался по сверке с оригиналом (разд. 5.5.2); спорные случаи решал автор. Правила и ход переноса по партиям описаны в \path{data/transfer/plan.md}.
+
+\textbf{Журнал}~--- \path{data/transfer/ledger.csv}: 692 строки, 12 столбцов, по строке на решение (табл.~\ref{tab:g-ledger}). Статусы: \texttt{equivalent} (сверка пройдена)~--- 435, \texttt{excluded}~--- 242, \texttt{failed} (перенос не доведён)~--- 8, \texttt{deferred\_gpu} (ждёт машины с GPU)~--- 7. Вместе с E70 сверку прошли 456 решений, исключены 250; в каждом соревновании принято от 6 до 28 решений. Партия \texttt{02.11} содержит 74 копии, исключённые без переноса.
+
+\textbf{Копии}~--- \path{data/transfer/copies.csv}: 148 строк. Кандидаты в копии найдены по сходству кода не ниже 0,8 по токенам внутри соревнования, вердикт поставлен по разнице кода. Поля: \texttt{competition}, \texttt{ref}~--- позднее решение; \texttt{verdict}~--- \texttt{copy} (97) или \texttt{not\_copy} (51); \texttt{root}~--- более раннее решение, копией которого признано позднее; \texttt{reason}~--- в чём отличие кода.
+
+\begin{table}[H]
+\caption{Поля \texttt{ledger.csv}}
+\label{tab:g-ledger}
+\centering
+\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}p{11.2cm}|}
+\hline
+\textbf{Поле} & \textbf{Значение} \\ \hline
+\texttt{batch}, \texttt{order} & партия переноса (1--32 или \texttt{02.11}) и номер решения в очереди \\ \hline
+\texttt{competition}, \texttt{slug} & соревнование и каталог решения (\texttt{владелец\_\_ноутбук}) в \path{data/kaggle-pipelines/solutions/} \\ \hline
+\texttt{status} & \texttt{equivalent}, \texttt{excluded}, \texttt{failed}, \texttt{deferred\_gpu} \\ \hline
+\texttt{model} & итоговая модель адаптера \\ \hline
+\texttt{metric\_name}, \texttt{metric\_adapter}, \texttt{metric\_original} & метрика соревнования на отложенной части у адаптера и у оригинала \\ \hline
+\texttt{divergence}, \texttt{threshold} & расхождение адаптера с оригиналом $D$ и порог $\max(N_{\text{ориг}}, N_{\text{адапт}})$ из разд. 5.5.2 \\ \hline
+\texttt{reason} & причина исключения или пояснение к сверке \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection*{Адаптеры решений}
+
+Каталог \path{data/kaggle-pipelines/} содержит перенесённые решения, по каталогу на решение в папке \path{solutions/}: всего 640 каталогов. Имя каталога состоит из владельца и имени ноутбука через два подчёркивания, как в поле \texttt{slug} журнала сверки. В каждом лежит оригинал ноутбука с метаданными Kaggle (\path{original/}), правки ввода и вывода для запуска оригинала (\path{original-env/}) и файл сверки \texttt{check.json}; файл адаптера \texttt{adapter.py} есть в 495 каталогах, \texttt{check.json}~--- в 636. Инструменты сверки E71 лежат в \path{data/kaggle-pipelines/tools/}, окружения оригиналов~--- в \path{envs/}. Список решений со ссылками на ноутбуки и авторов~--- \path{data/kaggle-pipelines/solutions.md}. Адаптеры используются на шаге переноса (разд. 5.5) и в прогонах CES экспериментов E72--E75.
+
+\subsection*{Результаты экспериментов}
+
+Каждый каталог \texttt{experiments/}\textit{дата}\texttt{-}\textit{тема} содержит гипотезу с критерием, записанную до замера, скрипты и итоговые файлы. Таблица~\ref{tab:g-results} описывает итоговые файлы экспериментов, на которые опираются разделы 5.2.5 и 5.3. Сводка всех каталогов~--- \path{experiments/README.md}.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|}
+\caption{Итоговые файлы экспериментов меры CES и прототипа MPFI}\label{tab:g-results}\\
+\hline
+\textbf{Эксперимент} & \textbf{Файлы и объём} & \textbf{Содержание} & \textbf{Где в ВКР} \\ \hline
+\endfirsthead
+\hline
+\textbf{Эксперимент} & \textbf{Файлы и объём} & \textbf{Содержание} & \textbf{Где в ВКР} \\ \hline
+\endhead
+E57, синтетика доз шума (\path{2026-09-26-dose-response-hill}) & \texttt{table\_curve.csv} и \texttt{table\_curve\_real.csv}: по 96 строк, 16 столбцов; \path{results/}: 96 файлов JSON; \texttt{analysis.txt}, \texttt{verdict.txt} & по варианту пайплайна: фон seed (\texttt{floor}), медиана доли сменившихся ответов при дозах 0,01--1$\sigma$, длина цепочки, PDD, площадь под кривой (\texttt{auc}); файл \texttt{\_real} считает только объекты с неотрицательным идентификатором & разд. 5.3.4; рисунок 3 отчёта \\ \hline
+E72, G-исследование (\path{2026-10-26-g-study}) & \texttt{results-protocol.txt}, \texttt{results-no-model.txt}, \texttt{results-columns-only.txt}, три промежуточных расчёта & компоненты дисперсии CES (соревнование, пайплайн, seed), коэффициент обобщаемости при 1--10 seed с бутстрэп-интервалом, опорные уровни типов возмущений; 3165 прогонов на 20 пайплайнах & разд. 5.3.6; рисунок 2 отчёта \\ \hline
+E73, отсев типов ошибок (\path{2026-10-29-catalog-screening}) & \texttt{results.txt}, три промежуточных расчёта & по типу ошибки: число пайплайнов, $\mu^*$, доля падений, исходы экземпляров; проверка дублей К2 по парам типов & разд. 5.3.4 \\ \hline
+E75, лестница долей (\path{2026-10-30-dose-ladder}) & \texttt{results.txt}; \texttt{by\_pipeline.csv}: 152 строки, 4 столбца & критерии Л1--Л3; вклад $c$ по пайплайну (19), типу (\texttt{sentinel}, \texttt{column\_swap}) и доле строк (0,01; 0,1; 0,3; 0,5) & разд. 5.3.4; слайд \texttt{noise\_real.png} \\ \hline
+Разметка потока данных (\path{2026-10-31-dataflow-labels}) & \texttt{sample.csv}: 20 строк; \texttt{labels.jsonl}: 20 записей; \texttt{results.csv}: 20 строк, 9 столбцов; \texttt{results.md} & ручная глубина PDD, строка итогового обучения и цепочка вывода признаков против \texttt{col\_pdd} прототипа \texttt{mpfi.dataflow} & разд. 5.2.5 \\ \hline
+\end{longtable}
+}
+
+Прогоны E72, E73 и E75 хранили предсказания в очередях рабочей копии (\texttt{queue.db} и файлы \texttt{npz}, 26--95~МБ на эксперимент). Очереди в репозиторий не входят: предсказания сделаны на данных соревнований. Таблицу \texttt{by\_pipeline.csv} выгрузил из очереди E75 скрипт \texttt{export\_by\_pipeline.py} тем же кодом, которым посчитан \texttt{results.txt}.
+
+\subsection*{Данные соревнований и их получение}
+
+Данные 26 соревнований в репозиторий не входят. Правила соревнований Kaggle ограничивают их использование: из 26 соревнований выборки 16 разрешают использовать данные только для соревнования, 6 разрешают исследования, у 4 пункт правил не ясен (поле \texttt{data\_use} в \texttt{verdicts.csv}). По этой же причине не публикуются сохранённые предсказания моделей.
+
+Чтобы повторить замеры, исследователь заводит учётную запись Kaggle, принимает правила каждого соревнования на его странице и скачивает данные через Kaggle API:
+\begin{itemize}
+\item данные соревнования: \texttt{kaggle competitions download <slug> -p <папка>}, где \texttt{slug} берётся из \path{data/frame/sample.csv}, а обучающий файл~--- из поля \texttt{train\_file} в \path{data/frame/data_checks.csv};
+\item ноутбук решения: \texttt{kaggle kernels pull <ref> -p <папка>}, где \texttt{ref} берётся из \path{data/solutions/solutions.csv};
+\item снимок Meta Kaggle: файлы версии 2347 набора \texttt{kaggle/meta-kaggle}; совпадение файла со снимком проверяется по хэшу из \path{data/frame/meta-kaggle-manifest.json}.
+\end{itemize}
+Отложенная часть для CES строится из обучающей таблицы: 20~\% строк, seed 20261020, стратификация по классу (разд. 5.4.5). Её строит функция \texttt{holdout} модуля \texttt{ces\_runner.kaggle} рабочей копии, который в репозиторий не входит; те же части для сверки E71 записывает \path{data/kaggle-pipelines/tools/parts.py}.

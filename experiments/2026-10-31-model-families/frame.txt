@@ -1,0 +1,68 @@
+решений 721, из них выборка CES 22
+
+есть в решении:
+  XGBoost                    334   46%
+  RandomForest/ExtraTrees    221   31%
+  Линейные                   166   23%
+  LightGBM                   157   22%
+  Нейросети                   84   12%
+  Одно дерево                 63    9%
+  sklearn GBM                 52    7%
+  kNN                         42    6%
+  CatBoost                    38    5%
+  Ансамбли sklearn            23    3%
+  Наивный Байес               23    3%
+  SVM                         21    3%
+  AutoML/прочее                5    1%
+  (ни одной модели)           37
+
+итоговая модель, 699 решений вне CES:
+  XGBoost                    243   35%
+  LightGBM                   103   15%
+  RandomForest/ExtraTrees     92   13%
+  (нет итогового fit)         58    8%
+  Нейросети                   48    7%
+  Линейные                    48    7%
+  sklearn GBM                 20    3%
+  CatBoost                    19    3%
+  (не определено)             18    3%
+  Одно дерево                 15    2%
+  Ансамбли sklearn            12    2%
+  kNN                          9    1%
+  SVM                          7    1%
+  (не разбирается)             3    0%
+  AutoML/прочее                3    0%
+  Наивный Байес                1    0%
+  как определено: Counter({'прямо': 536, 'ближайший конструктор': 84})
+
+деревья среди определённых итоговых: 492/620 = 79%
+
+по соревнованиям: n | деревья/определённые | топ итоговых
+  DontGetKicked                          28 | 13/18 | Одно дерево 8, RandomForest/ExtraTrees 3, Нейросети 2
+  GiveMeSomeCredit                       28 | 24/28 | XGBoost 10, LightGBM 7, RandomForest/ExtraTrees 4
+  allstate-claims-severity               28 | 19/20 | XGBoost 17, RandomForest/ExtraTrees 1, sklearn GBM 1
+  bioresponse                             9 |  7/ 9 | RandomForest/ExtraTrees 3, LightGBM 3, Одно дерево 1
+  bnp-paribas-cardif-claims-management   29 | 20/26 | RandomForest/ExtraTrees 9, XGBoost 8, Линейные 5
+  bosch-production-line-performance      29 | 24/25 | XGBoost 22, RandomForest/ExtraTrees 1, LightGBM 1
+  costa-rican-household-poverty-predicti 29 | 24/28 | LightGBM 17, RandomForest/ExtraTrees 4, XGBoost 3
+  flavours-of-physics                    30 | 25/28 | XGBoost 22, Нейросети 2, sklearn GBM 2
+  forest-cover-type-prediction           28 | 22/28 | RandomForest/ExtraTrees 16, XGBoost 2, sklearn GBM 2
+  higgs-boson                            11 |  4/11 | Нейросети 4, LightGBM 3, Одно дерево 1
+  home-credit-default-risk               29 | 24/27 | LightGBM 20, CatBoost 2, Линейные 1
+  homesite-quote-conversion              30 | 24/29 | XGBoost 17, RandomForest/ExtraTrees 5, Нейросети 3
+  liberty-mutual-group-property-inspecti 30 | 26/28 | XGBoost 26, Линейные 1, SVM 1
+  loan-default-prediction                14 |  8/12 | RandomForest/ExtraTrees 5, Линейные 2, XGBoost 2
+  mercari-price-suggestion-challenge     29 | 15/28 | LightGBM 12, Линейные 9, Нейросети 4
+  mercedes-benz-greener-manufacturing    28 | 17/28 | XGBoost 15, Линейные 7, Нейросети 3
+  new-york-city-taxi-fare-prediction     30 | 19/24 | XGBoost 11, RandomForest/ExtraTrees 4, LightGBM 4
+  nyc-taxi-trip-duration                 30 | 25/28 | XGBoost 15, LightGBM 6, RandomForest/ExtraTrees 4
+  porto-seguro-safe-driver-prediction    30 | 14/23 | XGBoost 9, Линейные 5, LightGBM 4
+  prudential-life-insurance-assessment   29 | 21/27 | XGBoost 17, Нейросети 4, RandomForest/ExtraTrees 4
+  santander-customer-satisfaction        28 | 20/27 | XGBoost 9, Нейросети 4, RandomForest/ExtraTrees 4
+  santander-value-prediction-challenge   30 | 25/29 | LightGBM 10, XGBoost 8, CatBoost 5
+  shelter-animal-outcomes                30 | 26/29 | RandomForest/ExtraTrees 11, sklearn GBM 6, XGBoost 5
+  springleaf-marketing-response          24 | 11/18 | XGBoost 10, Нейросети 5, SVM 2
+  talkingdata-mobile-user-demographics   29 | 11/13 | XGBoost 11, Линейные 1, Нейросети 1
+  tmdb-box-office-prediction             30 | 24/29 | CatBoost 8, RandomForest/ExtraTrees 8, LightGBM 5
+
+CES-выборка, есть в решении: [('XGBoost', 10), ('RandomForest/ExtraTrees', 8), ('Линейные', 6), ('LightGBM', 3), ('Одно дерево', 2), ('Нейросети', 2), ('kNN', 1), ('Ансамбли sklearn', 1), ('SVM', 1), ('sklearn GBM', 1)]

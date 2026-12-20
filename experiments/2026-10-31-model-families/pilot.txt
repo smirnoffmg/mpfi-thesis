@@ -1,0 +1,38 @@
+notebooks: 150
+
+встречается в ноутбуке (доля ноутбуков):
+  LightGBM                    60  40%
+  XGBoost                     53  35%
+  Линейные                    53  35%
+  RandomForest/ExtraTrees     33  22%
+  Нейросети                   28  19%
+  CatBoost                    17  11%
+  Деревья (одно)              14  9%
+  sklearn GBM                 14  9%
+  kNN                          8  5%
+  Ансамбли sklearn             8  5%
+  Наивный Байес                4  3%
+  H2O/AutoML                   1  1%
+  SVM                          1  1%
+
+итоговая модель (последний fit):
+  LightGBM                    43  29%
+  XGBoost                     21  14%
+  (не определено)             19  13%
+  (нет итогового fit)         17  11%
+  Линейные                    12  8%
+  RandomForest/ExtraTrees     11  7%
+  CatBoost                    11  7%
+  Нейросети                    8  5%
+  sklearn GBM                  4  3%
+  Ансамбли sklearn             2  1%
+  kNN                          1  1%
+
+по соревнованиям (топ-3, встречается):
+  home-credit-default-risk: {'LightGBM': 24, 'XGBoost': 6, 'Линейные': 4}
+  mercari-price-suggestion-challenge: {'Линейные': 23, 'LightGBM': 15, 'Нейросети': 7}
+  santander-customer-satisfaction: {'XGBoost': 18, 'RandomForest/ExtraTrees': 14, 'Линейные': 10}
+  talkingdata-mobile-user-demographics: {'Нейросети': 14, 'XGBoost': 11, 'RandomForest/ExtraTrees': 1}
+  tmdb-box-office-prediction: {'LightGBM': 17, 'XGBoost': 16, 'RandomForest/ExtraTrees': 15}
+
+unresolved: [('akumaldo__tmdb-prediction-eda-lgb-xgb-cat-plus-keras-nn', 567), ('astrus__entity-embedding-neural-network-keras-lb-0-748', 338), ('autoptr__learning-pandas-follow-by-experts-i', 'parse'), ('cast42__xgboost-with-early-stopping', 66), ('chandrimad31__suggest-automatic-price-advanced-text-processing', 363), ('chaozhang__brand-and-model-a-to-b', 282), ('funxexcel__santander-xgb-pipeline-auc-0-80', 83), ('godbless__feature-selection-1', 86), ('gouxute1__brand-and-model-based-benchmarks-9a468fec', 278), ('leeyun__ensemble-model', 1028), ('liviuasnash__predict-movies-step-by-step', 464), ('nikosraftogiannis__movie-revenue-evaluator', 444), ('niravnaik__santander-ml-decisiontreeclassifier-bagging', 93), ('radturkin__box-office-prediction', 175), ('sanjib03__feature-selection-and-random-forest', 103), ('seifmechi__credit-default-risk', 458), ('shep312__lightgbm-with-weighted-averages-dropout-787', 246), ('srinivasdasu__santander-customer-satisfaction', 436), ('thawatt__sparse-nn-10-fold-cv', 197), ('xiziling__roc-curve', 74)]

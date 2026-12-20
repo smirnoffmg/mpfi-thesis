@@ -1,0 +1,43 @@
+slug,verdict,reason,task,domain,data_use,evidence
+career-con-2019,exclude,non_tabular,multiclass,наука и инженерия,research_ok,"Временные ряды IMU: «10 sensor channels and 128 measurements per time series», строка — замер внутри серии."
+instant-gratification,exclude,undocumented,binary,прочее,unclear,"«anonymized, binary classification dataset found on a USB stick» — происхождение не указано; заголовки «3 Clusters Per Class» намекают на make_classification."
+ieee-fraud-detection,unclear,not_iid,binary,финансы и страхование,research_ok,"Транзакции клиентов; топ-ноутбук «XGB Fraud with Magic» строит uid клиента, метка по сообщению хоста распространяется на клиента; TransactionDT — временной сдвиг. Решить вручную."
+bigquery-geotab-intersection-congestion,exclude,data_use,regression,транспорт и логистика,competition_only,Правила: «DATA ACCESS AND USE: Competition Use Only»; кроме того шесть целевых квантилей на агрегат перекрёсток×месяц×час.
+cat-in-the-dat,exclude,undocumented,binary,прочее,research_ok,"Только «bin_*, nom_*, ord_*» признаки, собранные для упражнений по кодированию; что за объекты, не сказано («we've put together a dataset»)."
+generative-dog-images,exclude,non_tabular,other,прочее,research_ok,"Генерация изображений по Stanford Dogs, сабмит — «images as submission»."
+nfl-big-data-bowl-2020,exclude,not_iid,regression,спорт и игры,research_ok,"Трекинг 22 игроков на розыгрыш, цель на уровне «PlayId»; «time-series code competition» с API по времени."
+cat-in-the-dat-ii,exclude,undocumented,binary,прочее,research_ok,"Тот же искусственный набор категориальных признаков, что в cat-in-the-dat, с пропусками; источник объектов не описан."
+santa-workshop-tour-2019,exclude,task,other,прочее,research_ok,Оптимизация расписания: «schedule the families ... minimizes the penalty cost».
+connectx,exclude,task,other,спорт и игры,research_ok,"Simulation-соревнование: агент играет в Connect X, метрики-предсказания нет."
+nlp-getting-started,exclude,non_tabular,binary,ИТ и интернет,research_ok,"Классификация текста твитов, основной признак — «The text of a tweet»."
+liverpool-ion-switching,exclude,non_tabular,multiclass,медицина и биология,research_ok,"Одномерный электрофизиологический сигнал 10 кГц, «discrete batches of 50 seconds»; к тому же «The data is simulated»."
+m5-forecasting-accuracy,exclude,not_iid,regression,торговля и маркетинг,research_ok,Прогноз продаж товаров по магазинам «for two 28-day time periods» — ряды с лагами.
+m5-forecasting-uncertainty,exclude,not_iid,regression,торговля и маркетинг,research_ok,"Квантили продаж «for two 28-day time periods» по рядам M5; те же данные, что m5-forecasting-accuracy."
+covid19-global-forecasting-week-1,exclude,not_iid,regression,медицина и биология,research_ok,Прогноз кумулятивных случаев по регионам «for future dates» — временной ряд.
+covid19-local-us-ca-forecasting-week-1,exclude,not_iid,regression,медицина и биология,research_ok,Прогноз кумулятивных случаев в Калифорнии «for future dates» — один временной ряд.
+covid19-global-forecasting-week-2,exclude,not_iid,regression,медицина и биология,research_ok,Прогноз кумулятивных случаев по регионам «for future dates» — временной ряд.
+covid19-global-forecasting-week-3,exclude,not_iid,regression,медицина и биология,research_ok,Прогноз кумулятивных случаев по регионам «for future dates» — временной ряд.
+lish-moa,exclude,not_iid,multilabel,медицина и биология,research_ok,"Цель — MoA препарата, «train_drug.csv» даёт drug_id: несколько образцов на препарат должны быть в одном фолде; признаки однородные g-/c-."
+covid19-global-forecasting-week-4,exclude,not_iid,regression,медицина и биология,research_ok,Прогноз кумулятивных случаев по регионам «for future dates» — временной ряд.
+covid19-global-forecasting-week-5,exclude,not_iid,regression,медицина и биология,research_ok,Квантильный прогноз ежедневных случаев «for future dates» — временной ряд.
+contradictory-my-dear-watson,exclude,non_tabular,multiclass,ИТ и интернет,research_ok,NLI по парам предложений «premise and a hypothesis» — свободный текст.
+hashcode-drone-delivery,exclude,task,other,транспорт и логистика,competition_only,"Оптимизационная задача Hash Code 2016, «synthetic code challenge»; правила «Competition Use Only»."
+santa-2020,exclude,task,other,спорт и игры,competition_only,"Агент в «multi-armed bandit, two-player simulation»; правила «Competition-use only»."
+hashcode-2021-oqr-extension,exclude,task,other,транспорт и логистика,research_ok,"Оптимизация светофоров по входному файлу hashcode.in, предсказаний нет."
+ncaam-march-mania-2021,exclude,duplicate,binary,спорт и игры,research_ok,"Тот же исторический набор игр NCAA, расширенный по годам; оригинал — march-machine-learning-mania-2016."
+ncaaw-march-mania-2021,exclude,duplicate,binary,спорт и игры,research_ok,Тот же набор игр женской NCAA; оригинал — womens-machine-learning-competition-2018.
+ventilator-pressure-prediction,exclude,not_iid,regression,медицина и биология,research_ok,"Давление по шагам времени внутри вдоха (breath_id), топ — LSTM/Transformer по последовательности."
+store-sales-time-series-forecasting,exclude,not_iid,regression,торговля и маркетинг,research_ok,Прогноз продаж по магазинам Favorita на будущие даты — временные ряды с лагами.
+santa-2021,exclude,task,other,прочее,research_ok,Комбинаторная оптимизация: расписания со всеми перестановками семи символов.
+ubiquant-market-prediction,exclude,not_iid,regression,финансы и страхование,competition_only,"Панель investment_id×time_id через «time-series API»; «This dataset is no longer available for download», «Competition Use Only»."
+spaceship-titanic,exclude,undocumented,binary,прочее,research_ok,Вымышленный сюжет: «transported to an alternate dimension ... spacetime anomaly» — выдуманные учебные данные.
+mens-march-mania-2022,exclude,duplicate,binary,спорт и игры,competition_only,"Тот же исторический набор NCAA, оригинал — march-machine-learning-mania-2016; правила «Competition Use Only»."
+womens-march-mania-2022,exclude,duplicate,binary,спорт и игры,competition_only,"Тот же набор женской NCAA, оригинал — womens-machine-learning-competition-2018; правила «Competition Use Only»."
+foursquare-location-matching,exclude,task,other,ИТ и интернет,research_ok,Сопоставление сущностей: «determine which place entries describe the same point-of-interest»; данные содержат «artificial information».
+novozymes-enzyme-stability-prediction,exclude,non_tabular,regression,медицина и биология,competition_only,"Вход — аминокислотные последовательности и PDB-структура, метрика ранжирования Spearman; «Competition Use Only»."
+ai-village-ctf,exclude,task,other,ИТ и интернет,research_ok,"CTF по атакам на модели через API, сабмит — набор флагов."
+amp-parkinsons-disease-progression-prediction,exclude,not_iid,regression,медицина и биология,research_ok,"Повторные визиты пациентов, прогноз UPDRS на будущие месяцы через time-series API."
+scrabble-player-rating,exclude,not_iid,regression,спорт и игры,research_ok,"Много игр на игрока, «no players are in both train.csv and test.csv» — строки сгруппированы по игроку; лицензия CC0."
+learning-equality-curriculum-recommendations,exclude,task,other,общество и госуправление,research_ok,"Рекомендация контента к темам учебного дерева по текстам, метрика F2 по спискам."
+cafa-5-protein-function-prediction,exclude,non_tabular,multilabel,медицина и биология,research_ok,Белковые последовательности FASTA и онтология GO как DAG.
+santa-2022,exclude,task,other,прочее,research_ok,Оптимизация пути руки-манипулятора по пикселям изображения.

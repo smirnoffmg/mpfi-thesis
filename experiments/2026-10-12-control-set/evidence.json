@@ -1,0 +1,52 @@
+[
+ [
+  "shelter-animal-outcomes",
+  "DatasetDescription",
+  "The train and test data are randomly split."
+ ],
+ [
+  "data-science-bowl-2018",
+  "DatasetDescription",
+  "## File descriptions - `/stage1_train/*` - training set images (images and annotated masks) - `/stage1_test/*` - stage 1 test set images (images only, you are predicting the masks) - `/stage2_test/*` (released later) - stage 2 test set images (images only, you a"
+ ],
+ [
+  "nomad2018-predict-transparent-conductors",
+  "Overview",
+  "Aluminum &nbsp;(Al), gallium &nbsp;(Ga), indium &nbsp;(In) sesquioxides are some of the most promising transparent conductors because of a combination of both large&nbsp; bandgap &nbsp;energies, which leads to optical transparency over the visible range, and high&nbsp; conductivities ."
+ ],
+ [
+  "lish-moa",
+  "Overview",
+  "In addition, you will have access to MoA annotations for more than 5,000 drugs in this dataset."
+ ],
+ [
+  "icr-identify-age-related-conditions",
+  "DatasetDescription",
+  "Note that all of the data in the test set was collected after the training set was collected."
+ ],
+ [
+  "store-sales-time-series-forecasting",
+  "DatasetDescription",
+  "- The dates in the test data are for the 15 days after the last date in the training data."
+ ],
+ [
+  "recruit-restaurant-visitor-forecasting",
+  "DatasetDescription",
+  "The test set is split based on time (the public fold coming first, the private fold following the public) and covers a chosen subset of the air restaurants."
+ ],
+ [
+  "data-science-london-scikit-learn",
+  "DatasetDescription",
+  "# Dataset Description This is a synthetic data set of 40 features, representing objects from two classes (labeled as 0 or 1)."
+ ],
+ [
+  "autonomous-agent-prediction-beta",
+  "DatasetDescription",
+  "# Dataset Description The competition data comprises *eighteen* synthetic datasets simulating a binary classification task, all sampled from a common family of data generating processes."
+ ],
+ [
+  "flavours-of-physics-kernels-only",
+  "Overview",
+  "Flavours of Physics 101 The laws of nature ensure that some physical quantities, such as energy or momentum, are conserved."
+ ]
+]

@@ -1,0 +1,25 @@
+slug,verdict,reason,evidence
+loan-default-prediction,include,,"Условие 13 снято 11.10; около 800 обезличенных признаков, «Each observation is independent»."
+higgs-boson,include,,"Условие 13 снято 11.10; физическая симуляция ATLAS (практическая задача), метрика AMS — нестандартная."
+restaurant-revenue-prediction,include,,Условие 13 снято 11.10; в обучении 137 строк — выпадет по условию 7 после скачивания.
+otto-group-product-classification-challenge,include,,Условие 13 снято 11.10; 93 обезличенных счётных признака товара.
+predict-west-nile-virus,unclear,not_iid,Условие 13 снято 11.10; ловушки по неделям плюс погода и опрыскивание — строки одной ловушки связаны во времени.
+sf-crime,include,,"Условие 13 снято 11.10; инциденты с датой и координатами, источник SF OpenData."
+liberty-mutual-group-property-inspection-prediction,include,,"Условие 13 снято 11.10; обезличенные признаки объектов, цель Hazard."
+springleaf-marketing-response,include,,Условие 13 снято 11.10; около 1900 обезличенных признаков.
+flavours-of-physics,include,,"Условие 13 снято 11.10; сигнал симулирован, фон реальный; в метрике проверки agreement и correlation."
+homesite-quote-conversion,include,,"Условие 13 снято 11.10; обезличенные признаки котировки, есть дата."
+prudential-life-insurance-assessment,include,,"Условие 13 снято 11.10; порядковая цель из 8 классов, метрика QWK."
+bnp-paribas-cardif-claims-management,include,,Условие 13 снято 11.10; обезличенные числовые и категориальные признаки заявок.
+santander-customer-satisfaction,include,,Условие 13 снято 11.10; сотни обезличенных числовых признаков клиента.
+allstate-claims-severity,include,,Условие 13 снято 11.10; табличные данные страховых претензий.
+talkingdata-mobile-user-demographics,include,,Условие 13 снято 11.10; несколько связанных таблиц событий по устройствам.
+bosch-production-line-performance,include,,Условие 13 снято 11.10; в топе «Magic Feature» на порядке Id и дат — проверить при отборе решений.
+two-sigma-connect-rental-listing-inquiries,unclear,non_tabular,"Условие 13 снято 11.10; кроме таблицы есть текст объявлений и фото, в топе «magic» по времени фото."
+march-machine-learning-mania-2017,exclude,duplicate,"Условие 13 снято 11.10; данные — расширение march-machine-learning-mania-2016, которое исключено по условию 5."
+sberbank-russian-housing-market,include,,Условие 13 снято 11.10; сделки с датой и отдельная таблица macro.csv.
+mercedes-benz-greener-manufacturing,include,,Условие 13 снято 11.10; анонимные категориальные и бинарные признаки.
+womens-machine-learning-competition-2018,exclude,not_iid,"Условие 13 снято 11.10; матчи команд по сезонам, как в мужском выпуске 2016, исключённом по условию 5."
+bigquery-geotab-intersection-congestion,unclear,task,Условие 13 снято 11.10; шесть целевых квантилей на агрегат перекрёсток × месяц × час.
+icr-identify-age-related-conditions,include,,Условие 13 снято 11.10; около 600 строк — выпадет по условию 7 после скачивания.
+um-game-playing-strength-of-mcts-variants,unclear,not_iid,"Пересмотр Claude: строки сгруппированы по GameRulesetName (нужен GroupKFold, разбиение по группам не выбрано), данные «we have generated» прогонами агентов MCTS."

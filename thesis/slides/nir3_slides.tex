@@ -1,0 +1,626 @@
+\documentclass[aspectratio=169,10pt,xcolor=table,t]{beamer}
+
+% Шрифты и язык (XeLaTeX)
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setotherlanguage{english}
+\setmainfont{Arial}
+\setsansfont{Arial}
+% The MIPT template font; static files, because XeTeX cannot pick weights of the installed
+% variable Montserrat.
+\newfontfamily\montserrat{Montserrat}[Path=fonts/, Extension=.otf,
+  UprightFont=*-Regular, BoldFont=*-Bold]
+
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{fit,backgrounds,positioning}
+
+% Frame order follows doc/mipt/Шаблон_презентация_исследование_НИР 3.pptx: blocks may be
+% reworded inside, but none may be skipped. Version after the interim talk of 19.11.2026:
+% frames «Как тема связана с параметрами», «Результаты в графиках» and the two noise-level
+% frames answer the commission's remarks (vault: «Промежуточная презентация 19.11 — замечания
+% комиссии»). Figures come from scripts/nir3_figures.py.
+
+\definecolor{mipt}{HTML}{123194}
+\definecolor{miptlight}{HTML}{E3E8F7}
+\graphicspath{{figures/}}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{frametitle}{fg=mipt}
+\setbeamercolor{structure}{fg=mipt}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{frametitle}{\vspace*{0.35cm}\insertframetitle\par\vspace*{0.1cm}}
+\setbeamertemplate{itemize items}{\textbullet}
+\setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
+
+\newcommand{\mylogo}{mipt-logo-blue.png}
+\setbeamertemplate{footline}{%
+  \hspace*{0.6cm}\raisebox{0.25cm}{\includegraphics[height=0.42cm]{\mylogo}}%
+  \hfill{\tiny\color{gray}\insertframenumber}\hspace*{0.4cm}\vspace*{0.2cm}}
+
+% Blue frames (title, goal, hypothesis, results, sources) as in the MIPT template.
+\newcommand{\bluestyle}{%
+  \setbeamercolor{background canvas}{bg=mipt}%
+  \setbeamercolor{frametitle}{fg=white}%
+  \setbeamercolor{normal text}{fg=white}%
+  \setbeamercolor{structure}{fg=white}%
+  \setbeamercolor{itemize/enumerate body}{fg=white}%
+  \renewcommand{\mylogo}{mipt-logo-white.png}}
+% Beamer applies the normal text colour once per document, so each blue frame starts with this.
+\newcommand{\onblue}{\color{white}}
+
+% Shared diagram styles: grey for context, blue only for what the slide is about (Knaflic).
+\tikzset{
+  >=stealth,
+  every node/.append style={align=center,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  area/.style={gray!55, line width=0.8pt, fill=gray!10, rounded corners=6pt},
+  head/.style={font=\large\bfseries, text=black!80},
+  note/.style={font=\footnotesize, text=black!60},
+  col/.style={font=\small\bfseries, text=black!80, text width=3.6cm},
+  box/.style={draw=gray!70, line width=0.8pt, rounded corners=4pt, fill=white, font=\small,
+    text=black!85, minimum height=0.95cm},
+  part/.style={draw=mipt, line width=1.2pt, rounded corners=4pt, fill=white, font=\small,
+    text=mipt, minimum height=0.95cm},
+  key/.style={draw=mipt, line width=1.2pt, rounded corners=4pt, fill=mipt, font=\small,
+    text=white, minimum height=0.85cm},
+  hyp/.style={key, font=\normalsize\bfseries, minimum height=0.8cm},
+  link/.style={->, line width=1.3pt, mipt},
+}
+
+% Defined here because a frame body cannot hold macros with parameters.
+\newcommand{\tlyr}[1]{\fpeval{-1.9+(#1-2013)*0.66}}  % review timeline: year → x, cm
+\newcommand{\rhox}[1]{(#1+0.2)}                       % hypothesis: correlation → x, in units of 9 cm
+
+\setlength{\parskip}{0.45em}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ---------------------------------------------------------------- титул
+% Geometry matched to a PowerPoint screenshot of the 19.11 pptx title (25 × 14 cm, scale 0.64 to the
+% 16 × 9 cm beamer page: text boxes, their 0.25/0.13 cm insets and font sizes (24 pt → 15.4 pt,
+% 13 pt → 8.3 pt) and line spacing (115 % for the title and names, 100 % for the programme).
+{\bluestyle
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay,
+      txt/.style={anchor=north west, inner sep=0pt, align=left, text=white}]
+    \node[anchor=north west, inner sep=0pt] at ([xshift=13.74cm, yshift=-0.275cm]current page.north west)
+      {\includegraphics[width=1.51cm]{mipt-logo-white.png}};
+    \node[txt, text width=12.74cm, font=\montserrat\fontsize{15.4}{21.2}\selectfont\bfseries]
+      at ([xshift=0.72cm, yshift=-1.135cm]current page.north west)
+      {Измерение технического долга в ML-проектах: индекс структурной хрупкости пайплайна (MPFI)
+      и его эмпирическая валидация};
+    \node[txt, text width=12.74cm, font=\montserrat\fontsize{15.4}{18.5}\selectfont]
+      at ([xshift=0.72cm, yshift=-5.41cm]current page.north west)
+      {Магистерская программа «Науки о данных», МФТИ};
+    \node[txt, text width=12.74cm, font=\montserrat\fontsize{8.3}{11.5}\selectfont]
+      at ([xshift=0.79cm, yshift=-7.43cm]current page.north west)
+      {Выполнил: Смирнов Максим Григорьевич\\
+      Научный руководитель: Зверева Анна Константиновна, аспирант МФТИ};
+    \node[anchor=base east, inner sep=0pt, text=gray, font=\montserrat\fontsize{8.3}{10}\selectfont]
+      at ([xshift=15.6cm, yshift=-8.55cm]current page.north west) {1};
+  \end{tikzpicture}
+\end{frame}
+}
+
+% ---------------------------------------------------------------- проблема
+% Exhibit slide by Minto/Zelazny (The Pyramid Principle, с. 193–196): the title states the point,
+% one idea, legible type; colour only on what the slide is about (Knaflic). Technical debt in ML
+% is its own area between the two: most of its studies are SE venues (ICSE, ESEC/FSE, TOSEM, CAIN).
+\begin{frame}{Проблема / исследовательский вопрос}
+  \vfill
+  \centering
+  \begin{tikzpicture}[yscale=0.92,
+      >=stealth, align=center,
+      execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},
+      head/.style={font=\large\bfseries, text=black!80},
+      sub/.style={draw=gray!70, line width=0.8pt, rounded corners=4pt, fill=white,
+        font=\normalsize, text=black!85, minimum width=3.6cm, minimum height=1.05cm,
+        text width=3.4cm},
+      mpfi/.style={draw=mipt, line width=1.2pt, rounded corners=4pt, fill=mipt, text=white,
+        minimum width=2.9cm, minimum height=1.05cm, text width=2.7cm},
+      ces/.style={draw=mipt, line width=1.2pt, rounded corners=4pt, fill=white, text=mipt,
+        minimum width=2.9cm, minimum height=1.05cm, text width=2.7cm},
+      link/.style={->, line width=1.4pt, mipt},
+      lbl/.style={font=\footnotesize, text=mipt}]
+    \draw[gray!55, line width=0.8pt, fill=gray!10, rounded corners=6pt] (-7.05,-3.45) rectangle (-2.7,3.15);
+    \draw[gray!55, line width=0.8pt, fill=gray!10, rounded corners=6pt] (2.7,-3.45) rectangle (7.05,3.15);
+
+    \node[head] at (-4.875, 2.5) {Программная\\инженерия};
+    \node[head] at (4.875, 2.5) {Машинное\\обучение};
+
+    \node[sub] (metrics) at (-4.875, -0.6) {Метрики кода};
+    \node[sub] (quality) at (4.875, 1.0) {Качество данных};
+    \node[sub] (stable) at (4.875, -0.6) {Устойчивость предсказаний};
+
+    \node[draw=mipt, dashed, line width=1.4pt, rounded corners=4pt, fill=white, text=mipt,
+      minimum width=4.4cm, minimum height=1.35cm, text width=4.2cm] (gap) at (0, -2.65)
+      {\large\bfseries Измерение\\технического долга\\модели};
+
+    \draw[link] (quality) -- (stable);
+    \draw[link] (metrics.south) -- (gap.north west);
+    \draw[link] (stable.south) -- (gap.north east);
+  \end{tikzpicture}
+  \vfill
+\end{frame}
+
+\begin{frame}{Исследовательский вопрос}
+  \vfill
+  \centering
+  \begin{minipage}{0.8\textwidth}\centering
+    {\LARGE\bfseries\color{mipt} Можно ли по коду пайплайна, не запуская его, предсказать,
+    насколько сильно модель изменит ответы при небольшой ошибке в данных?\par}
+  \end{minipage}
+  \vfill
+\end{frame}
+
+% ---------------------------------------------------------------- тема → параметры (замечания 2–3)
+% Debt kinds: Sculley et al. 2015, entanglement/CACE p. 2, unstable data dependencies p. 3,
+% pipeline jungles p. 5.
+\begin{frame}{Компоненты MPFI и виды технического долга}
+  \vfill
+  \centering
+  \begin{tikzpicture}[yscale=0.92]
+    \draw[area] (-7.2,-2.05) rectangle (2.65,3.2);
+    \draw[area] (2.9,-2.05) rectangle (7.2,3.2);
+    \node[head] at (-2.275, 2.75) {Код пайплайна, без запуска};
+    \node[head] at (5.05, 2.75) {Запуски модели};
+    \node[note] at (-2.275, 2.3) {виды долга по Sculley et al., 2015};
+
+    \node[box, text width=2.8cm] (t1) at (-5.55, 1.55) {Запутанность\\признаков (CACE)};
+    \node[box, text width=2.8cm] (t2) at (-2.3, 1.55) {Джунгли\\пайплайнов};
+    \node[box, text width=2.8cm] (t3) at (0.95, 1.55) {Нестабильные\\зависимости};
+    \node[box, text width=3.8cm] (b1) at (5.05, 1.55) {Ошибка в данных\\меняет ответы модели};
+
+    \node[part, text width=2.8cm, minimum height=1.3cm] (c1) at (-5.55, 0.05) {\textbf{FCI}\\связи функций\\признаков};
+    \node[part, text width=2.8cm, minimum height=1.3cm] (c2) at (-2.3, 0.05) {\textbf{PDD}\\длина цепочки\\шагов};
+    \node[part, text width=2.8cm, minimum height=1.3cm] (c3) at (0.95, 0.05) {\textbf{SCC}\\входы со схемой\\данных};
+    \node[box, text width=3.8cm] (b2) at (5.05, 0.05) {Ошибка в колонке,\\повторное обучение модели};
+
+    \node[key, minimum width=9.6cm, text width=9.4cm, minimum height=0.95cm] (mpfi) at (-2.275, -1.4)
+      {\textbf{MPFI}, индекс хрупкости по коду};
+    \node[key, minimum width=4.0cm, text width=3.8cm, minimum height=0.95cm] (ces) at (5.05, -1.4)
+      {\textbf{CES}\\доля сменившихся ответов};
+
+    \node[hyp, text width=7.5cm] (h1) at (1.4, -3.05) {H1: чем выше MPFI, тем выше CES};
+
+    \foreach \a/\b in {t1/c1, t2/c2, t3/c3, b1/b2, b2/ces} \draw[link] (\a) -- (\b);
+    \foreach \c in {c1, c2, c3} \draw[link] (\c.south) -- (\c.south |- mpfi.north);
+    \path (mpfi.south) ++(1.3,0) coordinate (m1);
+    \draw[link] (m1) -- (m1 |- h1.north);
+    \draw[link] (ces.south) -- (ces.south |- h1.north);
+  \end{tikzpicture}
+  \vfill
+\end{frame}
+
+% ---------------------------------------------------------------- цель
+{\bluestyle
+\begin{frame}{Цель исследования}\onblue
+  \vfill
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \Large Построить индекс MPFI, который по коду пайплайна оценивает его хрупкость,
+      и проверить, предсказывает ли индекс долю ответов модели, которые меняются при ошибке
+      в данных (CES).
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \large
+      \textbf{Объект исследования}\par
+      Табличные ML-пайплайны на Python (scikit-learn, LightGBM, XGBoost, CatBoost),
+      публичные решения соревнований Kaggle
+
+      \bigskip
+      \textbf{Предмет исследования}\par
+      Связь устройства кода подготовки данных с устойчивостью предсказаний модели
+    \end{column}
+  \end{columns}
+  \vfill
+\end{frame}
+}
+
+% ---------------------------------------------------------------- обзор
+% Years map onto x with a break after 1997: 1992 → −3.6, 1997 → −2.8, then 0.66 cm per year
+% from 2013 (−1.9), see \tlyr.
+\begin{frame}{Обзор источников}
+  \vfill
+  \centering
+  \begin{tikzpicture}[yscale=0.92, xscale=0.98,
+      dot/.style={circle, fill=gray!65, inner sep=0pt, minimum size=7pt},
+      bar/.style={gray!65, line width=5pt, line cap=round},
+      lab/.style={font=\footnotesize, text=black!85},
+      lane/.style={font=\small, text=black!80, anchor=west, text width=2.6cm, align=left}]
+    \foreach \y in {1.6, 0.4, -0.8, -2.0} \draw[gray!30] (-7.2,\y) -- (7.2,\y);
+    \node[lane] at (-7.2, 2.2) {Понятие долга};
+    \node[lane] at (-7.2, 1.0) {Сверка с мнением людей};
+    \node[lane] at (-7.2, -0.2) {Сверка с дефектами};
+    \node[lane] at (-7.2, -1.4) {Мера поведения модели};
+    \node[lane, text=mipt, font=\small\bfseries] at (-7.2, -2.6) {Сверка с моделью};
+
+    \node[dot] at (-3.6, 2.2) {};
+    \node[lab, anchor=west] at (-3.45, 2.2) {Cunningham};
+    \draw[bar] (\tlyr{2014}, 2.2) -- (\tlyr{2015}, 2.2);
+    \node[lab, anchor=west] at ({\tlyr{2015}+0.2}, 2.2) {Sculley et al. (долг копится в данных)};
+
+    \node[dot] at (\tlyr{2017}, 1.0) {};
+    \node[lab, anchor=south] at (\tlyr{2017}, 1.12) {ML Test Score (анкета)};
+    \draw[bar] (\tlyr{2021}, 1.0) -- (\tlyr{2023}, 1.0);
+    \node[lab, anchor=north] at (\tlyr{2022}, 0.85) {признания в комментариях};
+    \node[dot] at (\tlyr{2025}, 1.0) {};
+    \node[lab, anchor=south] at (\tlyr{2025}, 1.12) {MLScent (эксперты)};
+
+    \node[dot] at (-2.8, -0.2) {};
+    \node[lab, anchor=west] at (-2.65, -0.2) {Fenton, Pfleeger};
+    \node[dot] at (\tlyr{2022}, -0.2) {};
+    \node[lab, anchor=west] at ({\tlyr{2022}+0.15}, -0.2) {Dalla Palma et al.};
+
+    \node[dot] at (\tlyr{2016}, -1.4) {};
+    \node[lab, anchor=west] at ({\tlyr{2016}+0.15}, -1.4) {Cormier et al. (текучесть предсказаний)};
+
+    \draw[mipt, dashed, line width=1.2pt] (-3.6, -2.6) -- ({\tlyr{2025}+0.1}, -2.6);
+    \node[key, minimum width=1.3cm, text width=1.1cm, minimum height=0.6cm] at (6.45, -2.6) {MPFI};
+
+    \draw[gray!70] (-3.9, -3.3) -- (-2.5, -3.3);
+    \draw[gray!70] (-2.2, -3.3) -- (7.2, -3.3);
+    \node[font=\footnotesize, text=gray] at (-2.35, -3.3) {//};
+    \foreach \x/\t in {-3.6/1992, -2.8/1997} {
+      \draw[gray!70] (\x, -3.3) -- (\x, -3.4);
+      \node[font=\footnotesize, text=gray, anchor=north] at (\x, -3.4) {\t};
+    }
+    \foreach \t in {2015, 2020, 2025} {
+      \draw[gray!70] (\tlyr{\t}, -3.3) -- (\tlyr{\t}, -3.4);
+      \node[font=\footnotesize, text=gray, anchor=north] at (\tlyr{\t}, -3.4) {\t};
+    }
+  \end{tikzpicture}
+  \vfill
+\end{frame}
+
+% ---------------------------------------------------------------- аналоги
+\begin{frame}{Сравнение с аналогами}
+  \vfill
+  \centering
+  \begin{tikzpicture}[yscale=0.92, xscale=0.96,
+      yes/.style={circle, fill=mipt, inner sep=0pt, minimum size=11pt},
+      no/.style={circle, draw=gray!70, line width=1pt, inner sep=0pt, minimum size=11pt},
+      why/.style={font=\scriptsize, text=black!65, anchor=north},
+      col/.style={font=\small\bfseries, text=black!80, align=center, text width=3.6cm},
+      row/.style={font=\small, text=black!85, anchor=west, align=left, text width=4.6cm}]
+    \fill[miptlight] (-7.2,-3.3) rectangle (7.2,-2.0);
+    \node[col] at (-0.6, 2.75) {Считается по коду\\без запуска};
+    \node[col] at (2.6, 2.75) {Даёт\\одно число};
+    \node[col] at (5.8, 2.75) {Сверен с поведением\\модели};
+    \foreach \y in {2.0, 0.7, -0.65, -2.0} \draw[gray!30] (-7.2,\y) -- (7.2,\y);
+    % name | code | one number | checked against model: yes/no and what it was checked against
+    \foreach \y/\name/\a/\wa/\b/\wb/\c/\wc in {
+        1.35/{\textbf{ML Test Score}\\Breck et al., 2017}/no/анкета команды/yes/худший из 4 разделов/no/интервью 36 команд,
+        0.025/{\textbf{MLScent}\\Shivashankar, Martini, 2025}/yes/76 правил/no/список находок/no/разметка 7 экспертов,
+        -1.325/{\textbf{Детектор утечек}\\Yang et al., 2022}/yes/поток данных/no/список предупреждений/no/разметка 100 ноутбуков,
+        -2.65/{\textbf{MPFI}, эта работа}/yes/граф функций признаков/yes/три части/yes/проверка H1 по CES} {
+      \node[row] at (-7.2, \y) {\name};
+      \node[\a] at (-0.6, \y+0.17) {};
+      \node[why] at (-0.6, \y-0.03) {\wa};
+      \node[\b] at (2.6, \y+0.17) {};
+      \node[why] at (2.6, \y-0.03) {\wb};
+      \node[\c] at (5.8, \y+0.17) {};
+      \node[why] at (5.8, \y-0.03) {\wc};
+    }
+  \end{tikzpicture}
+  \vfill
+\end{frame}
+
+% ---------------------------------------------------------------- новизна и актуальность
+\begin{frame}{Новизна и актуальность}
+  \begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+      \vspace{0.3cm}
+      {\color{mipt}\large\bfseries Новизна\par}
+      Оценка хрупкости пайплайна по коду впервые проверяется по изменению ответов модели при ошибках в данных.
+      Аналоги сверяют находки с мнением людей или с дефектами программ.
+
+      \bigskip
+      {\color{mipt}\large\bfseries Актуальность\par}
+      Каскад последствий ошибок в данных пережили 92~\% опрошенных специалистов. Долг в ML-коде признают вдвое чаще (справа).
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \centering
+      \includegraphics[height=6.3cm]{actuality.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- гипотеза
+% Decision rule after Lakens (2017): significance against 0 plus an equivalence bound at 0.3.
+% The three intervals are a schematic, not data.
+{\bluestyle
+\begin{frame}{Гипотеза исследования}\onblue
+  \textbf{H1.} Среди решений одного соревнования Kaggle у пайплайна с большим MPFI больше CES.
+  Связь измеряется частной ранговой корреляцией с поправкой на соревнование и размер кода.
+
+  \vfill
+  \centering
+  \begin{tikzpicture}[x=8.4cm, y=1cm, white,
+      ci/.style={line width=2pt, white, |-|},
+      est/.style={circle, fill=white, inner sep=0pt, minimum size=7pt},
+      verdict/.style={font=\small, anchor=west, text=white}]
+    \fill[white, opacity=0.12] ({\rhox{0.3}}, -0.35) rectangle ({\rhox{1.0}}, 2.75);
+    \draw[white!70, dashed] ({\rhox{0}}, -0.35) -- ({\rhox{0}}, 2.75);
+    \draw[white, line width=1.2pt, dashed] ({\rhox{0.3}}, -0.35) -- ({\rhox{0.3}}, 2.75);
+    \node[font=\footnotesize, anchor=south, text=white] at ({\rhox{0.3}}, 2.75) {граница $0{,}3\sqrt{r_{\mathrm{CES}}}$};
+    \draw[ci] ({\rhox{0.08}}, 2.2) -- ({\rhox{0.55}}, 2.2); \node[est] at ({\rhox{0.32}}, 2.2) {};
+    \node[verdict] at ({\rhox{0.62}}, 2.2) {подтверждена: больше 0 и не меньше границы};
+    \draw[ci] ({\rhox{-0.12}}, 1.2) -- ({\rhox{0.22}}, 1.2); \node[est] at ({\rhox{0.05}}, 1.2) {};
+    \node[verdict] at ({\rhox{0.62}}, 1.2) {опровергнута: не больше 0 и меньше границы};
+    \draw[ci] ({\rhox{-0.1}}, 0.2) -- ({\rhox{0.45}}, 0.2); \node[est] at ({\rhox{0.17}}, 0.2) {};
+    \node[verdict] at ({\rhox{0.62}}, 0.2) {вывода нет};
+    \draw[white, line width=0.8pt] ({\rhox{-0.2}}, -0.35) -- ({\rhox{1.0}}, -0.35);
+    \foreach \v/\t in {-0.2/{−0,2}, 0/0, 0.3/{0,3}, 0.6/{0,6}, 1.0/1} {
+      \draw[white] ({\rhox{\v}}, -0.35) -- ({\rhox{\v}}, -0.45);
+      \node[font=\footnotesize, anchor=north, text=white] at ({\rhox{\v}}, -0.45) {\t};
+    }
+    \node[font=\footnotesize, anchor=north, text=white] at ({\rhox{0.4}}, -0.85)
+      {связь MPFI и CES, оценка и доверительный интервал};
+  \end{tikzpicture}
+  \vfill
+\end{frame}
+}
+
+% ---------------------------------------------------------------- методология
+\begin{frame}{Методология исследования}
+  \vfill
+  \centering
+  \begin{tikzpicture}[yscale=0.92]
+    \node[box, minimum width=14.2cm, text width=14cm] (ds) at (0, 2.75)
+      {Проектировочное исследование (design science; Wohlin et al., 2024): артефакт создаётся и оценивается по наблюдаемому исходу};
+    \node[box, text width=4.0cm] (m1) at (-4.85, 1.0) {Статический анализ кода};
+    \node[box, text width=4.0cm] (m2) at (0, 1.0) {Эксперимент с ошибками в данных};
+    \node[box, text width=4.0cm] (m3) at (4.85, 1.0) {Ранговая статистика внутри соревнования};
+    \node[key, text width=4.0cm, minimum height=1.6cm] (o1) at (-4.85, -1.2)
+      {\textbf{MPFI}\\связи между функциями, самая длинная цепочка, проверенные входы};
+    \node[key, text width=4.0cm, minimum height=1.6cm] (o2) at (0, -1.2)
+      {\textbf{CES}\\доля тестовых примеров, у которых сменился ответ};
+    \node[key, text width=4.0cm, minimum height=1.6cm] (o3) at (4.85, -1.2)
+      {\textbf{Связь MPFI и CES}\\с поправкой на размер кода; для сравнения цикломатическая сложность};
+    \foreach \m in {m1, m2, m3} \draw[link] (ds.south -| \m.north) -- (\m.north);
+    \foreach \m/\o in {m1/o1, m2/o2, m3/o3} \draw[link] (\m) -- (\o);
+  \end{tikzpicture}
+  \vfill
+\end{frame}
+
+% ---------------------------------------------------------------- задачи
+\begin{frame}{Задачи исследования}
+  \vfill
+  \centering
+  \begin{tikzpicture}[
+      num/.style={circle, fill=mipt, text=white, font=\small\bfseries, inner sep=0pt,
+        minimum size=0.62cm},
+      task/.style={font=\large, anchor=west, text width=13.4cm, align=left, text=black!85}]
+    \foreach \y/\n/\t in {
+        2.4/1/Определить компоненты MPFI и реализовать их расчёт по коду,
+        1.3/2/Построить замер CES и оценить его надёжность,
+        0.2/3/Отобрать соревнования и решения Kaggle,
+        -0.9/4/Посчитать MPFI и CES на выборке и проверить H1,
+        -2.0/5/Описать результаты в ВКР и тезисах конференции} {
+      \node[num] at (-7.0, \y) {\n};
+      \node[task] at (-6.45, \y) {\t};
+    }
+  \end{tikzpicture}
+  \vfill
+\end{frame}
+
+% ---------------------------------------------------------------- данные
+\begin{frame}{Источники данных для исследования}
+  \centering
+  \vfill
+  \includegraphics[height=6.2cm]{sample.png}
+  \vfill
+\end{frame}
+
+% ---------------------------------------------------------------- дизайн
+\begin{frame}{Дизайн эксперимента}
+  \vfill
+  \centering
+  \begin{tikzpicture}[yscale=0.88]
+    \node[box, minimum width=14.2cm, text width=14cm] (sol) at (0, 2.85) {Решение Kaggle};
+    \node[part, text width=4.2cm, minimum height=1.3cm] (s1) at (-4.6, 1.3)
+      {\textbf{1.} MPFI по коду};
+    \node[box, text width=7.6cm] (s2) at (2.75, 1.5)
+      {\textbf{2.} Фон: текучесть между повторными запусками без изменений};
+    \node[box, text width=7.6cm] (s3) at (2.75, 0.25)
+      {\textbf{3.} По одной ошибке в данных: потеря колонки, гауссов шум, заглушка,
+      перестановка колонок};
+    \node[part, text width=7.6cm] (s4) at (2.75, -1.15)
+      {\textbf{4.} CES: текучесть предсказаний минус фон; шум на уровнях
+      от 0,01\(\sigma\) до 1\(\sigma\)};
+    \node[key, minimum width=14.2cm, text width=14cm] (s5) at (0, -2.7)
+      {\textbf{5.} Частная ранговая корреляция MPFI и CES внутри соревнования с поправкой на размер кода};
+    \draw[link] (sol.south -| s1.north) -- (s1.north);
+    \draw[link] (sol.south -| s2.north) -- (s2.north);
+    \draw[link] (s2) -- (s3);
+    \draw[link] (s3) -- (s4);
+    \draw[link] (s1.south) -- (s1.south |- s5.north);
+    \draw[link] (s4.south) -- (s4.south |- s5.north);
+  \end{tikzpicture}
+  \vfill
+  {\footnotesize\color{gray} Код в репозитории \href{https://github.com/smirnoffmg/mpfi}{\color{mipt}github.com/smirnoffmg/mpfi}\par}
+\end{frame}
+
+% ---------------------------------------------------------------- риски
+\begin{frame}{Риски и ограничения}
+  \vfill
+  \centering
+  \begin{tikzpicture}[
+      risk/.style={box, minimum width=6.4cm, text width=6.2cm, minimum height=0.95cm, align=left},
+      fix/.style={part, minimum width=6.4cm, text width=6.2cm, minimum height=0.95cm, align=left}]
+    \node[col] at (-3.5, 3.0) {Риск};
+    \node[col] at (3.5, 3.0) {Мера против риска};
+    \foreach \y/\r/\f in {
+        2.0/Индекс отражает объём кода/Поправка на размер кода,
+        0.85/Ответы меняются и без ошибок/Вычитание фона повторных запусков,
+        -0.3/Мало решений в соревновании/{От 6 до 28 решений; мощность теста не ниже 0,999 при связи 0,3},
+        -1.45/Только решения Kaggle/Вывод не переносится на промышленные пайплайны,
+        -2.6/Вывод зависит от уровня шума/{Лестница уровней шума; H1 проверяется на каждом}} {
+      \node[risk] at (-3.5, \y) {\r};
+      \node[fix] at (3.5, \y) {\f};
+    }
+  \end{tikzpicture}
+  \vfill
+\end{frame}
+
+% ---------------------------------------------------------------- результаты
+{\bluestyle
+\begin{frame}{Результаты исследования}\onblue
+  \begin{itemize}\setlength{\itemsep}{0.5em}
+    \item Программа mpfi на одном коде строит один и тот же граф; PyCG на пяти запусках дал пять разных графов.
+    \item Индекс не сводится к объёму кода. Если убрать влияние размера, 172 проекта GitHub
+      выстраиваются почти в том же порядке ($\rho$ = 0,93).
+    \item Точность не отражает хрупкость: в пилоте шум в одном столбце изменил точность с 0,667 до 0,671, а ответ сменился у 111 из 832 примеров (13~\%).
+    \item Выборка собрана. 26 соревнований и 721 решение, 456 из них перенесены в адаптеры
+      и сверены с оригиналом.
+    \item Надёжность CES: нижняя граница интервала 0,58 при пороге 0,6, критерий выполнен не полностью.
+    \item \textbf{H1 ещё не проверена:} основной замер начнётся после решения открытых вопросов методики.
+  \end{itemize}
+\end{frame}
+}
+
+% ---------------------------------------------------------------- результаты в графиках (замечание 1)
+\begin{frame}{Ошибка в данных меняет ответы при почти той же точности}
+  \centering
+  \includegraphics[width=0.95\textwidth]{results.png}
+\end{frame}
+
+% ---------------------------------------------------------------- уровень шума (замечание 4)
+\begin{frame}{Порядок пайплайнов зависит от уровня шума}
+  \centering
+  \includegraphics[height=5.6cm]{noise_synthetic.png}
+
+  \raggedright\small
+  Поэтому вклад шума в CES считается по пяти уровням как площадь под кривой.
+\end{frame}
+
+
+% ---------------------------------------------------------------- освещение
+% Dates: conference from the NIR handbook; pre-defence and defence from the NIR 4 schedule
+% (vault «План и статус», item 8).
+\begin{frame}{Освещение исследования}
+  \vfill
+  \centering
+  \begin{tikzpicture}[
+      ev/.style={circle, fill=mipt, inner sep=0pt, minimum size=12pt},
+      evo/.style={circle, draw=gray!70, fill=white, line width=1pt, inner sep=0pt, minimum size=12pt},
+      when/.style={font=\large\bfseries, text=mipt, anchor=south},
+      what/.style={font=\normalsize, text=black!85, anchor=north, text width=4.2cm}]
+    \draw[gray!60, line width=1.2pt] (-6.5,0) -- (6.5,0);
+    \node[ev] at (-4.6,0) {};
+    \node[when] at (-4.6,0.35) {Весна 2027};
+    \node[what] at (-4.6,-0.4) {Тезисы на Всероссийскую научную конференцию МФТИ};
+    \node[evo] at (0,0) {};
+    \node[when, text=black!70] at (0,0.35) {Апрель 2027};
+    \node[what] at (0,-0.4) {Предзащита};
+    \node[evo] at (4.6,0) {};
+    \node[when, text=black!70] at (4.6,0.35) {Июнь 2027};
+    \node[what] at (4.6,-0.4) {Защита ВКР};
+  \end{tikzpicture}
+  \vfill
+  {\small\color{black!65} Сроки приёма тезисов на 2027 год не объявлены; в 2026 году приём шёл с 6 февраля по 10 марта.\par}
+\end{frame}
+
+% ---------------------------------------------------------------- источники
+{\bluestyle
+\begin{frame}{Список ключевых источников}\onblue
+  \vspace{0.1cm}
+  \scriptsize
+  \begin{enumerate}\setcounter{enumi}{0}\setlength{\itemsep}{0.15em}
+    \item Cunningham W. The WyCash Portfolio Management System // OOPSLA '92 Addendum. 1992.
+    \item Sculley D. et al. Hidden Technical Debt in Machine Learning Systems // NeurIPS. 2015.
+    \item Breck E. et al. Data Validation for Machine Learning // Proceedings of Machine Learning and Systems. 2019.
+    \item Breck E. et al. The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction // Proceedings of IEEE BigData. 2017.
+    \item Tang Y. et al. An Empirical Study of Refactorings and Technical Debt in Machine Learning Systems // Proceedings of ICSE. 2021.
+    \item O'Brien D. et al. 23 Shades of Self-Admitted Technical Debt: An Empirical Study on Machine Learning Software // Proceedings of ESEC/FSE. 2022.
+    \item Bhatia A. et al. An Empirical Study of Self-Admitted Technical Debt in Machine Learning Software. 2023.
+    \item Shivashankar K., Martini A. MLScent: A Tool for Anti-Pattern Detection in ML Projects // Proceedings of the 2025 IEEE/ACM 4th International Conference on AI Engineering -- Software Engineering for AI (CAIN). 2025.
+    \item Fenton N. E., Pfleeger S. L. Software Metrics: A Rigorous and Practical Approach // PWS Publishing. 1997.
+    \item Dalla Palma S. et al. Within-Project Defect Prediction of Infrastructure-as-Code Using Product and Process Metrics // IEEE Transactions on Software Engineering. 2022.
+    \item Sambasivan N. et al. ``Everyone Wants to Do the Model Work, Not the Data Work'': Data Cascades in High-Stakes AI // Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems (CHI '21). 2021.
+    \item Wohlin C. et al. Experimentation in Software Engineering // Springer. 2024.
+    \item Kaestner C. Machine Learning in Production: From Models to Products // MIT Press. 2025.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Список ключевых источников}\onblue
+  \vspace{0.1cm}
+  \scriptsize
+  \begin{enumerate}\setcounter{enumi}{13}\setlength{\itemsep}{0.15em}
+    \item Biswas S. et al. The Art and Practice of Data Science Pipelines // ICSE. 2022.
+    \item Yourdon E., Constantine L. L. Structured Design // Prentice Hall. 1979.
+    \item Cormier Q. et al. Launch and Iterate: Reducing Prediction Churn // Advances in Neural Information Processing Systems (NIPS). 2016.
+    \item Sculley D. et al. Machine Learning: The High Interest Credit Card of Technical Debt // SE4ML Workshop at NeurIPS. 2014.
+    \item Bogner J. et al. Characterizing Technical Debt and Antipatterns in AI-Based Systems: A Systematic Mapping Study // Proceedings of TechDebt. 2021.
+    \item Sklavenitis D., Kalles D. A Scoping Review and Assessment Framework for Technical Debt in AI/ML Competition Platforms // Applied Sciences. 2025.
+    \item van Oort B. et al. The Prevalence of Code Smells in Machine Learning Projects // arXiv:2103.04146. 2021.
+    \item Zhang H. et al. Code Smells for Machine Learning Applications // Proceedings of the 1st International Conference on AI Engineering -- Software Engineering for AI (CAIN 2022). 2022.
+    \item Yang C. et al. Data Leakage in Notebooks: Static Detection and Better Processes // Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering (ASE '22). 2022.
+    \item Namaki M. H. et al. Vamsa: Automated Provenance Tracking in Data Science Scripts // Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining (KDD '20). 2020.
+    \item Grafberger S. et al. Lightweight Inspection of Data Preprocessing in Native Machine Learning Pipelines // Conference on Innovative Data Systems Research (CIDR). 2021.
+    \item Качанов В. В. и др. Машинное обучение в проблеме технического долга программного обеспечения // Известия РАН. Теория и системы управления. 2023.
+    \item El Emam K. et al. The Confounding Effect of Class Size on the Validity of Object-Oriented Metrics // IEEE TSE. 2001.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Список ключевых источников}\onblue
+  \vspace{0.1cm}
+  \scriptsize
+  \begin{enumerate}\setcounter{enumi}{26}\setlength{\itemsep}{0.15em}
+    \item Tahir A. et al. Does Class Size Matter? An In-Depth Assessment of the Effect of Class Size in Software Defect Prediction // Empirical Software Engineering. 2021.
+    \item Cinelli C. et al. A Crash Course in Good and Bad Controls // Sociological Methods \& Research. 2024.
+    \item Westfall J., Yarkoni T. Statistically Controlling for Confounding Constructs Is Harder than You Think // PLOS ONE. 2016.
+    \item Foster J. E. et al. Rank Robustness of Composite Indices // Oxford Poverty \& Human Development Initiative (OPHI), University of Oxford. 2009.
+    \item Summers C., Dinneen M. J. Nondeterminism and Instability in Neural Network Optimization // Proceedings of the 38th International Conference on Machine Learning (ICML). 2021.
+    \item Hendrycks D., Dietterich T. Benchmarking Neural Network Robustness to Common Corruptions and Perturbations // International Conference on Learning Representations (ICLR). 2019.
+    \item Schelter S. et al. JENGA -- A Framework to Study the Impact of Data Errors on the Predictions of Machine Learning Models // Proceedings of the 24th International Conference on Extending Database Technology (EDBT). 2021.
+    \item Krishnan S. et al. BoostClean: Automated Error Detection and Repair for Machine Learning // arXiv:1711.01299. 2017.
+    \item J\"ager S. et al. A Benchmark for Data Imputation Methods // Frontiers in Big Data. 2021.
+    \item Foidl H. et al. Data Smells: Categories, Causes and Consequences, and Detection of Suspicious Data in AI-based Systems // CAIN. 2022.
+    \item Grafberger S. et al. Automating and Optimizing Data-Centric What-If Analyses on Native Machine Learning Pipelines // Proceedings of the ACM on Management of Data. 2023.
+    \item D'Amour A. et al. Underspecification Presents Challenges for Credibility in Modern Machine Learning // Journal of Machine Learning Research. 2022.
+    \item Bouthillier X. et al. Accounting for Variance in Machine Learning Benchmarks // Proceedings of Machine Learning and Systems (MLSys). 2021.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Список ключевых источников}\onblue
+  \vspace{0.1cm}
+  \scriptsize
+  \begin{enumerate}\setcounter{enumi}{39}\setlength{\itemsep}{0.15em}
+    \item Jiang Y. et al. Assessing Generalization of SGD via Disagreement // International Conference on Learning Representations (ICLR). 2022.
+    \item Breiman L. Heuristics of Instability and Stabilization in Model Selection // The Annals of Statistics. 1996.
+    \item Cohen J. Statistical Power Analysis for the Behavioral Sciences // Lawrence Erlbaum Associates. 1988.
+    \item Lakens D. Equivalence Tests: A Practical Primer for $t$ Tests, Correlations, and Meta-Analyses // Social Psychological and Personality Science. 2017.
+    \item Spearman C. The Proof and Measurement of Association between Two Things // The American Journal of Psychology. 1904.
+    \item Alzhrani K. M. Serialization-Induced Prediction Drift // Engineering, Technology \& Applied Science Research. 2026.
+    \item Bischl B. et al. OpenML Benchmarking Suites // arXiv:1708.03731v3. 2021.
+    \item Grinsztajn L. et al. Why do tree-based models still outperform deep learning on tabular data? // NeurIPS Datasets and Benchmarks. 2022.
+    \item Gijsbers P. et al. AMLB: an AutoML Benchmark // Journal of Machine Learning Research. 2024.
+    \item Ralph P. et al. ACM SIGSOFT Empirical Standards for Software Engineering Research: Inter-Rater Reliability Supplement.
+    \item James G. et al. An Introduction to Statistical Learning with Applications in Python // Springer. 2023.
+    \item Winkler A. M. et al. Permutation Inference for the General Linear Model // NeuroImage. 2014.
+    \item Baltes S., Ralph P. Sampling in Software Engineering Research: A Critical Review and Guidelines // Empirical Software Engineering. 2022.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east] at ([yshift=0.05cm]current page.south east)
+      {\includegraphics[width=0.42\paperwidth]{atom.png}};
+    \node[anchor=west, text=white, font=\fontsize{36}{44}\selectfont\bfseries, align=left]
+      at ([xshift=0.7cm,yshift=0.6cm]current page.west) {Спасибо\\за внимание!};
+  \end{tikzpicture}
+\end{frame}
+}
+
+\end{document}

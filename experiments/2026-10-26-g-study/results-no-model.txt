@@ -1,0 +1,79 @@
+Промежуточный расчёт: 20 законченных пайплайнов из 21; не готовы: misfyre__encoding-feature-comb-modkzs-1108-72665
+БЕЗ ТИПОВ model — разбор после просмотра данных, в критерии hypothesis.md не засчитывается
+
+== CES (mFR), падения: count_as_one
+σ² соревнование 23.0579; пайплайн внутри соревнования 0.5974 (пар 5); seed внутри пайплайна 0.0200 (REML, сошлось: True)
+  ANOVA: соревнование 17.7616; пайплайн внутри соревнования 0.5913; seed 0.0200
+Eρ² внутри соревнования при n_s = 1: 0.968, 2: 0.984, 5: 0.993, 10: 0.997; при 5 seed 95 % бутстрэп по соревнованиям [0.677; 1.000]
+Eρ² без учёта соревнований при n_s = 1: 0.999, 2: 1.000, 5: 1.000, 10: 1.000
+типы с опорным уровнем ≤ 0 (вне CES): нет
+
+Опорные уровни (медиана среднего churn типа по пайплайнам, внутри типа задачи):
+  binary      drop_feature     0.0283
+  binary      drop_steps       1.0000
+  binary      mean_imputation  0.0164
+  binary      noise            0.0102
+  binary      swap             1.0000
+  binary      zero_fill        0.0168
+  multiclass  drop_feature     0.0238
+  multiclass  drop_steps       0.0555
+  multiclass  mean_imputation  0.3147
+  multiclass  noise            0.0284
+  multiclass  zero_fill        0.3147
+  ordinal     drop_feature     0.0237
+  ordinal     drop_steps       0.8759
+  ordinal     mean_imputation  0.0251
+  ordinal     noise            0.0157
+  ordinal     replace          0.0003
+  ordinal     swap             0.4999
+  ordinal     zero_fill        0.0251
+  regression  drop_feature     0.2089
+  regression  drop_steps       1.0000
+  regression  mean_imputation  0.2531
+  regression  noise            0.2467
+  regression  replace          0.0833
+  regression  swap             1.0000
+  regression  zero_fill        0.3073
+
+CES по пайплайнам (среднее по 5 seed ± sd):
+  DontGetKicked                chromerai__submission01                  15.646 ± 0.016
+  GiveMeSomeCredit             jagadeesh06__give-me-some-credit-eda-imp 0.994 ± 0.048
+  GiveMeSomeCredit             quillquill__fork-of-financial-score-card 1.275 ± 0.005
+  allstate-claims-severity     rahulpawade__allstate-claims-severity-xg 1.466 ± 0.002
+  bioresponse                  artem2121__molecules                     1.829 ± 0.077
+  bioresponse                  errrri__eu-biological-response           4.167 ± 0.061
+  bnp-paribas-cardif-claims-ma khaledfayed__xgb-quick-hack1             0.864 ± 0.019
+  bosch-production-line-perfor dainq1594__kernel1e8a711495              1.000 ± 0.000
+  costa-rican-household-povert skooch__xgboost                          0.550 ± 0.100
+  forest-cover-type-prediction dparas01__forest-cover-prediction        0.308 ± 0.020
+  forest-cover-type-prediction nehabhandari1__forest-prediction-final   0.895 ± 0.010
+  home-credit-default-risk     shivamb__homecreditrisk-extensive-eda-ba 0.300 ± 0.013
+  mercari-price-suggestion-cha sjoly123__2-ridge-2-lgbm-modified-top-10 0.878 ± 0.001
+  mercedes-benz-greener-manufa arsenyinfo__easy-feature-selection-pipel 0.924 ± 0.002
+  mercedes-benz-greener-manufa eikedehling__stack-of-svm-elasticnet-xgb 0.714 ± 0.003
+  prudential-life-insurance-as shoichisawada__svm-randomforest-and-dnn  1.321 ± 0.605
+  santander-customer-satisfact mattkibassa__xgbclassifier-and-confusion 0.560 ± 0.006
+  santander-customer-satisfact scirpus__python-xgb-lb-41047             0.424 ± 0.094
+  springleaf-marketing-respons mushtakovvv__notebooka2228eca7f          0.257 ± 0.025
+  talkingdata-mobile-user-demo gouxute1__brand-and-model-based-benchmar 13.651 ± 0.040
+
+== CES (mFR), падения: exclude
+σ² соревнование 2.3178; пайплайн внутри соревнования 1.1333 (пар 5); seed внутри пайплайна 0.0309 (REML, сошлось: True)
+  ANOVA: соревнование 2.0923; пайплайн внутри соревнования 1.0001; seed 0.0309
+Eρ² внутри соревнования при n_s = 1: 0.973, 2: 0.987, 5: 0.995, 10: 0.997; при 5 seed 95 % бутстрэп по соревнованиям [0.890; 1.000]
+Eρ² без учёта соревнований при n_s = 1: 0.991, 2: 0.996, 5: 0.998, 10: 0.999
+типы с опорным уровнем ≤ 0 (вне CES): ordinal/swap
+
+По типам (сырой net churn, падения = 1): пайплайнов, μ* = среднее |c|, σ между пайплайнами, σ² seed:пайплайн, σ² экземпляр:пайплайн, доли done/failed/inert/skipped/evaluation
+  drop_feature     n=14 μ*=0.1072 σ=0.3583 seed=0.00001 inst=0.00027 доли 0.60/0.03/0.03/0.34/0.00
+  drop_steps       n=18 μ*=0.5891 σ=0.4369 seed=0.00000 inst=0.08337 доли 0.36/0.50/0.00/0.00/0.14
+  mean_imputation  n=19 μ*=0.0971 σ=0.1384 seed=0.00000 inst=0.02180 доли 0.88/0.01/0.10/0.00/0.00
+  noise            n=19 μ*=0.0741 σ=0.1122 seed=0.00001 inst=0.00214 доли 0.96/0.02/0.02/0.00/0.00
+  replace          n= 2 μ*=0.0421 σ=0.0587 seed=0.00000 inst=nan доли 1.00/0.00/0.00/0.00/0.00
+  swap             n= 6 μ*=0.7779 σ=0.4181 seed=0.00000 inst=0.25009 доли 0.39/0.30/0.30/0.00/0.00
+  zero_fill        n=19 μ*=0.1341 σ=0.1770 seed=0.00001 inst=0.05943 доли 0.85/0.04/0.10/0.00/0.00
+
+Тип без пайплайнов в списке не применим нигде. Порядок долей: done/failed/inert/skipped/evaluation.
+Дубли E55: ρ Спирмена(mean_imputation, zero_fill) по ячейкам = 0.938, доля совпадающих до 1e-4 = 0.82
+
+Фон f по пайплайнам: arsenyinfo 0.0000, artem2121 0.0000, chromerai 0.0000, dainq1594 0.0014, dparas01 0.0437, eikedehling 0.0008, errrri 0.0000, gouxute1 0.0000, jagadeesh06 0.0114, khaledfayed 0.0472, mattkibassa 0.0136, mushtakovvv 0.0227, nehabhandari1 0.0101, quillquill 0.0000, rahulpawade 0.0000, scirpus 0.0065, shivamb 0.0185, shoichisawada 0.1084, sjoly123 0.0000, skooch 0.0866

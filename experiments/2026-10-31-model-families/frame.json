@@ -1,0 +1,7683 @@
+[
+{
+"competition": "DontGetKicked",
+"ref": "funxexcel/don-t-get-kicked-pipeline-improved",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "ближайший конструктор"
+},
+{
+"competition": "DontGetKicked",
+"ref": "rezatir/dm-exercise-week02-data-cleaning",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "DontGetKicked",
+"ref": "samiranasri/predicting-car-auction-outcomes-with-data-mining",
+"ces": false,
+"anywhere": [
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "ближайший конструктор"
+},
+{
+"competition": "DontGetKicked",
+"ref": "elhamkhorsand/datamining-dataprepration-on-vehicleauctiondataset",
+"ces": false,
+"anywhere": [
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "ближайший конструктор"
+},
+{
+"competition": "DontGetKicked",
+"ref": "balajinagappan/don-t-get-kicked-sklearn-from-scratch",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Одно дерево"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "DontGetKicked",
+"ref": "amir3rfan/dont-get-kick",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "DontGetKicked",
+"ref": "alirezaemamifard/carvana",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "DontGetKicked",
+"ref": "dingli/predict-if-a-car-purchased-at-auction-is-a-lemon",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost",
+"kNN",
+"Линейные",
+"Нейросети",
+"Одно дерево"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "DontGetKicked",
+"ref": "samanenajarian/exploratory-data-analysis",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "DontGetKicked",
+"ref": "mahsakhalajzade/don-t-get-kicked",
+"ces": false,
+"anywhere": [
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "ближайший конструктор"
+},
+{
+"competition": "DontGetKicked",
+"ref": "mohammadnaserian/don-t-get-kicked-pipeline",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"Линейные",
+"Нейросети",
+"Одно дерево"
+],
+"final": "Нейросети",
+"how": "ближайший конструктор"
+},
+{
+"competition": "DontGetKicked",
+"ref": "amirhashemi1999/data-minning",
+"ces": false,
+"anywhere": [
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "ближайший конструктор"
+},
+{
+"competition": "DontGetKicked",
+"ref": "attiyehghalamboran/data-mining-car-auction",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "DontGetKicked",
+"ref": "aliazimieco/carvana-pipeline-3",
+"ces": false,
+"anywhere": [
+"Линейные",
+"Одно дерево"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "DontGetKicked",
+"ref": "minaeghtedarian/dm-excercise-week02-data-cleaning",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "DontGetKicked",
+"ref": "rezaafkhamnia/data-cleaning-don-t-get-kicked",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "DontGetKicked",
+"ref": "erfaneshghelahi/pipeline-donotgetkicked",
+"ces": true,
+"anywhere": [
+"Одно дерево"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "DontGetKicked",
+"ref": "kyuhwanjung2/don-tgetkicked-abl",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "DontGetKicked",
+"ref": "shmousavi02/dm-excercise-dontgetkicked-pipeline",
+"ces": false,
+"anywhere": [
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "ближайший конструктор"
+},
+{
+"competition": "DontGetKicked",
+"ref": "mahajo/don-t-get-kicked",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "DontGetKicked",
+"ref": "mikhailtokar/ml-rgr-dgk",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "DontGetKicked",
+"ref": "julianbenny/don-t-get-kicked-knn",
+"ces": false,
+"anywhere": [
+"kNN"
+],
+"final": "kNN",
+"how": "прямо"
+},
+{
+"competition": "DontGetKicked",
+"ref": "dhruvgupta2801/don-t-get-kicked",
+"ces": false,
+"anywhere": [
+"kNN"
+],
+"final": "kNN",
+"how": "прямо"
+},
+{
+"competition": "DontGetKicked",
+"ref": "shahrzadnosrat/carvana-preprocessing",
+"ces": false,
+"anywhere": [
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "ближайший конструктор"
+},
+{
+"competition": "DontGetKicked",
+"ref": "anitagolshan/dont-get-kicked-clean",
+"ces": false,
+"anywhere": [],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "DontGetKicked",
+"ref": "kosarahmadian/fork-of-dm-excercise-week06-carvana-pipelines",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "DontGetKicked",
+"ref": "chromerai/submission01",
+"ces": true,
+"anywhere": [
+"kNN"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "DontGetKicked",
+"ref": "mobimahdavi/week-06-carvana-pipeline",
+"ces": false,
+"anywhere": [
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "ближайший конструктор"
+},
+{
+"competition": "DontGetKicked",
+"ref": "atakhatibi/dontgetkicked3",
+"ces": false,
+"anywhere": [],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "DontGetKicked",
+"ref": "amintaghavifar/excercise-pro-carvana-2",
+"ces": false,
+"anywhere": [
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "ближайший конструктор"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "caesarlupum/modeling-give-me-some-credit",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "bannourchaker/credit-top5-solution-evaluation-all",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"SVM",
+"XGBoost",
+"sklearn GBM",
+"Ансамбли sklearn",
+"Линейные",
+"Наивный Байес"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "uditnagar5/give-me-some-credit-eda-xgboost-lightgbm-shap",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "prasadposture121/financial-distress-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Одно дерево"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "mostig/starter-give-me-some-credit",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "midun18/credit-issue-classification",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "poposkygyq/scorecard",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "sarboldipo/givemesomecredit-eda-logistic-regression-woe",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "xuziyibnu/hululu",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"sklearn GBM"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "sridharstreaks/givemesomecredit-loan-default-challenege-0-86594",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "vermillionz/hyperopt-lgbmclassifier-86-roc-auc-simple-eda",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "ejkim0121/loan-lgbmclassifer",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "python4sp/credit-scoring-end-to-end-auto-submit-g-c",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "rionelslovesky/predicting-creditworthiness-a-glassbox-attempt",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"sklearn GBM"
+],
+"final": "sklearn GBM",
+"how": "ближайший конструктор"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "dhruv1234/givemesomecredit-auc-0-86721",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"sklearn GBM",
+"Ансамбли sklearn",
+"Линейные",
+"Нейросети",
+"Одно дерево"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "nianxiwang/give-me-some-credit",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "billptw/give-me-some-credit-fp",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"kNN",
+"Линейные",
+"Наивный Байес"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "sainikhilesh/give-me-some-credit-classification",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"kNN"
+],
+"final": "kNN",
+"how": "ближайший конструктор"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "wangtianyue/notebook-datamining",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "nishchalpandey/give-me-some-credit-project",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "ближайший конструктор"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "sarthaksingh8158/sarthak-singh-capstone-project",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные",
+"Наивный Байес",
+"Одно дерево"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "reboot2h/credit-scoring",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "skyabcd/credit",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"sklearn GBM",
+"Линейные"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "orange90/xgboost-easyensemble-model-and-explanation",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "quillquill/fork-of-financial-score-card-lr",
+"ces": true,
+"anywhere": [
+"Одно дерево"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "sytuannguyen/loan-credit-prediction",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "funxexcel/base-solution-logistic-regression1",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "kyuhwanjung2/givemesomecredit-2",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "jagadeesh06/give-me-some-credit-eda-imputation-rf-xgb",
+"ces": true,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "GiveMeSomeCredit",
+"ref": "sentrankim/85-5-roc-auc-private-test",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"kNN",
+"Линейные",
+"Наивный Байес",
+"Одно дерево"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "mmueller/stacking-starter",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "iglovikov/xgb-1114",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "tilii7/bias-correction-xgboost",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "guyko81/just-an-easy-solution",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "mariusbo/xgb-lb-1106-33084",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "misfyre/encoding-feature-comb-modkzs-1108-72665",
+"ces": true,
+"anywhere": [
+"XGBoost"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "chandrimad31/insurance-loss-severity-in-depth-model-analysis",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "mtinti/xgb-1110-from-vladimir-iglovikov-and-tilii7",
+"ces": false,
+"anywhere": [],
+"final": "(не разбирается)",
+"how": null
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "cuijamm/allstate-claims-severity-score-1113-12994",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "modkzs/lexical-encoding-feature-comb",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "tom111989/claim-severity-catboost-mae-1122",
+"ces": false,
+"anywhere": [
+"CatBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "option12/simple-scikitlearn-for-allstate",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "aliajouz/singel-model-lb-1117",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "scirpus/lexical-encoding-with-xgb",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "rushter/stacking-using-heamy",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "extremin/xgb1113",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "chaosmail/the-first-kaggle-submission",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "thoengb/predict-insurance-claims-severity-xgboost",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "vecxoz/vecstack-demo",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "jiashenliu/different-classifier-showcase-and-question",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"Линейные",
+"Одно дерево"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "mnabaee/labelencoding-and-xgb-cv",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "nitink12/prog-pyth2",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "alazark/allstateclaims",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"sklearn GBM",
+"Линейные",
+"Одно дерево"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "frontier45/simple-mlp-regression-with-keras-for-allstate",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "abhilashawasthi/stacking-starter",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "rahulpawade/allstate-claims-severity-xgboost-regression",
+"ces": true,
+"anywhere": [
+"XGBoost"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "zfturbo/singel-model-lb-1117",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "parthibangowthaman/singel-model-lb-1117",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "zgo2016/claims-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "allstate-claims-severity",
+"ref": "anokas/simple-xgboost-starter-1335-lb",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bioresponse",
+"ref": "ahmedashrafahmed/predicting-a-biologicalresponse-using-randomforest",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"kNN",
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "прямо"
+},
+{
+"competition": "bioresponse",
+"ref": "zmey56/my-learning-kernel",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "bioresponse",
+"ref": "vernondsouza123/predict-biological-response-through-lightgbm",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "bioresponse",
+"ref": "ashtcoder/bio-response",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "bioresponse",
+"ref": "errrri/eu-biological-response",
+"ces": true,
+"anywhere": [
+"LightGBM"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "bioresponse",
+"ref": "ludi666/lr-regression",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "bioresponse",
+"ref": "askornyakov1977/predicting-a-biological-response",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "ближайший конструктор"
+},
+{
+"competition": "bioresponse",
+"ref": "anastasia484/predicting-a-biological-response",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "ближайший конструктор"
+},
+{
+"competition": "bioresponse",
+"ref": "iapetus509/fork-of-2019082324-nn1",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "bioresponse",
+"ref": "jasper0037/notebookd0e18c124b",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "bioresponse",
+"ref": "artem2121/molecules",
+"ces": true,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "rushter/et-classifier",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "trottefox/nearest-neighbour-linear-features",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "chabir/extratreesclassifier-score-0-45-v5",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "confirm/xfeat-cudf-lightgbm-catboost-wip",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "kishoreb4/extratrees",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "monigame/nearest-neighbour-linear-features",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "yuhaichina/extratreesclassifier-score-0-45911",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "omarelgabry/bnp-correlation-predictions",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "scirpus/benouilli-naive-bayes",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"Наивный Байес"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "cashfeg/lightgbm-zero-sample",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "ouranos/lasagne-nn",
+"ces": false,
+"anywhere": [],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "kinsiangchia/bnp-claim-mgmt-catb",
+"ces": false,
+"anywhere": [
+"CatBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "dkozyr/xgb-quick-hack",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "insaff/xgboost",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "anilkumarkuppa/extratreesclassifier-score-0-45911",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "anilcs/et-classifier",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"Наивный Байес"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "anokas/extratreesoptimisation",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "iambankaratharva/eda-ensemble-xgboost-et-bnp-paribas-cardif",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "remap1/xgb-quick-hack",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "tonylin/nearest-neighbour-linear-features",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "sajal0jain/extratreesclassifier002",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "happycube/ordinal-xgb-ii-lb-45787-cv-es",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "samrotashoka/bnp-xgboost",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "juchul/et-classifier-v2",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "j55511/simple-skflow",
+"ces": false,
+"anywhere": [],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "khaledfayed/xgb-quick-hack1",
+"ces": true,
+"anywhere": [
+"XGBoost"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "hmicha01/itsme",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "tgrammat/et-cleanencoded-wo-collinear-attribs",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "husterwgm/keras-neural-net",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "bnp-paribas-cardif-claims-management",
+"ref": "engenious/generic-workflow-for-binary-probability",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "joconnor/python-xgboost-starter-0-209-public-mcc",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "aakashveera/random-forest",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "emphymachine/failure-prediction-pjt",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "scirpus/loo-template-for-low-memory",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "garcia274/newscr",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "happycube/scirpus-extreme-bayes-faron-36312",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "vishallakha/bos-ch-ewbaccaa",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "kagglemrboo/newscr",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "choithuthoi/my-solution",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "alexxanderlarko/scirpus-extreme-bayes-faron1010",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "meghanar/bosch-production-line-simple-logistic-regression",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "valadi/scirpus-extreme-bayes-faron-jaya1",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "yasuhirokirihata/bosch-production-line-s32",
+"ces": false,
+"anywhere": [],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "outliar/python-xgboost-starter-0-209-public-mcc",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "paulinechow/python-xgboost-starter-with-pca-099872",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "adityakumarsinha/loo-template-for-low-memory",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "furkanyakal/bosch-clustering",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "cesarboucas/oneclasssvm",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "jyp2016/test-variables",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "chridam/road-2-0-4-fork",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "zhugds/scirpus-extreme-bayes-faron-36312",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "tarunparmar/newscr",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "apollo831/ku-apollo",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "bitcard1/leeyd-test",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "flytosky/road-2-0-4",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "datasailor/loo-template-for-low-memory",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "kostyabahshetsyan/test-simple-xgboost",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "thuybach/kernel45d2f21b5d",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "dainq1594/kernel1e8a711495",
+"ces": true,
+"anywhere": [
+"XGBoost"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "bosch-production-line-performance",
+"ref": "lplewa/road-2-0-4",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "willkoehrsen/a-complete-introduction-and-walkthrough",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"kNN",
+"Линейные",
+"Наивный Байес",
+"Нейросети"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "shivamb/costa-rica-poverty-exploration-kernel",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "skooch/xgboost",
+"ces": true,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Ансамбли sklearn"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "gaxxxx/exploratory-data-analysis-lightgbm",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "ashishpatel26/feature-importance-of-lightgbm",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "katacs/data-cleaning-and-random-forest",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "ближайший конструктор"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "youhanlee/3250feats-532-feats-using-shap-lb-0-436",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "mlisovyi/feature-engineering-lighgbm-with-f1-macro",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Ансамбли sklearn"
+],
+"final": "Ансамбли sklearn",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "marcosvafg/iesb-miner-ii-aula-05-random-forest",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "ischurov/more-feature-eng-lgb-5-fold-early-stopping",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "opanichev/lgb-as-always",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "ybabakhin/errored-kaggledays-china-tabular",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "tunguz/eda-model",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "ruslanmamedov/poverty-level-prediction-beginer-s-kernel",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "nikitpatel/random-grid-bayes-search-cv-for-xgb",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "aditya1702/data-pipeline-186-features-bayes-optimized-lgb",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "ближайший конструктор"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "anktplwl91/introduction-to-model-stacking",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"RandomForest/ExtraTrees",
+"kNN",
+"sklearn GBM",
+"Линейные",
+"Наивный Байес",
+"Нейросети"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "amankumar234/costa-rican-household-poverty-level-prediction",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Ансамбли sklearn"
+],
+"final": "Ансамбли sklearn",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "jxtz518/applied-machine-learning-is-feature-engineering",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "kuriyaman1002/reduce-features-140-85-keeping-f1-score",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "nanyoci/costa-rica-final-notebook",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "mos3santos/trabalho-final-data-mining",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"sklearn GBM"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "danielsousa/lightgbm-rfecv-bayessearchcv",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "nityeshaga/detailed-analysis-with-a-focus-on-preprocessing",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"XGBoost"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "jeppbautista/eda-feature-engineering-lgbm",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "captcalculator/exploration-and-modeling-first-pass",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"sklearn GBM",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "ближайший конструктор"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "jaybob20/somesome",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "anandi1989/my-first-kernel-stacking",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные",
+"Нейросети"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "ближайший конструктор"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "rupeshwadibhasme/neural-network-keras-playground",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "costa-rican-household-poverty-prediction",
+"ref": "c0conuts/xgb-k-folds-fastai",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "benhamner/rf-xgboost-example",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "karma86/rf-xgboost-keras-flatline-v-2-0",
+"ces": false,
+"anywhere": [
+"SVM"
+],
+"final": "SVM",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "phunter/gridsearchcv-with-feature-in-xgboost",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "flavours-of-physics",
+"ref": "mathseer/rf-xgboost-keras-flatline-0-983843",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Нейросети"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "domcastro/rf-xgboost-keras-flatline",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Нейросети"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "adamwong/rf-xgboost-example-0-982253",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "abhishek/rf-xgboost-example-0-982253",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "josefslavicek/simplified-version-of-my-solution",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "justfor/gridsearchcv-with-feature-in-xgboost",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "harshaneel/check-you-agreement-correlation-and-roc",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "cast42/gridsearchcv-with-feature-in-xgboost",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "flavours-of-physics",
+"ref": "rakhlin/abcde",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "duttaroy/modified-xgboost",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Нейросети"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "kheuton/rf-xgboost-keras-flatline",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Нейросети"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "triskelion/rf-xgboost-example-0-982253",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "luciferase/ensemble-boost",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "threeplusme/ensemble-boost",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "matteomonzali/xgboost-model",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "nachogarcia88/xgboost-gridsearchcv",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "tunguz/agreement-correlation-and-roc",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "scirpus/signal-is-for-the-birds",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "arnocandel/python-98-4",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Нейросети"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "ankitccuser/uboost-gradientboost",
+"ces": false,
+"anywhere": [
+"sklearn GBM"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "amtousch/a-suggested-training-submission-pipeline",
+"ces": false,
+"anywhere": [
+"sklearn GBM"
+],
+"final": "sklearn GBM",
+"how": "ближайший конструктор"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "edguy99/have-a-look-at-the-tree",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "ryutek/rf-xgboost-keras",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Нейросети"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "strawberrypie/test-keras",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "stepobr/agreement-correlation-and-roc",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "luyaoly/rf-xgboost-keras-flatline-0-983754",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Нейросети"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "flavours-of-physics",
+"ref": "kumareshd/modified-xgboost-new",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Нейросети"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "kashnitsky/topic-10-practice-with-logit-rf-and-lightgbm",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "priyanshupadhi/forest-cover-type",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "bhavikasaini/forest-cover-type-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "harbandanakaur/forest-cover-type-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "nehabhandari1/forest-prediction-final",
+"ces": true,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "arshiyakishore/forest-cover-type-prediction-arshiya",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"kNN"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "rsizem2/forest-cover-type-feature-engineering",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "sociopath00/forest-type-prediction-using-python",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "nitin007/forest-cover-type-prediction-complete-part-ii",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "leela2299/eda-feature-engineering-classification",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"SVM",
+"XGBoost",
+"kNN",
+"Линейные",
+"Наивный Байес"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "owenpb/forest-cover-type-0-81031-top-6-w-extratrees",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"SVM",
+"XGBoost",
+"kNN",
+"sklearn GBM",
+"Линейные",
+"Одно дерево"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "agirmaus/forest-cover-prediction",
+"ces": false,
+"anywhere": [
+"kNN"
+],
+"final": "kNN",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "jianyu/my-first-submission",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "kickitlikeshika/extra-trees-79-accuracy",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "suraj520/svm-with-rapidsml-cudf-know-fit-infer",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"SVM",
+"Линейные"
+],
+"final": "SVM",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "niramay/forest-cover",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "pariaagharabi/covertype-hyperparameters-tuning-ensemble-methods",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"SVM",
+"kNN",
+"Ансамбли sklearn",
+"Линейные",
+"Наивный Байес",
+"Одно дерево"
+],
+"final": "Ансамбли sklearn",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "saumyaraj1/forest-cover-type-eda-extra-trees",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"sklearn GBM"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "senasudemir/forest-cover-type-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"kNN",
+"sklearn GBM",
+"Линейные",
+"Наивный Байес",
+"Нейросети",
+"Одно дерево"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "metinhsimimi/forest-cover-type-prediction-dnn-classification",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"kNN",
+"sklearn GBM",
+"Линейные",
+"Наивный Байес",
+"Нейросети",
+"Одно дерево"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "aaron95629/forest-cover-type-prediction",
+"ces": false,
+"anywhere": [
+"CatBoost"
+],
+"final": "CatBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "dparas01/forest-cover-prediction",
+"ces": true,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "sureshmecad/forest-coverype",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"kNN",
+"Линейные",
+"Наивный Байес",
+"Одно дерево"
+],
+"final": "Наивный Байес",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "marwanashraf22/forest-cover-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "alisonhawke/dsci-598-data-visualisations",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "kemalfarukbaaran/forestcovertype",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"SVM",
+"kNN",
+"sklearn GBM",
+"Линейные",
+"Наивный Байес",
+"Одно дерево"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "jayahn0104/tutorial-multiclass-tune-sklearn-skorch",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные",
+"Нейросети"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "shreeharjoshi/classifying-the-type-of-forest",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"sklearn GBM",
+"Линейные",
+"Одно дерево"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "joydeb28/forest-cover-type-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "forest-cover-type-prediction",
+"ref": "sanjusrivatsa9/capstone-project",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"SVM",
+"XGBoost",
+"kNN",
+"Линейные",
+"Одно дерево"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "higgs-boson",
+"ref": "makhloufsabir/higgs-boson-classification-physics-rnn",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "higgs-boson",
+"ref": "anuragbagadi/detecting-the-higgs-boson-using-rnn",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "higgs-boson",
+"ref": "shirshmall/search-for-higgs-boson-decay-modes",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "ближайший конструктор"
+},
+{
+"competition": "higgs-boson",
+"ref": "swarnava007/higgs-bosson-ml",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"sklearn GBM",
+"Линейные",
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "ближайший конструктор"
+},
+{
+"competition": "higgs-boson",
+"ref": "bitanbiswas99/higgsbossonuniv-ai-project",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные",
+"Нейросети",
+"Одно дерево"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "higgs-boson",
+"ref": "idrisq0/higgsbozon-lightgbm",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "higgs-boson",
+"ref": "ashu212/higgs",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"Ансамбли sklearn",
+"Линейные"
+],
+"final": "Ансамбли sklearn",
+"how": "прямо"
+},
+{
+"competition": "higgs-boson",
+"ref": "theamateurcoder/higgs-boson-ml-problem",
+"ces": false,
+"anywhere": [
+"SVM",
+"kNN",
+"Наивный Байес",
+"Одно дерево"
+],
+"final": "kNN",
+"how": "прямо"
+},
+{
+"competition": "higgs-boson",
+"ref": "balsingh2001/notebookcb6537470b",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"SVM",
+"XGBoost"
+],
+"final": "SVM",
+"how": "прямо"
+},
+{
+"competition": "higgs-boson",
+"ref": "sudharshann/lightbgm-optuna",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "higgs-boson",
+"ref": "chaithanyaks/higgs-boson",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "willkoehrsen/start-here-a-gentle-introduction",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "jsaguiar/lightgbm-with-simple-features",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "ogrellier/feature-selection-with-null-importances",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "shivamb/homecreditrisk-extensive-eda-baseline-0-772",
+"ces": true,
+"anywhere": [
+"LightGBM"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "dromosys/fork-of-fork-lightgbm-with-simple-features-cee847",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "poohtls/fork-of-fork-lightgbm-with-simple-features",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "mlisovyi/lightgbm-hyperparameter-optimisation-lb-0-761",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "eliotbarr/stacking-test-sklearn-xgboost-catboost-lightgbm",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "shep312/lightgbm-with-weighted-averages-dropout-787",
+"ces": false,
+"anywhere": [],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "aantonova/797-lgbm-and-bayesian-optimization",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "osciiart/homecreditrisk-extensive-eda-baseline-model-jp",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "scirpus/hybrid-jeepy-and-lgb",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "currypurin/simple-lightgbm",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "tilii7/olivier-lightgbm-parameters-by-bayesian-opt",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "hmendonca/lightgbm-predictions-explained-with-shap-0-796",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "arezoodahesh/home-credit-default-risk-part02-boosting-models",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"XGBoost",
+"sklearn GBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "sz8416/eda-baseline-model-using-application",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "tunguz/xgb-simple-features",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "cast42/lightgbm-model-explained-by-shap",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "artgor/eda-basic-fe-and-lgb",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "frednavruzov/auto-feature-generation-featuretools-example",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "ashishpatel26/home-credit-default-analysis",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "astrus/entity-embedding-neural-network-keras-lb-0-748",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "ближайший конструктор"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "yekenot/catboostarter",
+"ces": false,
+"anywhere": [
+"CatBoost"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "hikmetsezen/base-model-with-0-804-auc-on-home-credit",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "oysiyl/good-fun-with-ligthgbm",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "seifmechi/credit-default-risk",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"sklearn GBM",
+"Линейные",
+"Одно дерево"
+],
+"final": "sklearn GBM",
+"how": "ближайший конструктор"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "hadeux/auto-simple-ensemble-model",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"XGBoost",
+"Ансамбли sklearn"
+],
+"final": "Ансамбли sklearn",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "sibmike/blender-xgb-catb-lgb",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"XGBoost",
+"Линейные",
+"Нейросети"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "home-credit-default-risk",
+"ref": "mathchi/home-credit-risk-with-detailed-feature-engineering",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "phunter/xgboost-with-gridsearchcv",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "mpearmain/xgboost-benchmark",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "yangnanhai/keras-around-0-9633",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "omarelgabry/homesite-customer-predictions",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "alexxanderlarko/extratreesclassifier",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "sumeetsawant/insurance-quote-xgboost-and-pipeline-auc-0-9627",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "ближайший конструктор"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "tunguz/xgboost-benchmark-1",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "zuari1993/beginners-ml-model-using-basic-random-forest",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "hasanmujtaba/xgboost-benchmark-1",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "ajay2409/xgb-boost-homesite-quote",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "gustavodemari/homesite-home-insurance",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "abhishek/xgboost-benchmark-1",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "theiya/fease-rf",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "dimitrislev/xgboost-benchmark",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "tabayu/homesite-quote-conversion",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "dipayan/all-a-home-need-is-some-xgbooster",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "kapetis/xgboost-benchmark-1",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "hirokiii/notebook8c5e4d1ade",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "kknest/myscrip-with-feature-selection",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "akshaykurmi/rfgridsearch",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "ближайший конструктор"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "michaelpawlus/xgboost-benchmark",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "rsa0123/xgb-feature-selection",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "limeng/homesite-customer-predictions",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "manasrkar/keras-sample-run",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "aks123/keras-around-0-9633",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "rajdeepsaha/all-ur-home-need-is-some-xgbooster",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "dsj529/quotepredictor2",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"sklearn GBM",
+"Линейные",
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "ближайший конструктор"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "kumareshd/extratreesclassifier",
+"ces": false,
+"anywhere": [
+"SVM"
+],
+"final": "SVM",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "kilojoules/test-script",
+"ces": false,
+"anywhere": [
+"kNN",
+"Ансамбли sklearn"
+],
+"final": "Ансамбли sklearn",
+"how": "прямо"
+},
+{
+"competition": "homesite-quote-conversion",
+"ref": "rockbottom73/random-forest-0-9583-benchamark",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "soutik/blah-xgb",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "devinanzelmo/xgboost-benchmark-0-38019",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "justfor/bench-stacked-generalization",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"sklearn GBM",
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "abhijitk/blah-xgb-stupider-idea",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "oxofff/gini-scorer-cv-gridsearch",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "kumareshd/nominal-ordinal-syndrome-00",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "sairaviteja/rforest",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "rocelot/nominal-ordinal-syndrome",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "titericz/done-done-3",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "kotomord/blah-xgb",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "harshaneel/nominal-ordinal-syndrome-000",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "debayan/3xpreds1-plus-7xpreds2",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "kazanova/blah-xgb",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "nagidexter/blah-xgb",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "yashpatel5400/random-forest-with-xgboost",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "iliasmir/nominal-ordinal-syndrome-000",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "deepcnn/xgb-the-weird-and-the-arbitrary",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "codebender/later-stopping",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "nikeshbajaj/tuning-svm-with-gini-score",
+"ces": false,
+"anywhere": [
+"SVM"
+],
+"final": "SVM",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "karma86/benchmark",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "kirubakumaresh/nominal-ordinal-syndrome",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "alexxanderlarko/xgboost-al0708",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "owenzhang1/nominal-ordinal-syndrome-00",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "ramarlina/test-test",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "rshah4/combining-modes-xgboost-rf",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "jwjohnson314/basic-random-forest-w-sklearn",
+"ces": false,
+"anywhere": [],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "datayo/blah-xgb-stupider-idea",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "itankoyeu/oussamabest1",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "ai2015/xgboost-benchmark-0-38019",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "liberty-mutual-group-property-inspection-prediction",
+"ref": "ram1angadala/nominal-ordinal-syndrome-00",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "loan-default-prediction",
+"ref": "kittiyaneerungon/loan-default-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"kNN",
+"Линейные"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "loan-default-prediction",
+"ref": "ma12492002/ml-loan-default-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "loan-default-prediction",
+"ref": "kinsiangchia/loan-default-prediction-rf-xg-svr",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"SVM",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "loan-default-prediction",
+"ref": "darisdzakwanhoesien2/loan-default-prediction-imperial-college-london",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "loan-default-prediction",
+"ref": "rajvidoshi/loan-default-prediction-with-pca",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "loan-default-prediction",
+"ref": "chrismw/loan-default-scorecard-model-development",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "loan-default-prediction",
+"ref": "licgsg/loan-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"kNN",
+"sklearn GBM",
+"Ансамбли sklearn",
+"Линейные",
+"Наивный Байес",
+"Одно дерево"
+],
+"final": "Ансамбли sklearn",
+"how": "прямо"
+},
+{
+"competition": "loan-default-prediction",
+"ref": "gunatejas/ml-decision-tree-classifier",
+"ces": false,
+"anywhere": [
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "прямо"
+},
+{
+"competition": "loan-default-prediction",
+"ref": "nullsar/loan-default-prediction",
+"ces": false,
+"anywhere": [
+"kNN",
+"Линейные",
+"Наивный Байес",
+"Одно дерево"
+],
+"final": "kNN",
+"how": "ближайший конструктор"
+},
+{
+"competition": "loan-default-prediction",
+"ref": "elnazalikarami/loan-default-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "loan-default-prediction",
+"ref": "vinaykumars/loan-default-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные"
+],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "loan-default-prediction",
+"ref": "niraligala/loan-default-prediction-n",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "loan-default-prediction",
+"ref": "poojashivaswamy/random-forest-model",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "loan-default-prediction",
+"ref": "shadab123456/loan-default-prediction-new",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "knowledgegrappler/a-simple-nn-solution-with-keras-0-48611-pl",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "rumbok/ridge-lb-0-41944",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "valkling/mercari-rnn-2ridge-models-with-notes-0-42755",
+"ces": false,
+"anywhere": [
+"Линейные",
+"Нейросети"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "tunguz/more-effective-ridge-lgbm-script-lb-0-44823",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "isaienkov/rnn-with-keras-ridge-sgdr-0-43553",
+"ces": false,
+"anywhere": [
+"Линейные",
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "maheshdadhich/i-will-sell-everything-for-free-0-55",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "apapiu/ridge-script",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "anttip/wordbatch-ftrl-fm-lgb-lbl-0-42555",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "yyll008/gru-25-12-12-with-keras-512-64-relu-sgdr-lb0-432",
+"ces": false,
+"anywhere": [
+"Линейные",
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "codename007/lb-0-42342-top-11",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "dromosys/wordbatch-ftrl-fm-lgb-lbl-0-423",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "nvhbk16k53/associated-model-rnn-ridge",
+"ces": false,
+"anywhere": [
+"Линейные",
+"Нейросети"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "danielsobrado/weighted-ensemble-ridge-2-lgbm-lb-0-44206",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "iamprateek/submission-to-mercari-price-suggestion-challenge",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные",
+"Наивный Байес"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "shikhar1/base-random-forest-lb-532",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "eashish/wordbatch-with-fm-ftrl",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "sjoly123/2-ridge-2-lgbm-modified-top-100",
+"ces": true,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "tilii7/cross-validation-weighted-linear-blending-errors",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "mchahhou/mercari-second-place-solution",
+"ces": false,
+"anywhere": [
+"Линейные",
+"Нейросети"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "shujian/stage2-fm-ftrl-cnn-v8-cheap-final",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "bguberfain/naive-catboost",
+"ces": false,
+"anywhere": [
+"CatBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "peterhurford/lgb-and-fm-18th-place-0-40604",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные",
+"Наивный Байес"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "kwangminki/mercari-price-suggest-ridge-practice-lb-0-46",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "serigne/wordbatch-ftrl-fm-lgb-lb-0-424xx",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "fmuetsch/keras-nn-with-rec-layers-sentiment-etc-2",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "nishkgp/more-improved-ridge-2-lgbm",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "leeyun/ensemble-model",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "infinitewing/lightgbm-example",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "chandrimad31/suggest-automatic-price-advanced-text-processing",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"XGBoost",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "mercari-price-suggestion-challenge",
+"ref": "johnfarrell/simple-rnn-with-keras-script",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "hakeem/stacked-then-averaged-models-0-5697",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"sklearn GBM",
+"Ансамбли sklearn",
+"Линейные"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "frednavruzov/baselines-to-start-with-lb-0-56",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "anokas/mercedes-eda-xgboost-starter-0-55",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "umbertogriffo/deep-learning",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "funxexcel/p1-base-solution-linear-regression-yt",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "gpapadop79/mercedez-baseline-2",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "arsenyinfo/easy-feature-selection-pipeline-0-55-at-lb",
+"ces": true,
+"anywhere": [
+"Линейные"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "tobikaggle/stacked-then-averaged-models-0-5697",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"sklearn GBM",
+"Ансамбли sklearn",
+"Линейные"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "sheriytm/feature-based-starter-tpot-lb0-559",
+"ces": false,
+"anywhere": [
+"AutoML/прочее"
+],
+"final": "AutoML/прочее",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "omarito/gridsearchcv-xgbregressor-0-556-lb",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "tilii7/you-want-outliers-we-got-them-outliers",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "ближайший конструктор"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "guidosalimbeni/regression-with-convolutional-neural-network-keras",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "rupeshwadibhasme/lb-0-578-upgraded-from-stack-lgblasgbdt-kernal",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"XGBoost",
+"sklearn GBM",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "eikedehling/stack-of-svm-elasticnet-xgboost-rf-0-55",
+"ces": true,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"SVM",
+"XGBoost",
+"Линейные"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "jiashenliu/lb-0-57-stack-lgblasgbdt-and-average-with-xgb",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"XGBoost",
+"sklearn GBM",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "yohanb/categorical-features-encoding-xgb-0-554",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "deadskull7/78th-place-solution-private-lb-0-55282-top-2",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "linux18/kernel-0-5686",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "gayathrydasika/xgb-regressor-basic",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "den3b81/elasticnet-lb-0-547-and-feature-importance",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "vsesham/cut-the-time",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"SVM",
+"kNN",
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "jyotsnagamidi/mercedes-benz-with-xgboost-grid-search",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "uluumy/mercedez-baseline-2",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "remidi/neural-compression-auto-encoder-lb-0-55",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"sklearn GBM",
+"Ансамбли sklearn",
+"Линейные",
+"Нейросети"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "adityakumarsinha/stacked-then-averaged-models-private-lb-0-554",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"sklearn GBM",
+"Ансамбли sklearn",
+"Линейные"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "viv696/baseline",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "siriuscorp/another-script",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "arnabk123/using-deep-learning",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "opanichev/simple-xgb",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "mercedes-benz-greener-manufacturing",
+"ref": "fauzanmohammed/catboost-for-mercedes-dataset",
+"ces": false,
+"anywhere": [
+"CatBoost"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "breemen/nyc-taxi-fare-data-exploration",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "madhurisivalenka/cleansing-eda-modelling-lgbm-xgboost-starters",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "willkoehrsen/a-walkthrough-and-a-challenge",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "ближайший конструктор"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "btyuhas/bayesian-optimization-with-xgboost",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "dimitreoliveira/taxi-fare-prediction-with-keras-deep-learning",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "gunbl4d3/xgboost-ing-taxi-fares",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "javohirtoshqorgonov/taxi-fare-prediction",
+"ces": false,
+"anywhere": [],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "nicapotato/taxi-rides-time-analysis-and-oof-lgbm",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "sandeepkumar121995/eda-data-cleaning-xg-boost",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "rinichristy/new-york-city-taxi-fare-prediction",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"RandomForest/ExtraTrees",
+"kNN",
+"sklearn GBM",
+"Линейные",
+"Одно дерево"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "amar09/fare-prediction-stacked-ensemble-xgboost-lgbm",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "deepdivelm/nyc-taxi-fares-eda-modelling-2-93",
+"ces": false,
+"anywhere": [
+"kNN",
+"Линейные"
+],
+"final": "kNN",
+"how": "ближайший конструктор"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "yizhu5/2-88-nyc-taxi-fare-prediction-yi-zhu",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "eraaz1/taxi-fare-with-linear-regression",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "judesen/fare-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "yekahaaagayeham/new-york-city-taxi-fare-prediction-eda-baseline",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "namakaho/nyctaxi",
+"ces": false,
+"anywhere": [],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "justjun0321/exploratory-geoclustering-to-modeling",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "snehagilada/nyc-taxi-fare-eda-random-forest",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "danpavlov/ny-taxi-fare-comprehensive-and-simple-analysis",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "rinnqd/workshop-new-york-taxi-supcom",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "pnprabakaran/ny-city-taxi-fare-exploration-with-dask-and-dxgb",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "masoudnaghshbandi/new-york-city-taxi-fare-prediction",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "mdismielhossenabir/new-york-city-taxi-fare-prediction",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "salazarslytherin/intro-to-ml-full-kaggle-mini-course",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Одно дерево"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "sanket30/bayesian-optimization-with-xgb-hyperparameter",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "ashishpatel26/xgb-bayesian-approach-for-nyc-taxi-fare-amount",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "sridharstreaks/new-york-taxi-fare-prediction-score-3-1899",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"Линейные"
+],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "fycher/encontro-geam-ny-taxi-fare",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "new-york-city-taxi-fare-prediction",
+"ref": "linhndg/kernel189dc31ddd",
+"ces": false,
+"anywhere": [],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "maheshdadhich/strength-of-visualization-python-visuals-tutorial",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "gaborfodor/from-eda-to-the-top-lb-0-367",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "karelrv/nyct-from-a-to-z-with-xgboost-tutorial",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "poonaml/last-cab-to-new-york-animated-heatmap-trips-folium",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "quentinmonmousseau/ml-workflow-lightgbm-0-37-randomforest-0-39",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "onlyshadow/a-practical-guide-to-ny-taxi-data-0-379",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "opanichev/lightgbm-regressor",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "donniedarko/darktaxi-tripdurationprediction-lb-0-385",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "jeffreycbw/nyc-taxi-trip-public-0-37399-private-0-37206",
+"ces": false,
+"anywhere": [],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "sheriytm/brewed-tpot-for-nyc-with-love-lb0-37",
+"ces": false,
+"anywhere": [
+"AutoML/прочее"
+],
+"final": "AutoML/прочее",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "asindico/from-exploration-to-prediction",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "aiswaryaramachandran/eda-baseline-model-0-40-rmse",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "stephaniestallworth/nyc-taxi-eda-regression-fivethirtyeight-viz",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные",
+"Одно дерево"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "danijelk/beat-the-benchmark",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "sudalairajkumar/race-to-the-top-nycttd",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"XGBoost"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "au1206/nyc-taxi-duration-prediction-using-xgboost",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "mubashir44/xgboost-with-kfold-valid-lb-0-368",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "yohanb/fe-lightgbm-local-cv-0-37-0-002",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "belkacemmamou/nyc-taxi-duration-prediction",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "pceccon/beginner-s-approach-with-xgboost",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "priyanka13/nyc-using-xgboost-0-41",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "jinbonnie/subfinal",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "hyunhp/eda-baseline-model-by-aiswarya",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "angadchau/taxi-time-prediction",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "taimurzahid/taxi-trip-duration-prediction-anomaly-detection",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "muonneutrino/nyc-taxis-eda-and-mapping-position-to-borough",
+"ces": false,
+"anywhere": [
+"Линейные",
+"Одно дерево"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "misfyre/stacking-model-378-lb-375-cv",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "eaturner/neural-network-solution",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "himanshuarora1703/feature-engineering-on-taxi-data",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "nyc-taxi-trip-duration",
+"ref": "salvarezgonz/nyc-taxi-duration-regression-lightgbm-ml-model",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "aharless/xgboost-cv-lb-284",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "tilii7/hyperparameter-grid-search-with-xgboost",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "aquatic/entity-embedding-neural-net",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "ближайший конструктор"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "yekenot/simple-stacker-lb-0-284",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "ogrellier/xgb-classifier-upsampling-lb-0-283",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "xiaozhouwang/2nd-place-lightgbm-solution",
+"ces": false,
+"anywhere": [],
+"final": "(не разбирается)",
+"how": null
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "sudosudoohio/stratified-kfold-xgboost-eda-tutorial-0-281",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "rshally/porto-xgb-lgb-kfold-lb-0-282",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"XGBoost"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "ezietsman/simple-python-lightgbm-example",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "yifanxie/porto-seguro-tutorial-end-to-end-ensemble",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные",
+"Наивный Байес"
+],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "pavetr/stacking-lb-0-285",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "zusmani/lgb-esemble-xgb-be-in-top-100-with-lb-0-285",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"XGBoost",
+"Линейные"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "sudhirnl7/simple-logistic-model-porto",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "isaienkov/1d-convolutional-neural-network-starter",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "werooring/ch8-lgb-modeling",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "arpitajena/lb-0-287-lgbm-avg-of-kernel-outputs",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "gpreda/porto-seguro-exploratory-analysis-and-prediction",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"XGBoost",
+"Линейные"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "kueipo/base-on-froza-pascal-single-xgb-lb-0-284",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "msahamed/safe-driver-prediction-top-1-lightgbm-0-29132",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "anokas/simple-xgboost-btb-0-27",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "xbf6xbf/single-xgb-lb284",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "scirpus/big-gp",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "tunguz/rgf-target-encoding-0-282-on-lb",
+"ces": false,
+"anywhere": [
+"AutoML/прочее"
+],
+"final": "AutoML/прочее",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "jeru666/random-forest-pipeline",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "ближайший конструктор"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "infinitewing/k-fold-cv-xgboost-example-0-28",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "tomcwalker/keras-nn-with-custom-loss-function-for-gini-auc",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "pluchme/0-285-lb-average-of-3xgboost-lightgbm-nn",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"Нейросети"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "hireme/start-with-the-boost",
+"ces": false,
+"anywhere": [
+"CatBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "ievgenvp/lgbm-custom-randomizedsearchcv-lb-283",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "porto-seguro-safe-driver-prediction",
+"ref": "youhanlee/eda-stratifiedshufflesplit-xgboost-for-starter",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "zeroblue/xgboost-with-optimized-offsets",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "realtwo/xgb-test",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "tdevries/neural-network-example",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "ближайший конструктор"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "omarelgabry/prudential-insurance-risk-predictions",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "yangnanhai/testtest",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "kkondo/ridge-regression-score-0-55443",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "alexxanderlarko/xgb-offset0501",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "jayahn0104/ordinal-classification-tune-sklearn-skorch",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные",
+"Нейросети"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "ashwiniprakash/life-insurance-assesment",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Одно дерево"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "ближайший конструктор"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "scirpus/genetic-programming-lb-0-64",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "kilimnik/testtest",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "janekk/xgboost-with-optimized-offsets",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "sungminsim/prudential-risk-classification",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "shoichisawada/svm-randomforest-and-dnn",
+"ces": true,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные",
+"Нейросети"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "beteemde/testtest2",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "lifepreserver/simple-sklearn-randomforestclassifier",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "abdullahw72/prudential-life-insurance-random-forest",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "marcellonegro/xgb-offset0501",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "m4ch1n3/xgb-test2",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "kayhanbehdin/notebook",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"Линейные",
+"Одно дерево"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "altersystem/my-classification",
+"ces": false,
+"anywhere": [
+"kNN",
+"Линейные"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "autostrat/xgb-test-67459",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "heaviside9/sklearn-linear-regression-benchmark",
+"ces": false,
+"anywhere": [],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "phamhuyen286/prudential-life-insurance-risk-prediction",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "manishkhati28/prudential-by-manish",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "qwang88/testtest2",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "bobcz3/neural-network-example",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "ближайший конструктор"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "phylliswanjikugitu/streamlining-life-insurance-applications",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные",
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "shababa/neural-network-example2-0-75-0-75",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "ближайший конструктор"
+},
+{
+"competition": "prudential-life-insurance-assessment",
+"ref": "chenglongchen/prudential-seed-23",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "cast42/xgboost-with-early-stopping",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "yuansun/lb-0-84-for-starters",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "kobakhit/0-84-score-with-36-features-only",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "scirpus/python-xgb-lb-41047",
+"ces": true,
+"anywhere": [
+"XGBoost"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "carlmcbrideellis/tabular-classification-with-neural-networks-keras",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "akouaorsot/santander-customer-satisfaction-classification",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"kNN",
+"sklearn GBM",
+"Ансамбли sklearn",
+"Линейные",
+"Наивный Байес",
+"Одно дерево"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "akshat0007/santander-customer-satisfaction-xgboost",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "xiefei/06-santander-customer-satisfaction",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные",
+"Одно дерево"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "xiziling/roc-curve",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"sklearn GBM",
+"Одно дерево"
+],
+"final": "sklearn GBM",
+"how": "ближайший конструктор"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "yeonseokcho/santander-customer-satisfaction-mlpclassifier",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "fedoreme69/xgboost-lr",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "godbless/feature-selection-1",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "rocklen/santander-customer-satisfaction",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные",
+"Наивный Байес",
+"Одно дерево"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "cerolacia/customer-satisfaction",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"kNN",
+"sklearn GBM",
+"Линейные",
+"Одно дерево"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "cjhnamespace/santander-lightgbm-optuna",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "ar89dsl/genetic-algo-feature-selection-hyperparameters",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "anilcs/mlp-classifier",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "pratik1120/customer-satisfaction-project",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"kNN",
+"sklearn GBM",
+"Ансамбли sklearn",
+"Линейные",
+"Одно дерево"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "jerifate/customer-satisfaction-modeling-logistic-lgbm",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "srinivasdasu/santander-customer-satisfaction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"kNN",
+"sklearn GBM",
+"Ансамбли sklearn",
+"Линейные",
+"Одно дерево"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "mattkibassa/xgbclassifier-and-confusion-matrix",
+"ces": true,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "shahnawazakhtar/14th-place-private-lb-script",
+"ces": false,
+"anywhere": [
+"XGBoost",
+"sklearn GBM"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "sanjib03/feature-selection-and-random-forest",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "ближайший конструктор"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "valerioorfano/voting-classifier",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"sklearn GBM",
+"Ансамбли sklearn"
+],
+"final": "Ансамбли sklearn",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "rajighawi/simple-random-forest",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "niravnaik/santander-ml-decisiontreeclassifier-bagging",
+"ces": false,
+"anywhere": [
+"Ансамбли sklearn",
+"Одно дерево"
+],
+"final": "Ансамбли sklearn",
+"how": "ближайший конструктор"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "funxexcel/santander-xgb-pipeline-auc-0-80",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "manels/xgb-10-features",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "alphalep/neural-net-classifier",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "santander-customer-satisfaction",
+"ref": "ruchibahl18/customer-classification",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные",
+"Одно дерево"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "sudalairajkumar/simple-exploration-baseline-santander-value",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "samratp/lightgbm-xgboost-catboost",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"XGBoost"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "alexpengxiao/preprocessing-model-averaging-by-xgb-lgb-1-39",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "LightGBM",
+"how": "ближайший конструктор"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "ogrellier/feature-scoring-vs-zeros",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "sggpls/santander-pipeline-kernel-xgb-fe-lb1-38",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "ближайший конструктор"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "shivamb/dataset-decomposition-techniques",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "saivarunk/dimensionality-reduction-using-keras-auto-encoder",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "tunguz/yaeda-yet-another-eda",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "prashantkikani/ensembling-has-always-been-the-answer",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"RandomForest/ExtraTrees"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "scirpus/santander-gp-clustering-ii",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"kNN"
+],
+"final": "kNN",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "paulrohan2020/tutorial-lightgbm-xgboost-catboost-top-11",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"XGBoost"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "titericz/giba-countvectorizer-d-lb-1-43",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "danil328/ligthgbm-with-bayesian-optimization",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "ближайший конструктор"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "bminixhofer/a-different-validation-technique",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "nicapotato/lgbm-cv-tuning-and-seed-diversification",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "tanreinama/catboost-stackedae-with-mxnet-meta-1-40lb",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"Нейросети"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "ashishpatel26/preprocessing-lightgbm-xgboost",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "ishaan45/simple-but-out-of-the-box-approach",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "zeus75/xgboost-features-scoring-with-ligthgbm-model",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "sheboke93/santander-46-features-add-andrew-s-feature",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "yekenot/baseline-with-decomposition-components",
+"ces": false,
+"anywhere": [
+"CatBoost"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "artgor/satander-eda-nn-features-lgb",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "rooshroosh/lightgbm-baseline-1-49-lb",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "seiya1998/lgbm-with-random-projection-and-aggregate-lb-1-41",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "ajarmstrong/separate-aggregates-for-dense-and-sparse-features",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "joeytaj/leak-fe-ml-from-scratch-baseline",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "aditya1702/adversarial-val-lgbm-xgb-model-lb-1-40",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "mortido/keras-simple-model",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "nafisur/bird-eye-view-of-different-machine-learning-model",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "santander-value-prediction-challenge",
+"ref": "jondavidorr/hyperparameter-tuned-random-forest-regressor",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "zoupet/clean-feat-fit-and-submit",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "ayushnitb/naive-multiclass-classification-approach-h2oauto",
+"ces": false,
+"anywhere": [
+"AutoML/прочее",
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Ансамбли sklearn",
+"Линейные"
+],
+"final": "Ансамбли sklearn",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "albadr/shelter-animal-exploration",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "payoub/slowly-learning-ml",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "euler90h/predicting-shelter-animal-outcomes",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"sklearn GBM",
+"Одно дерево"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "ivarvb/notebookte1",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "rohansadale/xgbclassifier-and-randomforest-in-python",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "kyuhwanjung2/shelteranimal-2022-abl",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "danilorosmaninho/animal-shelter-notebook-danilo",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"kNN",
+"sklearn GBM",
+"Одно дерево"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "juandoso/simple-rf",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "rplaca/wasting-time-on-kaggle-competitions",
+"ces": false,
+"anywhere": [
+"sklearn GBM",
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "ближайший конструктор"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "rmabjish/austin-animal-center-wrangling-predicting",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "enotmu/simple-logistic-or-rf",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "kaaf030191/trabajo01",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "luzlilianach/trabencargado1",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "toshiakikunitomi/shelter-animal-outcomes-gw",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "edwardelson/separate-classifier-for-cats-ad-dogs",
+"ces": false,
+"anywhere": [
+"sklearn GBM"
+],
+"final": "sklearn GBM",
+"how": "ближайший конструктор"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "potterxu/dog-and-cat",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "waready/trabajoencargado1",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "hiro1005/shelter-animal-outcomes",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"RandomForest/ExtraTrees",
+"SVM",
+"XGBoost",
+"kNN",
+"sklearn GBM",
+"Ансамбли sklearn",
+"Линейные",
+"Одно дерево"
+],
+"final": "Ансамбли sklearn",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "iamtalos/machine-learning-end-to-end",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "xiziling/deal-with",
+"ces": false,
+"anywhere": [
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "janezou2009/animalsheltermlbyjane",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "edwinmestas2024/animales-refugio",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"sklearn GBM"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "noewilbertipomamani/shelter-animal-outcomes-t1",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"sklearn GBM"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "ispritchin/shelter",
+"ces": false,
+"anywhere": [
+"sklearn GBM"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "slimlearn/lwk-acada-module6",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные",
+"Одно дерево"
+],
+"final": "Одно дерево",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "dblabs/fork-of-kernelce75741753",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "zhoulingyan0228/shelter-animal-outcome-prediction-w-nn",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "shelter-animal-outcomes",
+"ref": "yy1252450987/animal-ml",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"SVM",
+"kNN",
+"sklearn GBM",
+"Наивный Байес",
+"Одно дерево"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "maddarwin/xgboost-example-0-76178",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "mpearmain/keras-starter-code",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "tmjiang/vanilla-xgboost",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "vasportv/springleaf-marketing-response-by-porotov",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "hugedin/springleaf-marketing-response",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "blueberry90/notebooka5681cbc1a",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"SVM",
+"XGBoost",
+"kNN",
+"Линейные"
+],
+"final": "SVM",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "orkonungr/3-springleaf-marketing-response-erken",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "jayakumar/variance-xgb-78346",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "diegoee/svm-csv",
+"ces": false,
+"anywhere": [
+"SVM"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "alexlzzz/keras-starter-code",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "edezhath/nnet-lasagne-simple",
+"ces": false,
+"anywhere": [],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "karma86/keras-v-2",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "mushtakovvv/notebooka2228eca7f",
+"ces": true,
+"anywhere": [
+"sklearn GBM",
+"Нейросети"
+],
+"final": null,
+"how": null
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "fakhretdinovarthur/notebookf0621d36da",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"Нейросети"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "czarpluto/python-lightgbm",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "bjladika/springleaf-stirennii-kod-by-bjladika",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "sushize/keras-starter-code-check2",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "justfor/variance-xgb-78346",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "albinocordeiro/variance-xgb-78020-7-74gb-14-6mins",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "isakov/starter-code",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "andreisun/data-preview",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "clarkchong/python-lightgbm-tryout",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"Линейные"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "foxeyjoker/springleaf-marketing-response",
+"ces": false,
+"anywhere": [
+"SVM"
+],
+"final": "SVM",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "sashabadmaev/springleafbybadmaev",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "springleaf-marketing-response",
+"ref": "hiendang/keras-starter-code",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "прямо"
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "dvasyukova/a-linear-model-on-apps-and-labels",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "alexxanderlarko/bag-of-apps-keras-11-08-16",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "chechir/keras-on-labels-and-brands",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "xiaoml/bag-of-app-id-python-2-27392",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "kylingu/talkingdata-learning",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "caiomsouza/bag-of-apps-keras-11-08-16-no-val",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "poiss0nriot/bag-of-apps-keras-11-08-16-no-val",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "anokas/sparse-xgboost-starter-2-26857",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "liuzhenping/bag-of-apps-keras-11-08-16-no-val-moo-5",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "weizhezhang/bag-of-apps-keras-11-08-16-no-val",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "samarthagarwal23/bag-of-apps-keras-11-08-16",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "hulkbulk/low-ram-bag-of-apps-python-2-7",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "autoptr/learning-pandas-follow-by-experts-i",
+"ces": false,
+"anywhere": [],
+"final": "(не разбирается)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "vishallakha/chicken-momos-plate-number-2",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "xieyufish/neural-network-on-talkingdata",
+"ces": false,
+"anywhere": [],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "lishan/nnet-keras-10",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "jambhekarneel/low-ram-bag-of-apps-python-2-7",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "gouxute1/brand-and-model-based-benchmarks-9a468fec",
+"ces": true,
+"anywhere": [],
+"final": null,
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "drsunilpatil/xgboost-v11",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "divakardass/bag-of-apps-keras-11-08-16-no-val",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "tilii7/low-ram-bag-of-apps-sparse",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "valadi/low-ram-bag-of-apps-python-2-7-i",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "outliar/sparse-xgboost-leaky",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "thawatt/sparse-nn-10-fold-cv",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "ближайший конструктор"
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "madhurmd/bag-of-apps-keras-11-08-16-no-val",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "chaozhang/brand-and-model-a-to-b",
+"ces": false,
+"anywhere": [],
+"final": "(не определено)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "thedarkl0rd/bag-of-apps-keras",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "apapiu/a-linear-boosted-model-on-apps-and-labels",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "xingobar/xgboost-starter",
+"ces": false,
+"anywhere": [
+"XGBoost"
+],
+"final": "XGBoost",
+"how": "прямо"
+},
+{
+"competition": "talkingdata-mobile-user-demographics",
+"ref": "robineast/bag-of-apps-keras-11-08-16-no-val-moo-5",
+"ces": false,
+"anywhere": [
+"Нейросети"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "artgor/eda-feature-engineering-and-model-interpretation",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"XGBoost",
+"Линейные"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "kamalchhirang/eda-feature-engineering-lgb-xgb-cat",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"XGBoost"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "somang1418/eda-lgb-xgb-modelings-with-a-cute-panda-meme",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"XGBoost"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "praxitelisk/tmdb-box-office-prediction-eda-ml",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "yazeedalsahouri03/tmdb-box-office-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"SVM",
+"kNN",
+"sklearn GBM",
+"Ансамбли sklearn",
+"Линейные",
+"Одно дерево"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "takedown/tmdb-box-office-revenue-prediction",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"XGBoost"
+],
+"final": "(нет итогового fit)",
+"how": null
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "bernabas/eda-random-forest-xgboost-tmdb-box-office",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"XGBoost"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "enric1296/complete-guide-eda-feat-model",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"XGBoost"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "samusram/film-industry-curiosities-box-office-prediction",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "mohamedalisalama/tmdb-box-office-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "suneelpatel/movie-s-box-office-revenue-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "akkibansal/box-office-prediction",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost",
+"sklearn GBM",
+"Линейные"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "fedewole/simple-tutorial-of-tmdb-box-office-competition",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"XGBoost"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "jurk06/box-office-prediction-using-linear-regression",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "radturkin/box-office-prediction",
+"ces": false,
+"anywhere": [
+"Линейные"
+],
+"final": "Линейные",
+"how": "ближайший конструктор"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "ashirwadsangwan/tmdb-revenue-prediction-for-movies",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"kNN",
+"Линейные"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "liviuasnash/predict-movies-step-by-step",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"XGBoost",
+"sklearn GBM",
+"Ансамбли sklearn",
+"Линейные"
+],
+"final": "Ансамбли sklearn",
+"how": "ближайший конструктор"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "sarthakbatra/box-office-revenue-random-forest-tutorial",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "karansehgal13/random-forest-regressor-for-tmdb-b-o-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "aschittko/movie-revenue-prediction",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"sklearn GBM",
+"Линейные",
+"Одно дерево"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "harshvr15/datawrang-eda-models-lr-rf-xgb-lgb-gridsearch",
+"ces": false,
+"anywhere": [
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "palend/ensemble-xgb-lgbm-catboost",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"XGBoost"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "dway88/feature-eng-feature-importance-random-forest",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "nikosraftogiannis/movie-revenue-evaluator",
+"ces": false,
+"anywhere": [
+"RandomForest/ExtraTrees",
+"Линейные",
+"Одно дерево"
+],
+"final": "RandomForest/ExtraTrees",
+"how": "ближайший конструктор"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "alexandermelde/code-template-for-simple-regression-prediction",
+"ces": false,
+"anywhere": [
+"kNN"
+],
+"final": "kNN",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "jiegeng94/simple-tmdb-prediction-with-gradient-boosting",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost",
+"kNN",
+"sklearn GBM",
+"Линейные"
+],
+"final": "sklearn GBM",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "adamyanayyar/advanced-features-h2o-automl-xgb-models",
+"ces": false,
+"anywhere": [
+"AutoML/прочее",
+"CatBoost",
+"LightGBM",
+"RandomForest/ExtraTrees",
+"XGBoost",
+"Линейные",
+"Одно дерево"
+],
+"final": "LightGBM",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "akumaldo/tmdb-prediction-eda-lgb-xgb-cat-plus-keras-nn",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"XGBoost",
+"Нейросети"
+],
+"final": "Нейросети",
+"how": "ближайший конструктор"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "wanderdust/lgbm-pytorch-catboost",
+"ces": false,
+"anywhere": [
+"CatBoost",
+"LightGBM",
+"Линейные"
+],
+"final": "CatBoost",
+"how": "прямо"
+},
+{
+"competition": "tmdb-box-office-prediction",
+"ref": "gravix/gradient-in-a-box",
+"ces": false,
+"anywhere": [
+"LightGBM"
+],
+"final": "LightGBM",
+"how": "прямо"
+}
+]

@@ -1,0 +1,278 @@
+\documentclass[a4paper, 12pt, oneside, openany]{article}
+\frenchspacing
+\usepackage[left=3cm,right=1.5cm,top=2cm,bottom=2cm]{geometry}
+\pagestyle{plain}
+
+% ✅ Кодировка и шрифты (ПРАВИЛЬНЫЙ ПОРЯДОК)
+\usepackage[T2A]{fontenc}      % ✅ Только T2A для русского!
+\usepackage[utf8]{inputenc}
+% \usepackage{lmodern} % отключено: с T2A не даёт жирной и курсивной кириллицы
+\usepackage[russian]{babel}
+
+% ✅ Остальные пакеты
+\usepackage{float}
+\usepackage{flafter}
+\usepackage{wrapfig}
+\usepackage[pdftex,unicode]{hyperref}
+% ... гиперссылки настройки ...
+
+% ✅ Microtype (после шрифтов, с final)
+\usepackage[expansion=false, protrusion=false]{microtype}  % ✅ Отключить всё проблемное
+
+\usepackage{amsmath, amssymb}
+\usepackage[warn]{mathtext}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepackage{tikz}              % ✅ ДОБАВИТЬ СЮДА
+\usetikzlibrary{shapes,arrows,positioning,calc}
+
+
+%% Реализация библиографии пакетами biblatex и biblatex-gost с использованием движка biber -- не работает в overleaf из-за долгой компиляции в бесплатном режиме. В других приложениях можно брать %%%
+%
+%\usepackage{csquotes} % Пакет для оформления сложных блоков цитирования (biblatex рекомендует его подключать)
+%\usepackage[%
+%backend=biber,                                      % Движок
+%bibencoding=utf8,                                   % Кодировка bib-файла
+%sorting=none,                                       % Настройка сортировки списка литературы
+%style=gost-numeric,                                 % Стиль цитирования и библиографии по ГОСТ
+%language=auto,                                      % Язык для каждой библиографической записи задается отдельно
+%autolang=other,                                     % Поддержка многоязычной библиографии
+%sortcites=true,                                     % Если в квадратных скобках несколько ссылок, то отображаться будут отсортированно
+%movenames=false,                                    % Не перемещать имена, они всегда в начале библиографической записи
+% maxnames=5,                                         % Максимальное отображаемое число авторов
+% minnames=3,                                         % До скольки сокращать число авторов, если их больше максимума
+% doi=false,                                          % Не отображать ссылки на DOI
+% isbn=false,                                         % Не показывать ISBN, ISSN, ISRN
+% ]{biblatex}[2016/09/17]
+% \DeclareDelimFormat{bibinitdelim}{}                 % Убираем пробел между инициалами (Иванов И.И. вместо Иванов И. И.)
+% \addbibresource{biba.bib}                           % Определяем файл с библиографией
+%
+% %%% Скрипт, который автоматически подбирает язык (и, следовательно, формат) для каждой библиографической записи %%%
+% %%% Если в названии работы есть кириллица - меняем значение поля langid на russian %%%
+%%%% Все оставшиеся пустые места в поле langid заменяем на english %%%
+%
+%\DeclareSourcemap{
+%   \maps[datatype=bibtex]{
+%     \map{
+%         \step[fieldsource=title, match=\regexp{^\P{Cyrillic}*\p{Cyrillic}.*}, final]
+%         \step[fieldset=langid, fieldvalue={russian}]
+%     }
+%     \map{
+%         \step[fieldset=langid, fieldvalue={english}]
+%     }
+%   }
+% }
+
+
+%%% Задаем параметры оформления рисунков и таблиц %%%
+
+\usepackage{graphicx, caption, subcaption}  % Подгружаем пакеты для работы с графикой и настройки подписей
+\graphicspath{{images/}} % Определяем папку с рисунками
+\RequirePackage{caption}
+\DeclareCaptionLabelSeparator{defffis}{ --- }
+\captionsetup[figure]{font=small,  name=Рисунок, justification=centering, labelsep=defffis, labelfont=bf} % Задаем параметры подписей к рисункам: маленький шрифт (в данном случае 12pt), ширина равна ширине текста, полнотекстовая надпись "Рисунок", выравнивание по центру
+\captionsetup[subfigure]{font=small} % Индексы подрисунков а), б) и так далее тоже шрифтом 12pt (по умолчанию делает еще меньше)
+\captionsetup[table]{singlelinecheck=false,font=small,width=\textwidth,justification=justified, labelsep=defffis, labelfont=bf} % Задаем параметры подписей к таблицам: запрещаем переносы, маленький шрифт (в данном случае 12pt), ширина равна ширине текста, выравнивание по ширине
+% \captiondelim{--} % Разделителем между номером рисунка/таблицы и текстом в подписи является длинное тире. Не работает
+\setkeys{Gin}{width=\textwidth} % По умолчанию размер всех добавляемых рисунков будет подгоняться под ширину текста
+\renewcommand{\thesubfigure}{\asbuk{subfigure}} % Нумерация подрисунков строчными буквами кириллицы
+%\setlength{\abovecaptionskip}{0pt} % Отбивка над подписью - тут не меняем
+%\setlength{\belowcaptionskip}{0pt} % Отбивка под подписью - тут не меняем
+\usepackage[section]{placeins} % Объекты типа float (рисунки/таблицы) не вылезают за границы секциии, в которой они объявлены
+
+\usepackage{longtable} %можно делать многостраничные таблицы
+\usepackage{rotating} %можно поворачивать объекты на заданный угол \rotatebox{90}{}
+\usepackage{multirow}
+\usepackage{color,colortbl}
+\definecolor{darkishgreen}{RGB}{39,203,22}
+\definecolor{LightCyan}{rgb}{0.88,1,1}
+\definecolor{Gray}{gray}{0.9}
+\definecolor{lightRed}{RGB}{230,170,150}
+\definecolor{modRed}{RGB}{230,82,90}
+\definecolor{strongRed}{RGB}{230,6,6}
+\setlength{\parindent}{1.25cm} % Устанавливает отступ первой строки 1.25 см
+\usepackage{enumitem}
+\renewcommand*{\labelitemi}{\normalfont{--}}        % В ненумерованных списках для пунктов используем короткое тире
+\makeatletter
+    \AddEnumerateCounter{\asbuk}{\russian@alph}     % Объясняем пакету enumitem, как использовать asbuk
+\makeatother
+\renewcommand{\labelenumii}{\asbuk{enumii})}        % Кириллица для второго уровня нумерации
+\renewcommand{\labelenumiii}{\arabic{enumiii})}     % Арабские цифры для третьего уровня нумерации
+\setlist{noitemsep, leftmargin=*}                   % Убираем интервалы между пунками одного уровня в списке
+% \setlist[1]{labelindent=\parindent}                 % Отступ у пунктов списка равен абзацному отступу
+% \setlist[2]{leftmargin=\parindent}                  % Плюс еще один такой же отступ для следующего уровня
+% \setlist[3]{leftmargin=\parindent}                  % И еще один для третьего уровня
+
+\setlist[itemize]{leftmargin=-0.15cm, itemindent=1.25cm} % Для всех itemize
+\setlist[enumerate]{leftmargin=0.25cm, itemindent=1.25cm} % Для всех enumerate
+\usepackage{pdflscape}
+\linespread{1.25}
+\clubpenalty=10000                                  % Запрещаем разрыв страницы после первой строки абзаца
+\widowpenalty=10000                                 % Запрещаем разрыв страницы после последней строки абзаца
+\brokenpenalty=4991                                 % Ограничение на разрыв страницы, если строка заканчивается переносом
+
+\usepackage{appendix} % Для удобного создания приложений
+\usepackage{tocloft}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+% \newcommand{\intro}[1]{
+%     \stepcounter{section}
+%     \section*{\centeringПриложение \Asbuk{section}}
+%     \begin{center}
+%         \bf{#1}
+%     \end{center}
+%     \markboth{\MakeUppercase{#1}}{}
+%     \addcontentsline{toc}{section}{Приложение \Asbuk{section}. #1}
+% }
+\usepackage{mdframed}
+\usepackage{xcolor} % Для цвета рамки (опционально)
+\usepackage{listings}
+\DeclareCaptionFont{white}{\color{white}} %% это сделает текст заголовка белым
+%% код ниже нарисует серую рамочку вокруг заголовка кода.
+\DeclareCaptionFormat{listing}{\colorbox{gray}{\parbox{\textwidth}{#1#2#3}}}
+\captionsetup[lstlisting]{format=listing,labelfont=white,textfont=white, singlelinecheck=false,font=small,width=\textwidth,justification=justified, labelsep=defffis}
+
+\lstset{ 
+language=Python,
+basicstyle=\ttfamily\small, % размер и начертание шрифта для подсветки кода
+numbers=left,               % где поставить нумерацию строк (слева\справа)
+numberstyle=\footnotesize,           % размер шрифта для номеров строк
+stepnumber=1,                   % размер шага между двумя номерами строк
+numbersep=5pt,                % как далеко отстоят номера строк от подсвечиваемого кода
+showspaces=false,            % показывать или нет пробелы специальными отступами
+showstringspaces=false,      % показывать или нет пробелы в строках
+showtabs=false,             % показывать или нет табуляцию в строках
+tabsize=2,                 % размер табуляции по умолчанию равен 2 пробелам
+captionpos=t,              % позиция заголовка вверху [t] или внизу [b] 
+breaklines=true,           % автоматически переносить строки (да\нет)
+breakatwhitespace=false, % переносить строки только если есть пробел
+% escapeinside={\%}{*)},   % если нужно добавить комментарии в коде
+escapeinside={(*@}{@*)},  % ✅ Разные открывающий и закрывающий
+columns=fullflexible,
+flexiblecolumns,
+extendedchars=true,
+inputencoding=utf8,
+  % Для кириллицы в комментариях:
+  literate={а}{{\cyra}}1 {б}{{\cyrb}}1 {в}{{\cyrv}}1 {г}{{\cyrg}}1 
+           {д}{{\cyrd}}1 {е}{{\cyre}}1 {ё}{{\cyryo}}1 {ж}{{\cyrzh}}1
+           {з}{{\cyrz}}1 {и}{{\cyri}}1 {й}{{\cyrishrt}}1 {к}{{\cyrk}}1
+           {л}{{\cyrl}}1 {м}{{\cyrm}}1 {н}{{\cyrn}}1 {о}{{\cyro}}1
+           {п}{{\cyrp}}1 {р}{{\cyrr}}1 {с}{{\cyrs}}1 {т}{{\cyrt}}1
+           {у}{{\cyru}}1 {ф}{{\cyrf}}1 {х}{{\cyrh}}1 {ц}{{\cyrc}}1
+           {ч}{{\cyrch}}1 {ш}{{\cyrsh}}1 {щ}{{\cyrshch}}1 {ъ}{{\cyrhrds}}1
+           {ы}{{\cyrery}}1 {ь}{{\cyrsftsn}}1 {э}{{\cyre}}1 {ю}{{\cyryu}}1
+           {я}{{\cyrya}}1
+           {А}{{\CyrA}}1 {Б}{{\CyrB}}1 {В}{{\CyrV}}1 {Г}{{\CyrG}}1
+           {Д}{{\CyrD}}1 {Е}{{\CyrE}}1 {Ё}{{\CyrYo}}1 {Ж}{{\CyrZh}}1
+           {З}{{\CyrZ}}1 {И}{{\CyrI}}1 {Й}{{\CyrIi}}1 {К}{{\CyrK}}1
+           {Л}{{\CyrL}}1 {М}{{\CyrM}}1 {Н}{{\CyrN}}1 {О}{{\CyrO}}1
+           {П}{{\CyrP}}1 {Р}{{\CyrR}}1 {С}{{\CyrS}}1 {Т}{{\CyrT}}1
+           {У}{{\CyrU}}1 {Ф}{{\CyrF}}1 {Х}{{\CyrH}}1 {Ц}{{\CyrTs}}1
+           {Ч}{{\CyrCh}}1 {Ш}{{\CyrSh}}1 {Щ}{{\CyrShch}}1 {Ъ}{{\CyrHrds}}1
+           {Ы}{{\CyrEry}}1 {Ь}{{\CyrSftsn}}1 {Э}{{\CyrE}}1 {Ю}{{\CyrYu}}1
+           {Я}{{\CyrYa}}1,
+keywordstyle=\color{blue}\bfseries,
+identifierstyle=\color{black},
+morecomment=[l]{\#},  % ✅ Экранировать символ #
+commentstyle=\color{green}\ttfamily,
+stringstyle=\color{red}\ttfamily,
+morestring=[b]",
+keepspaces=true,
+% escapechar=\%,
+texcl=false,
+backgroundcolor=\color{white}, % цвет фона подсветки - используем \usepackage{color}
+frame=single              % рисовать рамку вокруг кода
+}
+% \usepackage{minted}
+% \usemintedstyle{colorful}
+% \DeclareCaptionFont{white}{\color{white}} %% это сделает текст заголовка белым
+% %% код ниже нарисует серую рамочку вокруг заголовка кода.
+% \DeclareCaptionFormat{minted}{\colorbox{gray}{\parbox{\textwidth}{#1#2#3}}}
+% \captionsetup[minted]{format=minted,labelfont=white,textfont=white, singlelinecheck=false,font=small,width=\textwidth,justification=justified, labelsep=defffis}
+
+
+\begin{document}
+\begin{titlepage} % начало титульной страницы
+\begin{center} % включить выравнивание по центру
+Федеральное государственно автономное образовательное учреждение\\ высшего образования\\
+<<Московский физико-технический институт (государственный университет)>>\\
+Центр дополнительного, дополнительного профессионального\\и онлайн-образования <<Пуск>>\\ [2cm]
+\end{center} % закончить выравнивание по центру
+\par
+\textbf{Направление подготовки:} 01.04.02 Прикладная математика и информатика
+
+\textbf{Направленность (профиль) подготовки:} Науки о данных
+
+\vspace{2cm}
+
+\begin{center} % включить выравнивание по центру
+{\huge\textbf{Измерение технического долга в ML-проектах: индекс структурной хрупкости пайплайна (MPFI) и его эмпирическая валидация}}\\
+(магистерская диссертация)\\[2cm]
+\end{center} % закончить выравнивание по центру
+\flushright {
+\begin{minipage}{0.5\textwidth} % начало маленькой врезки в половину ширины текста
+\begin{flushleft} % выровнять её содержимое по левому краю
+\textbf{Студент:}\\
+Смирнов Максим Григорьевич\\
+\hrulefill
+\parskip=-5mm
+\begin{center}\footnotesize\textit{(подпись студента)}\end{center}
+\parskip=3mm
+
+\textbf{Научный руководитель:}
+\par
+Зверева А. К.\\
+\hrulefill
+\parskip=-5mm
+\begin{center} \footnotesize\emph{(подпись научного руководителя)}\end{center}
+\parskip=3mm
+\textbf{Консультант:}\\
+\mbox{}\\
+\hrulefill 
+\parskip=-5mm
+\begin{center} \footnotesize\emph{(подпись консультанта)}\end{center}
+
+\end{flushleft} % конец выравнивания по левому краю
+\end{minipage} % конец врезки
+}
+\vfill % заполнить всё доступное ниже пространство
+\begin{center}{Москва \the\year}\end{center} % вывести дату
+\thispagestyle{empty} % не нумеровать страницу
+\end{titlepage} % конец титульной страницы
+
+
+\newpage
+\setcounter{page}{2}
+\input{sections/01_annotation}
+
+\newpage
+% \renewcommand{\contentsname}{Оглавление}
+\tableofcontents  % содержание
+\suppressfloats
+\newpage
+
+\input{sections/02_introduction}
+\input{sections/03_notation}
+\input{sections/04_theory}
+\input{sections/05_methodology}
+\input{sections/06_results}
+\input{sections/07_findings}
+\input{sections/08_perspectives}
+\input{sections/09_conclusion}
+
+\addcontentsline{toc}{section}{Список литературы}
+\bibliographystyle{utf8gost705u}
+\bibliography{references}
+
+\newpage
+
+\appendix %Тут идут приложения
+\renewcommand{\thesection}{Приложение \Asbuk{section}}
+\IfFileExists{sections/appendix_g_data.tex}{%
+\section{\centering}\label{PrilA}
+\begin{center}
+\hspace*{-7mm}{\large\textbf{Описание данных эксперимента}}
+\end{center}
+\input{sections/appendix_g_data}}{}
+
+\end{document}

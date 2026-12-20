@@ -1,0 +1,32 @@
+# LaTeX
+*.aux
+*.log
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.synctex.gz
+
+# Python
+__pycache__/
+.venv/
+
+# Generated figures
+build/
+
+.DS_Store
+
+# beamer/xelatex intermediates
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# Build outputs: the submission copies live in nir3/01 — Финал
+thesis/*.pdf
+thesis/slides/*.pdf
+
+# Office lock files (a document open in Word)
+~$*

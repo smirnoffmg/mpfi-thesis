@@ -1,0 +1,722 @@
+competition,rank,ref,author,votes,loc,dropped_cells
+DontGetKicked,1,funxexcel/don-t-get-kicked-pipeline-improved,Kunaal Naik,104,86,0
+DontGetKicked,6,rezatir/dm-exercise-week02-data-cleaning,Reza Tirgir,34,218,0
+DontGetKicked,7,samiranasri/predicting-car-auction-outcomes-with-data-mining,Samira Nasri,29,410,1
+DontGetKicked,8,elhamkhorsand/datamining-dataprepration-on-vehicleauctiondataset,Elham Khorsand,27,571,0
+DontGetKicked,9,balajinagappan/don-t-get-kicked-sklearn-from-scratch,Balaji N,23,230,0
+DontGetKicked,11,amir3rfan/dont-get-kick,amir3rfan,21,206,0
+DontGetKicked,13,alirezaemamifard/carvana,Alireza Emamifard,17,139,0
+DontGetKicked,14,dingli/predict-if-a-car-purchased-at-auction-is-a-lemon,Ding Li,15,152,0
+DontGetKicked,17,samanenajarian/exploratory-data-analysis,Samane Najarian,12,266,1
+DontGetKicked,22,mahsakhalajzade/don-t-get-kicked,mahsa khalajzade,11,556,1
+DontGetKicked,29,mohammadnaserian/don-t-get-kicked-pipeline,Mohammad Naserian,9,482,2
+DontGetKicked,32,amirhashemi1999/data-minning,Amir Hashemi,9,274,2
+DontGetKicked,33,attiyehghalamboran/data-mining-car-auction,Attiyeh Ghalamboran,9,242,0
+DontGetKicked,37,aliazimieco/carvana-pipeline-3,Ali Azimi,8,293,1
+DontGetKicked,39,minaeghtedarian/dm-excercise-week02-data-cleaning,Mina Eghtedarian,8,221,0
+DontGetKicked,40,rezaafkhamnia/data-cleaning-don-t-get-kicked,Reza Afkhamnia,8,269,0
+DontGetKicked,42,erfaneshghelahi/pipeline-donotgetkicked,Erfan Eshghelahi,8,328,0
+DontGetKicked,44,kyuhwanjung2/don-tgetkicked-abl,Kyuhwan Yohann Jung,8,46,0
+DontGetKicked,48,shmousavi02/dm-excercise-dontgetkicked-pipeline,Hosein Mousavi,7,374,1
+DontGetKicked,52,mahajo/don-t-get-kicked,mahajo,7,723,0
+DontGetKicked,55,mikhailtokar/ml-rgr-dgk,Mikhail Tokar,7,129,0
+DontGetKicked,57,julianbenny/don-t-get-kicked-knn,Julian Benny,7,120,0
+DontGetKicked,58,dhruvgupta2801/don-t-get-kicked,Dhruv,7,140,0
+DontGetKicked,60,shahrzadnosrat/carvana-preprocessing,Shahrzad Nosrat,6,595,0
+DontGetKicked,67,anitagolshan/dont-get-kicked-clean,Anita.Golshan,6,377,0
+DontGetKicked,76,kosarahmadian/fork-of-dm-excercise-week06-carvana-pipelines,Kosar Ahmadian,5,225,1
+DontGetKicked,79,chromerai/submission01,Kaustubh Mishra,5,139,0
+DontGetKicked,80,mobimahdavi/week-06-carvana-pipeline,Mobarakeh Mahdavizadeh,4,239,0
+DontGetKicked,81,atakhatibi/dontgetkicked3,Ata Khatibi,4,63,0
+DontGetKicked,87,amintaghavifar/excercise-pro-carvana-2,Amin Taghavifar,4,468,1
+GiveMeSomeCredit,4,caesarlupum/modeling-give-me-some-credit,Caesar Lupum,201,221,0
+GiveMeSomeCredit,6,bannourchaker/credit-top5-solution-evaluation-all,Bannour chaker,95,849,0
+GiveMeSomeCredit,7,uditnagar5/give-me-some-credit-eda-xgboost-lightgbm-shap,Udit Nagar,58,282,0
+GiveMeSomeCredit,8,prasadposture121/financial-distress-prediction,Prasad Posture,53,522,0
+GiveMeSomeCredit,10,mostig/starter-give-me-some-credit,mostig,47,285,0
+GiveMeSomeCredit,12,midun18/credit-issue-classification,Midun Raju,37,47,0
+GiveMeSomeCredit,13,poposkygyq/scorecard,poposky,34,33,1
+GiveMeSomeCredit,14,sarboldipo/givemesomecredit-eda-logistic-regression-woe,Sarbol Dipo,33,703,0
+GiveMeSomeCredit,15,xuziyibnu/hululu,xuziyibnu,31,292,0
+GiveMeSomeCredit,16,sridharstreaks/givemesomecredit-loan-default-challenege-0-86594,SRIDHAR STREAKS,29,181,0
+GiveMeSomeCredit,17,vermillionz/hyperopt-lgbmclassifier-86-roc-auc-simple-eda,Christian Espinoza,27,125,0
+GiveMeSomeCredit,19,ejkim0121/loan-lgbmclassifer,Eunjin Kim,22,31,0
+GiveMeSomeCredit,20,python4sp/credit-scoring-end-to-end-auto-submit-g-c,Aman J,21,115,0
+GiveMeSomeCredit,23,rionelslovesky/predicting-creditworthiness-a-glassbox-attempt,Rionel Slovesky,19,106,0
+GiveMeSomeCredit,24,dhruv1234/givemesomecredit-auc-0-86721,Dhruv Gangwani,16,258,0
+GiveMeSomeCredit,25,nianxiwang/give-me-some-credit,Nianxi Wang,15,251,0
+GiveMeSomeCredit,26,billptw/give-me-some-credit-fp,Bill Pung,15,162,0
+GiveMeSomeCredit,27,sainikhilesh/give-me-some-credit-classification,Sai Nikhilesh,15,138,0
+GiveMeSomeCredit,28,wangtianyue/notebook-datamining,wangtianyue,14,160,0
+GiveMeSomeCredit,30,nishchalpandey/give-me-some-credit-project,Nishchal Pandey,12,237,0
+GiveMeSomeCredit,31,sarthaksingh8158/sarthak-singh-capstone-project,Sarthak Singh,12,244,0
+GiveMeSomeCredit,32,reboot2h/credit-scoring,reboot,12,82,0
+GiveMeSomeCredit,33,skyabcd/credit,Xu Jiang,11,238,0
+GiveMeSomeCredit,34,orange90/xgboost-easyensemble-model-and-explanation,orange90,11,97,0
+GiveMeSomeCredit,35,quillquill/fork-of-financial-score-card-lr,yukun zu,10,402,1
+GiveMeSomeCredit,36,sytuannguyen/loan-credit-prediction,Tuan Nguyen-Sy,9,63,0
+GiveMeSomeCredit,37,funxexcel/base-solution-logistic-regression1,Kunaal Naik,9,73,0
+GiveMeSomeCredit,38,kyuhwanjung2/givemesomecredit-2,Kyuhwan Yohann Jung,9,44,0
+GiveMeSomeCredit,39,jagadeesh06/give-me-some-credit-eda-imputation-rf-xgb,Jagadeesh Mallemala,9,117,0
+GiveMeSomeCredit,40,sentrankim/85-5-roc-auc-private-test,SenTran,9,313,0
+allstate-claims-severity,2,mmueller/stacking-starter,Faron,387,133,0
+allstate-claims-severity,3,iglovikov/xgb-1114,Vladimir Iglovikov,162,54,0
+allstate-claims-severity,4,tilii7/bias-correction-xgboost,Tilii,155,153,0
+allstate-claims-severity,8,guyko81/just-an-easy-solution,guyko,102,59,0
+allstate-claims-severity,10,mariusbo/xgb-lb-1106-33084,Marius Bock,82,157,0
+allstate-claims-severity,14,misfyre/encoding-feature-comb-modkzs-1108-72665,Nick Sarris,56,133,0
+allstate-claims-severity,15,chandrimad31/insurance-loss-severity-in-depth-model-analysis,Chandrima Bimal,52,546,1
+allstate-claims-severity,17,mtinti/xgb-1110-from-vladimir-iglovikov-and-tilii7,MT,46,80,0
+allstate-claims-severity,18,cuijamm/allstate-claims-severity-score-1113-12994,Jamm,34,69,0
+allstate-claims-severity,20,modkzs/lexical-encoding-feature-comb,modkzs,30,135,0
+allstate-claims-severity,26,tom111989/claim-severity-catboost-mae-1122,tom111989,19,294,0
+allstate-claims-severity,27,option12/simple-scikitlearn-for-allstate,option12,19,243,0
+allstate-claims-severity,28,aliajouz/singel-model-lb-1117,Ali,18,118,0
+allstate-claims-severity,34,scirpus/lexical-encoding-with-xgb,Scirpus,14,130,0
+allstate-claims-severity,36,rushter/stacking-using-heamy,Artem Golubin,14,94,0
+allstate-claims-severity,40,extremin/xgb1113,extremin,12,68,0
+allstate-claims-severity,42,chaosmail/the-first-kaggle-submission,ChristophKörner,12,59,0
+allstate-claims-severity,43,thoengb/predict-insurance-claims-severity-xgboost,BTung,11,188,0
+allstate-claims-severity,44,vecxoz/vecstack-demo,vecxoz,11,123,0
+allstate-claims-severity,45,jiashenliu/different-classifier-showcase-and-question,Jiashen Liu,11,90,0
+allstate-claims-severity,47,mnabaee/labelencoding-and-xgb-cv,Mahdy Nabaee,11,79,0
+allstate-claims-severity,48,nitink12/prog-pyth2,Nitin,10,100,0
+allstate-claims-severity,49,alazark/allstateclaims,AlKessela,10,89,0
+allstate-claims-severity,52,frontier45/simple-mlp-regression-with-keras-for-allstate,ShiqiaoDu,10,50,0
+allstate-claims-severity,53,abhilashawasthi/stacking-starter,Abhilash Awasthi,10,137,0
+allstate-claims-severity,54,rahulpawade/allstate-claims-severity-xgboost-regression,Rahul Pawade,9,33,0
+allstate-claims-severity,55,zfturbo/singel-model-lb-1117,ZFTurbo,9,100,0
+allstate-claims-severity,56,parthibangowthaman/singel-model-lb-1117,Pa,9,100,0
+allstate-claims-severity,58,zgo2016/claims-prediction,zgo2016,8,104,0
+allstate-claims-severity,60,anokas/simple-xgboost-starter-1335-lb,anokas,8,36,0
+bioresponse,1,ahmedashrafahmed/predicting-a-biologicalresponse-using-randomforest,𝔄ℌ𝔐𝔈𝔇 𝔄𝔖ℌℜ𝔄𝔉,19,90,0
+bioresponse,2,zmey56/my-learning-kernel,AlexTUT56,18,48,0
+bioresponse,4,vernondsouza123/predict-biological-response-through-lightgbm,Vernon D Souza,12,130,0
+bioresponse,5,ashtcoder/bio-response,Ashutosh Sharma,10,195,0
+bioresponse,6,errrri/eu-biological-response,eu,9,299,0
+bioresponse,7,ludi666/lr-regression,DiLu,8,23,0
+bioresponse,8,askornyakov1977/predicting-a-biological-response,Скорняков Александр,6,420,0
+bioresponse,11,anastasia484/predicting-a-biological-response,Anastasia S,5,54,0
+bioresponse,12,iapetus509/fork-of-2019082324-nn1,Seongjin Kim,2,40,0
+bioresponse,22,jasper0037/notebookd0e18c124b,Jasper0037,0,59,0
+bioresponse,27,artem2121/molecules,ArtemSkorypin,0,210,0
+bnp-paribas-cardif-claims-management,3,rushter/et-classifier,Artem Golubin,88,61,0
+bnp-paribas-cardif-claims-management,5,trottefox/nearest-neighbour-linear-features,Trottefox,85,99,0
+bnp-paribas-cardif-claims-management,7,chabir/extratreesclassifier-score-0-45-v5,eagle4,54,34,0
+bnp-paribas-cardif-claims-management,8,confirm/xfeat-cudf-lightgbm-catboost-wip,Kohei,53,238,0
+bnp-paribas-cardif-claims-management,13,kishoreb4/extratrees,kishoreb4,30,34,0
+bnp-paribas-cardif-claims-management,14,monigame/nearest-neighbour-linear-features,monigame,29,99,0
+bnp-paribas-cardif-claims-management,15,yuhaichina/extratreesclassifier-score-0-45911,yuhai,29,33,0
+bnp-paribas-cardif-claims-management,16,omarelgabry/bnp-correlation-predictions,OMAR ELGABRY,29,57,0
+bnp-paribas-cardif-claims-management,17,scirpus/benouilli-naive-bayes,Scirpus,24,92,0
+bnp-paribas-cardif-claims-management,19,cashfeg/lightgbm-zero-sample,Kei Harada,23,37,0
+bnp-paribas-cardif-claims-management,20,ouranos/lasagne-nn,Ouranos,21,124,0
+bnp-paribas-cardif-claims-management,25,kinsiangchia/bnp-claim-mgmt-catb,Kin Siang Chia,10,135,0
+bnp-paribas-cardif-claims-management,28,dkozyr/xgb-quick-hack,Kozyr,10,75,0
+bnp-paribas-cardif-claims-management,29,insaff/xgboost,Insaf Ashrapov,8,50,0
+bnp-paribas-cardif-claims-management,31,anilkumarkuppa/extratreesclassifier-score-0-45911,AnilKumar,8,33,0
+bnp-paribas-cardif-claims-management,34,anilcs/et-classifier,Anil Kumar,7,91,0
+bnp-paribas-cardif-claims-management,35,anokas/extratreesoptimisation,anokas,7,34,0
+bnp-paribas-cardif-claims-management,39,iambankaratharva/eda-ensemble-xgboost-et-bnp-paribas-cardif,Atharva Bankar,5,227,0
+bnp-paribas-cardif-claims-management,44,remap1/xgb-quick-hack,Gerard Toonstra,5,78,0
+bnp-paribas-cardif-claims-management,46,tonylin/nearest-neighbour-linear-features,Lin,4,99,0
+bnp-paribas-cardif-claims-management,47,sajal0jain/extratreesclassifier002,Sajal Jain,4,61,0
+bnp-paribas-cardif-claims-management,48,happycube/ordinal-xgb-ii-lb-45787-cv-es,happycube,4,130,0
+bnp-paribas-cardif-claims-management,51,samrotashoka/bnp-xgboost,Ashok kumar ,3,99,0
+bnp-paribas-cardif-claims-management,52,juchul/et-classifier-v2,juchuloh,3,99,0
+bnp-paribas-cardif-claims-management,57,j55511/simple-skflow,drala,3,43,0
+bnp-paribas-cardif-claims-management,59,khaledfayed/xgb-quick-hack1,Khaled Fayed,3,84,0
+bnp-paribas-cardif-claims-management,66,hmicha01/itsme,Hamdy Ay,2,99,0
+bnp-paribas-cardif-claims-management,67,tgrammat/et-cleanencoded-wo-collinear-attribs,theod,2,131,0
+bnp-paribas-cardif-claims-management,68,husterwgm/keras-neural-net,Huster_wgm,2,93,0
+bnp-paribas-cardif-claims-management,70,engenious/generic-workflow-for-binary-probability,Masoud Farivar,2,104,0
+bosch-production-line-performance,1,joconnor/python-xgboost-starter-0-209-public-mcc,joconnor,322,49,0
+bosch-production-line-performance,7,aakashveera/random-forest,Aakash V,94,176,0
+bosch-production-line-performance,11,emphymachine/failure-prediction-pjt,Yongdam Kim,65,266,1
+bosch-production-line-performance,12,scirpus/loo-template-for-low-memory,Scirpus,56,241,0
+bosch-production-line-performance,13,garcia274/newscr,VictorGarcia,44,459,0
+bosch-production-line-performance,14,happycube/scirpus-extreme-bayes-faron-36312,happycube,42,305,0
+bosch-production-line-performance,20,vishallakha/bos-ch-ewbaccaa,vishallakha,23,458,0
+bosch-production-line-performance,24,kagglemrboo/newscr,MrBoo,19,368,0
+bosch-production-line-performance,30,choithuthoi/my-solution,Le Hai Chau,15,355,0
+bosch-production-line-performance,36,alexxanderlarko/scirpus-extreme-bayes-faron1010,Aleksandr  Larko,11,305,0
+bosch-production-line-performance,40,meghanar/bosch-production-line-simple-logistic-regression,meghana,9,85,0
+bosch-production-line-performance,45,valadi/scirpus-extreme-bayes-faron-jaya1,Jayaraman,7,302,0
+bosch-production-line-performance,47,yasuhirokirihata/bosch-production-line-s32,Yasuhiro Kirihata,6,197,0
+bosch-production-line-performance,52,outliar/python-xgboost-starter-0-209-public-mcc,Mohammad Shadab Alam,5,44,0
+bosch-production-line-performance,54,paulinechow/python-xgboost-starter-with-pca-099872,Pauline,4,61,0
+bosch-production-line-performance,58,adityakumarsinha/loo-template-for-low-memory,InnerVoice,4,241,0
+bosch-production-line-performance,60,furkanyakal/bosch-clustering,Furkan Yakal,3,110,0
+bosch-production-line-performance,65,cesarboucas/oneclasssvm,Cesar Bouças,3,173,0
+bosch-production-line-performance,66,jyp2016/test-variables,jyp2016,3,309,0
+bosch-production-line-performance,68,chridam/road-2-0-4-fork,chridam,3,305,0
+bosch-production-line-performance,71,zhugds/scirpus-extreme-bayes-faron-36312,june,3,317,0
+bosch-production-line-performance,81,tarunparmar/newscr,TarunParmar,2,462,0
+bosch-production-line-performance,84,apollo831/ku-apollo,apollo,2,305,0
+bosch-production-line-performance,87,bitcard1/leeyd-test,bitcard1,2,243,0
+bosch-production-line-performance,88,flytosky/road-2-0-4,on_the_go,2,60,0
+bosch-production-line-performance,94,datasailor/loo-template-for-low-memory,Tony,2,284,0
+bosch-production-line-performance,101,kostyabahshetsyan/test-simple-xgboost,Kostya Bahshetsyan,2,50,0
+bosch-production-line-performance,106,thuybach/kernel45d2f21b5d,Thuy Bach,1,107,0
+bosch-production-line-performance,107,dainq1594/kernel1e8a711495,dainq,1,126,0
+bosch-production-line-performance,113,lplewa/road-2-0-4,Luke Plewa,1,64,0
+costa-rican-household-poverty-prediction,1,willkoehrsen/a-complete-introduction-and-walkthrough,Will Koehrsen,910,986,0
+costa-rican-household-poverty-prediction,2,shivamb/costa-rica-poverty-exploration-kernel,Shivam Bansal,259,424,0
+costa-rican-household-poverty-prediction,4,skooch/xgboost,Eric A. Scuccimarra,123,378,1
+costa-rican-household-poverty-prediction,5,gaxxxx/exploratory-data-analysis-lightgbm,Gaxx,117,215,0
+costa-rican-household-poverty-prediction,6,ashishpatel26/feature-importance-of-lightgbm,NowYSM,103,136,0
+costa-rican-household-poverty-prediction,7,katacs/data-cleaning-and-random-forest,kati,88,151,0
+costa-rican-household-poverty-prediction,8,youhanlee/3250feats-532-feats-using-shap-lb-0-436,Youhan Lee,83,779,0
+costa-rican-household-poverty-prediction,9,mlisovyi/feature-engineering-lighgbm-with-f1-macro,Misha Lisovyi,73,341,0
+costa-rican-household-poverty-prediction,10,marcosvafg/iesb-miner-ii-aula-05-random-forest,Marcos Vinicius Guimarães,67,68,0
+costa-rican-household-poverty-prediction,12,ischurov/more-feature-eng-lgb-5-fold-early-stopping,Ilya V. Schurov,44,132,0
+costa-rican-household-poverty-prediction,16,opanichev/lgb-as-always,Oleg Panichev,33,259,0
+costa-rican-household-poverty-prediction,17,ybabakhin/errored-kaggledays-china-tabular,Yauhen Babakhin,31,181,0
+costa-rican-household-poverty-prediction,18,tunguz/eda-model,Bojan Tunguz,28,97,0
+costa-rican-household-poverty-prediction,21,ruslanmamedov/poverty-level-prediction-beginer-s-kernel,Ruslan Mamedov,24,420,2
+costa-rican-household-poverty-prediction,23,nikitpatel/random-grid-bayes-search-cv-for-xgb,NikitPatel,23,275,0
+costa-rican-household-poverty-prediction,25,aditya1702/data-pipeline-186-features-bayes-optimized-lgb,Aditya Vyas,22,396,0
+costa-rican-household-poverty-prediction,28,anktplwl91/introduction-to-model-stacking,AnkitPaliwal,20,254,0
+costa-rican-household-poverty-prediction,29,amankumar234/costa-rican-household-poverty-level-prediction,Aman Kumar,19,210,0
+costa-rican-household-poverty-prediction,30,jxtz518/applied-machine-learning-is-feature-engineering,yuqi66,19,492,0
+costa-rican-household-poverty-prediction,33,kuriyaman1002/reduce-features-140-85-keeping-f1-score,kuriyaman,19,105,0
+costa-rican-household-poverty-prediction,34,nanyoci/costa-rica-final-notebook,nanyoci,17,337,0
+costa-rican-household-poverty-prediction,35,mos3santos/trabalho-final-data-mining,Márcio Santos,17,130,0
+costa-rican-household-poverty-prediction,36,danielsousa/lightgbm-rfecv-bayessearchcv,Daniel Sousa,17,256,0
+costa-rican-household-poverty-prediction,38,nityeshaga/detailed-analysis-with-a-focus-on-preprocessing,Nityesh Agarwal,17,293,0
+costa-rican-household-poverty-prediction,41,jeppbautista/eda-feature-engineering-lgbm,Jepp Bautista,15,392,0
+costa-rican-household-poverty-prediction,45,captcalculator/exploration-and-modeling-first-pass,Troy Walters,14,143,0
+costa-rican-household-poverty-prediction,46,jaybob20/somesome,Mads,13,215,0
+costa-rican-household-poverty-prediction,49,anandi1989/my-first-kernel-stacking,B0yInDaB0x,12,347,0
+costa-rican-household-poverty-prediction,50,rupeshwadibhasme/neural-network-keras-playground,Rupesh Wadibhasme,12,93,0
+costa-rican-household-poverty-prediction,53,c0conuts/xgb-k-folds-fastai,C0conuts,12,323,0
+flavours-of-physics,1,benhamner/rf-xgboost-example,Ben Hamner,105,28,0
+flavours-of-physics,2,karma86/rf-xgboost-keras-flatline-v-2-0,Sergei Bugrov,63,53,0
+flavours-of-physics,3,phunter/gridsearchcv-with-feature-in-xgboost,phunter,47,81,0
+flavours-of-physics,5,mathseer/rf-xgboost-keras-flatline-0-983843,Oshaya,40,124,0
+flavours-of-physics,7,domcastro/rf-xgboost-keras-flatline,Bluefool,29,132,0
+flavours-of-physics,8,adamwong/rf-xgboost-example-0-982253,Adam W,21,28,0
+flavours-of-physics,10,abhishek/rf-xgboost-example-0-982253,Abhishek Thakur,19,28,0
+flavours-of-physics,12,josefslavicek/simplified-version-of-my-solution,Josef Slavicek,14,214,0
+flavours-of-physics,13,justfor/gridsearchcv-with-feature-in-xgboost,Justfor,14,138,0
+flavours-of-physics,14,harshaneel/check-you-agreement-correlation-and-roc,Harshaneel Gokhale,12,60,0
+flavours-of-physics,16,cast42/gridsearchcv-with-feature-in-xgboost,cast42,10,88,0
+flavours-of-physics,17,rakhlin/abcde,rakhlin,8,68,0
+flavours-of-physics,18,duttaroy/modified-xgboost,OverfitterScientist,8,124,0
+flavours-of-physics,19,kheuton/rf-xgboost-keras-flatline,Kyle Heuton,8,127,0
+flavours-of-physics,20,triskelion/rf-xgboost-example-0-982253,Triskelion,8,28,0
+flavours-of-physics,22,luciferase/ensemble-boost,Alex Jacobs,6,116,0
+flavours-of-physics,23,threeplusme/ensemble-boost,threeplusme,6,161,0
+flavours-of-physics,25,matteomonzali/xgboost-model,Matteo Monzali,5,186,0
+flavours-of-physics,26,nachogarcia88/xgboost-gridsearchcv,Ignacio Garcia,5,44,0
+flavours-of-physics,28,tunguz/agreement-correlation-and-roc,Bojan Tunguz,5,83,0
+flavours-of-physics,37,scirpus/signal-is-for-the-birds,Scirpus,3,113,0
+flavours-of-physics,38,arnocandel/python-98-4,Arno Candel,3,124,0
+flavours-of-physics,39,ankitccuser/uboost-gradientboost,root,3,27,0
+flavours-of-physics,40,amtousch/a-suggested-training-submission-pipeline,Anne-Marie,3,125,0
+flavours-of-physics,42,edguy99/have-a-look-at-the-tree,edguy99,3,29,0
+flavours-of-physics,43,ryutek/rf-xgboost-keras,U023,3,115,0
+flavours-of-physics,45,strawberrypie/test-keras,Anton Kiselev,2,100,0
+flavours-of-physics,47,stepobr/agreement-correlation-and-roc,Stepan Obraztsov,2,95,0
+flavours-of-physics,49,luyaoly/rf-xgboost-keras-flatline-0-983754,paladin_o_newengland,2,124,0
+flavours-of-physics,51,kumareshd/modified-xgboost-new,Kumaresh,2,124,0
+forest-cover-type-prediction,2,kashnitsky/topic-10-practice-with-logit-rf-and-lightgbm,Yury Kashnitsky,223,72,0
+forest-cover-type-prediction,7,priyanshupadhi/forest-cover-type,Priyanshu Padhi,36,19,0
+forest-cover-type-prediction,8,bhavikasaini/forest-cover-type-prediction,Bhavika Saini,32,23,0
+forest-cover-type-prediction,9,harbandanakaur/forest-cover-type-prediction,HARBANDANA KAUR,30,24,0
+forest-cover-type-prediction,12,nehabhandari1/forest-prediction-final,NehaBhandari1,28,214,0
+forest-cover-type-prediction,14,arshiyakishore/forest-cover-type-prediction-arshiya,Arshiya Kishore,26,61,0
+forest-cover-type-prediction,15,rsizem2/forest-cover-type-feature-engineering,Robert Sizemore,24,181,0
+forest-cover-type-prediction,16,sociopath00/forest-type-prediction-using-python,Akshay Nevrekar,21,36,0
+forest-cover-type-prediction,17,nitin007/forest-cover-type-prediction-complete-part-ii,Altair007,21,97,0
+forest-cover-type-prediction,18,leela2299/eda-feature-engineering-classification,leela surya teja ,20,177,0
+forest-cover-type-prediction,19,owenpb/forest-cover-type-0-81031-top-6-w-extratrees,Owen Bradley,18,348,0
+forest-cover-type-prediction,20,agirmaus/forest-cover-prediction,agirmaus,16,159,0
+forest-cover-type-prediction,22,jianyu/my-first-submission,jianyu,15,73,0
+forest-cover-type-prediction,23,kickitlikeshika/extra-trees-79-accuracy,Ahmed Khaled Khamis,14,115,0
+forest-cover-type-prediction,26,suraj520/svm-with-rapidsml-cudf-know-fit-infer,Suraj,12,127,0
+forest-cover-type-prediction,29,niramay/forest-cover,Niramay Kachhadiya,11,62,0
+forest-cover-type-prediction,31,pariaagharabi/covertype-hyperparameters-tuning-ensemble-methods,Paria Agharabi,11,613,0
+forest-cover-type-prediction,32,saumyaraj1/forest-cover-type-eda-extra-trees,saumya raj,11,140,0
+forest-cover-type-prediction,33,senasudemir/forest-cover-type-prediction,Senasu Demir,10,141,0
+forest-cover-type-prediction,34,metinhsimimi/forest-cover-type-prediction-dnn-classification,Metin Hasimi,10,162,0
+forest-cover-type-prediction,35,aaron95629/forest-cover-type-prediction,Aaron,10,150,0
+forest-cover-type-prediction,36,dparas01/forest-cover-prediction,Paras Dahiya,10,75,0
+forest-cover-type-prediction,38,sureshmecad/forest-coverype,A SURESH,10,394,0
+forest-cover-type-prediction,39,marwanashraf22/forest-cover-prediction,Marwan Ashraf,9,33,0
+forest-cover-type-prediction,41,alisonhawke/dsci-598-data-visualisations,Alison Hawke,8,124,0
+forest-cover-type-prediction,42,kemalfarukbaaran/forestcovertype,Kemal Faruk Başaran,8,68,0
+forest-cover-type-prediction,43,jayahn0104/tutorial-multiclass-tune-sklearn-skorch,Jay Ahn,8,515,0
+forest-cover-type-prediction,44,shreeharjoshi/classifying-the-type-of-forest,Shreehar Joshi,8,50,0
+forest-cover-type-prediction,45,joydeb28/forest-cover-type-prediction,Joydeb Mondal,8,19,0
+forest-cover-type-prediction,46,sanjusrivatsa9/capstone-project,Sai Srivatsa Thangallapelly,7,299,0
+higgs-boson,3,makhloufsabir/higgs-boson-classification-physics-rnn,Sabir Makhlouf,34,107,0
+higgs-boson,6,anuragbagadi/detecting-the-higgs-boson-using-rnn,anuragbagadi,28,118,0
+higgs-boson,9,shirshmall/search-for-higgs-boson-decay-modes,Shirsh Mall,11,223,0
+higgs-boson,11,swarnava007/higgs-bosson-ml,Swarnava Bhattacharjee,8,376,0
+higgs-boson,12,bitanbiswas99/higgsbossonuniv-ai-project,bitan_biswas99,8,434,0
+higgs-boson,14,idrisq0/higgsbozon-lightgbm,İdris Gümüş,6,212,0
+higgs-boson,15,ashu212/higgs,AshutoshMalgaonkar,6,89,0
+higgs-boson,18,theamateurcoder/higgs-boson-ml-problem,theamateurcoder,4,89,0
+higgs-boson,23,balsingh2001/notebookcb6537470b,BALSINGH BASSI,1,616,0
+higgs-boson,24,sudharshann/lightbgm-optuna,Shady,1,85,0
+higgs-boson,25,chaithanyaks/higgs-boson,chaithanya.ks,0,412,0
+home-credit-default-risk,1,willkoehrsen/start-here-a-gentle-introduction,Will Koehrsen,9298,363,0
+home-credit-default-risk,3,jsaguiar/lightgbm-with-simple-features,Aguiar,2211,275,0
+home-credit-default-risk,5,ogrellier/feature-selection-with-null-importances,olivier,1356,168,0
+home-credit-default-risk,13,shivamb/homecreditrisk-extensive-eda-baseline-0-772,Shivam Bansal,672,368,0
+home-credit-default-risk,14,dromosys/fork-of-fork-lightgbm-with-simple-features-cee847,dromosys,590,299,0
+home-credit-default-risk,18,poohtls/fork-of-fork-lightgbm-with-simple-features,Pooh,503,299,0
+home-credit-default-risk,19,mlisovyi/lightgbm-hyperparameter-optimisation-lb-0-761,Misha Lisovyi,404,176,0
+home-credit-default-risk,20,eliotbarr/stacking-test-sklearn-xgboost-catboost-lightgbm,Eliot Barril,398,168,0
+home-credit-default-risk,26,shep312/lightgbm-with-weighted-averages-dropout-787,James Shepherd,342,196,0
+home-credit-default-risk,28,aantonova/797-lgbm-and-bayesian-optimization,Ann Antonova,321,515,0
+home-credit-default-risk,35,osciiart/homecreditrisk-extensive-eda-baseline-model-jp,OsciiArt,211,298,0
+home-credit-default-risk,37,scirpus/hybrid-jeepy-and-lgb,Scirpus,198,779,0
+home-credit-default-risk,38,currypurin/simple-lightgbm,currypurin,192,35,0
+home-credit-default-risk,40,tilii7/olivier-lightgbm-parameters-by-bayesian-opt,Tilii,191,278,0
+home-credit-default-risk,41,hmendonca/lightgbm-predictions-explained-with-shap-0-796,Henrique Mendonça,176,351,0
+home-credit-default-risk,43,arezoodahesh/home-credit-default-risk-part02-boosting-models,Arezoo Dahesh,161,356,0
+home-credit-default-risk,44,sz8416/eda-baseline-model-using-application,oskird,160,205,0
+home-credit-default-risk,45,tunguz/xgb-simple-features,Bojan Tunguz,154,281,0
+home-credit-default-risk,48,cast42/lightgbm-model-explained-by-shap,cast42,144,186,0
+home-credit-default-risk,49,artgor/eda-basic-fe-and-lgb,Andrey Lukyanenko,141,178,0
+home-credit-default-risk,50,frednavruzov/auto-feature-generation-featuretools-example,Fred Navruzov,132,197,0
+home-credit-default-risk,51,ashishpatel26/home-credit-default-analysis,NowYSM,130,320,0
+home-credit-default-risk,52,astrus/entity-embedding-neural-network-keras-lb-0-748,David Lobstein,128,241,0
+home-credit-default-risk,53,yekenot/catboostarter,Vladimir Demidov,126,117,0
+home-credit-default-risk,55,hikmetsezen/base-model-with-0-804-auc-on-home-credit,Hikmet Sezen,123,538,0
+home-credit-default-risk,56,oysiyl/good-fun-with-ligthgbm,Dmitriy Kisil,121,155,0
+home-credit-default-risk,57,seifmechi/credit-default-risk,seifmechi,118,379,0
+home-credit-default-risk,58,hadeux/auto-simple-ensemble-model,Woo Seung Han,118,429,0
+home-credit-default-risk,59,sibmike/blender-xgb-catb-lgb,sibmike,116,611,0
+home-credit-default-risk,60,mathchi/home-credit-risk-with-detailed-feature-engineering,Mehmet Akturk,113,508,0
+homesite-quote-conversion,1,phunter/xgboost-with-gridsearchcv,phunter,168,59,0
+homesite-quote-conversion,2,mpearmain/xgboost-benchmark,Mike Pearmain,66,44,0
+homesite-quote-conversion,3,yangnanhai/keras-around-0-9633,Vincent.Y,60,160,0
+homesite-quote-conversion,4,omarelgabry/homesite-customer-predictions,OMAR ELGABRY,51,55,0
+homesite-quote-conversion,8,alexxanderlarko/extratreesclassifier,Aleksandr  Larko,15,45,0
+homesite-quote-conversion,10,sumeetsawant/insurance-quote-xgboost-and-pipeline-auc-0-9627,Sumeet Sawant ,12,73,0
+homesite-quote-conversion,11,tunguz/xgboost-benchmark-1,Bojan Tunguz,11,44,0
+homesite-quote-conversion,14,zuari1993/beginners-ml-model-using-basic-random-forest,Leksh Natarajan,7,49,0
+homesite-quote-conversion,15,hasanmujtaba/xgboost-benchmark-1,Mujtaba Hasan,7,44,0
+homesite-quote-conversion,16,ajay2409/xgb-boost-homesite-quote,Ajay Kumar,6,49,0
+homesite-quote-conversion,18,gustavodemari/homesite-home-insurance,Gustavo De Mari,5,74,0
+homesite-quote-conversion,19,abhishek/xgboost-benchmark-1,Abhishek Thakur,5,44,0
+homesite-quote-conversion,24,theiya/fease-rf,jack gong,4,241,0
+homesite-quote-conversion,25,dimitrislev/xgboost-benchmark,Dimitris Leventis,4,50,0
+homesite-quote-conversion,27,tabayu/homesite-quote-conversion,tabayu,3,55,0
+homesite-quote-conversion,29,dipayan/all-a-home-need-is-some-xgbooster,DipayanSinhaRoy,3,90,0
+homesite-quote-conversion,32,kapetis/xgboost-benchmark-1,DataMiner,3,44,0
+homesite-quote-conversion,34,hirokiii/notebook8c5e4d1ade,hirokiii,2,48,0
+homesite-quote-conversion,35,kknest/myscrip-with-feature-selection,KamalakkannanKumaravelu,2,62,0
+homesite-quote-conversion,37,akshaykurmi/rfgridsearch,Akshay Kurmi,2,107,0
+homesite-quote-conversion,38,michaelpawlus/xgboost-benchmark,Michael Pawlus,2,45,0
+homesite-quote-conversion,41,rsa0123/xgb-feature-selection,rsa0123,1,76,0
+homesite-quote-conversion,44,limeng/homesite-customer-predictions,limeng,1,52,0
+homesite-quote-conversion,45,manasrkar/keras-sample-run,Manas Ranjan Kar,1,122,0
+homesite-quote-conversion,46,aks123/keras-around-0-9633,aks1,1,122,0
+homesite-quote-conversion,49,rajdeepsaha/all-ur-home-need-is-some-xgbooster,RajdeepSaha,1,85,0
+homesite-quote-conversion,52,dsj529/quotepredictor2,DaleJosephs,1,69,0
+homesite-quote-conversion,59,kumareshd/extratreesclassifier,Kumaresh,1,47,0
+homesite-quote-conversion,61,kilojoules/test-script,kilojoules,1,48,0
+homesite-quote-conversion,66,rockbottom73/random-forest-0-9583-benchamark,RockBottom,1,44,0
+liberty-mutual-group-property-inspection-prediction,1,soutik/blah-xgb,Soutik Chakraborty,219,75,0
+liberty-mutual-group-property-inspection-prediction,4,devinanzelmo/xgboost-benchmark-0-38019,Devin Anzelmo,82,56,0
+liberty-mutual-group-property-inspection-prediction,5,justfor/bench-stacked-generalization,Justfor,65,134,0
+liberty-mutual-group-property-inspection-prediction,8,abhijitk/blah-xgb-stupider-idea,Abhijit K,39,75,0
+liberty-mutual-group-property-inspection-prediction,9,oxofff/gini-scorer-cv-gridsearch,0x0FFF,36,89,0
+liberty-mutual-group-property-inspection-prediction,10,kumareshd/nominal-ordinal-syndrome-00,Kumaresh,33,75,0
+liberty-mutual-group-property-inspection-prediction,11,sairaviteja/rforest,karanamsairaviteja,28,77,0
+liberty-mutual-group-property-inspection-prediction,13,rocelot/nominal-ordinal-syndrome,Yashvir Prasad ASA,24,94,0
+liberty-mutual-group-property-inspection-prediction,14,titericz/done-done-3,Giba,22,80,0
+liberty-mutual-group-property-inspection-prediction,17,kotomord/blah-xgb,Kotomord,15,75,0
+liberty-mutual-group-property-inspection-prediction,18,harshaneel/nominal-ordinal-syndrome-000,Harshaneel Gokhale,15,75,0
+liberty-mutual-group-property-inspection-prediction,21,debayan/3xpreds1-plus-7xpreds2,StatMach,14,62,0
+liberty-mutual-group-property-inspection-prediction,22,kazanova/blah-xgb,Μαριος Μιχαηλιδης KazAnova,13,75,0
+liberty-mutual-group-property-inspection-prediction,24,nagidexter/blah-xgb,Dexter,13,77,0
+liberty-mutual-group-property-inspection-prediction,28,yashpatel5400/random-forest-with-xgboost,yashpatel5400,12,39,0
+liberty-mutual-group-property-inspection-prediction,29,iliasmir/nominal-ordinal-syndrome-000,Ilias Mir,12,75,0
+liberty-mutual-group-property-inspection-prediction,30,deepcnn/xgb-the-weird-and-the-arbitrary,Deep,11,75,0
+liberty-mutual-group-property-inspection-prediction,31,codebender/later-stopping,CodeBender,11,75,0
+liberty-mutual-group-property-inspection-prediction,32,nikeshbajaj/tuning-svm-with-gini-score,Nikesh Bajaj,11,56,0
+liberty-mutual-group-property-inspection-prediction,33,karma86/benchmark,Sergei Bugrov,11,62,0
+liberty-mutual-group-property-inspection-prediction,37,kirubakumaresh/nominal-ordinal-syndrome,Kirubakumaresh rajendran,10,75,0
+liberty-mutual-group-property-inspection-prediction,39,alexxanderlarko/xgboost-al0708,Aleksandr  Larko,9,77,0
+liberty-mutual-group-property-inspection-prediction,40,owenzhang1/nominal-ordinal-syndrome-00,Owen,9,75,0
+liberty-mutual-group-property-inspection-prediction,41,ramarlina/test-test,Mendrika Ramarlina,9,56,0
+liberty-mutual-group-property-inspection-prediction,42,rshah4/combining-modes-xgboost-rf,Rajiv Shah,9,58,0
+liberty-mutual-group-property-inspection-prediction,45,jwjohnson314/basic-random-forest-w-sklearn,jwjohnson314,8,13,0
+liberty-mutual-group-property-inspection-prediction,49,datayo/blah-xgb-stupider-idea,Vu Anh,7,75,0
+liberty-mutual-group-property-inspection-prediction,51,itankoyeu/oussamabest1,ITankoyeu,7,78,0
+liberty-mutual-group-property-inspection-prediction,53,ai2015/xgboost-benchmark-0-38019,CNX,7,72,0
+liberty-mutual-group-property-inspection-prediction,55,ram1angadala/nominal-ordinal-syndrome-00,RaPy,6,75,0
+loan-default-prediction,2,kittiyaneerungon/loan-default-prediction,Kittiyanee Rungon,43,257,0
+loan-default-prediction,3,ma12492002/ml-loan-default-prediction,Muhammed Abdulsalam,39,84,0
+loan-default-prediction,4,kinsiangchia/loan-default-prediction-rf-xg-svr,Kin Siang Chia,33,244,0
+loan-default-prediction,5,darisdzakwanhoesien2/loan-default-prediction-imperial-college-london,Daris Dzakwan Hoesien,22,97,0
+loan-default-prediction,6,rajvidoshi/loan-default-prediction-with-pca,Rajvi Doshi,18,92,0
+loan-default-prediction,10,chrismw/loan-default-scorecard-model-development,ChrisMW,12,269,0
+loan-default-prediction,12,licgsg/loan-prediction,LI CgSg,10,176,0
+loan-default-prediction,13,gunatejas/ml-decision-tree-classifier,GunaTeja,10,70,0
+loan-default-prediction,14,nullsar/loan-default-prediction,nullsar,10,203,0
+loan-default-prediction,16,elnazalikarami/loan-default-prediction,Elnaz Alikarami,6,108,0
+loan-default-prediction,17,vinaykumars/loan-default-prediction,Vinay Kumar S,6,186,0
+loan-default-prediction,18,niraligala/loan-default-prediction-n,Nirali Gada,5,118,0
+loan-default-prediction,19,poojashivaswamy/random-forest-model,Pooja Shivaswamy,4,72,0
+loan-default-prediction,22,shadab123456/loan-default-prediction-new,Shadab hussain,3,172,1
+mercari-price-suggestion-challenge,2,knowledgegrappler/a-simple-nn-solution-with-keras-0-48611-pl,noobhound,932,151,0
+mercari-price-suggestion-challenge,4,rumbok/ridge-lb-0-41944,Serg Lavrikov,485,487,0
+mercari-price-suggestion-challenge,6,valkling/mercari-rnn-2ridge-models-with-notes-0-42755,Patrick DeKelly,338,345,0
+mercari-price-suggestion-challenge,7,tunguz/more-effective-ridge-lgbm-script-lb-0-44823,Bojan Tunguz,321,88,0
+mercari-price-suggestion-challenge,8,isaienkov/rnn-with-keras-ridge-sgdr-0-43553,Kostiantyn Isaienkov,320,270,0
+mercari-price-suggestion-challenge,9,maheshdadhich/i-will-sell-everything-for-free-0-55,BuryBuryZymon,259,234,0
+mercari-price-suggestion-challenge,10,apapiu/ridge-script,Alexandru Papiu,255,64,0
+mercari-price-suggestion-challenge,11,anttip/wordbatch-ftrl-fm-lgb-lbl-0-42555,anttip,247,183,0
+mercari-price-suggestion-challenge,13,yyll008/gru-25-12-12-with-keras-512-64-relu-sgdr-lb0-432,yyll008,204,271,0
+mercari-price-suggestion-challenge,14,codename007/lb-0-42342-top-11,Lathwal,199,183,0
+mercari-price-suggestion-challenge,15,dromosys/wordbatch-ftrl-fm-lgb-lbl-0-423,dromosys,184,184,0
+mercari-price-suggestion-challenge,17,nvhbk16k53/associated-model-rnn-ridge,Hiep Nguyen,163,188,0
+mercari-price-suggestion-challenge,18,danielsobrado/weighted-ensemble-ridge-2-lgbm-lb-0-44206,Daniel Sobrado,161,139,0
+mercari-price-suggestion-challenge,19,iamprateek/submission-to-mercari-price-suggestion-challenge,Prateek Gupta,153,549,0
+mercari-price-suggestion-challenge,21,shikhar1/base-random-forest-lb-532,Shikhar,150,77,0
+mercari-price-suggestion-challenge,22,eashish/wordbatch-with-fm-ftrl,Ashish Gupta,148,183,0
+mercari-price-suggestion-challenge,23,sjoly123/2-ridge-2-lgbm-modified-top-100,Steve Joly,148,151,0
+mercari-price-suggestion-challenge,24,tilii7/cross-validation-weighted-linear-blending-errors,Tilii,140,397,0
+mercari-price-suggestion-challenge,27,mchahhou/mercari-second-place-solution,Chahhou Mohamed,118,530,0
+mercari-price-suggestion-challenge,30,shujian/stage2-fm-ftrl-cnn-v8-cheap-final,Shujian Liu,97,686,0
+mercari-price-suggestion-challenge,31,bguberfain/naive-catboost,Bruno G. do Amaral,95,43,0
+mercari-price-suggestion-challenge,32,peterhurford/lgb-and-fm-18th-place-0-40604,Peter Hurford,93,549,0
+mercari-price-suggestion-challenge,35,kwangminki/mercari-price-suggest-ridge-practice-lb-0-46,Ki Kwang Min,86,126,0
+mercari-price-suggestion-challenge,36,serigne/wordbatch-ftrl-fm-lgb-lb-0-424xx,Serigne ,84,194,0
+mercari-price-suggestion-challenge,38,fmuetsch/keras-nn-with-rec-layers-sentiment-etc-2,Ferdinand Mütsch,78,158,0
+mercari-price-suggestion-challenge,39,nishkgp/more-improved-ridge-2-lgbm,Nishant Kumar,73,146,0
+mercari-price-suggestion-challenge,41,leeyun/ensemble-model,LeeYun,67,829,0
+mercari-price-suggestion-challenge,44,infinitewing/lightgbm-example,InfiniteWing,64,157,0
+mercari-price-suggestion-challenge,45,chandrimad31/suggest-automatic-price-advanced-text-processing,Chandrima Bimal,62,322,1
+mercari-price-suggestion-challenge,46,johnfarrell/simple-rnn-with-keras-script,Jiazhen Xi,62,194,0
+mercedes-benz-greener-manufacturing,2,hakeem/stacked-then-averaged-models-0-5697,H4k333m,399,102,0
+mercedes-benz-greener-manufacturing,3,frednavruzov/baselines-to-start-with-lb-0-56,Fred Navruzov,285,56,0
+mercedes-benz-greener-manufacturing,4,anokas/mercedes-eda-xgboost-starter-0-55,anokas,231,109,0
+mercedes-benz-greener-manufacturing,5,umbertogriffo/deep-learning,Umberto,186,204,0
+mercedes-benz-greener-manufacturing,8,funxexcel/p1-base-solution-linear-regression-yt,Kunaal Naik,115,69,0
+mercedes-benz-greener-manufacturing,10,gpapadop79/mercedez-baseline-2,gpapadop79,93,51,0
+mercedes-benz-greener-manufacturing,11,arsenyinfo/easy-feature-selection-pipeline-0-55-at-lb,Arseny Kravchenko,91,32,0
+mercedes-benz-greener-manufacturing,12,tobikaggle/stacked-then-averaged-models-0-5697,DDgg,83,103,0
+mercedes-benz-greener-manufacturing,13,sheriytm/feature-based-starter-tpot-lb0-559,YaGana Sheriff-Hussaini,77,72,0
+mercedes-benz-greener-manufacturing,14,omarito/gridsearchcv-xgbregressor-0-556-lb,Omar Essam,69,26,0
+mercedes-benz-greener-manufacturing,15,tilii7/you-want-outliers-we-got-them-outliers,Tilii,67,158,0
+mercedes-benz-greener-manufacturing,17,guidosalimbeni/regression-with-convolutional-neural-network-keras,Guido Salimbeni,59,154,0
+mercedes-benz-greener-manufacturing,18,rupeshwadibhasme/lb-0-578-upgraded-from-stack-lgblasgbdt-kernal,Rupesh Wadibhasme,59,325,0
+mercedes-benz-greener-manufacturing,25,eikedehling/stack-of-svm-elasticnet-xgboost-rf-0-55,Eike Dehling,52,84,0
+mercedes-benz-greener-manufacturing,26,jiashenliu/lb-0-57-stack-lgblasgbdt-and-average-with-xgb,Jiashen Liu,50,293,0
+mercedes-benz-greener-manufacturing,28,yohanb/categorical-features-encoding-xgb-0-554,Yohan,48,151,0
+mercedes-benz-greener-manufacturing,29,deadskull7/78th-place-solution-private-lb-0-55282-top-2,Rohit Verma,45,309,0
+mercedes-benz-greener-manufacturing,30,linux18/kernel-0-5686,LinuX18,45,65,0
+mercedes-benz-greener-manufacturing,31,gayathrydasika/xgb-regressor-basic,GayathryDasika,43,40,0
+mercedes-benz-greener-manufacturing,34,den3b81/elasticnet-lb-0-547-and-feature-importance,den3b,40,36,0
+mercedes-benz-greener-manufacturing,36,vsesham/cut-the-time,VinayBhargav,35,248,0
+mercedes-benz-greener-manufacturing,38,jyotsnagamidi/mercedes-benz-with-xgboost-grid-search,Jyotsna Gamidi,33,170,0
+mercedes-benz-greener-manufacturing,43,uluumy/mercedez-baseline-2,Mohamed Jendoubi,25,55,0
+mercedes-benz-greener-manufacturing,44,remidi/neural-compression-auto-encoder-lb-0-55,remidi,24,217,0
+mercedes-benz-greener-manufacturing,46,adityakumarsinha/stacked-then-averaged-models-private-lb-0-554,InnerVoice,21,156,0
+mercedes-benz-greener-manufacturing,50,viv696/baseline,VivekBarsopia,20,63,0
+mercedes-benz-greener-manufacturing,53,siriuscorp/another-script,Juan Corporan,19,65,0
+mercedes-benz-greener-manufacturing,54,arnabk123/using-deep-learning,ArnabK123,18,74,0
+mercedes-benz-greener-manufacturing,56,opanichev/simple-xgb,Oleg Panichev,18,103,0
+mercedes-benz-greener-manufacturing,57,fauzanmohammed/catboost-for-mercedes-dataset,Fauzan Mohammed,17,37,0
+new-york-city-taxi-fare-prediction,1,breemen/nyc-taxi-fare-data-exploration,Albert van Breemen,1652,431,0
+new-york-city-taxi-fare-prediction,5,madhurisivalenka/cleansing-eda-modelling-lgbm-xgboost-starters,Madhuri Sivalenka,299,253,0
+new-york-city-taxi-fare-prediction,6,willkoehrsen/a-walkthrough-and-a-challenge,Will Koehrsen,246,433,0
+new-york-city-taxi-fare-prediction,8,btyuhas/bayesian-optimization-with-xgboost,Brian Yuhas,181,89,0
+new-york-city-taxi-fare-prediction,9,dimitreoliveira/taxi-fare-prediction-with-keras-deep-learning,DimitreOliveira,163,152,0
+new-york-city-taxi-fare-prediction,10,gunbl4d3/xgboost-ing-taxi-fares,Jesús Ros,120,140,0
+new-york-city-taxi-fare-prediction,11,javohirtoshqorgonov/taxi-fare-prediction,Javohir Toshqurgonov,107,147,0
+new-york-city-taxi-fare-prediction,13,nicapotato/taxi-rides-time-analysis-and-oof-lgbm,nicapotato,101,185,0
+new-york-city-taxi-fare-prediction,16,sandeepkumar121995/eda-data-cleaning-xg-boost,Sandeep Kumar,66,155,0
+new-york-city-taxi-fare-prediction,17,rinichristy/new-york-city-taxi-fare-prediction,Rini Christy,54,559,1
+new-york-city-taxi-fare-prediction,18,amar09/fare-prediction-stacked-ensemble-xgboost-lgbm,Amardeep Chauhan,50,165,0
+new-york-city-taxi-fare-prediction,19,deepdivelm/nyc-taxi-fares-eda-modelling-2-93,Luke M,49,438,0
+new-york-city-taxi-fare-prediction,20,yizhu5/2-88-nyc-taxi-fare-prediction-yi-zhu,Yi Zhu,48,207,0
+new-york-city-taxi-fare-prediction,21,eraaz1/taxi-fare-with-linear-regression,Faysal,46,188,0
+new-york-city-taxi-fare-prediction,23,judesen/fare-prediction,Jeppe Udesen,42,105,0
+new-york-city-taxi-fare-prediction,24,yekahaaagayeham/new-york-city-taxi-fare-prediction-eda-baseline,Aman Anand,40,224,0
+new-york-city-taxi-fare-prediction,25,namakaho/nyctaxi,namamono02,40,235,0
+new-york-city-taxi-fare-prediction,26,justjun0321/exploratory-geoclustering-to-modeling,Wei Chun Chang,40,148,0
+new-york-city-taxi-fare-prediction,27,snehagilada/nyc-taxi-fare-eda-random-forest,Sneha Bajaj,35,434,0
+new-york-city-taxi-fare-prediction,29,danpavlov/ny-taxi-fare-comprehensive-and-simple-analysis,Dan Pavlov,30,131,0
+new-york-city-taxi-fare-prediction,32,rinnqd/workshop-new-york-taxi-supcom,Firas Baba,27,305,0
+new-york-city-taxi-fare-prediction,33,pnprabakaran/ny-city-taxi-fare-exploration-with-dask-and-dxgb,Prabakaran,26,300,0
+new-york-city-taxi-fare-prediction,34,masoudnaghshbandi/new-york-city-taxi-fare-prediction,Masoud Naghshbandi,25,74,1
+new-york-city-taxi-fare-prediction,35,mdismielhossenabir/new-york-city-taxi-fare-prediction,Md. Ismiel Hossen Abir,24,34,0
+new-york-city-taxi-fare-prediction,37,salazarslytherin/intro-to-ml-full-kaggle-mini-course,745H1N,22,105,0
+new-york-city-taxi-fare-prediction,39,sanket30/bayesian-optimization-with-xgb-hyperparameter,Sanket(信号),22,75,0
+new-york-city-taxi-fare-prediction,40,ashishpatel26/xgb-bayesian-approach-for-nyc-taxi-fare-amount,NowYSM,22,122,0
+new-york-city-taxi-fare-prediction,43,sridharstreaks/new-york-taxi-fare-prediction-score-3-1899,SRIDHAR STREAKS,20,345,1
+new-york-city-taxi-fare-prediction,44,fycher/encontro-geam-ny-taxi-fare,flych3r,20,198,0
+new-york-city-taxi-fare-prediction,45,linhndg/kernel189dc31ddd,Linh Nguyen,20,128,0
+nyc-taxi-trip-duration,1,maheshdadhich/strength-of-visualization-python-visuals-tutorial,BuryBuryZymon,1331,1095,0
+nyc-taxi-trip-duration,2,gaborfodor/from-eda-to-the-top-lb-0-367,beluga,1181,395,0
+nyc-taxi-trip-duration,4,karelrv/nyct-from-a-to-z-with-xgboost-tutorial,KarelVerhoeven,589,273,0
+nyc-taxi-trip-duration,7,poonaml/last-cab-to-new-york-animated-heatmap-trips-folium,Poonam Ligade,227,353,0
+nyc-taxi-trip-duration,8,quentinmonmousseau/ml-workflow-lightgbm-0-37-randomforest-0-39,Quentin Monmousseau,133,134,0
+nyc-taxi-trip-duration,10,onlyshadow/a-practical-guide-to-ny-taxi-data-0-379,Weiying Wang,96,250,0
+nyc-taxi-trip-duration,11,opanichev/lightgbm-regressor,Oleg Panichev,84,79,0
+nyc-taxi-trip-duration,12,donniedarko/darktaxi-tripdurationprediction-lb-0-385,Nir Malbin,77,120,0
+nyc-taxi-trip-duration,15,jeffreycbw/nyc-taxi-trip-public-0-37399-private-0-37206,Jeffrey Chung,70,247,0
+nyc-taxi-trip-duration,16,sheriytm/brewed-tpot-for-nyc-with-love-lb0-37,YaGana Sheriff-Hussaini,70,251,0
+nyc-taxi-trip-duration,19,asindico/from-exploration-to-prediction,Andrea Sindico,62,174,0
+nyc-taxi-trip-duration,20,aiswaryaramachandran/eda-baseline-model-0-40-rmse,AiswaryaRamachandran,60,299,0
+nyc-taxi-trip-duration,22,stephaniestallworth/nyc-taxi-eda-regression-fivethirtyeight-viz,Stephanie Stallworth,48,284,0
+nyc-taxi-trip-duration,23,danijelk/beat-the-benchmark,Danijel Kivaranovic,46,90,0
+nyc-taxi-trip-duration,24,sudalairajkumar/race-to-the-top-nycttd,SRK,45,240,0
+nyc-taxi-trip-duration,26,au1206/nyc-taxi-duration-prediction-using-xgboost,AU12,39,225,0
+nyc-taxi-trip-duration,28,mubashir44/xgboost-with-kfold-valid-lb-0-368,Mubashir M,37,140,0
+nyc-taxi-trip-duration,32,yohanb/fe-lightgbm-local-cv-0-37-0-002,Yohan,34,280,0
+nyc-taxi-trip-duration,34,belkacemmamou/nyc-taxi-duration-prediction,belkacem mamou,31,190,0
+nyc-taxi-trip-duration,39,pceccon/beginner-s-approach-with-xgboost,Paula Ceccon,29,239,0
+nyc-taxi-trip-duration,41,priyanka13/nyc-using-xgboost-0-41,Priyanka,26,80,0
+nyc-taxi-trip-duration,43,jinbonnie/subfinal,Jin Bonnie,25,123,0
+nyc-taxi-trip-duration,49,hyunhp/eda-baseline-model-by-aiswarya,Hyunhp,22,297,0
+nyc-taxi-trip-duration,50,angadchau/taxi-time-prediction,AngadChau,21,95,0
+nyc-taxi-trip-duration,51,taimurzahid/taxi-trip-duration-prediction-anomaly-detection,Taimur Zahid,21,204,0
+nyc-taxi-trip-duration,52,muonneutrino/nyc-taxis-eda-and-mapping-position-to-borough,MuonNeutrino,21,253,0
+nyc-taxi-trip-duration,53,misfyre/stacking-model-378-lb-375-cv,Nick Sarris,21,264,0
+nyc-taxi-trip-duration,54,eaturner/neural-network-solution,Edward Turner,20,112,0
+nyc-taxi-trip-duration,56,himanshuarora1703/feature-engineering-on-taxi-data,Himanshu Arora,19,162,0
+nyc-taxi-trip-duration,57,salvarezgonz/nyc-taxi-duration-regression-lightgbm-ml-model,saraalgo,19,122,0
+porto-seguro-safe-driver-prediction,4,aharless/xgboost-cv-lb-284,Andy Harless,663,180,1
+porto-seguro-safe-driver-prediction,5,tilii7/hyperparameter-grid-search-with-xgboost,Tilii,554,52,0
+porto-seguro-safe-driver-prediction,8,aquatic/entity-embedding-neural-net,Joe Eddy,383,176,0
+porto-seguro-safe-driver-prediction,9,yekenot/simple-stacker-lb-0-284,Vladimir Demidov,347,94,0
+porto-seguro-safe-driver-prediction,12,ogrellier/xgb-classifier-upsampling-lb-0-283,olivier,258,201,0
+porto-seguro-safe-driver-prediction,13,xiaozhouwang/2nd-place-lightgbm-solution,Little Boat,257,130,0
+porto-seguro-safe-driver-prediction,15,sudosudoohio/stratified-kfold-xgboost-eda-tutorial-0-281,HyungsukKang,232,81,0
+porto-seguro-safe-driver-prediction,16,rshally/porto-xgb-lgb-kfold-lb-0-282,Rudolph,223,71,0
+porto-seguro-safe-driver-prediction,18,ezietsman/simple-python-lightgbm-example,EZ,221,38,0
+porto-seguro-safe-driver-prediction,19,yifanxie/porto-seguro-tutorial-end-to-end-ensemble,Yifan Xie,194,364,0
+porto-seguro-safe-driver-prediction,20,pavetr/stacking-lb-0-285,SuperHeroy,184,1287,1
+porto-seguro-safe-driver-prediction,24,zusmani/lgb-esemble-xgb-be-in-top-100-with-lb-0-285,Zeeshan-ul-hassan Usmani,150,162,0
+porto-seguro-safe-driver-prediction,27,sudhirnl7/simple-logistic-model-porto,Sudhir Kumar,137,235,0
+porto-seguro-safe-driver-prediction,29,isaienkov/1d-convolutional-neural-network-starter,Kostiantyn Isaienkov,131,98,0
+porto-seguro-safe-driver-prediction,30,werooring/ch8-lgb-modeling,Baek Kyun Shin,129,136,0
+porto-seguro-safe-driver-prediction,33,arpitajena/lb-0-287-lgbm-avg-of-kernel-outputs,Lisa,124,114,0
+porto-seguro-safe-driver-prediction,34,gpreda/porto-seguro-exploratory-analysis-and-prediction,Gabriel Preda,123,408,0
+porto-seguro-safe-driver-prediction,36,kueipo/base-on-froza-pascal-single-xgb-lb-0-284,AlaricKeuipo,114,90,0
+porto-seguro-safe-driver-prediction,38,msahamed/safe-driver-prediction-top-1-lightgbm-0-29132,Sabber Ahamed,103,167,0
+porto-seguro-safe-driver-prediction,39,anokas/simple-xgboost-btb-0-27,anokas,102,48,0
+porto-seguro-safe-driver-prediction,42,xbf6xbf/single-xgb-lb284,xbf,88,153,0
+porto-seguro-safe-driver-prediction,44,scirpus/big-gp,Scirpus,87,911,0
+porto-seguro-safe-driver-prediction,46,tunguz/rgf-target-encoding-0-282-on-lb,Bojan Tunguz,85,205,0
+porto-seguro-safe-driver-prediction,49,jeru666/random-forest-pipeline,JeruLuke,83,639,0
+porto-seguro-safe-driver-prediction,53,infinitewing/k-fold-cv-xgboost-example-0-28,InfiniteWing,75,47,0
+porto-seguro-safe-driver-prediction,54,tomcwalker/keras-nn-with-custom-loss-function-for-gini-auc,tomcwalker,68,178,0
+porto-seguro-safe-driver-prediction,55,pluchme/0-285-lb-average-of-3xgboost-lightgbm-nn,DanyaKosmin,68,157,0
+porto-seguro-safe-driver-prediction,60,hireme/start-with-the-boost,Vadim Borisov,63,75,0
+porto-seguro-safe-driver-prediction,73,ievgenvp/lgbm-custom-randomizedsearchcv-lb-283,ievgen,49,160,0
+porto-seguro-safe-driver-prediction,74,youhanlee/eda-stratifiedshufflesplit-xgboost-for-starter,Youhan Lee,49,195,0
+prudential-life-insurance-assessment,2,zeroblue/xgboost-with-optimized-offsets,Michael Hartman,203,75,0
+prudential-life-insurance-assessment,3,realtwo/xgb-test,realtwo,90,73,0
+prudential-life-insurance-assessment,4,tdevries/neural-network-example,TDeVries,60,104,0
+prudential-life-insurance-assessment,6,omarelgabry/prudential-insurance-risk-predictions,OMAR ELGABRY,50,52,0
+prudential-life-insurance-assessment,7,yangnanhai/testtest,Vincent.Y,37,72,0
+prudential-life-insurance-assessment,8,kkondo/ridge-regression-score-0-55443,Kenji Kondo,36,126,0
+prudential-life-insurance-assessment,13,alexxanderlarko/xgb-offset0501,Aleksandr  Larko,29,62,0
+prudential-life-insurance-assessment,15,jayahn0104/ordinal-classification-tune-sklearn-skorch,Jay Ahn,23,462,1
+prudential-life-insurance-assessment,16,ashwiniprakash/life-insurance-assesment,Ashwini Prakash,23,78,0
+prudential-life-insurance-assessment,17,scirpus/genetic-programming-lb-0-64,Scirpus,23,118,0
+prudential-life-insurance-assessment,23,kilimnik/testtest,KK,15,72,0
+prudential-life-insurance-assessment,25,janekk/xgboost-with-optimized-offsets,Janek,13,62,0
+prudential-life-insurance-assessment,26,sungminsim/prudential-risk-classification,sungminsim,12,82,0
+prudential-life-insurance-assessment,27,shoichisawada/svm-randomforest-and-dnn,Shoichi Sawada,12,98,0
+prudential-life-insurance-assessment,28,beteemde/testtest2,btmd,12,72,0
+prudential-life-insurance-assessment,31,lifepreserver/simple-sklearn-randomforestclassifier,lifepreserver,12,24,0
+prudential-life-insurance-assessment,32,abdullahw72/prudential-life-insurance-random-forest,Abdullahw72,11,64,0
+prudential-life-insurance-assessment,33,marcellonegro/xgb-offset0501,Marcello Negro,11,66,0
+prudential-life-insurance-assessment,34,m4ch1n3/xgb-test2,3mb3r,9,73,0
+prudential-life-insurance-assessment,37,kayhanbehdin/notebook,Kayhan Behdin,7,162,0
+prudential-life-insurance-assessment,38,altersystem/my-classification,Oleg Zagorulko,7,137,0
+prudential-life-insurance-assessment,39,autostrat/xgb-test-67459,autostrat,7,73,0
+prudential-life-insurance-assessment,40,heaviside9/sklearn-linear-regression-benchmark,do the heaviside step,7,108,0
+prudential-life-insurance-assessment,41,phamhuyen286/prudential-life-insurance-risk-prediction,Pham Huyen,6,170,0
+prudential-life-insurance-assessment,43,manishkhati28/prudential-by-manish,Manish Khati,6,53,0
+prudential-life-insurance-assessment,46,qwang88/testtest2,Qingchen,6,58,0
+prudential-life-insurance-assessment,47,bobcz3/neural-network-example,BobC,6,130,0
+prudential-life-insurance-assessment,49,phylliswanjikugitu/streamlining-life-insurance-applications,Phyllis Wanjiku Gitu,5,428,0
+prudential-life-insurance-assessment,51,shababa/neural-network-example2-0-75-0-75,ShababaBakht,5,105,0
+prudential-life-insurance-assessment,54,chenglongchen/prudential-seed-23,ChenglongChen,5,68,0
+santander-customer-satisfaction,3,cast42/xgboost-with-early-stopping,cast42,137,80,0
+santander-customer-satisfaction,5,yuansun/lb-0-84-for-starters,_孙鬼龙_,115,43,0
+santander-customer-satisfaction,10,kobakhit/0-84-score-with-36-features-only,Koba,93,53,0
+santander-customer-satisfaction,13,scirpus/python-xgb-lb-41047,Scirpus,71,183,0
+santander-customer-satisfaction,15,carlmcbrideellis/tabular-classification-with-neural-networks-keras,Carl McBride Ellis,63,99,0
+santander-customer-satisfaction,25,akouaorsot/santander-customer-satisfaction-classification,Akoua Orsot,29,176,0
+santander-customer-satisfaction,28,akshat0007/santander-customer-satisfaction-xgboost,Akshat Dubey,25,49,0
+santander-customer-satisfaction,30,xiefei/06-santander-customer-satisfaction,xiefei,24,723,0
+santander-customer-satisfaction,35,xiziling/roc-curve,xiziling,21,61,0
+santander-customer-satisfaction,36,yeonseokcho/santander-customer-satisfaction-mlpclassifier,yscho,20,157,0
+santander-customer-satisfaction,37,fedoreme69/xgboost-lr,1V9,19,158,0
+santander-customer-satisfaction,39,godbless/feature-selection-1,Qian Xu,18,56,0
+santander-customer-satisfaction,40,rocklen/santander-customer-satisfaction,Prakhar Jain,17,147,0
+santander-customer-satisfaction,41,cerolacia/customer-satisfaction,Anubha Singh,17,176,0
+santander-customer-satisfaction,42,cjhnamespace/santander-lightgbm-optuna,CJH_namespace,16,86,0
+santander-customer-satisfaction,52,ar89dsl/genetic-algo-feature-selection-hyperparameters,Antz,13,580,0
+santander-customer-satisfaction,55,anilcs/mlp-classifier,Anil Kumar,13,57,0
+santander-customer-satisfaction,57,pratik1120/customer-satisfaction-project,Pratik Mukherjee,12,330,0
+santander-customer-satisfaction,58,jerifate/customer-satisfaction-modeling-logistic-lgbm,jerife,12,141,0
+santander-customer-satisfaction,59,srinivasdasu/santander-customer-satisfaction,srinivas,12,309,0
+santander-customer-satisfaction,60,mattkibassa/xgbclassifier-and-confusion-matrix,mattkibassa,12,94,0
+santander-customer-satisfaction,61,shahnawazakhtar/14th-place-private-lb-script,Shahnawaz Akhtar,12,94,0
+santander-customer-satisfaction,64,sanjib03/feature-selection-and-random-forest,sanjibdas,11,55,0
+santander-customer-satisfaction,65,valerioorfano/voting-classifier, valerio orfano,11,51,0
+santander-customer-satisfaction,68,rajighawi/simple-random-forest,Arcane27,11,16,0
+santander-customer-satisfaction,70,niravnaik/santander-ml-decisiontreeclassifier-bagging,Nirav B Naik,10,54,0
+santander-customer-satisfaction,71,funxexcel/santander-xgb-pipeline-auc-0-80,Kunaal Naik,10,60,0
+santander-customer-satisfaction,72,manels/xgb-10-features,Manel,10,55,0
+santander-customer-satisfaction,74,alphalep/neural-net-classifier,alphalep,10,42,0
+santander-customer-satisfaction,77,ruchibahl18/customer-classification,ruchibahl,9,82,0
+santander-value-prediction-challenge,1,sudalairajkumar/simple-exploration-baseline-santander-value,SRK,792,130,0
+santander-value-prediction-challenge,2,samratp/lightgbm-xgboost-catboost,Samrat Pandiri,700,147,0
+santander-value-prediction-challenge,4,alexpengxiao/preprocessing-model-averaging-by-xgb-lgb-1-39,Alex,537,151,0
+santander-value-prediction-challenge,8,ogrellier/feature-scoring-vs-zeros,olivier,289,103,1
+santander-value-prediction-challenge,9,sggpls/santander-pipeline-kernel-xgb-fe-lb1-38,Sergey Bryansky,226,316,0
+santander-value-prediction-challenge,10,shivamb/dataset-decomposition-techniques,Shivam Bansal,217,215,0
+santander-value-prediction-challenge,11,saivarunk/dimensionality-reduction-using-keras-auto-encoder,Varun Kruthiventi,217,68,0
+santander-value-prediction-challenge,12,tunguz/yaeda-yet-another-eda,Bojan Tunguz,206,335,0
+santander-value-prediction-challenge,17,prashantkikani/ensembling-has-always-been-the-answer,Prashant Kikani,184,238,0
+santander-value-prediction-challenge,19,scirpus/santander-gp-clustering-ii,Scirpus,176,381,0
+santander-value-prediction-challenge,24,paulrohan2020/tutorial-lightgbm-xgboost-catboost-top-11,Rohan Paul,133,155,0
+santander-value-prediction-challenge,26,titericz/giba-countvectorizer-d-lb-1-43,Giba,119,47,0
+santander-value-prediction-challenge,27,danil328/ligthgbm-with-bayesian-optimization,Danil Akhmetov,114,100,0
+santander-value-prediction-challenge,29,bminixhofer/a-different-validation-technique,Benjamin Minixhofer,110,232,0
+santander-value-prediction-challenge,31,nicapotato/lgbm-cv-tuning-and-seed-diversification,nicapotato,107,177,0
+santander-value-prediction-challenge,33,tanreinama/catboost-stackedae-with-mxnet-meta-1-40lb,Tanrei(nama),101,196,0
+santander-value-prediction-challenge,40,ashishpatel26/preprocessing-lightgbm-xgboost,NowYSM,80,240,0
+santander-value-prediction-challenge,41,ishaan45/simple-but-out-of-the-box-approach,Ishaan Jain,79,59,0
+santander-value-prediction-challenge,42,zeus75/xgboost-features-scoring-with-ligthgbm-model,Kenshiro75,77,48,1
+santander-value-prediction-challenge,44,sheboke93/santander-46-features-add-andrew-s-feature,Siyuan Dang,73,102,0
+santander-value-prediction-challenge,45,yekenot/baseline-with-decomposition-components,Vladimir Demidov,70,100,0
+santander-value-prediction-challenge,46,artgor/satander-eda-nn-features-lgb,Andrey Lukyanenko,70,109,0
+santander-value-prediction-challenge,49,rooshroosh/lightgbm-baseline-1-49-lb,Ruslan  Talipov,65,62,0
+santander-value-prediction-challenge,52,seiya1998/lgbm-with-random-projection-and-aggregate-lb-1-41,hapsei,57,105,0
+santander-value-prediction-challenge,53,ajarmstrong/separate-aggregates-for-dense-and-sparse-features,Andrew Armstrong,56,69,0
+santander-value-prediction-challenge,55,joeytaj/leak-fe-ml-from-scratch-baseline,Paradox,54,335,0
+santander-value-prediction-challenge,57,aditya1702/adversarial-val-lgbm-xgb-model-lb-1-40,Aditya Vyas,49,445,0
+santander-value-prediction-challenge,61,mortido/keras-simple-model,Aleksandr Kiselev,41,50,0
+santander-value-prediction-challenge,62,nafisur/bird-eye-view-of-different-machine-learning-model,Nafisur Rahman,40,149,0
+santander-value-prediction-challenge,63,jondavidorr/hyperparameter-tuned-random-forest-regressor,JonOrr,37,194,0
+shelter-animal-outcomes,3,zoupet/clean-feat-fit-and-submit,Julien Heiduk,64,673,0
+shelter-animal-outcomes,5,ayushnitb/naive-multiclass-classification-approach-h2oauto,Ayush Oturkar,48,451,0
+shelter-animal-outcomes,7,albadr/shelter-animal-exploration,AlbadrNasution,30,262,0
+shelter-animal-outcomes,8,payoub/slowly-learning-ml,payoub,29,75,0
+shelter-animal-outcomes,9,euler90h/predicting-shelter-animal-outcomes,euler90h,24,105,0
+shelter-animal-outcomes,10,ivarvb/notebookte1,Ivar Vargas Belizario,18,51,0
+shelter-animal-outcomes,11,rohansadale/xgbclassifier-and-randomforest-in-python,Ro,16,110,0
+shelter-animal-outcomes,13,kyuhwanjung2/shelteranimal-2022-abl,Kyuhwan Yohann Jung,12,57,0
+shelter-animal-outcomes,16,danilorosmaninho/animal-shelter-notebook-danilo,Danilo Rosmaninho,8,392,0
+shelter-animal-outcomes,18,juandoso/simple-rf,juandoso,8,45,0
+shelter-animal-outcomes,19,rplaca/wasting-time-on-kaggle-competitions,Johan Lindberg,8,94,0
+shelter-animal-outcomes,22,rmabjish/austin-animal-center-wrangling-predicting,Richard Mabjish,7,86,0
+shelter-animal-outcomes,23,enotmu/simple-logistic-or-rf,TBee_baseline,7,52,0
+shelter-animal-outcomes,25,kaaf030191/trabajo01,Kevin Arnold Arias Figueroa,6,126,0
+shelter-animal-outcomes,29,luzlilianach/trabencargado1,Luz Liliana Criado Huaylla,5,58,0
+shelter-animal-outcomes,30,toshiakikunitomi/shelter-animal-outcomes-gw,Toshiaki Kunitomi,5,145,0
+shelter-animal-outcomes,32,edwardelson/separate-classifier-for-cats-ad-dogs,JFX,5,364,0
+shelter-animal-outcomes,33,potterxu/dog-and-cat,potter xu,5,106,0
+shelter-animal-outcomes,34,waready/trabajoencargado1,antony japura,4,87,0
+shelter-animal-outcomes,35,hiro1005/shelter-animal-outcomes,Akihiro Kondo,4,158,0
+shelter-animal-outcomes,36,iamtalos/machine-learning-end-to-end,Achintya Gupta,4,430,0
+shelter-animal-outcomes,50,xiziling/deal-with,xiziling,3,126,0
+shelter-animal-outcomes,51,janezou2009/animalsheltermlbyjane,JaneZou2009,2,196,0
+shelter-animal-outcomes,52,edwinmestas2024/animales-refugio,Edwin Edgar Mestas Yucra,2,98,0
+shelter-animal-outcomes,54,noewilbertipomamani/shelter-animal-outcomes-t1,noe wilber tipo mamani,2,94,0
+shelter-animal-outcomes,55,ispritchin/shelter,ISPritchin,2,345,0
+shelter-animal-outcomes,57,slimlearn/lwk-acada-module6,SlimLearn,2,158,0
+shelter-animal-outcomes,58,dblabs/fork-of-kernelce75741753,dustinb,2,224,0
+shelter-animal-outcomes,60,zhoulingyan0228/shelter-animal-outcome-prediction-w-nn,Lingyan Zhou,2,195,0
+shelter-animal-outcomes,61,yy1252450987/animal-ml,Nick Yang,2,179,0
+springleaf-marketing-response,7,maddarwin/xgboost-example-0-76178,Charles Darwin,18,38,0
+springleaf-marketing-response,9,mpearmain/keras-starter-code,Mike Pearmain,13,95,0
+springleaf-marketing-response,15,tmjiang/vanilla-xgboost,b6s,6,705,0
+springleaf-marketing-response,19,vasportv/springleaf-marketing-response-by-porotov,VasyaPorotov,4,29,0
+springleaf-marketing-response,21,hugedin/springleaf-marketing-response,magisterofnefu,3,108,0
+springleaf-marketing-response,25,blueberry90/notebooka5681cbc1a,blueberry90,2,186,0
+springleaf-marketing-response,27,orkonungr/3-springleaf-marketing-response-erken,Erken Neustroev,2,27,0
+springleaf-marketing-response,28,jayakumar/variance-xgb-78346,Jayakumar,2,674,0
+springleaf-marketing-response,31,diegoee/svm-csv,Diego Espínola,2,143,0
+springleaf-marketing-response,32,alexlzzz/keras-starter-code,==>(AL)<==,2,113,0
+springleaf-marketing-response,33,edezhath/nnet-lasagne-simple,k1l0khan,2,72,0
+springleaf-marketing-response,34,karma86/keras-v-2,Sergei Bugrov,2,95,0
+springleaf-marketing-response,38,mushtakovvv/notebooka2228eca7f,Mushtakov Makar,1,370,0
+springleaf-marketing-response,39,fakhretdinovarthur/notebookf0621d36da,Fakhretdinov Arthur,1,504,0
+springleaf-marketing-response,40,czarpluto/python-lightgbm,CZARPLUTO,1,36,0
+springleaf-marketing-response,41,bjladika/springleaf-stirennii-kod-by-bjladika,Владыка Владык,1,658,0
+springleaf-marketing-response,46,sushize/keras-starter-code-check2,Shize Su,1,117,0
+springleaf-marketing-response,48,justfor/variance-xgb-78346,Justfor,1,674,0
+springleaf-marketing-response,49,albinocordeiro/variance-xgb-78020-7-74gb-14-6mins,AlbinoCordeiroJr,1,521,0
+springleaf-marketing-response,58,isakov/starter-code,Isakov,1,27,0
+springleaf-marketing-response,61,andreisun/data-preview,Andreisun,1,43,0
+springleaf-marketing-response,63,clarkchong/python-lightgbm-tryout,Fan Fei Chong,0,223,0
+springleaf-marketing-response,65,foxeyjoker/springleaf-marketing-response,Emiko Fujii,0,167,0
+springleaf-marketing-response,67,sashabadmaev/springleafbybadmaev,SashaBadmaev,0,80,0
+springleaf-marketing-response,132,hiendang/keras-starter-code,Hien Dang,0,94,0
+talkingdata-mobile-user-demographics,1,dvasyukova/a-linear-model-on-apps-and-labels,dune_dweller,549,109,0
+talkingdata-mobile-user-demographics,5,alexxanderlarko/bag-of-apps-keras-11-08-16,Aleksandr  Larko,70,212,0
+talkingdata-mobile-user-demographics,6,chechir/keras-on-labels-and-brands,Matias Thayer,65,134,0
+talkingdata-mobile-user-demographics,7,xiaoml/bag-of-app-id-python-2-27392,JianXiao,65,106,0
+talkingdata-mobile-user-demographics,10,kylingu/talkingdata-learning,X1,43,192,0
+talkingdata-mobile-user-demographics,13,caiomsouza/bag-of-apps-keras-11-08-16-no-val,Keep Searching,28,212,0
+talkingdata-mobile-user-demographics,14,poiss0nriot/bag-of-apps-keras-11-08-16-no-val,CalmeToi,28,212,0
+talkingdata-mobile-user-demographics,17,anokas/sparse-xgboost-starter-2-26857,anokas,25,104,0
+talkingdata-mobile-user-demographics,22,liuzhenping/bag-of-apps-keras-11-08-16-no-val-moo-5,LiuZhenping,19,216,0
+talkingdata-mobile-user-demographics,24,weizhezhang/bag-of-apps-keras-11-08-16-no-val,zz,18,212,0
+talkingdata-mobile-user-demographics,28,samarthagarwal23/bag-of-apps-keras-11-08-16,Samarth Agarwal,14,206,0
+talkingdata-mobile-user-demographics,29,hulkbulk/low-ram-bag-of-apps-python-2-7,HulkBulk,14,76,0
+talkingdata-mobile-user-demographics,35,autoptr/learning-pandas-follow-by-experts-i,烫烫烫烫烫烫烫烫,12,227,0
+talkingdata-mobile-user-demographics,41,vishallakha/chicken-momos-plate-number-2,vishallakha,9,216,0
+talkingdata-mobile-user-demographics,42,xieyufish/neural-network-on-talkingdata,Fish,8,142,0
+talkingdata-mobile-user-demographics,55,lishan/nnet-keras-10,Lishan Zhang,5,134,0
+talkingdata-mobile-user-demographics,56,jambhekarneel/low-ram-bag-of-apps-python-2-7,NeelJambhekar,5,76,0
+talkingdata-mobile-user-demographics,62,gouxute1/brand-and-model-based-benchmarks-9a468fec,gouxute,4,226,0
+talkingdata-mobile-user-demographics,63,drsunilpatil/xgboost-v11,DrP,4,238,0
+talkingdata-mobile-user-demographics,64,divakardass/bag-of-apps-keras-11-08-16-no-val,Divakar Dass,4,212,0
+talkingdata-mobile-user-demographics,66,tilii7/low-ram-bag-of-apps-sparse,Tilii,4,76,0
+talkingdata-mobile-user-demographics,67,valadi/low-ram-bag-of-apps-python-2-7-i,Jayaraman,4,81,0
+talkingdata-mobile-user-demographics,74,outliar/sparse-xgboost-leaky,Mohammad Shadab Alam,3,108,0
+talkingdata-mobile-user-demographics,75,thawatt/sparse-nn-10-fold-cv,Michael Maguire,3,206,0
+talkingdata-mobile-user-demographics,77,madhurmd/bag-of-apps-keras-11-08-16-no-val,MadhurModi,3,212,0
+talkingdata-mobile-user-demographics,78,chaozhang/brand-and-model-a-to-b,Lorewalker Cho,3,230,0
+talkingdata-mobile-user-demographics,80,thedarkl0rd/bag-of-apps-keras,The_DarkLord,3,214,0
+talkingdata-mobile-user-demographics,82,apapiu/a-linear-boosted-model-on-apps-and-labels,Alexandru Papiu,3,110,0
+talkingdata-mobile-user-demographics,93,xingobar/xgboost-starter,Gary Ng,2,119,0
+talkingdata-mobile-user-demographics,94,robineast/bag-of-apps-keras-11-08-16-no-val-moo-5,Robin East,2,216,0
+tmdb-box-office-prediction,1,artgor/eda-feature-engineering-and-model-interpretation,Andrey Lukyanenko,1133,781,0
+tmdb-box-office-prediction,2,kamalchhirang/eda-feature-engineering-lgb-xgb-cat,Kamal Chhirang,494,638,0
+tmdb-box-office-prediction,5,somang1418/eda-lgb-xgb-modelings-with-a-cute-panda-meme,Somang (So) Han,112,745,0
+tmdb-box-office-prediction,6,praxitelisk/tmdb-box-office-prediction-eda-ml,Praxitelis-Nikolaos Kouroupetroglou,76,1565,0
+tmdb-box-office-prediction,7,yazeedalsahouri03/tmdb-box-office-prediction,Yazeed Alsahouri,74,341,0
+tmdb-box-office-prediction,8,takedown/tmdb-box-office-revenue-prediction,Alaa,73,455,0
+tmdb-box-office-prediction,10,bernabas/eda-random-forest-xgboost-tmdb-box-office,Berna Basar,61,200,0
+tmdb-box-office-prediction,11,enric1296/complete-guide-eda-feat-model,EnricRovira,61,429,0
+tmdb-box-office-prediction,13,samusram/film-industry-curiosities-box-office-prediction,Raman,53,942,20
+tmdb-box-office-prediction,14,mohamedalisalama/tmdb-box-office-prediction,mohamed ali salama,51,336,0
+tmdb-box-office-prediction,15,suneelpatel/movie-s-box-office-revenue-prediction,Suneel Patel,51,296,0
+tmdb-box-office-prediction,16,akkibansal/box-office-prediction,Akshit Bansal,47,306,0
+tmdb-box-office-prediction,18,fedewole/simple-tutorial-of-tmdb-box-office-competition,Federico Wolenski,37,218,0
+tmdb-box-office-prediction,19,jurk06/box-office-prediction-using-linear-regression,Rabi Kumar Singh,34,43,0
+tmdb-box-office-prediction,20,radturkin/box-office-prediction,RTurk,31,116,0
+tmdb-box-office-prediction,21,ashirwadsangwan/tmdb-revenue-prediction-for-movies,Ashirwad,31,68,0
+tmdb-box-office-prediction,23,liviuasnash/predict-movies-step-by-step,Liviu,29,335,0
+tmdb-box-office-prediction,24,sarthakbatra/box-office-revenue-random-forest-tutorial,Sarthak Batra,28,487,0
+tmdb-box-office-prediction,25,karansehgal13/random-forest-regressor-for-tmdb-b-o-prediction,HeisenbergOP,27,67,0
+tmdb-box-office-prediction,26,aschittko/movie-revenue-prediction,Alex Schittko,26,722,0
+tmdb-box-office-prediction,27,harshvr15/datawrang-eda-models-lr-rf-xgb-lgb-gridsearch,Harsh Vardhan Rai,26,408,0
+tmdb-box-office-prediction,28,palend/ensemble-xgb-lgbm-catboost,donggyukimc,26,248,0
+tmdb-box-office-prediction,29,dway88/feature-eng-feature-importance-random-forest,Diane Maniere,25,229,0
+tmdb-box-office-prediction,30,nikosraftogiannis/movie-revenue-evaluator,Nikos Raftogiannis,24,349,0
+tmdb-box-office-prediction,31,alexandermelde/code-template-for-simple-regression-prediction,Alexander Melde,20,48,0
+tmdb-box-office-prediction,32,jiegeng94/simple-tmdb-prediction-with-gradient-boosting,Jie Geng,19,423,0
+tmdb-box-office-prediction,34,adamyanayyar/advanced-features-h2o-automl-xgb-models,Adamya,17,780,0
+tmdb-box-office-prediction,38,akumaldo/tmdb-prediction-eda-lgb-xgb-cat-plus-keras-nn,Bruno Aldo Lunardi,15,397,0
+tmdb-box-office-prediction,39,wanderdust/lgbm-pytorch-catboost,Pablo Lopez Santori,15,795,0
+tmdb-box-office-prediction,40,gravix/gradient-in-a-box,gravix,15,230,0

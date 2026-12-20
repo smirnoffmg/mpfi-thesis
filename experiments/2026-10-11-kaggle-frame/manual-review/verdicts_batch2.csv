@@ -1,0 +1,43 @@
+slug,verdict,reason,task,domain,data_use,evidence
+allstate-claims-severity,exclude,data_use,regression,финансы и страхование,competition_only,"Табличные данные страховых претензий подходят, но правила: «use the Data solely for the purpose and duration of the Competition»."
+talkingdata-mobile-user-demographics,exclude,data_use,multiclass,ИТ и интернет,competition_only,"Реляционные таблицы событий по устройствам годятся, но правила: «solely for the purpose and duration of the Competition»."
+bosch-production-line-performance,exclude,data_use,binary,наука и инженерия,competition_only,Правила: «solely for the purpose and duration of the Competition»; к тому же в топе «Magic Feature» на порядке Id/дат.
+house-prices-advanced-regression-techniques,include,,regression,недвижимость,research_ok,"Данные Ames (Dean De Cock), 79 разнородных признаков; правила: «Academic, Non-Commercial Use»; это оригинал для home-data-for-ml-course."
+two-sigma-connect-rental-listing-inquiries,exclude,data_use,multiclass,недвижимость,competition_only,"Рекрутинговое: «may not be copied or used ... for any purpose other than to participate»; есть текст, фото и известная «magic» по времени фото."
+transfer-learning-on-stack-exchange-tags,exclude,non_tabular,multilabel,ИТ и интернет,unclear,"Входы — заголовки и HTML-текст вопросов, задача — генерация тегов; правила о данных не говорят."
+ghouls-goblins-and-ghosts-boo,exclude,undocumented,multiclass,прочее,unclear,"Выдуманные данные о монстрах («has_soul - percentage of soul»), источник не указан; правила о данных молчат."
+santas-uncertain-bags,exclude,task,other,прочее,unclear,"Оптимизационная задача упаковки подарков по мешкам, метрика SantaWeightedBins; веса заданы распределениями numpy."
+march-machine-learning-mania-2017,exclude,data_use,binary,спорт и игры,competition_only,"Правила: «solely for the purpose and duration of the Competition»; к тому же данные — расширение 2016 года, а матчи команд не независимы."
+quora-question-pairs,exclude,non_tabular,binary,ИТ и интернет,competition_only,Пары свободных текстов вопросов; в топе «Magic Features» на графе qid; правила «solely for the purpose ... of the Competition».
+sberbank-russian-housing-market,exclude,data_use,regression,недвижимость,competition_only,"Табличные сделки с датой и macro.csv годятся, но правила: «solely for the purpose and duration of the Competition»."
+mercedes-benz-greener-manufacturing,exclude,data_use,regression,наука и инженерия,competition_only,"Анонимные категориальные и бинарные признаки годятся, но правила: «solely for the purpose and duration of the Competition»."
+basket-analysis,exclude,task,multilabel,торговля и маркетинг,competition_only,Instacart: предсказать товары следующего заказа пользователя по истории (рекомендация); данные удалены «at the request of the host».
+web-traffic-time-series-forecasting,exclude,non_tabular,regression,ИТ и интернет,competition_only,"145k рядов дневных просмотров, столбцы — дни одного сигнала; задача — прогноз будущих значений рядов."
+nyc-taxi-trip-duration,include,,regression,транспорт и логистика,research_ok,"Данные NYC TLC 2016, поездки независимы; есть даты-время и координаты; правила разрешают «academic research and education»."
+porto-seguro-safe-driver-prediction,include,,binary,финансы и страхование,research_ok,"Анонимизированные, но разнородные группы ind/reg/car/calc (bin, cat, continuous); правила разрешают «academic research»; -1 означает пропуск."
+kkbox-music-recommendation-challenge,exclude,task,binary,ИТ и интернет,research_ok,"Рекомендательная задача на пары user-song («music recommendation system»), разбиение по времени, строки сгруппированы по пользователям."
+recruit-restaurant-visitor-forecasting,exclude,task,regression,торговля и маркетинг,research_ok,Описание: «a time-series forecasting problem» — прогноз посетителей ресторанов на будущие даты.
+nomad2018-predict-transparent-conductors,include,,regression,наука и инженерия,research_ok,"Расчётные (DFT) свойства 3000 материалов, две цели (formation и bandgap energy); у каждой строки отдельный файл геометрии атомов."
+favorita-grocery-sales-forecasting,exclude,task,regression,торговля и маркетинг,research_ok,Прогноз unit_sales по store/item/date на будущий период — прогноз временных рядов с лагами.
+spooky-author-identification,exclude,non_tabular,multiclass,прочее,research_ok,"Единственный признак — свободный текст предложения («text»), задача атрибуции автора."
+mercari-price-suggestion-challenge,exclude,non_tabular,regression,торговля и маркетинг,research_ok,"Главные признаки — свободный текст name и item_description, топ-решения на TF-IDF/RNN; второй этап только в кернелах."
+santa-gift-matching,exclude,task,other,прочее,research_ok,"Задача сопоставления детей и подарков (оптимизация), топ-решения — Hungarian, min cost flow."
+data-science-bowl-2018,exclude,non_tabular,other,медицина и биология,research_ok,"Сегментация ядер на изображениях микроскопии, метрика IoU по объектам."
+imaterialist-challenge-fashion-2018,exclude,non_tabular,multilabel,торговля и маркетинг,research_ok,"Классификация изображений одежды по URL, 228 атрибутов."
+imaterialist-challenge-furniture-2018,exclude,non_tabular,multiclass,торговля и маркетинг,research_ok,"Классификация изображений мебели по URL, 128 классов."
+womens-machine-learning-competition-2018,exclude,data_use,binary,спорт и игры,competition_only,NCAA Data «provided for the limited purpose of ... your participation in the Competition»; матчи команд по сезонам к тому же не независимы.
+costa-rican-household-poverty-prediction,unclear,not_iid,ordinal,общество и госуправление,research_ok,"Строка — человек, цель задана на домохозяйство (idhogar), оцениваются только «heads of household»; после фильтра по главам строки независимы."
+two-sigma-financial-news,exclude,not_iid,regression,финансы и страхование,api_only,"Прогноз доходностей акций по дням, данные только через API кернела, сейчас «THE DATA HAS BEEN REMOVED»."
+forest-cover-type-kernels-only,exclude,duplicate,multiclass,наука и инженерия,research_ok,"Тот же датасет Roosevelt National Forest, что в forest-cover-type-prediction (15120 строк в train)."
+demand-forecasting-kernels-only,exclude,task,regression,торговля и маркетинг,research_ok,«predict 3 months of item-level sales» — прогноз временных рядов store-item на будущее.
+flavours-of-physics-kernels-only,exclude,duplicate,binary,наука и инженерия,competition_only,"Копия данных flavours-of-physics (τ → 3μ, LHCb); правила к тому же «solely for the purpose and duration»."
+home-data-for-ml-course,exclude,duplicate,regression,недвижимость,unclear,Курсовая копия House Prices: тот же data_description.txt Dean De Cock; оригинал house-prices-advanced-regression-techniques.
+tmdb-box-office-prediction,include,,regression,прочее,research_ok,"Метаданные фильмов TMDB, правила разрешают «academic research»; проверить: столбцы cast/crew/keywords в JSON-строках и текст overview."
+pubg-finish-placement-prediction,exclude,not_iid,regression,спорт и игры,research_ok,"Строки — игроки, цель winPlacePerc общая для groupId и относительна внутри matchId; строки матча нельзя разносить по сплитам."
+santander-customer-transaction-prediction,unclear,non_tabular,binary,финансы и страхование,research_ok,"200 анонимных однотипных var_0..var_199, разнородность не видна; топ держится на «magic» частотах и поддельных строках теста."
+elo-merchant-category-recommendation,exclude,synthetic,regression,финансы и страхование,research_ok,"Описание: «All data is simulated and fictitious, and is not real customer data»."
+traveling-santa-2018-prime-paths,exclude,task,other,прочее,research_ok,"Задача коммивояжёра по координатам городов, решения — Concorde, LKH."
+landmark-recognition-2019,exclude,non_tabular,multiclass,прочее,research_ok,Распознавание достопримечательностей на изображениях.
+dont-call-me-turkey,exclude,non_tabular,binary,прочее,research_ok,"Признаки — покадровые 128-мерные VGGish-эмбеддинги аудио AudioSet, топ-решения LSTM."
+womens-machine-learning-competition-2019,exclude,duplicate,binary,спорт и игры,competition_only,Исторические данные womens-machine-learning-competition-2018 плюс сезон 2019; NCAA Data к тому же «limited purpose of ... participation».
+dont-overfit-ii,exclude,undocumented,binary,прочее,research_ok,"Описание: «a binary target of mysterious origin», 300 безымянных признаков; в топе «LB Probing Strategies»."

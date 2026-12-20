@@ -1,0 +1,108 @@
+Пайплайнов с обеими базами: 20; экземпляров pending: 0
+                      pipelines   mu_star  failed_share                                                            instances
+type                                                                                                                        
+partial_missing              14  0.055683      0.333333   {'done': 34, 'inert': 6, 'skipped': 0, 'failed': 20, 'pending': 0}
+partial_missing_mnar          9  0.012054      0.391304  {'done': 24, 'inert': 4, 'skipped': 14, 'failed': 18, 'pending': 0}
+sentinel                     19  0.061097      0.000000    {'done': 53, 'inert': 7, 'skipped': 0, 'failed': 0, 'pending': 0}
+outliers                     16  0.021410      0.000000   {'done': 41, 'inert': 5, 'skipped': 14, 'failed': 0, 'pending': 0}
+unit_error                   16  0.030471      0.000000   {'done': 40, 'inert': 6, 'skipped': 14, 'failed': 0, 'pending': 0}
+slice_offset                 14  0.011972      0.000000   {'done': 36, 'inert': 7, 'skipped': 17, 'failed': 0, 'pending': 0}
+precision_loss               14  0.008966      0.000000  {'done': 30, 'inert': 16, 'skipped': 14, 'failed': 0, 'pending': 0}
+column_swap                  19  0.051653      0.054545    {'done': 49, 'inert': 3, 'skipped': 5, 'failed': 3, 'pending': 0}
+category_typo                 7  0.091048      0.000000   {'done': 11, 'inert': 3, 'skipped': 46, 'failed': 0, 'pending': 0}
+monotone_scale                7  0.037899      0.000000  {'done': 14, 'inert': 32, 'skipped': 14, 'failed': 0, 'pending': 0}
+mean_imputation              19  0.085977      0.016667    {'done': 52, 'inert': 7, 'skipped': 0, 'failed': 1, 'pending': 0}
+zero_fill                    19  0.088164      0.041667    {'done': 50, 'inert': 7, 'skipped': 0, 'failed': 3, 'pending': 0}
+drop_feature                 12  0.055019      0.051282   {'done': 35, 'inert': 2, 'skipped': 21, 'failed': 2, 'pending': 0}
+gaussian_noise@0.1           19  0.051559      0.000000    {'done': 53, 'inert': 7, 'skipped': 0, 'failed': 0, 'pending': 0}
+
+К2, пары (ячейки, ρ, доля совпадений):
+  sentinel ~ mean_imputation: {'cells': 52, 'rho': 0.8689675782645777, 'match': 0.019230769230769232, 'duplicate': False}
+  sentinel ~ zero_fill: {'cells': 50, 'rho': 0.8705130978042831, 'match': 0.02, 'duplicate': False}
+  sentinel ~ drop_feature: {'cells': 35, 'rho': 0.66447230361142, 'match': 0.0, 'duplicate': False}
+  sentinel ~ gaussian_noise@0.1: {'cells': 53, 'rho': 0.8335685199371042, 'match': 0.018867924528301886, 'duplicate': False}
+  column_swap ~ mean_imputation: {'cells': 45, 'rho': 0.8271023424230716, 'match': 0.044444444444444446, 'duplicate': False}
+  column_swap ~ zero_fill: {'cells': 45, 'rho': 0.8263118025497878, 'match': 0.022222222222222223, 'duplicate': False}
+  column_swap ~ drop_feature: {'cells': 34, 'rho': 0.45473298322032296, 'match': 0.0, 'duplicate': False}
+  column_swap ~ gaussian_noise@0.1: {'cells': 46, 'rho': 0.7633907925551262, 'match': 0.043478260869565216, 'duplicate': False}
+  partial_missing ~ partial_missing_mnar: {'cells': 24, 'rho': 0.8252173913043478, 'match': 0.0, 'duplicate': False}
+  partial_missing ~ sentinel: {'cells': 34, 'rho': 0.9569136745607332, 'match': 0.0, 'duplicate': True}
+  partial_missing ~ outliers: {'cells': 24, 'rho': 0.8808695652173912, 'match': 0.125, 'duplicate': False}
+  partial_missing ~ unit_error: {'cells': 23, 'rho': 0.884387351778656, 'match': 0.043478260869565216, 'duplicate': False}
+  partial_missing ~ slice_offset: {'cells': 20, 'rho': 0.8466165413533834, 'match': 0.0, 'duplicate': False}
+  partial_missing ~ precision_loss: {'cells': 19, 'rho': 0.780701754385965, 'match': 0.0, 'duplicate': False}
+  partial_missing ~ column_swap: {'cells': 31, 'rho': 0.8936384761615891, 'match': 0.03225806451612903, 'duplicate': False}
+  partial_missing ~ category_typo: {'cells': 10, 'rho': 0.9515151515151514, 'match': 0.0, 'duplicate': True}
+  partial_missing_mnar ~ sentinel: {'cells': 24, 'rho': 0.8026086956521737, 'match': 0.0, 'duplicate': False}
+  partial_missing_mnar ~ outliers: {'cells': 24, 'rho': 0.826086956521739, 'match': 0.041666666666666664, 'duplicate': False}
+  partial_missing_mnar ~ unit_error: {'cells': 23, 'rho': 0.7065217391304347, 'match': 0.043478260869565216, 'duplicate': False}
+  partial_missing_mnar ~ slice_offset: {'cells': 20, 'rho': 0.7563909774436091, 'match': 0.1, 'duplicate': False}
+  partial_missing_mnar ~ precision_loss: {'cells': 19, 'rho': 0.6614035087719298, 'match': 0.0, 'duplicate': False}
+  partial_missing_mnar ~ column_swap: {'cells': 23, 'rho': 0.6948357019633745, 'match': 0.0, 'duplicate': False}
+  partial_missing_mnar ~ category_typo: {'cells': 0, 'rho': nan, 'match': nan, 'duplicate': False}
+  sentinel ~ outliers: {'cells': 41, 'rho': 0.8974649359700323, 'match': 0.024390243902439025, 'duplicate': False}
+  sentinel ~ unit_error: {'cells': 40, 'rho': 0.8080116337047003, 'match': 0.05, 'duplicate': False}
+  sentinel ~ slice_offset: {'cells': 36, 'rho': 0.7495173123954176, 'match': 0.08333333333333333, 'duplicate': False}
+  sentinel ~ precision_loss: {'cells': 30, 'rho': 0.7139837623444548, 'match': 0.06666666666666667, 'duplicate': False}
+  sentinel ~ column_swap: {'cells': 46, 'rho': 0.79708893548785, 'match': 0.021739130434782608, 'duplicate': False}
+  sentinel ~ category_typo: {'cells': 11, 'rho': 0.8272727272727273, 'match': 0.09090909090909091, 'duplicate': False}
+  outliers ~ unit_error: {'cells': 40, 'rho': 0.8567944096859431, 'match': 0.05, 'duplicate': False}
+  outliers ~ slice_offset: {'cells': 36, 'rho': 0.7838846698416784, 'match': 0.05555555555555555, 'duplicate': False}
+  outliers ~ precision_loss: {'cells': 30, 'rho': 0.7303670745272525, 'match': 0.0, 'duplicate': False}
+  outliers ~ column_swap: {'cells': 38, 'rho': 0.827095644561173, 'match': 0.0, 'duplicate': False}
+  outliers ~ category_typo: {'cells': 0, 'rho': nan, 'match': nan, 'duplicate': False}
+  unit_error ~ slice_offset: {'cells': 35, 'rho': 0.648924996338893, 'match': 0.08571428571428572, 'duplicate': False}
+  unit_error ~ precision_loss: {'cells': 30, 'rho': 0.8189098998887653, 'match': 0.03333333333333333, 'duplicate': False}
+  unit_error ~ column_swap: {'cells': 37, 'rho': 0.7277576919902972, 'match': 0.08108108108108109, 'duplicate': False}
+  unit_error ~ category_typo: {'cells': 0, 'rho': nan, 'match': nan, 'duplicate': False}
+  slice_offset ~ precision_loss: {'cells': 25, 'rho': 0.5551067615668239, 'match': 0.0, 'duplicate': False}
+  slice_offset ~ column_swap: {'cells': 35, 'rho': 0.5975626838492786, 'match': 0.02857142857142857, 'duplicate': False}
+  slice_offset ~ category_typo: {'cells': 0, 'rho': nan, 'match': nan, 'duplicate': False}
+  precision_loss ~ column_swap: {'cells': 28, 'rho': 0.5654851565204264, 'match': 0.03571428571428571, 'duplicate': False}
+  precision_loss ~ category_typo: {'cells': 0, 'rho': nan, 'match': nan, 'duplicate': False}
+  column_swap ~ category_typo: {'cells': 8, 'rho': 0.9761904761904763, 'match': 0.0, 'duplicate': True}
+
+Вердикт:
+  partial_missing: снят — К4 падений 0.33
+  partial_missing_mnar: снят — К1 μ*=0.0121, К3 пайплайнов 9, К4 падений 0.39
+  sentinel: проходит
+  outliers: снят — К1 μ*=0.0214
+  unit_error: снят — К1 μ*=0.0305
+  slice_offset: снят — К1 μ*=0.0120
+  precision_loss: снят — К1 μ*=0.0090
+  column_swap: проходит
+  category_typo: снят — К3 пайплайнов 7
+
+Ожидания:
+  О1 прошли ≥ 4: 2 — ['sentinel', 'column_swap']
+  О2 partial_missing ~ sentinel дубль = False: {'cells': 34, 'rho': 0.9569136745607332, 'match': 0.0, 'duplicate': True}
+  О3 outliers ~ unit_error дубль = True: {'cells': 40, 'rho': 0.8567944096859431, 'match': 0.05, 'duplicate': False}
+  О4 partial_missing ~ mean_imputation: {'cells': 34, 'rho': 0.8982429335370511, 'match': 0.08823529411764706, 'duplicate': False}
+  О4 partial_missing ~ zero_fill: {'cells': 34, 'rho': 0.8982429335370511, 'match': 0.08823529411764706, 'duplicate': False}
+  О4 partial_missing_mnar ~ mean_imputation: {'cells': 24, 'rho': 0.766086956521739, 'match': 0.041666666666666664, 'duplicate': False}
+  О4 partial_missing_mnar ~ zero_fill: {'cells': 24, 'rho': 0.766086956521739, 'match': 0.041666666666666664, 'duplicate': False}
+  О4 sentinel ~ mean_imputation: {'cells': 52, 'rho': 0.8689675782645777, 'match': 0.019230769230769232, 'duplicate': False}
+  О4 sentinel ~ zero_fill: {'cells': 50, 'rho': 0.8705130978042831, 'match': 0.02, 'duplicate': False}
+  О5 категориальных колонок MSS: 14 из 60; category_typo: ['К3 пайплайнов 7']
+
+Зонд monotone_scale (🔎): статусы по пайплайнам
+  arsenyinfo__easy-feature-selection-pipeline-0-55-at-lb: {'skipped': np.int64(1), 'inert': np.int64(1), 'done': np.int64(1)} c=['0.0570']
+  artem2121__molecules: {'done': np.int64(3)} c=['0.2011', '0.1518', '0.2051']
+  chromerai__submission01: {'skipped': np.int64(2), 'inert': np.int64(1)} c=[]
+  dainq1594__kernel1e8a711495: {'inert': np.int64(3)} c=[]
+  dparas01__forest-cover-prediction: {'inert': np.int64(3)} c=[]
+  eikedehling__stack-of-svm-elasticnet-xgboost-rf-0-55: {'done': np.int64(2), 'skipped': np.int64(1)} c=['0.0077', '0.0077']
+  errrri__eu-biological-response: {'inert': np.int64(3)} c=[]
+  gouxute1__brand-and-model-based-benchmarks-9a468fec: {'skipped': np.int64(2), 'inert': np.int64(1)} c=[]
+  jagadeesh06__give-me-some-credit-eda-imputation-rf-xgb: {'done': np.int64(3)} c=['0.0108', '0.0014', '0.0013']
+  khaledfayed__xgb-quick-hack1: {'skipped': np.int64(2), 'done': np.int64(1)} c=['0.0005']
+  mattkibassa__xgbclassifier-and-confusion-matrix: {'inert': np.int64(3)} c=[]
+  mushtakovvv__notebooka2228eca7f: {'inert': np.int64(3)} c=[]
+  nehabhandari1__forest-prediction-final: {'done': np.int64(3)} c=['0.0064', '0.0104', '0.0114']
+  quillquill__fork-of-financial-score-card-lr: {'inert': np.int64(2), 'done': np.int64(1)} c=['0.0001']
+  rahulpawade__allstate-claims-severity-xgboost-regression: {'skipped': np.int64(3)} c=[]
+  scirpus__python-xgb-lb-41047: {'inert': np.int64(3)} c=[]
+  shivamb__homecreditrisk-extensive-eda-baseline-0-772: {'inert': np.int64(3)} c=[]
+  shoichisawada__svm-randomforest-and-dnn: {'inert': np.int64(3)} c=[]
+  sjoly123__2-ridge-2-lgbm-modified-top-100: {'skipped': np.int64(3)} c=[]
+  skooch__xgboost: {'inert': np.int64(3)} c=[]

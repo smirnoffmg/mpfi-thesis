@@ -1,0 +1,132 @@
+{
+ "DontGetKicked": {
+  "examined": 87,
+  "solutions": 44,
+  "selected": 30
+ },
+ "GiveMeSomeCredit": {
+  "examined": 40,
+  "solutions": 31,
+  "selected": 30
+ },
+ "allstate-claims-severity": {
+  "examined": 60,
+  "solutions": 35,
+  "selected": 30
+ },
+ "bioresponse": {
+  "examined": 28,
+  "solutions": 12,
+  "selected": 11
+ },
+ "bnp-paribas-cardif-claims-management": {
+  "examined": 70,
+  "solutions": 42,
+  "selected": 30
+ },
+ "bosch-production-line-performance": {
+  "examined": 113,
+  "solutions": 43,
+  "selected": 30
+ },
+ "costa-rican-household-poverty-prediction": {
+  "examined": 53,
+  "solutions": 42,
+  "selected": 30
+ },
+ "flavours-of-physics": {
+  "examined": 51,
+  "solutions": 39,
+  "selected": 30
+ },
+ "forest-cover-type-prediction": {
+  "examined": 46,
+  "solutions": 30,
+  "selected": 30
+ },
+ "higgs-boson": {
+  "examined": 26,
+  "solutions": 12,
+  "selected": 11
+ },
+ "home-credit-default-risk": {
+  "examined": 60,
+  "solutions": 39,
+  "selected": 30
+ },
+ "homesite-quote-conversion": {
+  "examined": 66,
+  "solutions": 45,
+  "selected": 30
+ },
+ "liberty-mutual-group-property-inspection-prediction": {
+  "examined": 55,
+  "solutions": 41,
+  "selected": 30
+ },
+ "loan-default-prediction": {
+  "examined": 25,
+  "solutions": 16,
+  "selected": 14
+ },
+ "mercari-price-suggestion-challenge": {
+  "examined": 46,
+  "solutions": 40,
+  "selected": 30
+ },
+ "mercedes-benz-greener-manufacturing": {
+  "examined": 57,
+  "solutions": 36,
+  "selected": 30
+ },
+ "new-york-city-taxi-fare-prediction": {
+  "examined": 45,
+  "solutions": 31,
+  "selected": 30
+ },
+ "nyc-taxi-trip-duration": {
+  "examined": 57,
+  "solutions": 30,
+  "selected": 30
+ },
+ "porto-seguro-safe-driver-prediction": {
+  "examined": 74,
+  "solutions": 46,
+  "selected": 30
+ },
+ "prudential-life-insurance-assessment": {
+  "examined": 54,
+  "solutions": 34,
+  "selected": 30
+ },
+ "santander-customer-satisfaction": {
+  "examined": 77,
+  "solutions": 37,
+  "selected": 30
+ },
+ "santander-value-prediction-challenge": {
+  "examined": 63,
+  "solutions": 35,
+  "selected": 30
+ },
+ "shelter-animal-outcomes": {
+  "examined": 61,
+  "solutions": 36,
+  "selected": 30
+ },
+ "springleaf-marketing-response": {
+  "examined": 141,
+  "solutions": 32,
+  "selected": 25
+ },
+ "talkingdata-mobile-user-demographics": {
+  "examined": 94,
+  "solutions": 45,
+  "selected": 30
+ },
+ "tmdb-box-office-prediction": {
+  "examined": 40,
+  "solutions": 32,
+  "selected": 30
+ }
+}

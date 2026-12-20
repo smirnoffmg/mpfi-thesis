@@ -1,0 +1,59 @@
+== curve (n = 96)
+median churn by dose: 0.01: 0.0511, 0.03: 0.0548, 0.1: 0.0652, 0.3: 0.0938, 1.0: 0.1774; floor 0.0381
+D1 rho(churn 0.1, churn 1.0) = 0.467 CI (0.2721826132261273, 0.6252163444244959)
+   rho(0.01, 0.1) = 0.913
+   rho(0.01, 1.0) = 0.451
+   rho(0.03, 0.3) = 0.801
+D2 rho(length, auc) = 0.208 CI (0.008, 0.387)
+D2 rho(length, auc_net) = 0.173 CI (-0.026, 0.358)
+D2 rho(length, 0.1) = 0.147 CI (-0.048, 0.339)
+D2 rho(length, 1.0) = 0.128 CI (-0.069, 0.306)
+D2 rho(pdd, auc) = 0.221 CI (0.014, 0.405)
+D2 rho(pdd, auc_net) = 0.217 CI (0.003, 0.404)
+D2 rho(pdd, 0.1) = 0.174 CI (-0.033, 0.364)
+D2 rho(pdd, 1.0) = 0.118 CI (-0.091, 0.307)
+D2 rho(pdd_spec, auc) = 0.235 CI (0.038, 0.413)
+D2 rho(pdd_spec, auc_net) = 0.215 CI (0.012, 0.402)
+D2 rho(pdd_spec, 0.1) = 0.175 CI (-0.025, 0.365)
+D2 rho(pdd_spec, 1.0) = 0.152 CI (-0.050, 0.328)
+D2 rho(wpdd, auc) = 0.337 CI (0.157, 0.501)
+D2 rho(wpdd, auc_net) = 0.468 CI (0.297, 0.625)
+D2 rho(wpdd, 0.1) = 0.308 CI (0.117, 0.486)
+D2 rho(wpdd, 1.0) = 0.304 CI (0.103, 0.488)
+D2 rho(n_ld, auc) = 0.330 CI (0.145, 0.495)
+D2 rho(n_ld, auc_net) = 0.463 CI (0.291, 0.617)
+D2 rho(n_ld, 0.1) = 0.304 CI (0.107, 0.483)
+D2 rho(n_ld, 1.0) = 0.286 CI (0.091, 0.468)
+D3 share churn(0.01) >= 0.5 churn(1.0): 0.094; net of floor: 0.031; non-monotone (drop > floor): 0.000
+   median churn(0.01)/floor = 1.372
+D4 rho(churn 0.1 here, mss_churn E21) = 0.428
+
+== curve_real (n = 96)
+median churn by dose: 0.01: 0.0647, 0.03: 0.0698, 0.1: 0.0820, 0.3: 0.1228, 1.0: 0.2398; floor 0.0381
+D1 rho(churn 0.1, churn 1.0) = 0.470 CI (0.27469076099876166, 0.6260768491994184)
+   rho(0.01, 0.1) = 0.928
+   rho(0.01, 1.0) = 0.430
+   rho(0.03, 0.3) = 0.829
+D2 rho(length, auc) = 0.199 CI (-0.010, 0.383)
+D2 rho(length, auc_net) = 0.174 CI (-0.032, 0.364)
+D2 rho(length, 0.1) = 0.136 CI (-0.068, 0.329)
+D2 rho(length, 1.0) = 0.105 CI (-0.098, 0.293)
+D2 rho(pdd, auc) = 0.214 CI (0.003, 0.403)
+D2 rho(pdd, auc_net) = 0.212 CI (-0.005, 0.403)
+D2 rho(pdd, 0.1) = 0.156 CI (-0.055, 0.350)
+D2 rho(pdd, 1.0) = 0.102 CI (-0.108, 0.294)
+D2 rho(pdd_spec, auc) = 0.228 CI (0.020, 0.411)
+D2 rho(pdd_spec, auc_net) = 0.212 CI (0.008, 0.405)
+D2 rho(pdd_spec, 0.1) = 0.159 CI (-0.045, 0.351)
+D2 rho(pdd_spec, 1.0) = 0.132 CI (-0.071, 0.320)
+D2 rho(wpdd, auc) = 0.319 CI (0.134, 0.496)
+D2 rho(wpdd, auc_net) = 0.431 CI (0.255, 0.599)
+D2 rho(wpdd, 0.1) = 0.282 CI (0.086, 0.467)
+D2 rho(wpdd, 1.0) = 0.296 CI (0.093, 0.491)
+D2 rho(n_ld, auc) = 0.311 CI (0.126, 0.485)
+D2 rho(n_ld, auc_net) = 0.427 CI (0.250, 0.589)
+D2 rho(n_ld, 0.1) = 0.279 CI (0.081, 0.464)
+D2 rho(n_ld, 1.0) = 0.276 CI (0.076, 0.467)
+D3 share churn(0.01) >= 0.5 churn(1.0): 0.083; net of floor: 0.052; non-monotone (drop > floor): 0.042
+   median churn(0.01)/floor = 1.771
+D4 rho(churn 0.1 here, mss_churn E21) = 0.411

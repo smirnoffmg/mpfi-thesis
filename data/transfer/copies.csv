@@ -1,0 +1,149 @@
+competition,ref,verdict,root,reason
+DontGetKicked,chromerai/submission01,copy,dhruvgupta2801/don-t-get-kicked,only reordered inspection lines and prints
+DontGetKicked,shahrzadnosrat/carvana-preprocessing,copy,elhamkhorsand/datamining-dataprepration-on-vehicleauctiondataset,"only added profiling report, removed CSV export, prints"
+allstate-claims-severity,abhilashawasthi/stacking-starter,not_copy,,target transform changed from per-model log to one log1p/expm1 (02.11 review)
+allstate-claims-severity,extremin/xgb1113,copy,iglovikov/xgb-1114,same steps and XGBoost; custom fair-loss objective and unused train_test_split added
+allstate-claims-severity,mariusbo/xgb-lb-1106-33084,not_copy,,adds filtering of unseen categories and sqrt/log transforms of continuous features
+allstate-claims-severity,modkzs/lexical-encoding-feature-comb,not_copy,,adds pairwise categorical combination features
+allstate-claims-severity,nitink12/prog-pyth2,not_copy,,adds engineered features cont15/cont16 (mean and product of continuous columns)
+allstate-claims-severity,zfturbo/singel-model-lb-1117,copy,parthibangowthaman/singel-model-lb-1117,"only eta, min_child_weight, nrounds differ"
+bnp-paribas-cardif-claims-management,anilcs/et-classifier,copy,scirpus/benouilli-naive-bayes,only xgb hyperparameters differ
+bnp-paribas-cardif-claims-management,anilkumarkuppa/extratreesclassifier-score-0-45911,copy,yuhaichina/extratreesclassifier-score-0-45911,only ExtraTrees hyperparameters differ
+bnp-paribas-cardif-claims-management,anokas/extratreesoptimisation,copy,yuhaichina/extratreesclassifier-score-0-45911,"hard-coded drop-column list, fill value, hyperparameters only"
+bnp-paribas-cardif-claims-management,chabir/extratreesclassifier-score-0-45-v5,copy,yuhaichina/extratreesclassifier-score-0-45911,"hard-coded keep-column list, fill value, hyperparameters only"
+bnp-paribas-cardif-claims-management,dkozyr/xgb-quick-hack,not_copy,,mean imputation replaced by constant fill and clip post-processing of predictions added
+bnp-paribas-cardif-claims-management,juchul/et-classifier-v2,copy,trottefox/nearest-neighbour-linear-features,"only seed, n_ft/max_elts and max_features differ"
+bnp-paribas-cardif-claims-management,khaledfayed/xgb-quick-hack1,not_copy,,adds division of features by global std (scaling step)
+bnp-paribas-cardif-claims-management,kishoreb4/extratrees,copy,yuhaichina/extratreesclassifier-score-0-45911,"hard-coded drop-column list, fill value, hyperparameters only"
+bnp-paribas-cardif-claims-management,monigame/nearest-neighbour-linear-features,copy,trottefox/nearest-neighbour-linear-features,only n_ft and max_elts differ
+bnp-paribas-cardif-claims-management,sajal0jain/extratreesclassifier002,copy,rushter/et-classifier,only renamed function and n_estimators
+bnp-paribas-cardif-claims-management,samrotashoka/bnp-xgboost,copy,trottefox/nearest-neighbour-linear-features,"only seed, n_ft/max_elts, max_features differ"
+bnp-paribas-cardif-claims-management,tonylin/nearest-neighbour-linear-features,copy,trottefox/nearest-neighbour-linear-features,only n_ft and ExtraTrees hyperparameters (bootstrap) differ
+bosch-production-line-performance,adityakumarsinha/loo-template-for-low-memory,copy,scirpus/loo-template-for-low-memory,Only a duplicated column in the hard-coded feature list
+bosch-production-line-performance,alexxanderlarko/scirpus-extreme-bayes-faron1010,not_copy,,Switches target encoding to leave-one-out (useLOO=True) with min-count filter
+bosch-production-line-performance,apollo831/ku-apollo,copy,happycube/scirpus-extreme-bayes-faron-36312,Same mindate features and steps; different column lists and XGBoost params
+bosch-production-line-performance,bitcard1/leeyd-test,copy,scirpus/loo-template-for-low-memory,Import order and equivalent feature-list expression only
+bosch-production-line-performance,chridam/road-2-0-4-fork,copy,happycube/scirpus-extreme-bayes-faron-36312,"Longer hard-coded column list, prints removed"
+bosch-production-line-performance,datasailor/loo-template-for-low-memory,not_copy,,Adds DateCount/DateMedian row-statistics features from date files
+bosch-production-line-performance,garcia274/newscr,copy,vishallakha/bos-ch-ewbaccaa,XGBoost params and rounds only
+bosch-production-line-performance,happycube/scirpus-extreme-bayes-faron-36312,not_copy,,Adds mindate and mindate Id-diff (row order) features merged into the data
+bosch-production-line-performance,jyp2016/test-variables,copy,happycube/scirpus-extreme-bayes-faron-36312,Column lists (incl. date columns feeding mindate) and threshold constant only
+bosch-production-line-performance,kagglemrboo/newscr,not_copy,,Adds FinishTime and Duration features
+bosch-production-line-performance,outliar/python-xgboost-starter-0-209-public-mcc,not_copy,,"Model removed: reads labels and writes them out, no XGBoost fit"
+bosch-production-line-performance,tarunparmar/newscr,copy,vishallakha/bos-ch-ewbaccaa,"Column lists, params, extra threshold output files only"
+bosch-production-line-performance,thuybach/kernel45d2f21b5d,copy,dainq1594/kernel1e8a711495,Hard-coded feature list and fill value (9999999 vs 0) only
+bosch-production-line-performance,valadi/scirpus-extreme-bayes-faron-jaya1,copy,happycube/scirpus-extreme-bayes-faron-36312,"Column list, XGBoost params, threshold constant only"
+bosch-production-line-performance,zhugds/scirpus-extreme-bayes-faron-36312,not_copy,,Decision threshold learned from OOF MCC optimisation instead of a fixed cut; otherwise constants
+costa-rican-household-poverty-prediction,ashishpatel26/feature-importance-of-lightgbm,copy,ischurov/more-feature-eng-lgb-5-fold-early-stopping,"same LightGBM pipeline; boosting dart->gbdt default and hyperparameters, plus plot"
+costa-rican-household-poverty-prediction,jaybob20/somesome,not_copy,,fold predictions combined by majority vote instead of mean-and-round
+flavours-of-physics,abhishek/rf-xgboost-example-0-982253,copy,benhamner/rf-xgboost-example,only RF/XGB hyperparameters differ
+flavours-of-physics,adamwong/rf-xgboost-example-0-982253,copy,benhamner/rf-xgboost-example,only RF/XGB hyperparameters differ
+flavours-of-physics,arnocandel/python-98-4,copy,mathseer/rf-xgboost-keras-flatline-0-983843,"only epochs, min_child_weight, blend weights"
+flavours-of-physics,domcastro/rf-xgboost-keras-flatline,not_copy,,adds two UGradientBoosting models to the blend and drops IPSig
+flavours-of-physics,duttaroy/modified-xgboost,copy,mathseer/rf-xgboost-keras-flatline-0-983843,"same 4-model blend, no rescale; only hyperparameters, seeds, split fraction, weights"
+flavours-of-physics,kheuton/rf-xgboost-keras-flatline,not_copy,,adds a UGradientBoosting model to the blend and a rescale-by-max post-processing step
+flavours-of-physics,kumareshd/modified-xgboost-new,copy,mathseer/rf-xgboost-keras-flatline-0-983843,copies duttaroy; only hyperparameters and blend weights differ
+flavours-of-physics,luciferase/ensemble-boost,not_copy,,"no blend: writes single-model submissions (XGB, UGB) instead of UGB+XGB blend; adds RF"
+flavours-of-physics,luyaoly/rf-xgboost-keras-flatline-0-983754,copy,mathseer/rf-xgboost-keras-flatline-0-983843,"only seeds, split fraction, hyperparameters, blend weights"
+flavours-of-physics,mathseer/rf-xgboost-keras-flatline-0-983843,not_copy,,removes kheuton rescale post-processing; vs ryutek adds UGradientBoosting blend member
+flavours-of-physics,threeplusme/ensemble-boost,not_copy,,trains an extra RandomForest; the static structure has a step the root lacks (02.11 review)
+flavours-of-physics,triskelion/rf-xgboost-example-0-982253,copy,benhamner/rf-xgboost-example,only RF hyperparameters and seed differ
+flavours-of-physics,tunguz/agreement-correlation-and-roc,copy,stepobr/agreement-correlation-and-roc,only xgb hyperparameters and blend weights differ
+home-credit-default-risk,ashishpatel26/home-credit-default-analysis,not_copy,,"Drops XNA row filter and PAYMENT_RATE feature, NaN categories on, extra bureau aggregates"
+home-credit-default-risk,dromosys/fork-of-fork-lightgbm-with-simple-features-cee847,not_copy,,extra min/std aggregations add features (02.11 review)
+home-credit-default-risk,hmendonca/lightgbm-predictions-explained-with-shap-0-796,not_copy,,"Adds EXT_SOURCE aggregate, ratio and payment-rate features"
+home-credit-default-risk,poohtls/fork-of-fork-lightgbm-with-simple-features,not_copy,,Adds many NEW_* application features and drops FLAG_DOCUMENT columns
+home-credit-default-risk,tunguz/xgb-simple-features,not_copy,,"XGBoost instead of LightGBM, single-fold training"
+homesite-quote-conversion,abhishek/xgboost-benchmark-1,copy,mpearmain/xgboost-benchmark,XGBoost hyperparameters and seed only
+homesite-quote-conversion,alexxanderlarko/extratreesclassifier,not_copy,,"ExtraTrees instead of RandomForest, fitted on full data"
+homesite-quote-conversion,dimitrislev/xgboost-benchmark,not_copy,,Averages three seed-bagged XGBoost models instead of one
+homesite-quote-conversion,hasanmujtaba/xgboost-benchmark-1,copy,mpearmain/xgboost-benchmark,XGBoost hyperparameters and seed only
+homesite-quote-conversion,hirokiii/notebook8c5e4d1ade,copy,mpearmain/xgboost-benchmark,sklearn import path and prints only
+homesite-quote-conversion,kapetis/xgboost-benchmark-1,copy,mpearmain/xgboost-benchmark,XGBoost hyperparameters and seed only
+homesite-quote-conversion,kumareshd/extratreesclassifier,not_copy,,SVC instead of ExtraTrees
+homesite-quote-conversion,limeng/homesite-customer-predictions,copy,omarelgabry/homesite-customer-predictions,Removed a redundant data read only
+homesite-quote-conversion,manasrkar/keras-sample-run,copy,aks123/keras-around-0-9633,Random seed only
+homesite-quote-conversion,michaelpawlus/xgboost-benchmark,copy,mpearmain/xgboost-benchmark,XGBoost hyperparameters and seed only
+homesite-quote-conversion,tabayu/homesite-quote-conversion,copy,phunter/xgboost-with-gridsearchcv,sklearn API migration and prints only
+homesite-quote-conversion,tunguz/xgboost-benchmark-1,copy,mpearmain/xgboost-benchmark,"XGBoost hyperparameters, seed, sample file path only"
+liberty-mutual-group-property-inspection-prediction,abhijitk/blah-xgb-stupider-idea,not_copy,,final blend replaced by product-over-sum combination (p1*p2)/(p1+p2) instead of weighted sum
+liberty-mutual-group-property-inspection-prediction,ai2015/xgboost-benchmark-0-38019,not_copy,,rank:pairwise objective plus argsort rank transform of predictions added
+liberty-mutual-group-property-inspection-prediction,alexxanderlarko/xgboost-al0708,not_copy,,"DictVectorizer fitted on train+test, not train only: a different data flow (02.11 review)"
+liberty-mutual-group-property-inspection-prediction,codebender/later-stopping,copy,kirubakumaresh/nominal-ordinal-syndrome,"hyperparameters, early stopping and blend weights only"
+liberty-mutual-group-property-inspection-prediction,datayo/blah-xgb-stupider-idea,copy,abhijitk/blah-xgb-stupider-idea,only offset constant differs
+liberty-mutual-group-property-inspection-prediction,debayan/3xpreds1-plus-7xpreds2,not_copy,,2-model weighted blend instead of titericz 8-model bag; vs root adds log target transform
+liberty-mutual-group-property-inspection-prediction,deepcnn/xgb-the-weird-and-the-arbitrary,copy,kirubakumaresh/nominal-ordinal-syndrome,"hyperparameters, blend weights/exponents only"
+liberty-mutual-group-property-inspection-prediction,harshaneel/nominal-ordinal-syndrome-000,copy,kirubakumaresh/nominal-ordinal-syndrome,"hyperparameters, blend weights and exponents only"
+liberty-mutual-group-property-inspection-prediction,iliasmir/nominal-ordinal-syndrome-000,copy,kirubakumaresh/nominal-ordinal-syndrome,"hyperparameters, blend weights, ntree_limit=best_iteration only"
+liberty-mutual-group-property-inspection-prediction,itankoyeu/oussamabest1,copy,titericz/done-done-3,"only max_depth, early-stopping rounds and output name differ"
+liberty-mutual-group-property-inspection-prediction,karma86/benchmark,copy,debayan/3xpreds1-plus-7xpreds2,only num_rounds differs
+liberty-mutual-group-property-inspection-prediction,kazanova/blah-xgb,copy,kirubakumaresh/nominal-ordinal-syndrome,"hyperparameters, blend weights and exponents only"
+liberty-mutual-group-property-inspection-prediction,kotomord/blah-xgb,copy,kirubakumaresh/nominal-ordinal-syndrome,"hyperparameters, blend weights and exponents only"
+liberty-mutual-group-property-inspection-prediction,kumareshd/nominal-ordinal-syndrome-00,copy,kirubakumaresh/nominal-ordinal-syndrome,only xgb hyperparameters and early-stopping rounds differ
+liberty-mutual-group-property-inspection-prediction,nagidexter/blah-xgb,copy,kirubakumaresh/nominal-ordinal-syndrome,"one more hard-coded dropped column, hyperparameters, blend weights only"
+liberty-mutual-group-property-inspection-prediction,owenzhang1/nominal-ordinal-syndrome-00,copy,kirubakumaresh/nominal-ordinal-syndrome,only early-stopping rounds and output name differ
+liberty-mutual-group-property-inspection-prediction,ram1angadala/nominal-ordinal-syndrome-00,copy,kirubakumaresh/nominal-ordinal-syndrome,only xgb hyperparameters and early-stopping rounds differ
+liberty-mutual-group-property-inspection-prediction,ramarlina/test-test,not_copy,,log target transform added; label encoding applied to all columns instead of string columns only
+liberty-mutual-group-property-inspection-prediction,rocelot/nominal-ordinal-syndrome,copy,kirubakumaresh/nominal-ordinal-syndrome,only a longer hard-coded drop-column list and a print
+liberty-mutual-group-property-inspection-prediction,sairaviteja/rforest,copy,kirubakumaresh/nominal-ordinal-syndrome,"hyperparameters, blend weights and exponents, seed only"
+liberty-mutual-group-property-inspection-prediction,soutik/blah-xgb,copy,kirubakumaresh/nominal-ordinal-syndrome,"hyperparameters, blend weights and exponents only"
+loan-default-prediction,poojashivaswamy/random-forest-model,not_copy,,RandomForest instead of DecisionTree
+mercari-price-suggestion-challenge,anttip/wordbatch-ftrl-fm-lgb-lbl-0-42555,copy,eashish/wordbatch-with-fm-ftrl,"Hash size, model params, blend weights, paths only"
+mercari-price-suggestion-challenge,codename007/lb-0-42342-top-11,copy,eashish/wordbatch-with-fm-ftrl,NUM_BRANDS and LightGBM depth/leaves only
+mercari-price-suggestion-challenge,dromosys/wordbatch-ftrl-fm-lgb-lbl-0-423,copy,eashish/wordbatch-with-fm-ftrl,"Hash size, params, rounds, blend weights only"
+mercari-price-suggestion-challenge,isaienkov/rnn-with-keras-ridge-sgdr-0-43553,not_copy,,Second blend member is Ridge instead of SGDRegressor
+mercari-price-suggestion-challenge,nishkgp/more-improved-ridge-2-lgbm,not_copy,,"Drops price<1 rows from training, TF-IDF instead of counts for name"
+mercari-price-suggestion-challenge,peterhurford/lgb-and-fm-18th-place-0-40604,copy,iamprateek/submission-to-mercari-price-suggestion-challenge,Output file name only
+mercari-price-suggestion-challenge,serigne/wordbatch-ftrl-fm-lgb-lb-0-424xx,copy,eashish/wordbatch-with-fm-ftrl,"Params, blend weights, gc/del calls only"
+mercari-price-suggestion-challenge,sjoly123/2-ridge-2-lgbm-modified-top-100,not_copy,,Adds a second Ridge model to the blend; count vectorizer for name
+mercari-price-suggestion-challenge,yyll008/gru-25-12-12-with-keras-512-64-relu-sgdr-lb0-432,not_copy,,Adds Ridge and SGDRegressor on sparse text features blended with the GRU
+mercedes-benz-greener-manufacturing,gpapadop79/mercedez-baseline-2,not_copy,,"xgb.cv round search removed, rounds hard-coded (02.11 review)"
+mercedes-benz-greener-manufacturing,linux18/kernel-0-5686,copy,siriuscorp/another-script,"XGBoost subsample, rounds, output name only"
+mercedes-benz-greener-manufacturing,rupeshwadibhasme/lb-0-578-upgraded-from-stack-lgblasgbdt-kernal,not_copy,,Adds one-hot encoding of X1-X8 categoricals
+mercedes-benz-greener-manufacturing,siriuscorp/another-script,not_copy,,Adds TSVD components to features
+mercedes-benz-greener-manufacturing,tobikaggle/stacked-then-averaged-models-0-5697,copy,hakeem/stacked-then-averaged-models-0-5697,n_comp constant and prints only
+mercedes-benz-greener-manufacturing,uluumy/mercedez-baseline-2,copy,frednavruzov/baselines-to-start-with-lb-0-56,"Boost rounds, verbosity, output name only"
+mercedes-benz-greener-manufacturing,viv696/baseline,not_copy,,Adds Gaussian and sparse random-projection components as features
+new-york-city-taxi-fare-prediction,sanket30/bayesian-optimization-with-xgb-hyperparameter,not_copy,,"Bayesian search step removed, its parameters hard-coded (02.11 review)"
+porto-seguro-safe-driver-prediction,tunguz/rgf-target-encoding-0-282-on-lb,not_copy,,"RGF instead of XGBoost, adds mean imputation"
+prudential-life-insurance-assessment,alexxanderlarko/xgb-offset0501,copy,janekk/xgboost-with-optimized-offsets,XGBoost params and rounds only
+prudential-life-insurance-assessment,autostrat/xgb-test-67459,copy,kilimnik/testtest,XGBoost params and rounds only
+prudential-life-insurance-assessment,beteemde/testtest2,copy,kilimnik/testtest,Rounds and output name only
+prudential-life-insurance-assessment,bobcz3/neural-network-example,copy,tdevries/neural-network-example,Adds 20% holdout and kappa early-stopping callback only; same transforms and network
+prudential-life-insurance-assessment,chenglongchen/prudential-seed-23,copy,marcellonegro/xgb-offset0501,"Params, seed, drop-column list only"
+prudential-life-insurance-assessment,kilimnik/testtest,not_copy,,"Adds BMI_Age and Med_Keywords_Count features, eta schedule"
+prudential-life-insurance-assessment,m4ch1n3/xgb-test2,copy,kilimnik/testtest,XGBoost params and rounds only
+prudential-life-insurance-assessment,marcellonegro/xgb-offset0501,not_copy,,Adds Product_Info_2 character/number split features
+prudential-life-insurance-assessment,qwang88/testtest2,not_copy,,Removes the offset-optimisation post-processing step
+prudential-life-insurance-assessment,realtwo/xgb-test,copy,kilimnik/testtest,"Drop-column list, rounds, eta schedule length only"
+prudential-life-insurance-assessment,shababa/neural-network-example2-0-75-0-75,copy,tdevries/neural-network-example,Activation default and dropout values only
+prudential-life-insurance-assessment,sungminsim/prudential-risk-classification,copy,zeroblue/xgboost-with-optimized-offsets,File paths (train/test swapped) and output only
+prudential-life-insurance-assessment,yangnanhai/testtest,copy,kilimnik/testtest,Subsample and drop-column list only
+shelter-animal-outcomes,edwinmestas2024/animales-refugio,copy,noewilbertipomamani/shelter-animal-outcomes-t1,"longer kept-column list label-encoded the same way; n_estimators, plots"
+springleaf-marketing-response,alexlzzz/keras-starter-code,not_copy,,"different network: PReLU, BatchNorm, extra hidden layer, dropout; binary loss"
+springleaf-marketing-response,bjladika/springleaf-stirennii-kod-by-bjladika,copy,jayakumar/variance-xgb-78346,"same pipeline unwrapped from __main__; paths, row limit only"
+springleaf-marketing-response,hiendang/keras-starter-code,not_copy,,"removes np.random.shuffle(X) step (shuffles features apart from labels); also wider layers, softmax"
+springleaf-marketing-response,jayakumar/variance-xgb-78346,not_copy,,"removes VarianceThreshold filters, FeatureHasher on datetime and semi-number pipe"
+springleaf-marketing-response,justfor/variance-xgb-78346,copy,jayakumar/variance-xgb-78346,only row limit and seed differ
+springleaf-marketing-response,karma86/keras-v-2,copy,mpearmain/keras-starter-code,"only folds, epochs, batch size differ"
+springleaf-marketing-response,orkonungr/3-springleaf-marketing-response-erken,copy,isakov/starter-code,only nrows and output name differ
+springleaf-marketing-response,sashabadmaev/springleafbybadmaev,copy,hugedin/springleaf-marketing-response,only removed commented-out string blocks
+springleaf-marketing-response,sushize/keras-starter-code-check2,copy,alexlzzz/keras-starter-code,only seeds and sample size differ
+springleaf-marketing-response,vasportv/springleaf-marketing-response-by-porotov,copy,isakov/starter-code,"only input paths, row cut and comments differ"
+talkingdata-mobile-user-demographics,alexxanderlarko/bag-of-apps-keras-11-08-16,copy,samarthagarwal23/bag-of-apps-keras-11-08-16,"Adds 2% holdout split, layer sizes, epochs only"
+talkingdata-mobile-user-demographics,caiomsouza/bag-of-apps-keras-11-08-16-no-val,copy,samarthagarwal23/bag-of-apps-keras-11-08-16,Identical to poiss0nriot
+talkingdata-mobile-user-demographics,chaozhang/brand-and-model-a-to-b,copy,autoptr/learning-pandas-follow-by-experts-i,Test set replaced by a row cut of train; same steps
+talkingdata-mobile-user-demographics,divakardass/bag-of-apps-keras-11-08-16-no-val,copy,samarthagarwal23/bag-of-apps-keras-11-08-16,Identical to poiss0nriot
+talkingdata-mobile-user-demographics,gouxute1/brand-and-model-based-benchmarks-9a468fec,copy,autoptr/learning-pandas-follow-by-experts-i,Identical code
+talkingdata-mobile-user-demographics,jambhekarneel/low-ram-bag-of-apps-python-2-7,copy,hulkbulk/low-ram-bag-of-apps-python-2-7,eta and rounds only
+talkingdata-mobile-user-demographics,lishan/nnet-keras-10,copy,chechir/keras-on-labels-and-brands,"One dropout layer removed, epochs, split share only"
+talkingdata-mobile-user-demographics,liuzhenping/bag-of-apps-keras-11-08-16-no-val-moo-5,copy,vishallakha/chicken-momos-plate-number-2,Output scaling constant only
+talkingdata-mobile-user-demographics,madhurmd/bag-of-apps-keras-11-08-16-no-val,copy,samarthagarwal23/bag-of-apps-keras-11-08-16,"Seed, layer sizes, activation, epochs only"
+talkingdata-mobile-user-demographics,outliar/sparse-xgboost-leaky,not_copy,,Adds normalised row-index leak feature
+talkingdata-mobile-user-demographics,poiss0nriot/bag-of-apps-keras-11-08-16-no-val,copy,samarthagarwal23/bag-of-apps-keras-11-08-16,"Holdout share, layer sizes, epochs only"
+talkingdata-mobile-user-demographics,robineast/bag-of-apps-keras-11-08-16-no-val-moo-5,copy,vishallakha/chicken-momos-plate-number-2,Identical to liuzhenping
+talkingdata-mobile-user-demographics,samarthagarwal23/bag-of-apps-keras-11-08-16,not_copy,,Drops the row-position (dl) feature
+talkingdata-mobile-user-demographics,thedarkl0rd/bag-of-apps-keras,copy,samarthagarwal23/bag-of-apps-keras-11-08-16,One extra hidden dense layer and epochs only
+talkingdata-mobile-user-demographics,tilii7/low-ram-bag-of-apps-sparse,not_copy,,"CountVectorizer instead of TF-IDF, no Missing fill"
+talkingdata-mobile-user-demographics,valadi/low-ram-bag-of-apps-python-2-7-i,copy,hulkbulk/low-ram-bag-of-apps-python-2-7,"Split share, eta, rounds, seed only"
+talkingdata-mobile-user-demographics,weizhezhang/bag-of-apps-keras-11-08-16-no-val,copy,samarthagarwal23/bag-of-apps-keras-11-08-16,Identical to poiss0nriot

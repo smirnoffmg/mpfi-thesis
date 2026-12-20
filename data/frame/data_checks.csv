@@ -1,0 +1,33 @@
+slug,verdict,task,train_file,rows,enough_rows,target,tree_score,trivial,kinds,heterogeneous,later_period,status
+DontGetKicked,include,binary,training.csv,72983,True,IsBadBuy,0.8212,False,,,,ok
+GiveMeSomeCredit,include,binary,cs-training.csv,150000,True,SeriousDlqin2yrs,0.8976,False,,,,ok
+allstate-claims-severity,include,regression,train.csv,188318,True,loss,0.0079,False,,,,ok
+bioresponse,include,binary,train.csv,3751,True,Activity,0.7235,False,,,,ok
+bnp-paribas-cardif-claims-management,include,binary,train.csv.zip,114321,True,target,0.6911,False,,,,ok
+bosch-production-line-performance,include,binary,train_numeric.csv.zip,1183747,True,Response,0.9866,False,,,,ok
+costa-rican-household-poverty-prediction,include,ordinal,train.csv,9557,True,Target,0.9355,False,,,,ok
+flavours-of-physics,include,binary,training.csv.zip,67553,True,signal,0.8013,False,,,,ok
+forest-cover-type-prediction,include,multiclass,train.csv,15120,True,Cover_Type,0.7937,False,,,,ok
+higgs-boson,include,binary,training.zip,250000,True,Label,0.7613,False,,,,ok
+home-credit-default-risk,include,binary,application_train.csv,307511,True,TARGET,0.8503,False,,,,ok
+homesite-quote-conversion,include,binary,train.csv.zip,260753,True,QuoteConversion_Flag,0.8864,False,,,,ok
+house-prices-advanced-regression-techniques,include,regression,train.csv,1460,False,SalePrice,0.7246,False,,,,ok
+ieee-fraud-detection,unclear,binary,train_transaction.csv,590540,True,isFraud,0.9553,False,,,True,ok
+liberty-mutual-group-property-inspection-prediction,unclear,regression,train.csv.zip,50999,True,Hazard,-0.9186,False,"{""integer"": 16, ""string"": 16}",True,,ok
+loan-default-prediction,include,regression,train_v2.csv.zip,105471,True,loss,-1.5611,False,,,,ok
+mercari-price-suggestion-challenge,include,regression,_7z/train.tsv,1482535,True,price,-0.5048,False,,,,ok
+mercedes-benz-greener-manufacturing,include,regression,train.csv.zip,4209,True,y,0.0398,False,,,,ok
+new-york-city-taxi-fare-prediction,include,regression,train.csv,55423856,True,fare_amount,0.5751,False,,,,ok
+nyc-taxi-trip-duration,include,regression,train.zip,1458644,True,trip_duration,-0.87,False,,,,ok
+otto-group-product-classification-challenge,unclear,multiclass,train.csv,61878,True,target,0.7175,False,"{""integer"": 93}",False,,ok
+porto-seguro-safe-driver-prediction,include,binary,train.csv,595212,True,target,0.9186,False,,,,ok
+prudential-life-insurance-assessment,include,ordinal,train.csv.zip,59381,True,Response,0.4444,False,,,,ok
+restaurant-revenue-prediction,include,regression,train.csv.zip,137,False,revenue,-1.7103,False,,,,ok
+santander-customer-satisfaction,unclear,binary,train.csv,76020,True,TARGET,0.9298,False,"{""integer"": 155, ""float"": 109, ""binary"": 105}",True,,ok
+santander-customer-transaction-prediction,unclear,binary,train.csv,200000,True,target,0.8341,False,"{""float"": 200}",False,,ok
+santander-value-prediction-challenge,unclear,regression,train.csv,4459,True,target,-0.4832,False,"{""float"": 1844, ""integer"": 2902, ""binary"": 245}",True,,ok
+shelter-animal-outcomes,include,multiclass,train.csv.gz,26729,True,OutcomeType,0.5368,False,,,,ok
+springleaf-marketing-response,include,binary,train.csv.zip,145231,True,target,0.6979,False,,,,ok
+talkingdata-mobile-user-demographics,include,multiclass,gender_age_train.csv.zip,74645,True,group,0.1416,False,,,,ok
+titanic,include,binary,train.csv,891,False,Survived,0.7543,False,,,,ok
+tmdb-box-office-prediction,include,regression,train.csv,3000,True,revenue,0.339,False,,,,ok

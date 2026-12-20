@@ -1,0 +1,10 @@
+{
+ "dataset": "kaggle/meta-kaggle/2347",
+ "snapshot": "2026-10-11",
+ "version": 2347,
+ "sha256": {
+  "Competitions.csv": "07cea94796b24fbafc092ef9d7a47d0ff24f73bc3e611220fd9c862d5bb5886e",
+  "CompetitionTags.csv": "d1ed19327ff15d74a9fbf946a7e0ffb0c8646098c1e7c30030714c1aa4084a75",
+  "Tags.csv": "169362c696920ebd578104f53f5e0ce103ae9d1901e4ae0d565dd153f00a5d55"
+ }
+}

@@ -1,0 +1,33 @@
+slug,manual_verdict,task,domain,rows,target,tree_score,data_verdict,reason
+DontGetKicked,include,binary,торговля и маркетинг,72983,IsBadBuy,0.8212,include,
+GiveMeSomeCredit,include,binary,финансы и страхование,150000,SeriousDlqin2yrs,0.8976,include,
+allstate-claims-severity,include,regression,финансы и страхование,188318,loss,0.0079,include,
+bioresponse,include,binary,медицина и биология,3751,Activity,0.7235,include,
+bnp-paribas-cardif-claims-management,include,binary,финансы и страхование,114321,target,0.6911,include,
+bosch-production-line-performance,include,binary,наука и инженерия,1183747,Response,0.9866,include,
+costa-rican-household-poverty-prediction,include,ordinal,общество и госуправление,9557,Target,0.9355,include,
+flavours-of-physics,include,binary,наука и инженерия,67553,signal,0.8013,include,
+forest-cover-type-prediction,include,multiclass,наука и инженерия,15120,Cover_Type,0.7937,include,
+higgs-boson,include,binary,наука и инженерия,250000,Label,0.7613,include,
+home-credit-default-risk,include,binary,финансы и страхование,307511,TARGET,0.8503,include,
+homesite-quote-conversion,include,binary,финансы и страхование,260753,QuoteConversion_Flag,0.8864,include,
+house-prices-advanced-regression-techniques,include,regression,недвижимость,1460,SalePrice,0.7246,exclude,condition 7
+ieee-fraud-detection,unclear,binary,финансы и страхование,590540,isFraud,0.9553,exclude,condition 5 (later test period)
+liberty-mutual-group-property-inspection-prediction,unclear,regression,финансы и страхование,50999,Hazard,-0.9186,include,
+loan-default-prediction,include,regression,финансы и страхование,105471,loss,-1.5611,include,
+mercari-price-suggestion-challenge,include,regression,торговля и маркетинг,1482535,price,-0.5048,include,
+mercedes-benz-greener-manufacturing,include,regression,наука и инженерия,4209,y,0.0398,include,
+new-york-city-taxi-fare-prediction,include,regression,транспорт и логистика,55423856,fare_amount,0.5751,include,
+nyc-taxi-trip-duration,include,regression,транспорт и логистика,1458644,trip_duration,-0.87,include,
+otto-group-product-classification-challenge,unclear,multiclass,торговля и маркетинг,61878,target,0.7175,exclude,condition 3 (homogeneous)
+porto-seguro-safe-driver-prediction,include,binary,финансы и страхование,595212,target,0.9186,include,
+prudential-life-insurance-assessment,include,ordinal,финансы и страхование,59381,Response,0.4444,include,
+restaurant-revenue-prediction,include,regression,торговля и маркетинг,137,revenue,-1.7103,exclude,condition 7
+santander-customer-satisfaction,unclear,binary,финансы и страхование,76020,TARGET,0.9298,include,
+santander-customer-transaction-prediction,unclear,binary,финансы и страхование,200000,target,0.8341,exclude,condition 3 (homogeneous)
+santander-value-prediction-challenge,unclear,regression,финансы и страхование,4459,target,-0.4832,include,
+shelter-animal-outcomes,include,multiclass,общество и госуправление,26729,OutcomeType,0.5368,include,
+springleaf-marketing-response,include,binary,финансы и страхование,145231,target,0.6979,include,
+talkingdata-mobile-user-demographics,include,multiclass,ИТ и интернет,74645,group,0.1416,include,
+titanic,include,binary,прочее,891,Survived,0.7543,exclude,condition 7
+tmdb-box-office-prediction,include,regression,прочее,3000,revenue,0.339,include,

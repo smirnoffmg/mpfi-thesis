@@ -1,0 +1,18 @@
+slug,verdict,reason,decision,note
+santander-value-prediction-challenge,unclear,non_tabular,12.10/10,условие 3 решается по данным после скачивания: разнородность обезличенных признаков из описания не видна
+otto-group-product-classification-challenge,unclear,non_tabular,12.10/10,условие 3 решается по данным после скачивания
+santander-customer-transaction-prediction,unclear,non_tabular,12.10/10,условие 3 решается по данным после скачивания
+santander-customer-satisfaction,unclear,non_tabular,12.10/10,условие 3 решается по данным после скачивания; префиксы столбцов в довод разметчика взяты не из выданных фактов
+liberty-mutual-group-property-inspection-prediction,unclear,non_tabular,12.10/10,условие 3 решается по данным после скачивания; заголовок ноутбука доводом о разнородности не служит
+dont-overfit-ii,exclude,undocumented,12.10/10,"условие 3 переносится на данные, но не выполнено условие 10: «a binary target of mysterious origin»"
+instant-gratification,exclude,undocumented,12.10/10,"условие 3 переносится на данные, но не выполнено условие 10: «There was no data dictionary», источник не описан"
+data-science-london-scikit-learn,exclude,synthetic,12.10/10,условие 3 переносится на данные; решает условие 8: «This is a synthetic data set of 40 features»
+ubiquant-market-prediction,exclude,not_iid,12.10/10,условие 3 переносится на данные; решает условие 5: «a forecasting competition»
+ghouls-goblins-and-ghosts-boo,exclude,undocumented,12.10/8,синтетикой по условию 8 считается только прямо названная генерация; источник не описан (условие 10)
+spaceship-titanic,exclude,undocumented,12.10/8,синтетикой по условию 8 считается только прямо названная генерация; источник не описан (условие 10)
+cat-in-the-dat-ii,exclude,duplicate,12.10/8,генерация прямо не названа; первым не выполнено условие 9 — повтор cat-in-the-dat
+amazon-employee-access-challenge,exclude,not_iid,12.10/9,тест — другие сотрудники («an unseen set of employees»): разбиение по группам
+sf-crime,exclude,not_iid,12.10/9,"тест — чередующиеся недели («week 1,3,5,7... belong to test set»): разбиение по блокам времени"
+ieee-fraud-detection,unclear,not_iid,12.10/9,"разбиение по времени известно из поста организатора, в выданных фактах его нет; проверить по данным (TransactionDT в train и test)"
+mercari-price-suggestion-challenge,include,,12.10/7,"текст описания — вспомогательный вход: цена предсказывается и по табличным признакам (бренд, категория, состояние, доставка)"
+um-game-playing-strength-of-mcts-variants,exclude,not_iid,12.10/9,"тест — новые игры («which variants to apply to new games»), у каждой игры много строк: разбиение по группам"
