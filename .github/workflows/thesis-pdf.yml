@@ -1,0 +1,40 @@
+name: Thesis PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "thesis/main.tex"
+      - "thesis/sections/**"
+      - "thesis/references.bib"
+      - "thesis/utf8gost705u.bst"
+      - ".github/workflows/thesis-pdf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: xu-cheng/latex-action@4.1.0
+        with:
+          working_directory: thesis
+          root_file: main.tex
+
+      # Runners are on UTC: without TZ a build between 00:00 and 03:00 MSK gets yesterday's date.
+      - name: Name the PDF by date
+        id: name
+        run: |
+          file="MPFI-thesis_$(TZ=Europe/Moscow date +%F)_${GITHUB_SHA::7}.pdf"
+          mv thesis/main.pdf "$file"
+          echo "file=$file" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.name.outputs.file }}
+          archive: false
+          retention-days: 90
