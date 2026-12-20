@@ -1,0 +1,21 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env, no compatibility patches needed (20.10/7); patches.json (author's seed), patches-noise.json (noise run), make_inputs.py builds train_part_subtype.csv and sample_submission.csv",
+ "holdout": "the competition's shared holdout (20.10/2): 5346 of 26729 rows, stratified by OutcomeType; training part 21383 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 0.84575,
+  "note": "Model: RandomForestClassifier(n_estimators=100, max_depth=9) on the whole training part, submitted as predict_proba (cells 29, 36, 39); the adapter returns the argmax class as predictions and mlogloss as the metric, as the accepted gouxute1. Not constant: argmax counts at seed 0 Adoption 2716, Died 1, Euthanasia 71, Return_to_owner 999, Transfer 1559. Seeds rule: the author fixed random_state=0 on the forest; the run's model seed replaces it. 04.11 (j), typed by hand on the full Kaggle train: n_estimators 100 and max_depth 9 (cell 29, no search in the notebook), the 'Mix' token of breed_type (cell 22), the age units of age_converter (cell 23: month 28 days, year 336 days, zero as 1/7/30/365 days). Train and test are preprocessed apart, as written: the test is filled with its own most frequent values and one-hot encoded by get_dummies on its own (cell 34); on our holdout this touches 4 of 5346 rows (0.07 %, AgeuponOutcome), holdout mode '1 year' = training mode '1 year'; SexuponOutcome has no gap in the holdout (1 in training, filled with 'Neutered Male'). MSS columns: DateTime is dropped by the author (cells 25, 34) and never reaches the model; Name only as has_name (missing → 0); SexuponOutcome is mode-filled per part and one-hot encoded per part, so a category present in one part only gives the two parts different dummy columns and the forest's predict raises on the feature names. AgeuponOutcome (not an MSS column) goes through split(' ') and int() in age_converter, which raise on a value without one space or a non-integer count. No training filter."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.84575,
+  "noise_original": 0.008,
+  "noise_adapter": 0.008,
+  "threshold": 0.008,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match. compare.py has no mlogloss comparison (it exits before running), so the comparison was made by hand from the saved .npz files of compare.py run (seeds 0, 1, 2) and the two submissions, with compare.py's multiclass rule: share of different argmax labels on all 5346 holdout rows. Original seed_a (random_state 0) mlogloss 0.84575, seed_b (random_state 1) 0.84502; adapter seeds 0/1/2: 0.84575/0.84502/0.84602. Noise adapter 0-1 0.0080, 0-2 0.0080, 1-2 0.0060. Adapter seed and original agree seed for seed: seed 0 vs seed_a and seed 1 vs seed_b both 0.0000. Base run and repeat at seed 0 identical."
+ }
+}

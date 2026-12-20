@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "TRAIN_FILE = \"{0}/train.csv\".format(DATA_DIR)",
+   "TRAIN_FILE = \"/work/train_part.csv\""
+  ],
+  [
+   "TEST_FILE = \"{0}/test.csv\".format(DATA_DIR)",
+   "TEST_FILE = \"/work/test_part.csv\""
+  ],
+  [
+   "    'eval_metric': 'mae'\n}",
+   "    'eval_metric': 'mae',\n    'nthread': 4\n}"
+  ],
+  [
+   "xgb_test.to_csv('xgb_test.csv', index=0)",
+   "xgb_test.to_csv('/work/out/xgb_test.csv', index=0, float_format='%.17g')"
+  ],
+  [
+   "from sklearn.cross_validation import KFold",
+   "from sklearn.model_selection import KFold"
+  ],
+  [
+   "kf = KFold(ntrain, n_folds=NFOLDS, shuffle=True, random_state=SEED)",
+   "kf = KFold(n_splits=NFOLDS, shuffle=True, random_state=SEED).split(x_train)"
+  ],
+  [
+   "y_train = np.log(train[TARGET]).ravel()",
+   "y_train = np.log(train[TARGET]).to_numpy().ravel()"
+  ],
+  [
+   "xgb_model = XgbWrapper(seed=SEED, params=xgb_params)",
+   "xgb_model = XgbWrapper(seed=2, params=xgb_params)"
+  ]
+ ]
+}

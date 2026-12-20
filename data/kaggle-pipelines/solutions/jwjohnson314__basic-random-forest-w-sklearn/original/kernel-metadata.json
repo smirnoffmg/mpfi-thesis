@@ -1,0 +1,21 @@
+{
+  "id": "jwjohnson314/basic-random-forest-w-sklearn",
+  "id_no": 9843,
+  "title": "Basic Random Forest w sklearn",
+  "code_file": "basic-random-forest-w-sklearn.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "liberty-mutual-group-property-inspection-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

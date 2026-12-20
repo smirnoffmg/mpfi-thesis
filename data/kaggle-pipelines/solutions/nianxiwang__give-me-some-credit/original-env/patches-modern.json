@@ -1,0 +1,40 @@
+{
+ "skip_cells": [
+  4,
+  5,
+  6,
+  7,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import xgboost as xgb\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/GiveMeSomeCredit/cs-training.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/GiveMeSomeCredit/cs-test.csv').drop('Unnamed: 0',axis=1)",
+   "pd.read_csv('/work/test_part.csv').drop('Unnamed: 0',axis=1).assign(SeriousDlqin2yrs=np.nan)"
+  ],
+  [
+   "test_result.to_csv('sampleEntry.csv',index=False)",
+   "test_result.to_csv('/work/out/sampleEntry.csv',index=False)"
+  ]
+ ]
+}

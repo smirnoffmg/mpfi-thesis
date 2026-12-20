@@ -1,0 +1,160 @@
+{
+ "skip_cells": [
+  29,
+  154
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n\nsns.set(font_scale=2.2)\nplt.style.use('seaborn')\n",
+   ""
+  ],
+  [
+   "warnings.filterwarnings('ignore')\nimport time",
+   "warnings.filterwarnings('ignore')\nimport time\nnp.random.seed(11989)  # 01.11 (a): the author's global numpy draws (params, fold shuffles) seeded"
+  ],
+  [
+   "import featuretools as ft\n",
+   ""
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "df_train['edjef'] = np.max(df_train[['edjefa','edjefe']], axis=1)\ndf_test['edjef'] = np.max(df_test[['edjefa','edjefe']], axis=1)\n\n# fix some",
+   "df_train['edjef'] = df_train[['edjefa','edjefe']].max(axis=1, numeric_only=True)  # pandas 2+: old pandas dropped the object columns\ndf_test['edjef'] = df_test[['edjefa','edjefe']].max(axis=1, numeric_only=True)\n\n# fix some"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "submission.to_csv('submission_with_new_feature_set.csv', index = False)",
+   "submission.to_csv('/work/out/submission_with_new_feature_set.csv', index = False)"
+  ],
+  [
+   "submission.to_csv('submission_shap_randomized_search.csv', index = False)",
+   "submission.to_csv('/work/out/submission_shap_randomized_search.csv', index = False)"
+  ],
+  [
+   "params['seed']  =1989",
+   "params['seed']  =11989  # noise run\n    params['num_threads'] = 4  # thread cap"
+  ],
+  [
+   "    kfold = 5\n",
+   "    clf.set_params(n_jobs=4)  # thread cap\n    kfold = 5\n"
+  ],
+  [
+   "    kfold = 10\n",
+   "    clf.set_params(n_jobs=4)  # thread cap\n    kfold = 10\n"
+  ],
+  [
+   "temp_shap_df = extract_good_features_using_shap_LGB(params, SEED)",
+   "temp_shap_df = extract_good_features_using_shap_LGB(params, SEED + 10000)  # noise run"
+  ],
+  [
+   "predicts_result, feat_importance_df = LGB_OOF(params, new_categorical_feats, N_Folds, SEED=1989)",
+   "predicts_result, feat_importance_df = LGB_OOF(params, new_categorical_feats, N_Folds, SEED=11989)  # noise run"
+  ],
+  [
+   "predicts_result, feat_importance_df = LGB_OOF(optimized_param, new_categorical_feats, N_Folds, SEED=1989)",
+   "predicts_result, feat_importance_df = LGB_OOF(optimized_param, new_categorical_feats, N_Folds, SEED=11989)  # noise run"
+  ],
+  [
+   "categorical_feature=categorical_feats,\n                early_stopping_rounds=500, verbose=500)",
+   "categorical_feature=categorical_feats,\n                callbacks=[lgb.early_stopping(500), lgb.log_evaluation(500)])  # LightGBM 4: fit takes callbacks"
+  ],
+  [
+   "categorical_feature=new_categorical_feats,\n                early_stopping_rounds=500, verbose=500)",
+   "categorical_feature=new_categorical_feats,\n                callbacks=[lgb.early_stopping(500), lgb.log_evaluation(500)])  # LightGBM 4: fit takes callbacks"
+  ],
+  [
+   "categorical_feature=categorical_feats,\n                callbacks=[lgb.early_stopping(500), lgb.log_evaluation(500)])  # LightGBM 4: fit takes callbacks\n        shap_values = shap.TreeExplainer(clf.booster_).shap_values(X_train)\n",
+   "categorical_feature=categorical_feats,\n                callbacks=[lgb.early_stopping(500), lgb.log_evaluation(500)])  # LightGBM 4: fit takes callbacks\n        shap_values = shap.TreeExplainer(clf.booster_).shap_values(X_train)\n        shap_values = np.moveaxis(np.asarray(shap_values), -1, 0) if np.ndim(shap_values) == 3 else shap_values  # shap 0.45+: (rows, features, classes); 2018 shap: a list per class\n"
+  ],
+  [
+   "categorical_feature=new_categorical_feats,\n                callbacks=[lgb.early_stopping(500), lgb.log_evaluation(500)])  # LightGBM 4: fit takes callbacks\n        shap_values = shap.TreeExplainer(clf.booster_).shap_values(X_train)\n",
+   "categorical_feature=new_categorical_feats,\n                callbacks=[lgb.early_stopping(500), lgb.log_evaluation(500)])  # LightGBM 4: fit takes callbacks\n        shap_values = shap.TreeExplainer(clf.booster_).shap_values(X_train)\n        shap_values = np.moveaxis(np.asarray(shap_values), -1, 0) if np.ndim(shap_values) == 3 else shap_values  # shap 0.45+: (rows, features, classes); 2018 shap: a list per class\n"
+  ],
+  [
+   "    pred_labels = predictions.reshape(",
+   "    if predictions.ndim == 2:  # LightGBM 4 hands (n, classes); 2018 LightGBM a class-major 1-D array\n        predictions = predictions.T.reshape(-1)\n    pred_labels = predictions.reshape("
+  ],
+  [
+   "df_train['rez_esc'].fillna(0, inplace=True)",
+   "df_train['rez_esc'] = df_train['rez_esc'].fillna(0)  # pandas 3 CoW: chained inplace is a no-op"
+  ],
+  [
+   "df_test['rez_esc'].fillna(0, inplace=True)",
+   "df_test['rez_esc'] = df_test['rez_esc'].fillna(0)  # pandas 3 CoW: chained inplace is a no-op"
+  ],
+  [
+   "df_train['SQBmeaned'].fillna(0, inplace=True)",
+   "df_train['SQBmeaned'] = df_train['SQBmeaned'].fillna(0)  # pandas 3 CoW: chained inplace is a no-op"
+  ],
+  [
+   "df_test['SQBmeaned'].fillna(0, inplace=True)",
+   "df_test['SQBmeaned'] = df_test['SQBmeaned'].fillna(0)  # pandas 3 CoW: chained inplace is a no-op"
+  ],
+  [
+   "df_train['meaneduc'].fillna(0, inplace=True)",
+   "df_train['meaneduc'] = df_train['meaneduc'].fillna(0)  # pandas 3 CoW: chained inplace is a no-op"
+  ],
+  [
+   "df_test['meaneduc'].fillna(0, inplace=True)",
+   "df_test['meaneduc'] = df_test['meaneduc'].fillna(0)  # pandas 3 CoW: chained inplace is a no-op"
+  ],
+  [
+   "df_train['v18q1'].fillna(0, inplace=True)",
+   "df_train['v18q1'] = df_train['v18q1'].fillna(0)  # pandas 3 CoW: chained inplace is a no-op"
+  ],
+  [
+   "df_test['v18q1'].fillna(0, inplace=True)",
+   "df_test['v18q1'] = df_test['v18q1'].fillna(0)  # pandas 3 CoW: chained inplace is a no-op"
+  ],
+  [
+   "df_train['v2a1'].fillna(0, inplace=True)",
+   "df_train['v2a1'] = df_train['v2a1'].fillna(0)  # pandas 3 CoW: chained inplace is a no-op"
+  ],
+  [
+   "df_test['v2a1'].fillna(0, inplace=True)",
+   "df_test['v2a1'] = df_test['v2a1'].fillna(0)  # pandas 3 CoW: chained inplace is a no-op"
+  ],
+  [
+   "df_test[new_col_name] = df_test['v2a1'] / df_test[col]\n\n# --- cell 76\nfor col in new_feats:\n    df_train[col].replace([np.inf], np.nan, inplace=True)\n    df_train[col].fillna(0, inplace=True)\n    \n    df_test[col].replace([np.inf], np.nan, inplace=True)\n    df_test[col].fillna(0, inplace=True)",
+   "df_test[new_col_name] = df_test['v2a1'] / df_test[col]\n\n# --- cell 76\nfor col in new_feats:  # pandas 3 CoW: chained inplace is a no-op\n    df_train[col] = df_train[col].replace([np.inf], np.nan)\n    df_train[col] = df_train[col].fillna(0)\n    \n    df_test[col] = df_test[col].replace([np.inf], np.nan)\n    df_test[col] = df_test[col].fillna(0)"
+  ],
+  [
+   "df_test[new_col_name] = df_test['rooms'] / df_test[col]\n\nfor col in new_feats:\n    df_train[col].replace([np.inf], np.nan, inplace=True)\n    df_train[col].fillna(0, inplace=True)\n    \n    df_test[col].replace([np.inf], np.nan, inplace=True)\n    df_test[col].fillna(0, inplace=True)",
+   "df_test[new_col_name] = df_test['rooms'] / df_test[col]\n\nfor col in new_feats:  # pandas 3 CoW: chained inplace is a no-op\n    df_train[col] = df_train[col].replace([np.inf], np.nan)\n    df_train[col] = df_train[col].fillna(0)\n    \n    df_test[col] = df_test[col].replace([np.inf], np.nan)\n    df_test[col] = df_test[col].fillna(0)"
+  ],
+  [
+   "df_test[new_col_name] = df_test['bedrooms'] / df_test[col]\n\nfor col in new_feats:\n    df_train[col].replace([np.inf], np.nan, inplace=True)\n    df_train[col].fillna(0, inplace=True)\n    \n    df_test[col].replace([np.inf], np.nan, inplace=True)\n    df_test[col].fillna(0, inplace=True)",
+   "df_test[new_col_name] = df_test['bedrooms'] / df_test[col]\n\nfor col in new_feats:  # pandas 3 CoW: chained inplace is a no-op\n    df_train[col] = df_train[col].replace([np.inf], np.nan)\n    df_train[col] = df_train[col].fillna(0)\n    \n    df_test[col] = df_test[col].replace([np.inf], np.nan)\n    df_test[col] = df_test[col].fillna(0)"
+  ],
+  [
+   "df_test[new_col_name] = df_test['v18q1'] / df_test[col]\n\nfor col in new_feats:\n    df_train[col].replace([np.inf], np.nan, inplace=True)\n    df_train[col].fillna(0, inplace=True)\n    \n    df_test[col].replace([np.inf], np.nan, inplace=True)\n    df_test[col].fillna(0, inplace=True)",
+   "df_test[new_col_name] = df_test['v18q1'] / df_test[col]\n\nfor col in new_feats:  # pandas 3 CoW: chained inplace is a no-op\n    df_train[col] = df_train[col].replace([np.inf], np.nan)\n    df_train[col] = df_train[col].fillna(0)\n    \n    df_test[col] = df_test[col].replace([np.inf], np.nan)\n    df_test[col] = df_test[col].fillna(0)"
+  ],
+  [
+   "df_test[new_col_name] = df_test['qmobilephone'] / df_test[col]\n\nfor col in new_feats:\n    df_train[col].replace([np.inf], np.nan, inplace=True)\n    df_train[col].fillna(0, inplace=True)\n    \n    df_test[col].replace([np.inf], np.nan, inplace=True)\n    df_test[col].fillna(0, inplace=True)",
+   "df_test[new_col_name] = df_test['qmobilephone'] / df_test[col]\n\nfor col in new_feats:  # pandas 3 CoW: chained inplace is a no-op\n    df_train[col] = df_train[col].replace([np.inf], np.nan)\n    df_train[col] = df_train[col].fillna(0)\n    \n    df_test[col] = df_test[col].replace([np.inf], np.nan)\n    df_test[col] = df_test[col].fillna(0)"
+  ],
+  [
+   "df_test[new_col_name] = df_test['rez_esc'] / df_test[col]\n\nfor col in new_feats:\n    df_train[col].replace([np.inf], np.nan, inplace=True)\n    df_train[col].fillna(0, inplace=True)\n    \n    df_test[col].replace([np.inf], np.nan, inplace=True)\n    df_test[col].fillna(0, inplace=True)",
+   "df_test[new_col_name] = df_test['rez_esc'] / df_test[col]\n\nfor col in new_feats:  # pandas 3 CoW: chained inplace is a no-op\n    df_train[col] = df_train[col].replace([np.inf], np.nan)\n    df_train[col] = df_train[col].fillna(0)\n    \n    df_test[col] = df_test[col].replace([np.inf], np.nan)\n    df_test[col] = df_test[col].fillna(0)"
+  ],
+  [
+   "train['dependency'].replace(np.inf, 0, inplace=True)",
+   "train['dependency'] = train['dependency'].replace(np.inf, 0)  # pandas 3 CoW: chained inplace is a no-op"
+  ],
+  [
+   "test['dependency'].replace(np.inf, 0, inplace=True)",
+   "test['dependency'] = test['dependency'].replace(np.inf, 0)  # pandas 3 CoW: chained inplace is a no-op"
+  ]
+ ]
+}

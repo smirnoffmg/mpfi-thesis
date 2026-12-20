@@ -1,0 +1,32 @@
+{
+  "id": "iambankaratharva/eda-ensemble-xgboost-et-bnp-paribas-cardif",
+  "id_no": 9639188,
+  "title": "EDA + Ensemble (XGBoost & ET) BNP Paribas Cardif",
+  "code_file": "eda-ensemble-xgboost-et-bnp-paribas-cardif.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "insurance",
+    "classification",
+    "ensembling",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn",
+    "sklearn",
+    "xgboost",
+    "exploratory data analysis"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bnp-paribas-cardif-claims-management"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:e27704be0d7bf72d810cbce87059a0cf8386f9b2747af80385c0d8db33c9ebda",
+  "machine_shape": "None"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "dhruvgupta2801/don-t-get-kicked",
+  "id_no": 9509800,
+  "title": "Don't get Kicked",
+  "code_file": "don-t-get-kicked.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "DontGetKicked"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:534fc01d08e72720bc43470add25ffa3625586ec2eff0225ceaa63cb8be75991",
+  "machine_shape": "NvidiaTeslaK80"
+}

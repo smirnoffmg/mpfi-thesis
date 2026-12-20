@@ -1,0 +1,53 @@
+{
+ "skip_cells": [
+  10,
+  29,
+  33
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   "import os\n"
+  ],
+  [
+   "pd.concat((pd.read_csv('../input/train.csv'), pd.read_csv('../input/train.csv')))",
+   "pd.concat((pd.read_csv(os.environ['E71_WORK'] + '/train_part.csv'), pd.read_csv(os.environ['E71_WORK'] + '/test_part.csv')))"
+  ],
+  [
+   "df_all['dropoff_datetime'] = df_all['dropoff_datetime'].apply(pd.Timestamp)",
+   ""
+  ],
+  [
+   ".dt.weekofyear",
+   ".dt.isocalendar().week"
+  ],
+  [
+   "pd.TimeGrouper(group_freq)",
+   "pd.Grouper(freq=group_freq)"
+  ],
+  [
+   "    .drop('dropoff_cluster', axis=1) \\\n",
+   ""
+  ],
+  [
+   "subsample=0.7, colsample_bytree=0.3)",
+   "subsample=0.7, colsample_bytree=0.3, early_stopping_rounds=10)"
+  ],
+  [
+   "early_stopping_rounds=10, verbose=25)",
+   "verbose=25)"
+  ],
+  [
+   "ntree_limit=xgb.best_ntree_limit",
+   "iteration_range=(0, xgb.best_iteration + 1)"
+  ],
+  [
+   "df_sub.to_csv('subs/sub001.csv')",
+   "df_sub.to_csv(os.environ['E71_OUT'] + '/sub001.csv')"
+  ]
+ ]
+}

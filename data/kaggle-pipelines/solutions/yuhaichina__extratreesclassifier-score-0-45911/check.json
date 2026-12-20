@@ -1,0 +1,24 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.77471
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.77471,
+  "noise_original": 0.0216,
+  "noise_adapter_pairs": {
+   "0-1": 0.0216,
+   "0-2": 0.0217,
+   "1-2": 0.0227
+  },
+  "threshold": 0.0227,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: the author sets no random_state, so the forest is seeded (decision 01.11 a): the original with random_state 0 (author run) and 1 (noise run), the adapter with the model seed; the original at seeds 0 and 1 reproduces the adapter's seeds 0 and 1 (roc_auc 0.77471 and 0.77438). Two adapter runs at seed 0 give identical predictions; about 80 s per adapter run with 4 threads, 1.9 GB peak; the original about 4.5-5.3 min single-threaded (author's n_jobs). The script is one of several near-copies in the frame of the 'ExtraTreesClassifier (score 0.45911)' kernel (anilkumarkuppa/extratreesclassifier-score-0-45911 differs only in min_samples_split/min_samples_leaf 4; kishoreb4/extratrees and chabir/... share the preparation)"
+ }
+}

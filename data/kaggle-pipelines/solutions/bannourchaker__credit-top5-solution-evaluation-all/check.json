@@ -1,0 +1,25 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared fifth of the rows, stratified (20.10/2)",
+ "carried_over": "the ten-fold average of pipe1_model_lgbm_woe_powertransformer2 (cells 35, 54, 70) that writes sclf1.csv (cell 71), the notebook's only submission; the stacking, CatBoost, HGB and XGBoost pipes feed no submission",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.864176
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.864176,
+  "noise_original": 0.0033,
+  "noise_adapter_pairs": {
+   "0-1": 0.0033,
+   "0-2": 0.0029,
+   "1-2": 0.0034
+  },
+  "threshold": 0.0034,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match (same ROC AUC 0.8641762206819784, no label differs); seed_a is the author's seeds (imputing XGBoost 42, MiniBatchKMeans 0, StratifiedKFold 42, LightGBM 42), seed_b all four +1, which the adapter's model seed 1 reproduces (ROC AUC 0.86412 both). Both run with OMP_NUM_THREADS=4 / CES_N_JOBS=4; a repeat of the adapter at seed 0 gives identical predictions. The imputing regressors of cells 12-14 are fitted on the training part and the holdout together, without the target (as the author's train/test concatenation; no holdout label reaches training, so not leakage under 12.10/5). Cell 23 fits category_encoders' WOE on cluster labels with a fresh index and the fold's target with the fold's row labels: the author's category_encoders 2.3 aligned them by label, pairing clusters and targets of different rows; 2.11 refuses mismatched indexes, so its old convert_inputs is restored in the original and emulated in the adapter (KMeansWOE, checked bitwise against the patched encoder). pandas 3 refuses float32 predictions in the float16 NumberOfDependents column; they are cast to the column dtype, as pandas 1.3 stored them. The notebook keeps no outputs; on our training part its own 10-fold CV prints mean ROC AUC 0.86365"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "competition": "allstate-claims-severity",
+ "e70": {
+  "status": "failed",
+  "reason": "GPU (05.11 u): the submission is the mean of three boosters (cells 21-22 of original/allstate-claims-severity-score-1113-12994.ipynb), two of them set to run on a GPU: XGBRegressor(tree_method='gpu_hist', ...) in cell 15 and CatBoostRegressor(task_type='GPU', ...) in cell 19 (LGBMRegressor in cell 17 runs on the CPU, its device='gpu' is commented out); kernel-metadata.json has enable_gpu true, machine NvidiaTeslaT4. GPU settings are kept and the solution waits for a GPU machine.",
+  "estimate": "not measured: nothing run (05.11 u forbids running it on the CPU)",
+  "done": "original/ copied unchanged; screened by step 2 (hypothesis.md condition 11, 12.10/5): no leakage (cell 5 drops training rows with loss > 40000 by the training target, 02.11 c; the threshold is a hand-typed author choice, 04.11 j), no network, no external data, Python; no adapter, environment or E71 run",
+  "note": "for the GPU transfer: label encoding fitted on training and test rows together (cell 10), log1p target and expm1 of the blend (cells 6, 22); hyperparameters of all three models typed in by hand (cells 15, 17, 19; the commented optuna import in cell 13 suggests a search outside the notebook, 04.11 j); fixed seeds 18 on all three models (Seeds rule); objective 'reg:linear' is removed in current xgboost (deprecated alias of reg:squarederror, unverified until run) and np.object in cells 9-10 is removed in current numpy, both 20.10/7 compatibility patches to be confirmed by a run; CatBoost receives cat_features as column positions of label-encoded integer columns (cell 9)."
+ }
+}

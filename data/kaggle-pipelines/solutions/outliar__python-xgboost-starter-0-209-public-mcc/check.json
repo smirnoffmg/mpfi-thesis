@@ -1,0 +1,7 @@
+{
+ "competition": "bosch-production-line-performance",
+ "e70": {
+  "status": "excluded",
+  "reason": "base run fails on our training part: the published notebook has lost its feature-selection step: cell 2, which the markdown and cell 4 presuppose (fit an XGBClassifier clf on a sample of train_date + train_numeric), now only reads Id and Response and writes them to submission.csv.gz, so cell 4 reads clf.feature_importances_ before any clf exists. Run on the shared training part (80000 rows, seed 20261020) with input/output patches and one compatibility patch only (sklearn.cross_validation -> sklearn.model_selection, 20.10/7; matplotlib/seaborn and plt.hist dropped as output; Python 3.13.5, xgboost 3.4.1, scikit-learn 1.9.1, pandas 3.1.0): NameError: name 'clf' is not defined at cell 4 (important_indices = np.where(clf.feature_importances_>0.005)[0]). Not version drift: the error is the same in any environment, and restoring the step would mean writing the author's sampling and selection model for them (sample size, sampling rule and clf settings are not in the notebook)"
+ }
+}

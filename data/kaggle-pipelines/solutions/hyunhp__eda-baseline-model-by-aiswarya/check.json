@@ -1,0 +1,21 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 42) and patches-noise.json (forest seed 43); input built by build_train_input.py; patches.md",
+ "holdout": "the competition's shared fifth of the training frame (20.10/2), all rows scored",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.47966,
+  "note": "FLAG high-noise: threshold 0.1168 > 0.1 (median relative difference between seeds of a 10-tree forest); adapter seed 42 predictions range 7.53-15515.63 s, 19999 distinct values of 20000; regression, no label boundary. FLAG own-stat: the KMeans(8) of cell 66 is fitted on the pickup and dropoff coordinates of the training part and the holdout together; all 20000 holdout rows get their neighbourhood features from these centres; the step carries an MSS perturbation of the training coordinates into the centres and so into the holdout's neighbourhoods too, it does not damp it. Seeds rule: the author typed random_state 42 on the forest (cell 94), it takes the run's seed; train_test_split random_state 42 (cell 86, the forest sees 60000 of 80000 training rows, a fixed random subset) and KMeans random_state 0 (cell 66) are the author's fixed seeds and stay. library drift (05.11 s): KMeans n_init default is 'auto' (one k-means++ start) since scikit-learn 1.4 per its docs; the author's version most likely made 10 starts (unverified); today's behaviour in both. Author bugs kept as written, same in the original: training dropoff_longitude_round3 is rounded from pickup_longitude (cell 14, cell 76 uses dropoff_longitude for the test) and the training neighbourhoods are predicted on [pickup_latitude, dropoff_longitude] and [dropoff_latitude, pickup_longitude] (cell 66, the test on its own pairs, cell 76); the author's validation MSE on log scale 0.22474 (sqrt 0.474, cell 96 calls it RMSE) against holdout RMSLE 0.47966, so not an author-bug flag. (j)/(k): n_clusters 8, n_estimators 10, earth radius 6373 km, rounding to 3 places, test_size 0.25, max_levels 2 and the day codes Sunday 0..Saturday 6 are typed in the source kernel aiswaryaramachandran/eda-baseline-model-0-40-rmse, which cell 0 says this one copies. MSS columns pickup_longitude, dropoff_latitude, pickup_latitude: the author drops the raw columns in cell 78, but they reach the forest through the rounded coordinates, haversine distance, bearing and neighbourhoods (pickup_longitude twice on training rows, cell 14 bug); nothing on them raises on an unseen value, the KMeans fit and predict would raise on a NaN; no training filter. The strict pickup_datetime format '%Y-%m-%d %H:%M:%S' (cells 4, 76) is not an MSS column. dropoff_datetime (train-only, 12.10/12) is read by the author only for features dropped in cell 78; it is not in the adapter, the original gets it rebuilt by original-env/build_train_input.py. Two submissions (linear regression cell 92, forest cell 97): the last, the forest, is transferred (21.10/1). kernel-metadata enables a GPU, but no cell uses one."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.47966,
+  "noise_original": 0.114,
+  "noise_adapter": 0.1168,
+  "threshold": 0.1168,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "adapter seed 42 and the original's author-seed run agree to the last bit: max absolute difference 0.0 of the predicted seconds on 20000 of 20000 rows (submission read with float_precision='round_trip'); original noise run: forest random_state 43. Base run and repeat at seed 42 give identical predictions."
+ }
+}

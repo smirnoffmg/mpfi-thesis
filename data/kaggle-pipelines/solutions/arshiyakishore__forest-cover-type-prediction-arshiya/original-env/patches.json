@@ -1,0 +1,24 @@
+{
+ "skip_cells": [
+  15,
+  16
+ ],
+ "replace": [
+  [
+   "pd.read_csv(\"/kaggle/input/forest-cover-type-prediction/train.csv\")",
+   "pd.read_csv(\"train_part.csv\")"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/forest-cover-type-prediction/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "RandomForestClassifier(n_estimators=90)",
+   "RandomForestClassifier(n_estimators=90, random_state=0)"
+  ],
+  [
+   "# --- cell 29\nsubmission.to_csv('submission.csv', index=False)",
+   "# --- cell 29\nsubmission.to_csv('out/submission.csv', index=False)"
+  ]
+ ]
+}

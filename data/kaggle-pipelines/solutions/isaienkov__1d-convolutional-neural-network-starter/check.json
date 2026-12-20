@@ -1,0 +1,7 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only model is a Keras Sequential 1D CNN on the StandardScaler/LabelBinarizer-encoded features reshaped to (n_features, 1) (Convolution1D 32 filters of length 3 relu, Convolution1D 16 of length 1 relu, Flatten, dropout 0.2, Dense 128 relu, dropout 0.2, Dense 64 relu, Dense 2 softmax; binary_crossentropy, SGD lr 0.0025 momentum 0.85, 5 epochs, batch 128, cell 4) whose predict_proba writes the submission (cell 5); sklearn supplies only StandardScaler and LabelBinarizer inside the author's FeatureBinarizatorAndScaler (cell 2), there is no sklearn/xgboost/lightgbm/catboost model in the notebook"
+ }
+}

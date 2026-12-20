@@ -1,0 +1,24 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env, no compatibility patches needed (20.10/7); patches.json (seed 0), patches-noise.json (seed 1)",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.37045
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.37045,
+  "noise_original": 0.2124,
+  "noise_adapter_pairs": {
+   "0-1": 0.2124,
+   "0-2": 0.2224,
+   "1-2": 0.204
+  },
+  "threshold": 0.2224,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "the author seeds neither the undersampling, the split nor the forest (01.11 a); with all three seeded 0 the original matches the adapter's seed 0 exactly on the 598 heads of household"
+ }
+}

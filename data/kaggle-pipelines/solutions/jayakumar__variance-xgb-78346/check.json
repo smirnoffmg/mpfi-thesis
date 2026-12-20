@@ -1,0 +1,21 @@
+{
+ "competition": "springleaf-marketing-response",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "the competition's shared holdout, 20 % of rows stratified, seed 20261020 (20.10/2); the training part has 80000 rows, under the author's 100000-row limit",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.74461,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.74461,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match; the booster samples no rows or columns, so seeds change no prediction on either side"
+ }
+}

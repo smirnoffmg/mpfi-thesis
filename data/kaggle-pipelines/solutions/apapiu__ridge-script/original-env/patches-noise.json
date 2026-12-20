@@ -1,0 +1,8 @@
+{"replace": [
+  ["pd.read_csv('../input/train.tsv', sep='\\t')", "pd.read_csv('/work/train_part.csv')"],
+  ["pd.read_csv('../input/test.tsv', sep='\\t')", "pd.read_csv('/work/test_part.csv').rename(columns={'train_id': 'test_id'})"],
+  ["pd.concat([df_train, df_test], 0)", "pd.concat([df_train, df_test], axis=0)"],
+  ["\"item_condition_id\", \"shipping\"]], sparse = True).values)", "\"item_condition_id\", \"shipping\"]], sparse = False).values.astype(float))"],
+  ["Ridge(solver = \"lsqr\", fit_intercept=False)", "Ridge(solver = \"lsqr\", fit_intercept=False, random_state=1)"],
+  ["df_test[[\"test_id\", \"price\"]].to_csv(\"submission_ridge.csv\", index = False)", "df_test[[\"test_id\", \"price\"]].to_csv(\"/work/out/submission_ridge.csv\", index = False)"]
+]}

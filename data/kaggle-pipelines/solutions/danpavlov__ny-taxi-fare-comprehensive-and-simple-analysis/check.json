@@ -1,0 +1,22 @@
+{
+  "competition": "new-york-city-taxi-fare-prediction",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's run, split seed 0) and patches-noise.json (noise run, split seed 1)",
+  "holdout": "the competition's shared holdout (20.10/2), a fifth of the 100 000-row frame",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "rmse",
+    "adapter": 5.06117,
+    "dummy": 10.00863,
+    "review": "REVIEW: the author typed in airport coordinates (JFK/EWR/LGA, cell 34) and the NYC bounding-box filter (cell 21) as external facts, which the 12.10/20.10/21.10 decisions do not cover; they were transferred by the closest rule as public geography, not derived from training data. The XGBoost submission chosen in cell 66 matches the original exactly (divergence 0.0000, threshold 0.0424). To get there, the unseeded early-stopping split was seeded (01.11/a), the linear-regression submission cells were skipped because they crash on a NaN holdout row (02.11/e), and two xgboost compatibility patches were applied (reg:linear and ntree_limit)."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 5.06117,
+    "noise_original": 0.0368,
+    "noise_adapter": 0.0424,
+    "threshold": 0.0424,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7",
+    "note": "exact match up to float32 storage of the rounded predictions (median relative difference 2e-8)"
+  }
+}

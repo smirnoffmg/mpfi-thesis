@@ -1,0 +1,7 @@
+{
+ "competition": "springleaf-marketing-response",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only model is a Keras Sequential MLP on 140 standardised columns (Dense 32 + relu + dropout 0.5, Dense 32 + relu + dropout 0.5, Dense 2 sigmoid; lecun_uniform init, categorical_crossentropy, adadelta; 8-fold validation with 50 epochs, batch 256, then the submission model with 10 epochs, batch 16, lines 71-85, 124, 136); sklearn supplies only LabelEncoder, StandardScaler, KFold and roc_auc_score, there is no sklearn/xgboost/lightgbm/catboost model in the script; same reason as yangnanhai/keras-around-0-9633, ouranos/lasagne-nn and the Keras MLPs excluded in talkingdata (draws.csv)"
+ }
+}

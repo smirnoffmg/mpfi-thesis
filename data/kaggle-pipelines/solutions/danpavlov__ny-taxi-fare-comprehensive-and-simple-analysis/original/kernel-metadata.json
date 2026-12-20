@@ -1,0 +1,23 @@
+{
+  "id": "danpavlov/ny-taxi-fare-comprehensive-and-simple-analysis",
+  "id_no": 1372825,
+  "title": "NY Taxi Fare - Comprehensive and Simple Analysis",
+  "code_file": "ny-taxi-fare-comprehensive-and-simple-analysis.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:0d45942ef07f876f60dcac4ce82814354f7869e6cfb920caf8fc121ca930d281",
+  "machine_shape": "NvidiaTeslaT4"
+}

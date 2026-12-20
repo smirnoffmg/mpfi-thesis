@@ -1,0 +1,25 @@
+{
+  "id": "confirm/xfeat-cudf-lightgbm-catboost-wip",
+  "id_no": 10233956,
+  "title": "xfeat + cuDF + LightGBM + CatBoost (WIP)",
+  "code_file": "xfeat-cudf-lightgbm-catboost-wip.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "cdeotte/rapids"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bnp-paribas-cardif-claims-management"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:f114e0b8e7fd2de3381e79ac7c5ab705efa926257902e2b4d03f788bf3b6b049",
+  "machine_shape": "None"
+}

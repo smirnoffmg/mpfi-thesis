@@ -1,0 +1,25 @@
+{
+  "id": "jeru666/random-forest-pipeline",
+  "id_no": 377816,
+  "title": "Random Forest - Pipeline",
+  "code_file": "random-forest-pipeline.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "data visualization",
+    "feature engineering",
+    "random forest"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

@@ -1,0 +1,26 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run), patches-noise.json (noise run)",
+ "holdout": "the competition's shared holdout (20.10/2), 15204 of 76020 rows; training part 60816 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.83713,
+  "dummy": 0.5,
+  "note": "Submitted model: the LightGBM booster of cells 41-42 (cell 45 predicts the test rows with it); the LogisticRegression of cell 38 only prints scores (21.10/1 picks what the code submits). Not GPU: kernel-metadata.json has enable_gpu and machine_shape Gpu, but no cell sets a GPU device (cell 41 params have none), so it runs on the CPU. No leakage: the scaler, SMOTE and early stopping see only training rows. Seeds: the splits of cells 33 and 40 and SMOTE (cell 34) have no seed and take the run's model seed (01.11 a); LightGBM runs on its library default seeds in the notebook, in the adapter the library default seed is replaced by the run seed (no bagging, no feature fraction). Hand-typed (04.11 j): var3 -999999 -> 2 (cell 22, chosen from describe and the var3 boxplot of cells 18-19 on the full Kaggle train; 2 is the mode of var3 on our training part, 05.11 n); test sizes 0.3 and 0.5 (cells 33, 40); LightGBM parameters of cell 41 (5000 rounds, 20 leaves, min_data_in_leaf 80, lr 0.001) and early stopping 300 (cell 42). The author replaces var3 in train_df only, never in test_df: 26 of 15204 holdout rows (0.17 %) keep -999999 and are scaled by the training scaler (90 of 60816 training rows are replaced); transferred as written. MSS columns var15, saldo_medio_var5_hace2, saldo_medio_var5_ult1 reach the model through the StandardScaler (cell 26); none is dropped, encoded or filled on the holdout alone, none sets a training filter; SMOTE (cell 34) refuses missing values, the frame has none. No training filter (SMOTE adds synthetic minority rows to the 70 % fit part only). The notebook stores no outputs, so no author score to reproduce; condition 3 by the dummy. Labels at share are not constant: 602 positives of 15204 at seed 0."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.83713,
+  "noise_original": 0.0154,
+  "noise_adapter_pairs": {
+   "0-1": 0.0154,
+   "0-2": 0.0087,
+   "1-2": 0.0147
+  },
+  "threshold": 0.0154,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "Labels at the class share identical to the original (divergence 0; ROC AUC 0.83713 both). Adapter seed and original seed agree seed for seed: adapter seed 0 = original author run (random_state 0 on both splits and SMOTE, LightGBM on library defaults), adapter seed 1 gives the original noise run's AUC 0.83284 (random_state 1, LightGBM seed 1). The adapter repeat at seed 0 gives identical labels. Early stopping: best iteration 1394 (author run) and 610 (noise run) of up to 5000; the original's printed LogisticRegression AUC on its 30 % split is 0.7973. Every holdout row has a nonzero score."
+ }
+}

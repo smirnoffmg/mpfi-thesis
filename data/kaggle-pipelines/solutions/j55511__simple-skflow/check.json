@@ -1,0 +1,8 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible (05.11 o): the only submitted model is skflow.TensorFlowDNNClassifier (original/simple-skflow.py lines 5, 40-52; the submission is written at lines 53-55), and skflow (PyPI: only skflow 0.1.0, an sdist of 2016-02-14, no wheel) does not install: its setup.py requires 'sklearn', whose build fails with \"Failed to build `sklearn==0.0.post12` ... The 'sklearn' PyPI package is deprecated, use 'scikit-learn' rather than 'sklearn' for pip commands.\" (uv pip install skflow==0.1.0 into a Python 3.12 venv)",
+  "note": "skflow's estimators subclass sklearn.base.BaseEstimator and ClassifierMixin (skflow/estimators/base.py line 40, dnn.py line 24), so the network itself would count as an sklearn-compatible step under 05.11 (aa); the exclusion rests on the install failure alone. Beyond the install, the package is written against TensorFlow 0.x APIs removed in TensorFlow 2 (tf.nn.rnn_cell.linear in ops/dnn_ops.py line 39, tf.initialize_all_variables in trainer.py line 100, tf.histogram_summary/tf.scalar_summary in estimators/base.py lines 133-142, tf.Session in base.py line 159), so a --no-deps install would need a rewrite of the library's internals (from reading the code, not run). No other model is fitted in the script, so 21.10/1 offers no alternative submission. Not reached: whiten and get_dummies over train+test together (lines 17-31) and the unseeded internal split at line 38 (np.random.seed(42) at line 10)."
+ }
+}

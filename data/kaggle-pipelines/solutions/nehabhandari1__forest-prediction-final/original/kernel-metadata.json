@@ -1,0 +1,23 @@
+{
+  "id": "nehabhandari1/forest-prediction-final",
+  "id_no": 9156797,
+  "title": "Forest_Prediction_Final",
+  "code_file": "forest-prediction-final.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "business"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "forest-cover-type-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:3955da6976c9d10a271fb822aaf0170c57ca7c38d880549619669a735e12df2e",
+  "machine_shape": "None"
+}

@@ -1,0 +1,31 @@
+{
+ "skip_cells": [
+  10
+ ],
+ "replace": [
+  [
+   "print(check_output([\"ls\", \"../input\"]).decode(\"utf8\"))",
+   "print(check_output([\"ls\", \"..\"]).decode(\"utf8\"))"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"../train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"../test_part.csv\")"
+  ],
+  [
+   "import matplotlib.mlab as mlab\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "# the histogram of the ln(loss)\nn, bins, patches = plt.hist(train['log_loss'], 60, normed=1, facecolor='green', alpha=0.75)\n\n# add the fitted line\ny = mlab.normpdf( bins, mu, sigma)\nl = plt.plot(bins, y, 'r--', linewidth=2)\n\n#plot\nplt.xlabel('Ln(loss)')\nplt.ylabel('Probability')\nplt.title(r'$\\mathrm{Histogram\\ of\\ Ln(Loss):}\\ \\mu=%.3f,\\ \\sigma=%.3f$' %(mu, sigma))\nplt.grid(True)\n\nplt.show()",
+   ""
+  ],
+  [
+   "submission = pd.read_csv(\"../input/sample_submission.csv\")",
+   "submission = pd.DataFrame({\"id\": test[\"id\"], \"loss\": 0.0})"
+  ]
+ ]
+}

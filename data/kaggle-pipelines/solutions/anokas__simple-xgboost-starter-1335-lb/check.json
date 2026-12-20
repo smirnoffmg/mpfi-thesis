@@ -1,0 +1,25 @@
+{
+ "competition": "allstate-claims-severity",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed) and patches-noise.json (noise run, seed 1)",
+ "holdout": "the competition's shared holdout (20.10/2): 80000 training rows, 20000 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 1341.54045,
+  "note": "FLAG ces-inert: none of the MSS columns cat80 (4 levels), cat79 (4) and cat100 (15) reaches the model: the author keeps the cont columns and turns only the categories with exactly two distinct training values into booleans (lines 17-22; 72 of 116 cat columns in the frame); no CES perturbation leaves an MSS column with exactly two values (mean_imputation and zero_fill make it constant, gaussian_noise and the screening candidates keep or add levels), so the column is dropped, nothing raises. Seeds rule: the split seed 4242 of the author's early-stopping tenth (line 27) stays fixed; xgboost's library default seed 0 is replaced by the run seed. 04.11 (j): eta 0.0202048, colsample_bylevel 0.9, subsample 0.9, 1000 rounds, early stopping after 20, valid share 0.1 typed by the author (lines 27-42; where chosen is not stated). The two-value test and the reference value (the first value in training row order) are taken from the training part only; the holdout is coded with them. Booster.predict uses the full booster (all rounds, not best_iteration), both in today's xgboost and in the author's (docs, prediction.rst), so no drift there; library drift (05.11 s): today's default tree_method hist versus exact in 2016 (unverified); 'silent' is ignored by xgboost 3.4.1."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1341.54045,
+  "noise_original": 0.0236,
+  "noise_adapter_pairs": {
+   "0-1": 0.0236,
+   "0-2": 0.0175,
+   "1-2": 0.0235
+  },
+  "threshold": 0.0236,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: adapter seed 0 vs the author's run and adapter seed 1 vs the noise run (seed 1) each differ by max 0.0 on all 20000 rows (npz float32 against the submission read with float_precision='round_trip'); adapter and original seeds agree seed for seed (mae 1341.54045 and 1340.00077 on both sides)"
+ }
+}

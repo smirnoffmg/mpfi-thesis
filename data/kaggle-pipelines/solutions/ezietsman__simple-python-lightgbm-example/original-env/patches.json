@@ -1,0 +1,20 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "output.to_csv(\"submission.csv\", index=False)",
+   "output.to_csv(\"/work/out/submission.csv\", index=False)"
+  ],
+  [
+   "                       num_boost_round=5000,\n                       early_stopping_rounds=100)",
+   "                       num_boost_round=5000,\n                       callbacks=[lightgbm.early_stopping(100)])"
+  ]
+ ]
+}

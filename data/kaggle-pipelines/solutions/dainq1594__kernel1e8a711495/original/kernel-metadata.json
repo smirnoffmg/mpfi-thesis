@@ -1,0 +1,21 @@
+{
+  "id": "dainq1594/kernel1e8a711495",
+  "id_no": 4889640,
+  "title": "kernel1e8a711495",
+  "code_file": "kernel1e8a711495.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bosch-production-line-performance"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:842215e60588a8d951babb3644e579217ef254bbe8da89e05395c77b47814759",
+  "machine_shape": "None"
+}

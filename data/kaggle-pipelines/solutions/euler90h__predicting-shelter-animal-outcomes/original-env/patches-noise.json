@@ -1,0 +1,35 @@
+{
+ "skip_cells": [
+  4,
+  6,
+  8,
+  10,
+  12,
+  20,
+  22,
+  23,
+  24
+ ],
+ "replace": [
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/train.csv.gz')",
+   "pd.read_csv('/work/train_part.csv').assign(OutcomeSubtype=float('nan'))"
+  ],
+  [
+   "testing_data = pd.read_csv('/kaggle/input/shelter-animal-outcomes/test.csv.gz')\n\ntraining_data",
+   "testing_data = pd.read_csv('/work/test_part.csv').rename(columns={'AnimalID': 'ID'})\n\ntraining_data"
+  ],
+  [
+   "testing_data = pd.read_csv('/kaggle/input/shelter-animal-outcomes/test.csv.gz')\ntesting_data.AgeuponOutcome",
+   "testing_data = pd.read_csv('/work/test_part.csv').rename(columns={'AnimalID': 'ID'})\ntesting_data.AgeuponOutcome"
+  ],
+  [
+   "clf = GradientBoostingClassifier(n_estimators=100)\nscores = cross_val_score(clf, X, y, cv=5)\nscores.mean()",
+   "clf = GradientBoostingClassifier(n_estimators=100, random_state=1)"
+  ],
+  [
+   "submission.to_csv(\"submission.csv\", index=False)",
+   "submission['OutcomeType'] = outcome_type_encoder.inverse_transform(test_y_hat.argmax(axis=1))\nsubmission.to_csv(\"/work/out/submission.csv\", index=False)"
+  ]
+ ]
+}

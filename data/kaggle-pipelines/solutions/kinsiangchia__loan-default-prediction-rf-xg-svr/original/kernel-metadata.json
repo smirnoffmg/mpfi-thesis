@@ -1,0 +1,21 @@
+{
+  "id": "kinsiangchia/loan-default-prediction-rf-xg-svr",
+  "id_no": 27034998,
+  "title": "Loan Default Prediction (RF + XG + SVR)",
+  "code_file": "loan-default-prediction-rf-xg-svr.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "loan-default-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:2526686e2bde6b3af5288661aa6e5c0c5b470412eaf284a0017a4c73c6a9bd89",
+  "machine_shape": "None"
+}

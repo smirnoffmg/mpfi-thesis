@@ -1,0 +1,21 @@
+{
+  "id": "fauzanmohammed/catboost-for-mercedes-dataset",
+  "id_no": 33728001,
+  "title": "Catboost_for_ Mercedes_Dataset",
+  "code_file": "catboost-for-mercedes-dataset.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercedes-benz-greener-manufacturing"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:b6e76e491faf320ee0199256d68e26763370b8fd5a86b19b4780ea9b306d85cf",
+  "machine_shape": "None"
+}

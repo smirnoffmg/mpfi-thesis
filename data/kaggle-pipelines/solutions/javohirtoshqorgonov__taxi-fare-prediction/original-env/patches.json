@@ -1,0 +1,47 @@
+{
+ "skip_cells": [
+  9,
+  10,
+  11,
+  12,
+  14,
+  15,
+  16,
+  17,
+  19
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/new-york-city-taxi-fare-prediction/train.csv',nrows = 500000)",
+   "pd.read_csv('train_part.csv',nrows = 500000)"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/new-york-city-taxi-fare-prediction/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "sample=pd.read_csv('/kaggle/input/new-york-city-taxi-fare-prediction/sample_submission.csv')",
+   ""
+  ],
+  [
+   "lgbm.Dataset(x_train, y_train, silent=False,",
+   "lgbm.Dataset(x_train, y_train,"
+  ],
+  [
+   "lgbm.Dataset(x_test, y_test, silent=False,",
+   "lgbm.Dataset(x_test, y_test,"
+  ],
+  [
+   "early_stopping_rounds=500,verbose_eval=500,",
+   "callbacks=[lgbm.early_stopping(500), lgbm.log_evaluation(500)],"
+  ],
+  [
+   "submission.to_csv('submission.csv',index=False)",
+   "submission.to_csv('out/submission.csv',index=False)"
+  ]
+ ]
+}

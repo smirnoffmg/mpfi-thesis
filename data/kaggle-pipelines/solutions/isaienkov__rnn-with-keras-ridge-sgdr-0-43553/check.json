@@ -1,0 +1,7 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step (hypothesis.md, E70 exclusion reasons). The single submission (original/rnn-with-keras-ridge-sgdr-0-43553.py, lines 301-302, 362, 372-374) is 0.8 x a Keras functional Model (Embedding + three GRU layers + Dense, lines 198-250, fitted at 284-290, predicted at 298) plus 0.14 and 0.06 x two Ridge models (lines 355-372); the network carries 80% of the blended price and its text features come from keras.preprocessing.text.Tokenizer (lines 110-123). There is no second submission, so 21.10/1 (pick the last submission on a protocol library) does not apply, and dropping the network would transfer a different model than the one the author submits."
+ }
+}

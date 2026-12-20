@@ -1,0 +1,21 @@
+{
+ "competition": "home-credit-default-risk",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.72381,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.72381,
+  "noise_original": 0.0145,
+  "noise_adapter": 0.0151,
+  "threshold": 0.0151,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match; feature matrices of both parts bitwise equal to the original's. First draft fitted clipping, medians and one-hot on the training part only: divergence 0.0259 at threshold 0.0145 (AUC 0.73180); fixed by processing the holdout with its own statistics and keeping only shared dummy columns, as the author does (cells 15, 16, 19-22)"
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "attiyehghalamboran/data-mining-car-auction",
+  "id_no": 62596909,
+  "title": "Data Mining- Car Auction",
+  "code_file": "data-mining-car-auction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "DontGetKicked"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:8c08b4a4c60e213b1357119ba58fa71e365a5af738e3d22b32c0d6d24d494484",
+  "machine_shape": "None"
+}

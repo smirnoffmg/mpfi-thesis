@@ -1,0 +1,21 @@
+{
+  "id": "lifepreserver/simple-sklearn-randomforestclassifier",
+  "id_no": 25398,
+  "title": " Simple Sklearn RandomForestClassifier",
+  "code_file": "simple-sklearn-randomforestclassifier.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "prudential-life-insurance-assessment"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

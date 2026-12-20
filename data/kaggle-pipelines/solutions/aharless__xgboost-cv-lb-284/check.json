@@ -1,0 +1,25 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), original-env/patches.json (author's run, seed_a), original-env/patches-noise.json (noise run, seed_b)",
+ "holdout": "the competition's shared holdout (20.10/2): 20000 of the 100000-row frame, stratified; 80000 training rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "normalized_gini",
+  "adapter": 0.27074,
+  "note": "FLAG ces-inert (partial): MSS columns ps_car_11_cat and ps_calc_02 are not among the author's 34 columns (cell 7) and do not reach the model; ps_car_12 reaches it as a raw numeric feature, no step on it raises on the protocol or screening perturbations. FLAG own-stat: the two combination columns (cell 8) are label encoded over training and holdout rows together; they are built from ps_reg_01, ps_car_02_cat and ps_car_04_cat, none an MSS column, so the step neither damps nor carries an MSS perturbation. 05.11 (v): the author reads train and test apart, so str() sees each part's dtype; ps_car_02_cat has 1 missing value in our training part (float, '1.0') and none in the holdout (int, '1'), so no holdout string of ps_reg_01_plus_ps_car_02_cat occurs in training: its codes fall between training codes and its out-of-fold target mean is the fold prior on all 20000 holdout rows; on the full Kaggle train and test (5 missing each, both float) the strings agree. Transferred as written. 02.11 (c): smoothed target means of the '_cat' columns per fold from the fold's training target only. 04.11 (k): the 34-column list and the two combinations come from olivier's kernel ogrellier/xgb-classifier-upsampling-lb-0-283 (cell 0, 7); not a possible copy under 02.11 (h): the author removed its upsampling for scale_pos_weight (cell 15, version 27). 04.11 (j): MAX_ROUNDS 400, OPTIMIZE_ROUNDS False, learning rate 0.07 and the XGBoost hyperparameters were tuned by the author on Kaggle CV and LB (cell 15 notes); min_samples_leaf 200, smoothing 10 from olivier's kernel. Seeds rule: the author's KFold seed 1 stays fixed; XGBoost's library default seed (0) is replaced by the run seed; np.random.seed(0) feeds only add_noise with noise_level 0, the identity, so the adapter makes no draws (05.11 p, kept in the original). The author submits probabilities to a Gini metric; the adapter scores the probabilities and returns labels at the class share (20.10/5); 734 positive labels of 20000 at seed 0. library drift (05.11 s): xgboost 3.4 trains with tree_method hist by default where the 2017 author's xgboost used exact or approx (unverified, not run); kept in both."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.27074,
+  "noise_original": 0.005,
+  "noise_adapter_pairs": {
+   "0-1": 0.005,
+   "0-2": 0.0064,
+   "1-2": 0.0056
+  },
+  "threshold": 0.0064,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact: the adapter's float32 scores at seed 0 equal the original's seed_a submission (read with float_precision='round_trip', written with %.17g) on all 20000 holdout rows, max abs difference 0.0; at seed 1 they equal the noise run seed_b (random_state=1) likewise, so adapter and original agree seed for seed (05.11 m: the author's run keeps the library default seed 0). 0 of 20000 labels differ. All 20000 holdout rows have a nonzero score (19986 distinct at seed 0, range 0.0243 to 0.2262). Gini of seed_b 0.26658."
+ }
+}

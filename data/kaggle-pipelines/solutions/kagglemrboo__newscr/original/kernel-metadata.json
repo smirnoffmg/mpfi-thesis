@@ -1,0 +1,21 @@
+{
+  "id": "kagglemrboo/newscr",
+  "id_no": 110868,
+  "title": "NewScr",
+  "code_file": "newscr.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bosch-production-line-performance"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

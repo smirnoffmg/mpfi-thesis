@@ -1,0 +1,22 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run, forest random_state 0) and patches-noise.json (noise run, random_state 1)",
+ "holdout": "the competition's shared holdout, a stratified fifth of the rows (20.10/2): 21383 training rows, 5346 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 0.95246,
+  "dummy": 1.24314,
+  "note": "FLAG ces-fails: DateTime (MSS) is parsed by datetime.strptime with the strict format '%Y-%m-%d %H:%M:%S' (lines 25-30); zero_fill raises ValueError (time data '__ces_missing__' does not match format), and so do partial_missing (TypeError, None) and category_typo (ValueError, unconverted data remains: ~) (screening only); mean_imputation (the mode string) and gaussian_noise (rows redrawn from the column, probed at dose 1.0, every row) do not raise (probe_ces.log). FLAG ces-inert (partial): Name (MSS) is dropped by the author (line 20); the feature matrix is identical under all five perturbations of Name (probe). SexuponOutcome (MSS) goes through pd.get_dummies; no perturbation raises (probe); its one missing value in the frame gives an all-zero dummy row. FLAG own-stat: pd.get_dummies is fitted on training and holdout rows together (lines 45-53, as the author concatenates train and test; transferred as written): 159 of 1820 dummy columns (Breed, Color values seen only in the holdout) are all zero in training and touch 165 of 5346 holdout rows; the forest never splits on them, so the step neither damps a perturbation nor carries holdout values into training beyond the column set (a perturbation changes the set in both parts at once). Seeds: the submitted forest (line 70) is unseeded, so it takes the model seed (01.11 a; original runs random_state 0 and 1). The 90/10 validation split and the 250-tree validation forest (lines 60-67) only print a report and accuracy: not transferred to the adapter, kept unseeded in the original (05.11 p). Hand-typed choices (04.11 j): n_estimators 500 (and 250, test_size 0.1 for the validation), Year/Month/ISO weekday as categorical dummies; no source kernel named. The author's validation accuracy printed by the original runs is 0.63862 (seed_a) and 0.61945 (seed_b) on its unseeded 10% split, holdout accuracy 0.63599: no author-bug. 11 holdout rows have zero probability on their true class (clipped by log_loss); the model is not constant (5248 distinct probability rows of 5346). library drift (05.11 s), unverified: the author's pandas made uint8 dummies where pandas 3 makes bool (same values to the forest); the author's scikit-learn defaulted max_features to 'auto' (sqrt for a classifier), today's default is 'sqrt'."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.95246,
+  "noise_original": 0.0404,
+  "noise_adapter": 0.041,
+  "threshold": 0.041,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "compared by hand (compare.py has no mlogloss) from compare.py's saved runs with its own subset and disagreement on argmax labels: 0 of 5346 labels differ for adapter seed 0 vs original seed_a and for adapter seed 1 vs seed_b, so adapter and original agree seed for seed; mlogloss 0.95246 both (seed 1: 0.94167 both); largest probability difference adapter seed 0 vs seed_a 1.1e-16 (one extra adapter fit, submission read with float_precision='round_trip'). Adapter noise by pair 0-1 0.0404, 0-2 0.0410, 1-2 0.0406. Repeat at seed 0 gives identical labels and metric."
+ }
+}

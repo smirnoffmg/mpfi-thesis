@@ -1,0 +1,27 @@
+{
+  "id": "midun18/credit-issue-classification",
+  "id_no": 3850302,
+  "title": "Credit Issue Classification",
+  "code_file": "credit-issue-classification.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu",
+    "numpy",
+    "matplotlib",
+    "pandas",
+    "seaborn"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "GiveMeSomeCredit"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:74fbbd56ffb8726de028ad216c50fc973c49f568488dca66923564b6dbe71f15",
+  "machine_shape": "NvidiaTeslaT4"
+}

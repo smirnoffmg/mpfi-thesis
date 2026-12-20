@@ -1,0 +1,8 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md, exclusion reasons of E70). Cell 20 of original/xgboost-with-kfold-valid-lb-0-368.ipynb reads the separate Kaggle dataset new-york-city-taxi-with-osrm (fastest_routes_train_part_1.csv, fastest_routes_train_part_2.csv, fastest_routes_test.csv), cell 21 merges its total_distance, total_travel_time and number_of_steps into train and test by id, and cell 25 keeps every train column outside do_not_use_for_training as a feature, so the three OSRM columns go into the submitted xgboost model (cells 30-34). These columns come from an OSRM routing run outside the competition data, keyed by the Kaggle row ids; they are not part of the competition's train table that kaggle.parts and the CES harness provide.",
+  "note": "Not reached because of the exclusion: the notebook also prints ypred (cell 35) after the submission is written, a name it never defines; the model is trained only on the last KFold fold (cells 30-33)."
+ }
+}

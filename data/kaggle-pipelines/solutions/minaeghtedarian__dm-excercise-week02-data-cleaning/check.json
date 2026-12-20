@@ -1,0 +1,8 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model — the notebook is a course exercise in data cleaning (DM week 02) and never predicts IsBadBuy: it drops columns and sets RefId as index (cell 3), splits 80/20 with random_state=1 (cell 7, the test part is never used again), nulls out-of-range values (cell 10), fixes Transmission codes and Color 'NOT AVAIL' (cell 14), groups Make/Color classes under 1% as OTHER (cell 16), screens features by coefficient of variation, mode share and distinct share (cell 18), runs chi-square/Fisher tests and drops PRIMEUNIT/AUCGUART (cells 20-24), drops IsolationForest outliers (unsupervised, contamination 0.01, random_state 42, cell 26), drops rows with 4+ missing prices or more than 11 missing fields (cells 28-29), imputes by median and mode and writes train_outprep.csv (cell 31); the only fit/predict is the IsolationForest, there is no classifier, no prediction on held-out rows and no submission, so building a pipeline would mean inventing the author's model",
+  "rule": "hypothesis.md E70 exclusion reasons (transfer impossible); no vault decision names the no-model case explicitly"
+ }
+}

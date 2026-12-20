@@ -1,0 +1,21 @@
+{
+  "id": "amir3rfan/dont-get-kick",
+  "id_no": 54570740,
+  "title": "dont_get_kick",
+  "code_file": "dont-get-kick.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "DontGetKicked"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:4350fc8055c5007e4c24dd31e4e4ab30ccdad9e17742517e1784b29466212bf1",
+  "machine_shape": "None"
+}

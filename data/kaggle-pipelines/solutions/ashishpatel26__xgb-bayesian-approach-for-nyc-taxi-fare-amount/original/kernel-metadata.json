@@ -1,0 +1,23 @@
+{
+  "id": "ashishpatel26/xgb-bayesian-approach-for-nyc-taxi-fare-amount",
+  "id_no": 1376938,
+  "title": "xgb +BAYESIAN Approach for NYC Taxi Fare Amount",
+  "code_file": "xgb-bayesian-approach-for-nyc-taxi-fare-amount.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:0d45942ef07f876f60dcac4ce82814354f7869e6cfb920caf8fc121ca930d281",
+  "machine_shape": "NvidiaTeslaT4"
+}

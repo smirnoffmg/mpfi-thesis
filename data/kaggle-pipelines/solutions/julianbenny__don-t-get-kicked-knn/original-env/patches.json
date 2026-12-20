@@ -1,0 +1,96 @@
+{
+ "replace": [
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/DontGetKicked/training.csv\")",
+   "pd.read_csv(\"/work/training.csv\")"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/DontGetKicked/test.csv\")",
+   "pd.read_csv(\"/work/test.csv\")"
+  ],
+  [
+   "X_train,X_test,y_train,y_test = train_test_split(X,y)",
+   "X_train,X_test,y_train,y_test = train_test_split(X,y,random_state=0)"
+  ],
+  [
+   "prediction = knn.predict(test_data.drop(\"RefId\",axis=1))",
+   "prediction = knn.predict(test_data.drop(\"RefId\",axis=1))\nproba = knn.predict_proba(test_data.drop(\"RefId\",axis=1))[:, 1]\npd.DataFrame({\"RefId\": test_data[\"RefId\"], \"proba\": proba}).to_csv(\"/work/out/proba.csv\", index=False)"
+  ],
+  [
+   "submission.to_csv(\"submission.csv\")",
+   "submission.to_csv(\"/work/out/submission.csv\")"
+  ],
+  [
+   "test_data[\"Color\"].fillna(value=\"ColorUnknown\",inplace=True)",
+   "test_data[\"Color\"] = test_data[\"Color\"].fillna(value=\"ColorUnknown\")"
+  ],
+  [
+   "train_data[\"Transmission\"].replace(\"Manual\",\"MANUAL\",inplace=True)",
+   "train_data[\"Transmission\"] = train_data[\"Transmission\"].replace(\"Manual\",\"MANUAL\")"
+  ],
+  [
+   "train_data[\"Transmission\"].fillna(value=\"Trans_unk\",inplace=True)",
+   "train_data[\"Transmission\"] = train_data[\"Transmission\"].fillna(value=\"Trans_unk\")"
+  ],
+  [
+   "test_data[\"Transmission\"].fillna(value=\"Trans_unk\",inplace=True)",
+   "test_data[\"Transmission\"] = test_data[\"Transmission\"].fillna(value=\"Trans_unk\")"
+  ],
+  [
+   "train_data[\"WheelType\"].fillna(value=\"WheelType_unk\",inplace=True)",
+   "train_data[\"WheelType\"] = train_data[\"WheelType\"].fillna(value=\"WheelType_unk\")"
+  ],
+  [
+   "test_data[\"WheelType\"].fillna(value=\"WheelType_unk\",inplace=True)",
+   "test_data[\"WheelType\"] = test_data[\"WheelType\"].fillna(value=\"WheelType_unk\")"
+  ],
+  [
+   "train_data[\"Nationality\"].fillna(value=\"Nationality_unk\",inplace=True)",
+   "train_data[\"Nationality\"] = train_data[\"Nationality\"].fillna(value=\"Nationality_unk\")"
+  ],
+  [
+   "test_data[\"Nationality\"].fillna(value=\"Nationality_unk\",inplace=True)",
+   "test_data[\"Nationality\"] = test_data[\"Nationality\"].fillna(value=\"Nationality_unk\")"
+  ],
+  [
+   "train_data[\"Size\"].fillna(value=\"Size_unk\",inplace=True)",
+   "train_data[\"Size\"] = train_data[\"Size\"].fillna(value=\"Size_unk\")"
+  ],
+  [
+   "test_data[\"Size\"].fillna(value=\"Size_unk\",inplace=True)",
+   "test_data[\"Size\"] = test_data[\"Size\"].fillna(value=\"Size_unk\")"
+  ],
+  [
+   "train_data[\"TopThreeAmericanName\"].fillna(value=\"TOP_unk\",inplace=True)",
+   "train_data[\"TopThreeAmericanName\"] = train_data[\"TopThreeAmericanName\"].fillna(value=\"TOP_unk\")"
+  ],
+  [
+   "test_data[\"TopThreeAmericanName\"].fillna(value=\"TOP_unk\",inplace=True)",
+   "test_data[\"TopThreeAmericanName\"] = test_data[\"TopThreeAmericanName\"].fillna(value=\"TOP_unk\")"
+  ],
+  [
+   "train_data[\"PRIMEUNIT\"].fillna(value=\"Prime_unk\",inplace=True)",
+   "train_data[\"PRIMEUNIT\"] = train_data[\"PRIMEUNIT\"].fillna(value=\"Prime_unk\")"
+  ],
+  [
+   "test_data[\"PRIMEUNIT\"].fillna(value=\"Prime_unk\",inplace=True)",
+   "test_data[\"PRIMEUNIT\"] = test_data[\"PRIMEUNIT\"].fillna(value=\"Prime_unk\")"
+  ],
+  [
+   "train_data[\"AUCGUART\"].fillna(value=\"AU_unk\",inplace=True)",
+   "train_data[\"AUCGUART\"] = train_data[\"AUCGUART\"].fillna(value=\"AU_unk\")"
+  ],
+  [
+   "test_data[\"AUCGUART\"].fillna(value=\"AU_unk\",inplace=True)",
+   "test_data[\"AUCGUART\"] = test_data[\"AUCGUART\"].fillna(value=\"AU_unk\")"
+  ],
+  [
+   "train_data[\"Color\"].fillna(value=\"ColorUnknown\",inplace=True)",
+   "train_data[\"Color\"] = train_data[\"Color\"].fillna(value=\"ColorUnknown\")"
+  ]
+ ]
+}

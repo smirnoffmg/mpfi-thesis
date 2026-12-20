@@ -1,0 +1,31 @@
+{
+ "skip_cells": [
+  9
+ ],
+ "replace": [
+  [
+   "print(os.listdir(\"../input\"))",
+   "print(os.listdir(\"/work/\"))"
+  ],
+  [
+   "pd.read_csv('../input/train.csv', nrows = 6_000_000)",
+   "pd.read_csv('/work/train_part.csv', nrows = 6_000_000)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "    'silent': 1\n}",
+   "    'silent': 1,\n    'nthread': 4  # cap: three agents share 12 cores\n}"
+  ],
+  [
+   "submission.to_csv('taxi_fare_submission.csv',index=False)",
+   "submission.to_csv('/work/out/taxi_fare_submission.csv',index=False)"
+  ],
+  [
+   "model.predict(xgb.DMatrix(x_pred), ntree_limit = model.best_ntree_limit)",
+   "model.predict(xgb.DMatrix(x_pred), iteration_range = (0, model.best_iteration + 1))"
+  ]
+ ]
+}

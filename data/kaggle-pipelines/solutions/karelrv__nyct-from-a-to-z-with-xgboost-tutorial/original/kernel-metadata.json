@@ -1,0 +1,28 @@
+{
+  "id": "karelrv/nyct-from-a-to-z-with-xgboost-tutorial",
+  "id_no": 331537,
+  "title": "NYCT - from A to Z with XGBoost (Tutorial)",
+  "code_file": "nyct-from-a-to-z-with-xgboost-tutorial.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "feature engineering",
+    "exploratory data analysis",
+    "xgboost",
+    "programming"
+  ],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

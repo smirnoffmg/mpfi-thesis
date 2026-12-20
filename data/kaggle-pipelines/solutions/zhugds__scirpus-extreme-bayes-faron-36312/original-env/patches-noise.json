@@ -1,0 +1,84 @@
+{
+ "replace": [
+  [
+   "import gc\n",
+   "import gc\nimport os\nos.makedirs('/work/seed_b/extra', exist_ok=True)\n"
+  ],
+  [
+   "def get_date_features():\n    directory = '../input/'",
+   "def get_date_features():\n    directory = '/work/'"
+  ],
+  [
+   "def get_mindate():\n    directory = '../input/'",
+   "def get_mindate():\n    directory = '/work/'"
+  ],
+  [
+   "def GrabData():\n    directory = '../input/'",
+   "def GrabData():\n    directory = '/work/'"
+  ],
+  [
+   "open('xgb.fmap', 'w')",
+   "open('/work/seed_b/extra/xgb.fmap', 'w')"
+  ],
+  [
+   "fmap='xgb.fmap'",
+   "fmap='/work/seed_b/extra/xgb.fmap'"
+  ],
+  [
+   "to_csv('rawtrainxgbsubmission'",
+   "to_csv('/work/seed_b/extra/rawtrainxgbsubmission'"
+  ],
+  [
+   "to_csv('rawxgbsubmission'",
+   "to_csv('/work/seed_b/rawxgbsubmission'"
+  ],
+  [
+   "to_csv('xgbsubmission_'",
+   "to_csv('/work/seed_b/extra/xgbsubmission_'"
+  ],
+  [
+   "    params['silent'] = True\n",
+   "    params['silent'] = True\n    params['nthread'] = 4\n"
+  ],
+  [
+   "params['seed'] = 6666",
+   "params['seed'] = 6667"
+  ],
+  [
+   "from sklearn.cross_validation import StratifiedKFold",
+   "from sklearn.model_selection import StratifiedKFold"
+  ],
+  [
+   "                 on=columnName,\n                 left_index=True)['Response']",
+   "                 on=columnName)['Response']"
+  ],
+  [
+   "blindtraindata.loc[:, col] = ",
+   "blindtraindata[col] = "
+  ],
+  [
+   "testdata.loc[:, col] = ",
+   "testdata[col] = "
+  ],
+  [
+   "                        feval=mcc_eval,",
+   "                        custom_metric=mcc_eval,"
+  ],
+  [
+   "clf.predict(dvisibletrain, ntree_limit=limit)",
+   "clf.predict(dvisibletrain, iteration_range=(0, limit))"
+  ],
+  [
+   "clf.predict(dtest, ntree_limit=limit)",
+   "clf.predict(dtest, iteration_range=(0, limit))"
+  ],
+  [
+   "eval_mcc(train.Response,\n                                                predictions,",
+   "eval_mcc(train.Response.values,\n                                                predictions,"
+  ],
+  [
+   "eval_mcc(train.Response,\n                                            trainpredictions/folds,",
+   "eval_mcc(train.Response.values,\n                                            trainpredictions/folds,"
+  ]
+ ]
+}

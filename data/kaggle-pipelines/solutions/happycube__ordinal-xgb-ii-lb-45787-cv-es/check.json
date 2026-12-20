@@ -1,0 +1,25 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed), patches-noise.json (seed 1)",
+ "holdout": "the competition's shared holdout (20.10/2): 20 % of rows, stratified, seed 20261020; 80000 training rows, 20000 held out",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.74146,
+  "note": "FLAG author-bug: num_rounds = 1 (l. 88, the author's own print says 'Change num_rounds to 1500'; the LB .45787 of the title is from the 1500-round version), transferred as written (05.11 r): out-of-fold log loss 0.54808 on our training part (run log of the original) and holdout log loss 0.54803 against 0.54940 for the constant training share; holdout ROC AUC 0.74146. Near-constant, not constant (02.11 i, 01.11 b): holdout probabilities 0.75443-0.76370, 13208 distinct values; today's xgboost starts from an intercept estimated from the training target where the author's xgboost started from base_score 0.5 (unverified, not run) — today's behaviour kept (20.10/7, 05.11 s). Hand-typed choices (04.11 j), made by the author on the full Kaggle train, source not named: the 56-column tokeep list (l. 16-24), the count threshold 50 for the target statistics (l. 44), the xgboost hyperparameters (l. 89-97), 10 folds and early stopping after 100 rounds. Target mean and standard deviation per value of each text column are computed from the training part's target, in-sample (l. 47-56): 02.11 (c), no holdout label reaches the model. Preprocessing over training and holdout features together (l. 35-36): training values absent from the holdout and holdout values absent from the training part become 'Orphans' — transferred as written, as in the accepted eikedehling and rahulpawade; the holdout is never filled with its own statistics (it gets the training part's per-value statistics). MSS columns (20.10/4): v22 and v56 are text columns that the author drops after replacing them by the training target statistics per value (only values seen at least 50 times, else -1); both pass the Orphans relabelling against the holdout — v22: 1732 holdout rows carry a value absent from the training part and 18034 training rows one absent from the holdout; v56: 7 and 60; v50 reaches the model as a number (gaps -1). No operation on an MSS column raises on a missing value or an unseen string (unseen values become 'Orphans' or -1). Seeds: the fold split is unshuffled (the author's random_state=42 had no effect and is dropped, today it raises); xgboost's library default seed 0 is replaced by the run seed. CSR input (l. 103, 113-118): zeros are missing values to xgboost, kept in the adapter."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.74146,
+  "noise_original": 0.1441,
+  "noise_adapter_pairs": {
+   "0-1": 0.1441,
+   "0-2": 0.1723,
+   "1-2": 0.1678
+  },
+  "threshold": 0.1723,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: 0 of 20000 labels differ, and the adapter's holdout probabilities equal the original's simplexgbtest.csv to the last bit (max difference 0.0 as float32). Adapter seed and original seed agree seed for seed: adapter seed 0 = original with xgboost's default seed 0 (identical), adapter seed 1 = original noise run with seed 1 (ROC AUC 0.74638 both, noise 0.1441 both). Every holdout score is nonzero; 4 rows are tied at the label boundary (3 above the cut), so their labels are set by row order, the same in both. Repeat of the base run at seed 0: identical predictions."
+ }
+}

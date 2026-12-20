@@ -1,0 +1,69 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "pd.read_csv(\"../input/train.csv\", nrows=2000000)",
+   "pd.read_csv(\"/work/train_part.csv\", nrows=2000000)"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "'nthread': -1,",
+   "'nthread': 4,  # thread cap (shared cores)"
+  ],
+  [
+   "sample=pd.read_csv(\"../input/sample_submission.csv\")",
+   "sample=pd.read_csv(\"/work/test_part.csv\", usecols=[\"key\"])  # sample_submission: the holdout keys in order\nsample[\"fare_amount\"]=0.0"
+  ],
+  [
+   "sample.to_csv(\"lightgbm_model.csv\",index=False)",
+   "sample.to_csv(\"/work/seed_a/lightgbm_model.csv\",index=False)"
+  ],
+  [
+   "sub.to_csv(\"val_lgb.csv\",index=False)",
+   "sub.to_csv(\"/work/side_a/val_lgb.csv\",index=False)"
+  ],
+  [
+   "X_val[\"fare_amount\"].to_csv(\"val_target\",index=False)",
+   "X_val[\"fare_amount\"].to_csv(\"/work/side_a/val_target\",index=False)"
+  ],
+  [
+   "open(\"lgb_taxi.pickle.dat\", \"wb\")",
+   "open(\"/work/side_a/lgb_taxi.pickle.dat\", \"wb\")"
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "pd.to_datetime(train.key,format=\"%Y-%m-%d %H:%M:%S\")",
+   "pd.to_datetime(train.key,format=\"ISO8601\")"
+  ],
+  [
+   "pd.to_datetime(test.key,format=\"%Y-%m-%d %H:%M:%S\")",
+   "pd.to_datetime(test.key,format=\"ISO8601\")"
+  ],
+  [
+   "        verbose=10,\n        early_stopping_rounds=500)",
+   "        callbacks=[lgb.early_stopping(500), lgb.log_evaluation(10)])"
+  ],
+  [
+   "Y_test = lgb_model.predict(test[features])",
+   "Y_test = model.predict(test[features])"
+  ],
+  [
+   "Y_test = lgb_model.predict(X_val[features])",
+   "Y_test = model.predict(X_val[features])"
+  ],
+  [
+   "pickle.dump(lgb_model,",
+   "pickle.dump(model,"
+  ]
+ ]
+}

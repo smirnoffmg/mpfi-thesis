@@ -1,0 +1,23 @@
+{
+  "id": "darisdzakwanhoesien2/loan-default-prediction-imperial-college-london",
+  "id_no": 10720165,
+  "title": "Loan Default Prediction - Imperial College London",
+  "code_file": "loan-default-prediction-imperial-college-london.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "loan-default-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:52aa248f2a1e6f49f9b5192990c942885a53ac3962ed6aacab9180c0d3cba6cb",
+  "machine_shape": "NvidiaTeslaK80"
+}

@@ -1,0 +1,7 @@
+{
+ "competition": "loan-default-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "base run fails on our training part: cell 22 undersamples without replacement to a hard-coded n_samples=9778 per class (sklearn.utils.resample(default, replace=False, n_samples=9778, random_state=1234)), a number set just below the defaults of the full 105471-row train_v2; the shared training part (80000 rows of the 100000-row frame, 20.10/2) keeps 79917 rows after cell 7's drop of rows with over 20 % gaps and has 7453 defaults, so cell 22 raises ValueError 'Cannot sample 9778 out of arrays with dim 7453 when replace is False' (sklearn 1.9.1; the check is the size of the class, not a version change). The whole frame has only 9291 defaults, so no part of it lets the author's code run. Changing n_samples would change the author's logic. Also noted, not the reason: the submitted model is RandomForestClassifier(max_depth=70), unseeded (cells 40, 67); the test table is binary-encoded by an encoder fitted on the test table itself (cell 59); no leakage of the holdout found"
+ }
+}

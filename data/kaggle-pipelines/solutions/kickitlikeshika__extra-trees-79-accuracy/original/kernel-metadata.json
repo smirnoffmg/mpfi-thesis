@@ -1,0 +1,23 @@
+{
+  "id": "kickitlikeshika/extra-trees-79-accuracy",
+  "id_no": 13126725,
+  "title": "Extra Trees 79% Accuracy",
+  "code_file": "extra-trees-79-accuracy.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "classification"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "forest-cover-type-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:4f6e43acfca0480f0c0e8f3949c2998262cfb1d8e59b05142defc521478357fd",
+  "machine_shape": "None"
+}

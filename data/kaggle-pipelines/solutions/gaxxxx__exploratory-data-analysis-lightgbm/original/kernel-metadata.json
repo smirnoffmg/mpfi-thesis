@@ -1,0 +1,26 @@
+{
+  "id": "gaxxxx/exploratory-data-analysis-lightgbm",
+  "id_no": 1416480,
+  "title": "Exploratory data analysis + LightGBM",
+  "code_file": "exploratory-data-analysis-lightgbm.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "beginner",
+    "exploratory data analysis",
+    "classification",
+    "feature engineering"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "costa-rican-household-poverty-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:c040265adfd4453b077b079b1fae642577165d4037163e0e106dc740db5f5938",
+  "machine_shape": "None"
+}

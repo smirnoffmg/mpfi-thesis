@@ -1,0 +1,26 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout, a stratified fifth of the rows (20.10/2)",
+ "carried_over": "gradient boosting (submission_GradientBoostingClassifier.csv, cells 53-62, 75, 86); the notebook writes a submission for each of six models and names gradient boosting the best (cells 81, 87; 21.10/1)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.74123,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.74123,
+  "noise_original": 0.0531,
+  "noise_adapter_pairs": {
+   "0-1": 0.0321,
+   "0-2": 0.0339,
+   "1-2": 0.0331
+  },
+  "threshold": 0.0531,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 10 (SMOTE and the selection forest unseeded by the author, seeded 10 per 01.11 a; boosting random_state 10 as written); noise run seeds 11; the original and the adapter at seed 10 both choose max_depth 6 on 49 columns, the original at seed 11 max_depth 12 on 48; the repeat at seed 10 gives identical predictions"
+ }
+}

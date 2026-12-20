@@ -1,0 +1,26 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run, xgboost default seeds 0), patches-noise.json (noise run, seed 1)",
+ "holdout": "the competition's shared holdout: a fifth of the rows, seed 20261020 (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "r2",
+  "adapter": 0.00477,
+  "note": "Rank encoding by the mean target of the training part only, unseen labels int(n/2) (cell 8): target-derived from training, 02.11 (c); nothing is fitted on train and test together. Hand-typed author choices, transferred as written (04.11 j), chosen outside the notebook (no search in it): eta 0.005, max_depth 3, subsample 0.95, colsample_bytree 0.6, 2000 rounds, nfold 3, early stopping 50 (cell 12). The submission write is commented out by the author (cell 16) but y_pred is computed (cell 12): a model by 02.11 (d). xgboost's default seed 0 (booster and xgb.cv folds) replaced by the run seed. Near-constant model: xgb.cv stops after 1 round, 8 distinct predictions on the holdout, R2 0.00477 — kept by 02.11 (i).",
+  "review": "REVIEW: the result contradicts the author's ~0.554 (kernel title). In xgboost 0.60-0.90 aggcv sorted cv metrics by name, so early stopping used test-rmse; since 1.0.0 the metrics keep their order and early stopping uses the last one, the author's custom r2, which xgboost minimizes (r2 is not a maximize metric), so cv stops at round 1 and the model is near-constant (checked in the xgboost sources of tags v0.60, v0.72, v0.90, v1.0.0; the old version was not run). Closest rule 20.10/7 (version drift is not a transfer error, the adapter is measured in current versions): transferred with today's behaviour, the same in the E71 original; whether a near-constant result caused by this drift should stay in the sample is the question."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.00477,
+  "noise_original": 3.37e-06,
+  "noise_adapter_pairs": {
+   "0-1": 3.33e-06,
+   "0-2": 5.22e-06,
+   "1-2": 5.76e-06
+  },
+  "threshold": 5.76e-06,
+  "divergence": 1.59e-08,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "compare.py prints equivalent with every value 0.0000 at four decimals; the exact medians were computed by hand from its saved .npz files and the two submissions without re-running. Divergence 1.6e-8 is the float32 rounding of the original's csv; the base run and its repeat give identical predictions."
+ }
+}

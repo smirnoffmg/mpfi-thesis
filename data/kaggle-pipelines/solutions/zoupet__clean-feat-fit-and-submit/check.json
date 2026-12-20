@@ -1,0 +1,21 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env with compatibility patches (20.10/7): pandas 2.2.3 for the author's chained row writes; input and output, patches.json; noise run patches-noise.json",
+ "holdout": "a fifth of the rows, stratified by OutcomeType (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 0.82784,
+  "dummy": 1.24314
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.82784,
+  "noise_original": 0.0615,
+  "noise_adapter": 0.0615,
+  "threshold": 0.0615,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "compared by hand: compare.py has no single-column comparison for mlogloss. Labels (class of highest averaged probability) on all 5346 holdout rows; original with xgboost's default seed 0 (seed_a, the author's run: no seed is set) and seed 1 in param1-3 (seed_b); adapter seed 0 equals seed_a and seed 1 equals seed_b (0 labels differ; mlogloss 0.82784 and 0.82817), largest probability difference 3.0e-08 (float32 through CSV). Adapter noise by pair 0-1 0.0615, 0-2 0.0557, 1-2 0.0571; adapter mlogloss at seed 2 0.82785. Dummy is the training part's class shares. REVIEW: OutcomeSubtype is a training-only column (12.10/12 keeps it out of the competition frame) that the author needs: per-Breed, per-age and per-Breed11 sums of its sixteen values over the training rows are features (the per-Breed ones are dropped by the author's own _x suffix). Transferred as written by the closest rule, 02.11 (c): it is computed from the training part only and no holdout label reaches the model; load_frame adds the column from train.csv and run() removes it from the holdout rows, and the original reads it from train_part.csv and drops it from test_part.csv. The alternative, an empty column per 12.10/12, would leave these 32 features constant. Kept as written: the five boosters are param1, param2 and param3 three times (param4 and param5 unused); the am_pm band of a test row reads the training row's hour (cell 0 l. 368); the 2013-2015 group table joins nothing (its key column holds group names). Compatibility patches: .ix as .loc, int() on the age number (numpy's coercion in the author's pandas), weekofyear as ISO week, uint8 dummies and sorted append of pandas 0.19 (so dummies present in both parts are not selected; none is selected on this split, 42 numeric columns go to the model, the same in both). Skipped cells 4-6 (validation; cell 5 uses dtest before cell 7 defines it). Two adapter runs at seed 0 give identical predictions, about 9 s per run; the original about 46 s"
+ }
+}

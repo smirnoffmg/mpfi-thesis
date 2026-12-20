@@ -1,0 +1,21 @@
+{
+  "id": "nianxiwang/give-me-some-credit",
+  "id_no": 48102723,
+  "title": "Give Me Some Credit",
+  "code_file": "give-me-some-credit.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "GiveMeSomeCredit"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:d3f015ec2413708a30a824fb9b1c5639ac31a9a62d35438fc3628b37fe3c6553",
+  "machine_shape": "None"
+}

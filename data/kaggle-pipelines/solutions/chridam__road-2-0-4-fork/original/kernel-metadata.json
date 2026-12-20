@@ -1,0 +1,21 @@
+{
+  "id": "chridam/road-2-0-4-fork",
+  "id_no": 109134,
+  "title": "road-2-0-4-fork",
+  "code_file": "road-2-0-4-fork.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bosch-production-line-performance"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

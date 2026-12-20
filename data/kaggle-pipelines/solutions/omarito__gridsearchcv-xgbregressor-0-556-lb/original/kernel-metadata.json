@@ -1,0 +1,21 @@
+{
+  "id": "omarito/gridsearchcv-xgbregressor-0-556-lb",
+  "id_no": 277301,
+  "title": "GridSearchCV + XGBRegressor (0.556+ LB)",
+  "code_file": "gridsearchcv-xgbregressor-0-556-lb.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercedes-benz-greener-manufacturing"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

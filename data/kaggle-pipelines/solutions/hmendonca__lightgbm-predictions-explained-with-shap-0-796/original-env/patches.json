@@ -1,0 +1,143 @@
+{
+ "skip_cells": [
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "import shap\n",
+   ""
+  ],
+  [
+   "from lightgbm import LGBMClassifier\n",
+   "from lightgbm import LGBMClassifier\nimport lightgbm as lgb\n"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/application_train.csv'",
+   "pd.read_csv('/private/tmp/hmendonca/work/application_train.csv'"
+  ],
+  [
+   "pd.read_csv('../input/application_test.csv'",
+   "pd.read_csv('/private/tmp/hmendonca/work/application_test.csv'"
+  ],
+  [
+   "pd.read_csv('../input/bureau.csv'",
+   "pd.read_csv('/private/tmp/hmendonca/work/bureau.csv'"
+  ],
+  [
+   "pd.read_csv('../input/bureau_balance.csv'",
+   "pd.read_csv('/private/tmp/hmendonca/work/bureau_balance.csv'"
+  ],
+  [
+   "pd.read_csv('../input/previous_application.csv'",
+   "pd.read_csv('/private/tmp/hmendonca/work/previous_application.csv'"
+  ],
+  [
+   "pd.read_csv('../input/POS_CASH_balance.csv'",
+   "pd.read_csv('/private/tmp/hmendonca/work/POS_CASH_balance.csv'"
+  ],
+  [
+   "pd.read_csv('../input/installments_payments.csv'",
+   "pd.read_csv('/private/tmp/hmendonca/work/installments_payments.csv'"
+  ],
+  [
+   "pd.read_csv('../input/credit_card_balance.csv'",
+   "pd.read_csv('/private/tmp/hmendonca/work/credit_card_balance.csv'"
+  ],
+  [
+   "df = df.append(test_df).reset_index()",
+   "df = pd.concat([df, test_df], sort=True).reset_index()"
+  ],
+  [
+   "df['DAYS_EMPLOYED'].replace(365243, np.nan, inplace= True)",
+   "df['DAYS_EMPLOYED'] = df['DAYS_EMPLOYED'].replace(365243, np.nan)"
+  ],
+  [
+   "df['NEW_LIVE_IND_SUM'] = df[live].sum(axis=1)",
+   "df['NEW_LIVE_IND_SUM'] = df[live].sum(axis=1, numeric_only=True)"
+  ],
+  [
+   ".mad(axis=1, skipna=True)",
+   ".pipe(lambda e: np.abs(e.sub(e.mean(axis=1), axis=0)).mean(axis=1, skipna=True))"
+  ],
+  [
+   "prev['DAYS_FIRST_DRAWING'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_FIRST_DRAWING'] = prev['DAYS_FIRST_DRAWING'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_FIRST_DUE'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_FIRST_DUE'] = prev['DAYS_FIRST_DUE'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_LAST_DUE_1ST_VERSION'] = prev['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_LAST_DUE'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_LAST_DUE'] = prev['DAYS_LAST_DUE'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_TERMINATION'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_TERMINATION'] = prev['DAYS_TERMINATION'].replace(365243, np.nan)"
+  ],
+  [
+   "        valid_x, valid_y = train_df.iloc[valid_idx], train_target.iloc[valid_idx]\n",
+   "        valid_x, valid_y = train_df.iloc[valid_idx], train_target.iloc[valid_idx]\n        train_x, valid_x = train_x.to_numpy(dtype=float), valid_x.to_numpy(dtype=float)\n"
+  ],
+  [
+   "            silent=-1,\n",
+   "            random_state=SEED,\n"
+  ],
+  [
+   "eval_metric= 'auc', verbose= 1000, early_stopping_rounds= 300)",
+   "eval_metric= 'auc', callbacks=[lgb.log_evaluation(1000), lgb.early_stopping(300, verbose=False)])"
+  ],
+  [
+   "clf.predict_proba(test_df, num_iteration",
+   "clf.predict_proba(test_df.to_numpy(dtype=float), num_iteration"
+  ],
+  [
+   "shap.TreeExplainer(clf).shap_values(valid_x)",
+   "clf.booster_.predict(valid_x, pred_contrib=True)"
+  ],
+  [
+   "folds = KFold(n_splits= num_folds, shuffle=True, random_state=47)",
+   "folds = KFold(n_splits= num_folds, shuffle=True, random_state=SEED)"
+  ],
+  [
+   "@contextmanager\n",
+   "SEED = 47\n\n@contextmanager\n"
+  ],
+  [
+   "to_csv(\"lgb{:03}_{:.5f}_train_oof.csv\"",
+   "to_csv(\"/private/tmp/hmendonca/work/out/lgb{:03}_{:.5f}_train_oof.csv\""
+  ],
+  [
+   "pd.read_csv('../input/sample_submission.csv')",
+   "pd.read_csv('/private/tmp/hmendonca/work/test_part.csv', usecols=['SK_ID_CURR'])"
+  ],
+  [
+   "sub_df.to_csv(\"lgb{:03}_{:.5f}.csv\"",
+   "sub_df.to_csv(\"/private/tmp/hmendonca/work/out/lgb{:03}_{:.5f}.csv\""
+  ],
+  [
+   "    display_shapley_values(feat_importance)\n    return",
+   "    return"
+  ],
+  [
+   "df.to_csv('merged_df.csv.gz', compression='gzip', index=False)",
+   "pass"
+  ]
+ ]
+}

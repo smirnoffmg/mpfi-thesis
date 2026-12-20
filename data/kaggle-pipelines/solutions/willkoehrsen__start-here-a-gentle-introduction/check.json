@@ -1,0 +1,22 @@
+{
+ "competition": "home-credit-default-risk",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed), patches-noise.json (noise run)",
+ "holdout": "shared holdout of 20.10/2: 20 % of the 100000-row frame, stratified, seed 20261020 (80000 training rows, 20000 holdout rows)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.75597,
+  "submission": "baseline_lgb_domain_features.csv (cell 121), the last submission (21.10/1): 5-fold LightGBM on domain features",
+  "note": "FLAG zero-noise: the LightGBM seed changes nothing: subsample 0.8 without subsample_freq draws no bags, colsample is 1, and each fold's 64000 rows are under bin_construct_sample_cnt 200000, so bins use every row (LightGBM parameter docs); adapter seeds 0, 1, 2, 50 and the original's 50 and 51 give the same scores (max difference 0). FLAG own-stat: cells 26 and 28 one-hot encode training part and holdout apart and keep only the columns of both (align inner), so three training-only categories (CODE_GENDER XNA, NAME_INCOME_TYPE Maternity leave and Businessman) leave the training matrix because the holdout lacks them; this touches only text columns, not the numeric MSS columns, so it neither damps nor carries their perturbations. Author bug kept as written: cell 46 takes abs(DAYS_BIRTH) on the training part only, so holdout DAYS_BIRTH stays negative (below every training value) and DAYS_EMPLOYED_PERCENT (cell 77) has the opposite sign on the holdout; not FLAG author-bug: holdout AUC 0.75597 against the author's own out-of-fold AUC 0.75730 printed by the original on our training part. MSS columns: DAYS_BIRTH is made abs on training rows only (above); at prediction every DAYS_BIRTH split sends all holdout rows one way, so a perturbation of DAYS_BIRTH reaches the holdout predictions through the trees fitted on perturbed training rows (probe: mean_imputation and zero_fill raise the holdout AUC to 0.76100, noise moves it 0.75602-0.76047); zero_fill of DAYS_BIRTH makes DAYS_EMPLOYED_PERCENT a division by zero (inf/NaN), which LightGBM takes without error. DAYS_EMPLOYED: cells 39/41 key on the exact value 365243 (sentinel chosen by the author's EDA on the full Kaggle train, cell 37; 04.11 (j)): DAYS_EMPLOYED_ANOM = (== 365243), then 365243 -> NaN; mean_imputation and zero_fill write one value into every row, so the flag is False everywhere and no NaN is made; gaussian_noise at any dose removes the exact value, so the flag is False everywhere and the anomalous rows keep values near 365243 instead of NaN. DAYS_ID_PUBLISH passes unchanged into the model. No step on an MSS column raises: probe of all 7 protocol cells and all ten screening candidates on each of the three columns (adapter seed 0, whole frame perturbed, candidate rows from default_rng(crc32('<name>(<column>)')) over the whole frame): every run finished, AUC 0.75220-0.76100; category_typo is not applicable to these numeric columns. Hand-typed choices (04.11 (j)): the 365243 sentinel and the at-most-two-categories label-encoding rule (cells 25, 37), the domain ratios of cell 76 (author's own arithmetic), LightGBM 10000 trees, lr 0.05, reg_alpha 0.1, reg_lambda 0.1, subsample 0.8, class_weight balanced, early stopping 100 (cell 113). Seeds rule: KFold random_state 50 stays fixed (fold_seed), LGBMClassifier random_state 50 is the run seed (author's seed 50); the forests and logistic regression of the earlier submissions are not transferred. The adapter's probabilities are turned into labels at the class share (20.10/5); the author submits probabilities."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.75597,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact: adapter scores at seed 50 (one extra fit of the adapter's own pipeline, adapter.scores) against the original's submission read with float_precision='round_trip': max difference 0 on 20000 rows, every row nonzero; adapter seed 0 against the original at 50: max difference 0 too, so adapter and original agree seed for seed; base run and repeat at seed 50 give identical labels. Threshold 0 because the LightGBM seed has no effect (see e70 note). The original's own out-of-fold AUC on our training part: 0.75730 (both runs)."
+ }
+}

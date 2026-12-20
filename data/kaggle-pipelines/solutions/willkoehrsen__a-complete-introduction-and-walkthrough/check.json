@@ -1,0 +1,24 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.36299
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.35577,
+  "noise_original": 0.2124,
+  "noise_adapter_pairs": {
+   "0-1": 0.1605,
+   "0-2": 0.1656,
+   "1-2": 0.0284
+  },
+  "threshold": 0.2124,
+  "divergence": 0.0234,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "model carried over: 10-fold LightGBM dart on RFECV-selected features (cells 280-281), the one the author names best; the author's fold split is unseeded, so the residual divergence is fold assignment: with the original's StratifiedKFold seeded at 10 (trial at 30 trees) adapter and original give identical predictions; a repeat of the adapter at seed 10 gives identical predictions; LightGBM 4.7 ignores early stopping in dart, all 10000 trees grow (about 29 min per adapter run on 4 threads)"
+ }
+}

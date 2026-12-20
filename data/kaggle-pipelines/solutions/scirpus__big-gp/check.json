@@ -1,0 +1,8 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "leakage (condition 11, 12.10/5; 02.11 (f)): the submitted predictor GPAri (original/big-gp.py lines 829-830) is the average of two hand-typed genetic-programming formulas GPI and GPII (lines 17-420 and 423-826: hundreds of tanh terms with evolved constants over the author's loo_ target-mean and standardised features) that were evolved outside the script on Kaggle porto-seguro data, i.e. the full Kaggle train that contains our holdout; the script itself fits no predictor, only the per-category target means ProjectOnMean (lines 833-846, 5-fold StratifiedKFold seed 42, lines 893-905) and a StandardScaler over train+test (line 922), so it is also 'transfer impossible: no model' under 02.11 (d). Which data the formulas were evolved on is not stated in the script (unverified), but no in-notebook fit produces them; 04.11 (j) does not cover them, since a formula derived outside the notebook stays under (f).",
+  "note": "No adapter written and no run made: the exclusion follows from the stored file alone."
+ }
+}

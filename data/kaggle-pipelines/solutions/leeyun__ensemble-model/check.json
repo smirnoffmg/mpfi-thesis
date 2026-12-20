@@ -1,0 +1,7 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the script's only submission (lines 1049-1057) is a fixed-weight blend 1.15/2.45 FM_FTRL + 0.7/2.45 conv1d network + 0.6/2.45 embedding network (lines 92-101); the two networks are raw TensorFlow graphs (vanila_conv1d_Regressor, lines 652-801: embeddings of name/description sequences, brand and categories, Conv1D on name and description, dense layers, Adam on mse, 3 epochs with snapshot-averaged predictions; vanila_embend_Regressor, lines 804-952: the same without convolutions) trained in a tf.Session with no sklearn-compatible step, together 53% of the blend; the remaining model is wordbatch FM_FTRL (lines 955-985), not one of the protocol libraries; 21.10/1 does not apply because there is one submission and the FM_FTRL-only line is commented out (line 1048); E70 exclusion reason of hypothesis.md (as the Keras networks excluded in talkingdata, draws.csv)"
+ }
+}

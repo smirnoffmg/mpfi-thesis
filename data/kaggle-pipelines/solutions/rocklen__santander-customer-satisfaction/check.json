@@ -1,0 +1,39 @@
+{
+  "competition": "santander-customer-satisfaction",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed), patches-noise.json (noise run)",
+  "holdout": "the competition's shared fifth of the rows, stratified (20.10/2)",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "roc_auc",
+    "adapter": 0.84174,
+    "dummy": 0.5,
+    "note": "RandomUnderSampler (cell 29) keeps 4812 of the 60816 training rows (92 % dropped), and the author's fixed 25 % split (cell 39, random_state 42) leaves 3609 of them to CatBoost; the unseeded sampler takes the model seed (01.11 a). 40 columns constant on the training part are dropped (cell 17). The author submits predict labels at 0.5 (3851 of 15204 holdout rows positive in the original run); the adapter keeps the probabilities for AUC and labels at the class share (20.10/5).",
+    "review": "REVIEW: backend change: the author trains the submitted CatBoostClassifier with task_type='GPU' (cell 40; kernel-metadata enable_gpu true) and says nothing about CPU; adapter and original run it on CPU with CPU defaults, which the CatBoost documentation gives as border_count 254 (GPU 128) and MVS bootstrap with subsample 0.8 (GPU Bayesian); 20.10/7 does not cover a backend change. Second question: the model and the standard scaling were chosen by comparing six models on three scalings on a 25 % split of the full Kaggle train (cells 35-37), which contains our holdout.",
+    "status": "deferred_gpu",
+    "reason": "05.11 (u): the author's GPU model is kept; this solution waits for a GPU machine and is not part of the CPU transfer (the CPU files in the solution folder are a draft to be switched back to the author's GPU settings)."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.84174,
+    "noise_original": 0.0208,
+    "noise_adapter_pairs": {
+      "0-1": 0.0208,
+      "0-2": 0.021,
+      "1-2": 0.0175
+    },
+    "threshold": 0.021,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10, 01.11 a",
+    "note": "exact match, probabilities differ by at most 1.1e-16 (CSV round trip); the original's proba.csv (predict_proba next to the author's predict labels) is compared. Both run CatBoost on CPU on 4 threads. A first draft set l2_leaf_reg=3 explicitly, which turns off CatBoost's automatic learning rate (0.03 instead of 0.0178): divergence 0.0104; fixed by leaving it unset. Adapter seed 1 reproduces the noise run (AUC 0.84409)."
+  },
+  "before_review": {
+    "e70_cpu": {
+      "conditions_1_3": "pass",
+      "metric": "roc_auc",
+      "adapter": 0.84174,
+      "dummy": 0.5,
+      "note": "RandomUnderSampler (cell 29) keeps 4812 of the 60816 training rows (92 % dropped), and the author's fixed 25 % split (cell 39, random_state 42) leaves 3609 of them to CatBoost; the unseeded sampler takes the model seed (01.11 a). 40 columns constant on the training part are dropped (cell 17). The author submits predict labels at 0.5 (3851 of 15204 holdout rows positive in the original run); the adapter keeps the probabilities for AUC and labels at the class share (20.10/5).",
+      "review": "REVIEW: backend change: the author trains the submitted CatBoostClassifier with task_type='GPU' (cell 40; kernel-metadata enable_gpu true) and says nothing about CPU; adapter and original run it on CPU with CPU defaults, which the CatBoost documentation gives as border_count 254 (GPU 128) and MVS bootstrap with subsample 0.8 (GPU Bayesian); 20.10/7 does not cover a backend change. Second question: the model and the standard scaling were chosen by comparing six models on three scalings on a 25 % split of the full Kaggle train (cells 35-37), which contains our holdout."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run, seed_a) and patches-noise.json (noise run, seed_b)",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.38106,
+  "note": "FLAG high-noise: threshold 0.1171 > 0.1; the submitted label is the rounded mean of five fold models' labels, on the 598 holdout heads at seed 0 a multiple of 0.2 from 1.0 to 4.0 with 16 distinct values, so no tie sits on a rounding boundary (k/5 is never x.5); 35.5 % of heads get non-unanimous folds; macro F1 over seeds 0.36241 (original, LightGBM default seeds) to 0.38727 (adapter seed 2). Screening: LightGBM only, no external data, no leakage. Cell 5 sets rez_esc 99 -> 5 on the test part only after the host's forum answer (discussion 61403): a hand-typed external fact (05.11 q), transferred on the holdout only; no row of our training part or holdout has rez_esc 99, so it is a no-op here. Training filter: heads of household only (cell 21) drops 5221 of 7596 training rows (68.7 %, more than a third); 2375 heads train the model. Household aggregates (cell 19) are computed within each part over a household's own rows; households are held out whole, so no aggregate crosses the parts and no part-level statistic reaches the holdout (no own-stat flag); every gap is filled with the constant 0 (cell 20). MSS: meaneduc reaches the model (gaps -> 0 by the global fillna of cell 20, nothing raises on a missing value); SQBmeaned and SQBdependency are dropped by the author (cell 22), so their perturbations reach no feature. 04.11 (j): the drop list of cell 22, the aggregate lists of cell 19, n_estimators 5000, early stopping 400, 5 folds, chosen by the author (cells 8, 19, 22, 24, 25). 04.11 (k): the LGBMClassifier hyperparameters are copied from mlisovyi/lighgbm-hyperoptimisation-with-f1-macro (cell 23). 05.11 (l): roof_waste_material, electricity_other, head<18 and the ratios of cell 17 are plain arithmetic on columns (the missing roof/electricity category read from the data description, cell 13), no source kernel named. Seeds rule: StratifiedKFold(shuffle=True) is unseeded (01.11 a): fold seed 0 in the author run of the original, 1 in the noise run, the model seed in the adapter. LightGBM random_state=None runs on its library default seeds (feature_fraction_seed 2 etc.; colsample_bytree 0.93 uses it, subsample 0.96 without subsample_freq draws no bags); kept in the author run (05.11 m), random_state=1 in the noise run; in the adapter the library default seed is replaced by the run seed. library drift (05.11 s): LightGBM 2.1.2's LGBMClassifier.fit overwrote metric='None' with its default eval_metric 'logloss' -> multi_logloss (read from its sklearn.py, the Kaggle image's version unverified, not run); LightGBM 4.7 keeps 'None' and refuses early stopping, so eval_metric='multi_logloss' is passed in adapter and original. Predicted labels of every run have all four classes (original seed_a heads 31/108/137/322)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.36241,
+  "noise_original": 0.1171,
+  "noise_adapter": 0.1171,
+  "threshold": 0.1171,
+  "divergence": 0.1003,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "598 holdout heads compared. Adapter and original agree seed for seed: the adapter with fold seed 0 and LightGBM on its default seeds (random_state=None, as in the author run) vs original seed_a: 0 of 598 labels differ (macro F1 0.36241 both); adapter seed 1 vs original seed_b (fold seed 1, LightGBM random_state=1): 0 of 598 labels differ (0.38131 both). The submission is integer labels, so the labels are the whole output: max score difference 0. The divergence 0.1003 at seed 0 is therefore only LightGBM seed 0 vs its default seeds. Adapter noise by pair: 0-1 0.1171, 0-2 0.1087, 1-2 0.1154. Base run and repeat at seed 0 are identical."
+ }
+}

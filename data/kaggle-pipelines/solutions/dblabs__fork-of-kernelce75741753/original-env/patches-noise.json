@@ -1,0 +1,79 @@
+{
+ "skip_cells": [
+  4,
+  15,
+  17,
+  21,
+  23,
+  25,
+  27,
+  30,
+  35
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "sample_submission = pd.read_csv(\"/kaggle/input/shelter-animal-outcomes/sample_submission.csv.gz\")\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/shelter-animal-outcomes/train.csv.gz\")",
+   "pd.read_csv(\"../train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/shelter-animal-outcomes/test.csv.gz\")",
+   "pd.read_csv(\"../test_part.csv\")"
+  ],
+  [
+   "\ncomparison.plot.bar(title = 'Outcome Based on OnTheHour Feature')",
+   ""
+  ],
+  [
+   "index = test['ID']",
+   "index = test['AnimalID']"
+  ],
+  [
+   "results.to_csv('submission.csv', index=False)",
+   "results['OutcomeType'] = np.asarray(results.columns[1:])[xgb_pred.argmax(axis=1)]\nresults.to_csv('submission.csv', index=False)"
+  ],
+  [
+   "train['DateTime'] = pd.to_datetime(train['DateTime'], infer_datetime_format=True)",
+   "train['DateTime'] = pd.to_datetime(train['DateTime'])"
+  ],
+  [
+   "test['DateTime'] = pd.to_datetime(test['DateTime'], infer_datetime_format=True)",
+   "test['DateTime'] = pd.to_datetime(test['DateTime'])"
+  ],
+  [
+   "train['DayOfWeek'] = pd.to_datetime(train['DateTime'], infer_datetime_format=True)",
+   "train['DayOfWeek'] = pd.to_datetime(train['DateTime'])"
+  ],
+  [
+   "test['DayOfWeek'] = pd.to_datetime(test['DateTime'], infer_datetime_format=True)",
+   "test['DayOfWeek'] = pd.to_datetime(test['DateTime'])"
+  ],
+  [
+   "train['Hour'] = train['DateTime'].dt.round(\"H\")",
+   "train['Hour'] = train['DateTime'].dt.round(\"h\")"
+  ],
+  [
+   "test['Hour'] = test['DateTime'].dt.round(\"H\")",
+   "test['Hour'] = test['DateTime'].dt.round(\"h\")"
+  ],
+  [
+   "xgb_model.fit(X_train, y_train)",
+   "# xgboost 2+ refuses string labels: code them in sorted order, as old xgboost did inside fit\nfrom sklearn.preprocessing import LabelEncoder\nlabel_encoder = LabelEncoder().fit(y_train)\nxgb_model.fit(X_train, label_encoder.transform(y_train))"
+  ],
+  [
+   "columns = xgb_model.classes_",
+   "columns = label_encoder.classes_"
+  ],
+  [
+   "XGBClassifier(random_state = 42, n_estimators = 45)",
+   "XGBClassifier(random_state = 1, n_estimators = 45)"
+  ]
+ ]
+}

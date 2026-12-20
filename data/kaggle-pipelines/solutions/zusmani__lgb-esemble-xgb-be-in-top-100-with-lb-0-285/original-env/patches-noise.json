@@ -1,0 +1,100 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "to_csv('xgb_submission.csv'",
+   "to_csv('/work/out/xgb_submission.csv'"
+  ],
+  [
+   "pd.read_csv('xgb_submission.csv')",
+   "pd.read_csv('/work/out/xgb_submission.csv')"
+  ],
+  [
+   "to_csv('lgb_esm_submission.csv'",
+   "to_csv('/work/out/lgb_esm_submission.csv'"
+  ],
+  [
+   "pd.read_csv('lgb_esm_submission.csv')",
+   "pd.read_csv('/work/out/lgb_esm_submission.csv')"
+  ],
+  [
+   "blend.to_csv('final_submission.csv', index=False, float_format='%.6f')",
+   "blend.to_csv('/work/out/final_submission.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "'seed': 99, 'silent': True}",
+   "'seed': 99, 'silent': True, 'nthread': 4}"
+  ],
+  [
+   "LGBMClassifier(**lgb_params)",
+   "LGBMClassifier(**lgb_params, n_jobs=4)"
+  ],
+  [
+   "LGBMClassifier(**lgb_params2)",
+   "LGBMClassifier(**lgb_params2, n_jobs=4)"
+  ],
+  [
+   "LGBMClassifier(**lgb_params3)",
+   "LGBMClassifier(**lgb_params3, n_jobs=4)"
+  ],
+  [
+   "LGBMClassifier(**lgb_params4)",
+   "LGBMClassifier(**lgb_params4, n_jobs=4)"
+  ],
+  [
+   "from multiprocessing import * \n",
+   "from multiprocessing import * \nset_start_method(\"fork\")  # Kaggle Linux default; macOS spawn re-runs the script in every worker\n"
+  ],
+  [
+   "np.array_split(df, cpu_count())",
+   "[df.iloc[i] for i in np.array_split(np.arange(len(df)), cpu_count())]"
+  ],
+  [
+   "d_median[c]).astype(np.int)",
+   "d_median[c]).astype(int)"
+  ],
+  [
+   "d_mean[c]).astype(np.int)",
+   "d_mean[c]).astype(int)"
+  ],
+  [
+   "== val).astype(np.int)",
+   "== val).astype(int)"
+  ],
+  [
+   "watchlist, feval=gini_xgb,",
+   "watchlist, custom_metric=gini_xgb,"
+  ],
+  [
+   "ntree_limit=model.best_ntree_limit+45)",
+   "iteration_range=(0, model.best_iteration+1+45))"
+  ],
+  [
+   "'seed': 99, 'silent': True, 'nthread': 4}",
+   "'seed': 100, 'silent': True, 'nthread': 4}"
+  ],
+  [
+   "lgb_params['random_state'] = 99",
+   "lgb_params['random_state'] = 100"
+  ],
+  [
+   "lgb_params2['random_state'] = 99",
+   "lgb_params2['random_state'] = 100"
+  ],
+  [
+   "lgb_params3['random_state'] = 99",
+   "lgb_params3['random_state'] = 100"
+  ],
+  [
+   "lgb_params4['verbose'] = 0\n",
+   "lgb_params4['verbose'] = 0\n# noise run: LightGBM's default subseeds + 1\nlgb_params4.update(data_random_seed=2, feature_fraction_seed=3, bagging_seed=4, drop_seed=5, objective_seed=6, extra_seed=7)\n"
+  ]
+ ]
+}

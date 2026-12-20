@@ -1,0 +1,7 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "base run fails on our training part: the notebook decides column types in each part apart (category_type, cell 26: nunique <= 104 becomes 'category', run on train and on test separately) but takes the list of numeric columns for outlier capping from train only (num_col, cell 39). ps_car_12 has 134 distinct values in the shared training part and 101 in the holdout (seed 20261020), so it is numeric in train and an unordered categorical in test, and outlier(test, num_col) (cell 55) stops at df[i] < lower_bound. Run with input/output patches plus two compatibility patches (pandas 3.0.6, scikit-learn 1.9.1: plot cells and seaborn/matplotlib/missingno imports dropped; fillna inplace on df[i] made an assignment, as copy-on-write no longer reaches df; median/mean of dcol taken as float64, which pandas 3 refuses on category columns): the training part passes outlier, the holdout raises TypeError 'Unordered Categoricals can only compare equality or not'. Not version drift (20.10/7): pandas has refused ordering comparisons on unordered categoricals since 0.15, so the author's pandas 0.23 (Python 3.6.6) fails the same way, and any fix changes the author's logic; same rule as jwjohnson314/basic-random-forest-w-sklearn"
+ }
+}

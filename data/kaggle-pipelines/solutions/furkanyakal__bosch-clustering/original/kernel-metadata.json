@@ -1,0 +1,23 @@
+{
+  "id": "furkanyakal/bosch-clustering",
+  "id_no": 10757891,
+  "title": "Bosch-Clustering",
+  "code_file": "bosch-clustering.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bosch-production-line-performance"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0d5b99d21353f1e9209a6e84733afacc2e503e58d484f71082610ecf8cf29926",
+  "machine_shape": "None"
+}

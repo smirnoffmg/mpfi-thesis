@@ -1,0 +1,20 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env with compatibility patches (20.10/7) and the 02.11 (e) patches, patches.json; noise run patches-noise.json",
+ "holdout": "a fifth of the rows, stratified by OutcomeType (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 14.40802
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 14.40802,
+  "noise_original": 0.0881,
+  "noise_adapter": 0.0889,
+  "threshold": 0.0889,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10, 01.11 (a), 02.11 (e)",
+  "note": "compared by hand: compare.py has no single-column comparison for mlogloss. Decoded labels on all 5346 holdout rows; the author seeds nothing, so seed_a gives the tree random_state 0 and seed_b 1 (decision 01.11 (a)); adapter seed 0 equals seed_a and seed 1 equals seed_b (0 labels differ; mlogloss 14.40802 and 14.48893). Adapter noise by pair 0-1 0.0881, 0-2 0.0889, 1-2 0.0842; adapter mlogloss at seed 2 14.48219; accuracy at seed 0 0.60026. The log loss is high because the author's submission is hard 0/1, as written. Patched the same way in both (02.11 (e)): the script never encodes test.csv and predicts its first 100 training rows, so the holdout is encoded by the author's code with the training part's categories and TF-IDF vocabulary; set() order of categories (hash-randomised per process) replaced by sorted order for features and the order the author's decode names for the five target columns. Kept as written: only the first 10000 training rows, the multi-output tree over one-hot targets, and the decode sending every non-unit prediction to Euthanasia. Two adapter runs at seed 0 give identical predictions, about 2 s per run"
+ }
+}

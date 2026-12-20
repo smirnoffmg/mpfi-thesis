@@ -1,0 +1,26 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed, xgboost default 0), patches-noise.json (seed 1)",
+ "holdout": "the competition's shared holdout (20.10/2): 20 % of the 100000-row frame, 20000 rows; RMSE",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmse",
+  "adapter": 6.44443,
+  "note": "Model: xgb.train regression (cells 74-76), the only model; library default seed replaced by the run seed, split seed 42 of the early-stopping split (cell 71) kept. 05.11 (l)/04.11 (k): the bounding box BB = (-74.5, -72.8, 40.5, 41.8) (cells 37-38, the function and its comment) and the haversine formula (cell 43) are copied from the Kaggle kernel breemen/nyc-taxi-fare-data-exploration; the author ties BB to the Kaggle test's coordinate range (cells 34-36). 04.11 (j), typed in by the author after EDA on the Kaggle train/test: fare >= 0 (cell 6), fare != 0 (cells 50, 53), passenger_count < 7 because the Kaggle test has none (cells 57, 59), the xgboost parameters of cell 74 and 10 stopping rounds (cell 75). Training filters drop 1707 of 80000 rows (8 negative fares, 1698 outside BB, 1 below 2.5), far below a third; the holdout is not filtered, as the author leaves the test unfiltered. MSS columns: pickup_datetime is cut to the minute, turned into hour/month/year/weekday and then dropped (cells 41, 69); dropoff_longitude and dropoff_latitude set the BB training filter (cell 38) and the missing-value filter (cell 9). Nothing is fitted on train and test together. Holdout vs author's validation: 402 of 20000 holdout rows (2.0 %) lie outside BB (the Kaggle test lies inside it); RMSE 6.444 on the holdout, 4.074 on its rows inside BB and 35.45 on those outside, against 4.272 on the author's stop split at the best round 291 - the holdout's coordinate errors, not an author bug. One holdout row has no dropoff coordinates; xgboost takes the NaN, no patch.",
+  "review": "REVIEW: the author types in the coordinates of the JFK, EWR and LaGuardia airports (cell 47) and drops training fares below 2.5 dollars as 'the base fare for any taxi in new york' found on websites (cells 54, 56; 1 of 80000 training rows): hand-typed external facts, which the brief keeps as REVIEW (batch 21: airport coordinates). Closest rules: 04.11 (j) covers choices made on the Kaggle train and 05.11 (l) plain arithmetic from another kernel; neither settles a fact brought from outside the data. Not (f): nothing is fitted or derived from Kaggle data. Transferred as written."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 6.44443,
+  "noise_original": 0.0261,
+  "noise_adapter_pairs": {
+   "0-1": 0.0261,
+   "0-2": 0.0322,
+   "1-2": 0.0112
+  },
+  "threshold": 0.0322,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match up to the CSV round trip (largest absolute difference 1.4e-14 over 20000 rows); author's seed = xgboost's default 0, noise run seed 1"
+ }
+}

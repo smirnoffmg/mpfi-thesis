@@ -1,0 +1,48 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "        random_state=123,\n        n_jobs=-1\n",
+   "        random_state=123,\n        n_jobs=4\n"
+  ],
+  [
+   "        'n_jobs': -1,\n        'random_state': 456\n",
+   "        'n_jobs': 4,\n        'random_state': 456\n"
+  ],
+  [
+   "('pca', PCA(n_components=100))",
+   "('pca', PCA(n_components=100, random_state=0))"
+  ],
+  [
+   "StatsTransformer(stat_funs=get_stat_funs(), verbose=2)",
+   "StatsTransformer(stat_funs=get_stat_funs(), verbose=2, n_jobs=4)"
+  ],
+  [
+   "submission.to_csv(f'pipeline_kernel_cv{np.round(cv_score, 4)}.csv', index=None)",
+   "submission.to_csv(f'/work/seed_a/pipeline_kernel_cv{np.round(cv_score, 4)}.csv', index=None, float_format='%.17g')"
+  ],
+  [
+   "from sklearn.externals.joblib import Parallel, delayed",
+   "from joblib import Parallel, delayed"
+  ],
+  [
+   "    def fit(self, X, y=None):\n        X = check_array(\n            X, accept_sparse=False, force_all_finite=True,",
+   "    def fit(self, X, y=None):\n        X = check_array(\n            X, accept_sparse=False, ensure_all_finite=True,"
+  ],
+  [
+   "check_is_fitted(self, 'bin_edges_')\n\n        X = check_array(\n            X, accept_sparse=False, force_all_finite=True,",
+   "check_is_fitted(self, 'bin_edges_')\n\n        X = check_array(\n            X, accept_sparse=False, ensure_all_finite=True,"
+  ],
+  [
+   "xgb.XGBRegressor(**self.xgb_params).fit(\n                    X[train], y[train],\n                    eval_set=[(X[valid], y[valid])],\n                    **self.fit_params\n",
+   "xgb.XGBRegressor(**self.xgb_params, early_stopping_rounds=self.fit_params[\"early_stopping_rounds\"], eval_metric=self.fit_params[\"eval_metric\"]).fit(\n                    X[train], y[train],\n                    eval_set=[(X[valid], y[valid])],\n                    verbose=self.fit_params[\"verbose\"]\n"
+  ]
+ ]
+}

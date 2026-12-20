@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/training.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "'signal',\n                'mass',\n                'min_ANNmuon'], inplace=True, axis=1)",
+   "'signal'], inplace=True, axis=1)"
+  ],
+  [
+   "mms.fit_transform(np.array(train1['production']).astype(float))",
+   "mms.fit_transform(np.array(train1['production']).astype(float).reshape(-1, 1)).ravel()"
+  ],
+  [
+   "mms.fit_transform(np.array(train2['production']).astype(float))",
+   "mms.fit_transform(np.array(train2['production']).astype(float).reshape(-1, 1)).ravel()"
+  ],
+  [
+   "submission.to_csv(\"signalisforthebirds.csv\", index=False)",
+   "submission.to_csv(\"out/signalisforthebirds.csv\", index=False)"
+  ]
+ ]
+}

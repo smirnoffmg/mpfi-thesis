@@ -1,0 +1,21 @@
+{
+  "id": "mnabaee/labelencoding-and-xgb-cv",
+  "id_no": 104488,
+  "title": "LabelEncoding and XGB-CV",
+  "code_file": "labelencoding-and-xgb-cv.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "allstate-claims-severity"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

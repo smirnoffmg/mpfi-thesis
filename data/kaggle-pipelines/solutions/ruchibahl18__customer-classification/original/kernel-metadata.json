@@ -1,0 +1,26 @@
+{
+  "id": "ruchibahl18/customer-classification",
+  "id_no": 6556076,
+  "title": "Customer classification",
+  "code_file": "customer-classification.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "beginner",
+    "classification",
+    "data cleaning",
+    "feature engineering"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-customer-satisfaction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:3f301a087ffee48dc31f86c5b708c065e20895dad34d5a8cec78e855f4a80108",
+  "machine_shape": "None"
+}

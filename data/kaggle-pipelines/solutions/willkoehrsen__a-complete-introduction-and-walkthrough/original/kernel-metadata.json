@@ -1,0 +1,26 @@
+{
+  "id": "willkoehrsen/a-complete-introduction-and-walkthrough",
+  "id_no": 1320918,
+  "title": "A Complete Introduction and Walkthrough ",
+  "code_file": "a-complete-introduction-and-walkthrough.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "beginner",
+    "data visualization",
+    "classification",
+    "exploratory data analysis"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "costa-rican-household-poverty-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:c040265adfd4453b077b079b1fae642577165d4037163e0e106dc740db5f5938",
+  "machine_shape": "None"
+}

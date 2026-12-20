@@ -1,0 +1,25 @@
+{
+ "competition": "loan-default-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json and patches-noise.json",
+ "holdout": "shared holdout of the competition, regression, not stratified (20.10/2); the author's 0/1 class is the submitted loss",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 0.7732,
+  "dummy": 0.7696
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.7732,
+  "noise_original": 0.0109,
+  "noise_adapter_pairs": {
+   "0-1": 0.0109,
+   "0-2": 0.012,
+   "1-2": 0.0127
+  },
+  "threshold": 0.0127,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 0 (max absolute difference 0; both keep 249 columns and predict 112 positives of 20000); adapter seed 1 also matches the original's noise run exactly. compared by hand: the predictions are 0/1 classes in a regression competition, and compare.py's median relative difference is nan on zeros (its run printed nan for every noise, the threshold and the divergence, and the MAE lines original seed_a 0.77320, seed_b 0.77340, adapter seeds 0/1/2 0.77320/0.77340/0.77370); share of differing predictions instead, adapter seeds 0, 1, 2, original with both forests at random_state 0 (author run; the author leaves them unseeded, 01.11 (a)) and 1. A repeat at seed 0 gives identical predictions. The test table is imputed and standardized on its own statistics (cells 82, 84), the author's behaviour, kept (02.11 (e)). Not a constant model (01.11 (b)): 112 positives; its MAE is just above the dummy's. Dummy is the median (0) regressor on the same holdout. f466 is uint64 in the frame but float64 in the author's read_csv; the adapter casts it, and its numeric matrix on the training part equals the CSV-read one exactly"
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "skip_cells": [
+  5,
+  8,
+  19,
+  21,
+  23,
+  25,
+  28,
+  29,
+  30,
+  32,
+  33,
+  36,
+  37,
+  40,
+  42,
+  45,
+  48,
+  50,
+  52,
+  55,
+  58,
+  59,
+  65,
+  67,
+  70,
+  71,
+  75,
+  76,
+  79,
+  80,
+  82,
+  91,
+  101,
+  102,
+  103,
+  104,
+  108,
+  110
+ ],
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "from folium import FeatureGroup, LayerControl, Map, Marker\n",
+   ""
+  ],
+  [
+   "from folium.plugins import HeatMap\n",
+   ""
+  ],
+  [
+   "import matplotlib.dates as mdates\n",
+   ""
+  ],
+  [
+   "import matplotlib as mpl\n",
+   ""
+  ],
+  [
+   "pd.set_option('display.max_colwidth', -1)\n",
+   "pd.set_option('display.max_colwidth', None)\n"
+  ],
+  [
+   "plt.style.use('fivethirtyeight')\n",
+   ""
+  ],
+  [
+   "import folium\n",
+   ""
+  ],
+  [
+   "from sklearn.preprocessing import Imputer\n",
+   "from sklearn.impute import SimpleImputer as Imputer\n"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/private/tmp/claude-501/-Users-m-my-masters/44e6c54a-ebd4-41c6-b35c-defe39f36e66/scratchpad/aisw/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/private/tmp/claude-501/-Users-m-my-masters/44e6c54a-ebd4-41c6-b35c-defe39f36e66/scratchpad/aisw/work/test_part.csv\")"
+  ],
+  [
+   "train['dropoff_datetime']=pd.to_datetime(train['dropoff_datetime'],format='%Y-%m-%d %H:%M:%S')\n",
+   ""
+  ],
+  [
+   "train['dropoff_date']= train['dropoff_datetime'].dt.date\ntrain['dropoff_day']=train['dropoff_datetime'].apply(lambda x:x.day)\ntrain['dropoff_hour']=train['dropoff_datetime'].apply(lambda x:x.hour)\ntrain['dropoff_day_of_week']=train['dropoff_datetime'].apply(lambda x:calendar.day_name[x.weekday()])",
+   ""
+  ],
+  [
+   "city_long_border = (-74.03, -73.75)\ncity_lat_border = (40.63, 40.85)\nfig, ax = plt.subplots(ncols=1, sharex=True, sharey=True)\nax.scatter(train['pickup_longitude'], train['pickup_latitude'],\n              c=train['pickup_neighbourhood'], label='train', alpha=0.1)\n\nfig.suptitle('Pickup Neighbourhood')\n\nax.set_ylabel('latitude')\nax.set_xlabel('longitude')\nplt.ylim(city_lat_border)\nplt.xlim(city_long_border)",
+   ""
+  ],
+  [
+   "drop_cols=['avg_speed_kph','trip_duration_in_hour','dropoff_date','dropoff_day','dropoff_hour','dropoff_day_of_week','dropoff_datetime','pickup_latitude'",
+   "drop_cols=['trip_duration_in_hour','pickup_latitude'"
+  ],
+  [
+   "submit.to_csv(\"submission_random_forest_baseline.csv\",index=False)",
+   "import os\nsubmit.to_csv(os.environ['E71_OUT'] + \"/submission_random_forest_baseline.csv\",index=False)"
+  ]
+ ]
+}

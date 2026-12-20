@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "from numba import jit\n",
+   ""
+  ],
+  [
+   "@jit\ndef eval_gini",
+   "def eval_gini"
+  ],
+  [
+   "pd.read_csv('../input/train.csv', na_values=\"-1\")",
+   "pd.read_csv('/work/train_part.csv', na_values=\"-1\")"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', na_values=\"-1\")",
+   "pd.read_csv('/work/test_part.csv', na_values=\"-1\")"
+  ],
+  [
+   "y_valid_pred = 0*y\n",
+   "y_valid_pred = 0*y.astype(float)  # pandas 3 refuses to put floats into an int Series; old pandas upcast it\n"
+  ],
+  [
+   "subprocess.call('rm -rf /tmp/rgf/*', shell=True)",
+   "pass  # clean-up of /tmp/rgf dropped: rgf keeps its files under $TMPDIR/rgf"
+  ],
+  [
+   "val.to_csv('rgf_valid.csv'",
+   "val.to_csv('/work/out/rgf_valid.csv'"
+  ],
+  [
+   "sub.to_csv('rgf_submit.csv'",
+   "sub.to_csv('/work/out/rgf_submit.csv'"
+  ]
+ ]
+}

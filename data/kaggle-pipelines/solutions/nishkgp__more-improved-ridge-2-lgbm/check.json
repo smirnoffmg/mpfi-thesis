@@ -1,0 +1,26 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.4967
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.4967,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 4.7e-16,
+  "rule": "20.10/6, 20.10/7, 20.10/8",
+  "components": {
+   "features": "bitwise equal, same storage order",
+   "ridge": 0.0,
+   "lgbm": 0.0,
+   "lgbm2": 0.0
+  },
+  "note": "compare.py prints divergence 0.0000 against threshold 0.0000 and not_equivalent: the median relative difference is 4.7e-16. Feature matrices are bitwise equal (indptr, indices, data) and Ridge and both LightGBM predict bitwise equal (best iterations 789 and 350); the remainder is VotingRegressor's np.average against the author's 0.3·R + 0.35·L + 0.35·L2 on the author's own component predictions (4.7e-16), summation order (20.10/8). Seeds change nothing in either: 80 000 rows are below LightGBM's bin sample, bagging_fraction without bagging_freq draws no bags, Ridge auto is sparse_cg"
+ }
+}

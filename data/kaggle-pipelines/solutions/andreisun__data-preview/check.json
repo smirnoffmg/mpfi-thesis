@@ -1,0 +1,8 @@
+{
+ "competition": "springleaf-marketing-response",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model — the script only previews and prepares the data and never predicts target: reads train.csv (test read is commented out), drops constant columns (len(unique()) == 1), prints the set of dtypes, imputes every column with its most frequent value (DataFrameImputer2; DataFrameImputer is defined but unused), label-encodes object columns, prints train.describe() and writes train1.cssv; a bare list literal of column names is evaluated and discarded; there is no estimator, no fit/predict and no submission, so building a pipeline would mean inventing the author's model (decision 02.11 d)",
+  "rule": "hypothesis.md E70 exclusion reasons (transfer impossible); user decision 02.11 (d): no model"
+ }
+}

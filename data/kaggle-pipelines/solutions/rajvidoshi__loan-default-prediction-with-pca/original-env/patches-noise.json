@@ -1,0 +1,50 @@
+{
+ "skip_cells": [
+  3,
+  4,
+  5,
+  9,
+  10,
+  12,
+  14,
+  21,
+  27,
+  28,
+  43,
+  50
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/loan-default-prediction/train_v2.csv.zip\")",
+   "pd.read_csv(\"/private/tmp/claude-501/ldp/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/loan-default-prediction/test_v2.csv.zip\")",
+   "pd.read_csv(\"/private/tmp/claude-501/ldp/work/test_part.csv\")"
+  ],
+  [
+   "sns.countplot(pred);",
+   ""
+  ],
+  [
+   "submission = pd.read_csv(\"../input/loan-default-prediction/sampleSubmission.csv\")",
+   "submission = pd.DataFrame(index=range(len(pred)))"
+  ],
+  [
+   "submission.to_csv(\"submit.csv\", index=False)",
+   "submission.to_csv(\"/private/tmp/claude-501/ldp/work/seed_b/submit.csv\", index=False)"
+  ],
+  [
+   "final_pca = PCA(n_components=200)",
+   "from sklearn.decomposition import PCA  # import of skipped cell 27\nfinal_pca = PCA(n_components=200)"
+  ],
+  [
+   "max_iter=500, random_state=1)",
+   "max_iter=500, random_state=2)"
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "carlmcbrideellis/tabular-classification-with-neural-networks-keras",
+  "id_no": 20414075,
+  "title": "Tabular classification with neural networks: keras",
+  "code_file": "tabular-classification-with-neural-networks-keras.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "matplotlib",
+    "pandas",
+    "tensorflow"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-customer-satisfaction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:a6241bd0d98e81ea21f4cfba26ef48fc159646b112fc4986113d5ab219c6c26f",
+  "machine_shape": "None"
+}

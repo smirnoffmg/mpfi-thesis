@@ -1,0 +1,52 @@
+{
+ "skip_cells": [
+  4,
+  5,
+  6,
+  8,
+  20,
+  21,
+  24,
+  25,
+  26,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  41,
+  44,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  73,
+  74,
+  75,
+  76,
+  77,
+  85,
+  87
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/santander-customer-satisfaction/train.csv')",
+   "pd.read_csv('../train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/santander-customer-satisfaction/test.csv')",
+   "pd.read_csv('../test_part.csv')"
+  ],
+  [
+   "submission.to_csv(\"submission.csv\", index=False)",
+   "submission[\"proba\"] = mlp.predict_proba(test_selected_st)[:, 1]\nsubmission.to_csv(\"submission.csv\", index=False)"
+  ]
+ ]
+}

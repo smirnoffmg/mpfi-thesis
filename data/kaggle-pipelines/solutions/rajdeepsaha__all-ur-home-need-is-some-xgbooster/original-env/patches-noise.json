@@ -1,0 +1,32 @@
+{
+ "replace": [
+  [
+   "import matplotlib.pylab as plt\n",
+   ""
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "params = {\"objective\": \"binary:logistic\"}",
+   "params = {\"objective\": \"binary:logistic\", \"nthread\": 4, \"seed\": 1}"
+  ],
+  [
+   "to_csv(\"xgboost_nodate_nan.csv\", index=False)",
+   "to_csv(\"/work/out/xgboost_nodate_nan.csv\", index=False)"
+  ]
+ ]
+}

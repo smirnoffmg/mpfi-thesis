@@ -1,0 +1,72 @@
+{
+ "replace": [
+  [
+   "from sklearn.cross_validation import StratifiedKFold",
+   "from sklearn.model_selection import StratifiedKFold"
+  ],
+  [
+   "def get_date_features():\n    directory = '../input/'",
+   "def get_date_features():\n    directory = '/work/'"
+  ],
+  [
+   "def get_mindate():\n    directory = '../input/'",
+   "def get_mindate():\n    directory = '/work/'"
+  ],
+  [
+   "def GrabData():\n    directory = '../input/'",
+   "def GrabData():\n    directory = '/work/'"
+  ],
+  [
+   "    outfile = open('xgb.fmap', 'w')",
+   "    outfile = open('/work/out/xgb.fmap', 'w')"
+  ],
+  [
+   "importance = gbm.get_fscore(fmap='xgb.fmap')",
+   "importance = gbm.get_fscore(fmap='/work/out/xgb.fmap')"
+  ],
+  [
+   "to_csv('rawtrainxgbsubmission'",
+   "to_csv('/work/out/rawtrainxgbsubmission'"
+  ],
+  [
+   "to_csv('rawxgbsubmission'",
+   "to_csv('/work/out/rawxgbsubmission'"
+  ],
+  [
+   "to_csv('xgbsubmission'",
+   "to_csv('/work/out/xgbsubmission'"
+  ],
+  [
+   "                        feval=mcc_eval,",
+   "                        custom_metric=mcc_eval,"
+  ],
+  [
+   "clf.predict(dvisibletrain, ntree_limit=limit)",
+   "clf.predict(dvisibletrain, iteration_range=(0, limit))"
+  ],
+  [
+   "clf.predict(dtest, ntree_limit=limit)",
+   "clf.predict(dtest, iteration_range=(0, limit))"
+  ],
+  [
+   "    params['silent'] = True\n",
+   "    params['silent'] = True\n    params['nthread'] = 4\n"
+  ],
+  [
+   "                 on=columnName,\n                 left_index=True)",
+   "                 on=columnName)"
+  ],
+  [
+   "            blindtraindata.loc[:, col] = LeaveOneOut(",
+   "            blindtraindata[col] = LeaveOneOut("
+  ],
+  [
+   "            testdata.loc[:, col] = LeaveOneOut(",
+   "            testdata[col] = LeaveOneOut("
+  ],
+  [
+   "    y_true_sort = y_true[idx]\n",
+   "    y_true_sort = np.asarray(y_true)[idx]\n"
+  ]
+ ]
+}

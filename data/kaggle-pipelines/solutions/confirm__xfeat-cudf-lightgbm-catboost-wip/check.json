@@ -1,0 +1,24 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; xfeat master b199c3c on sys.path",
+ "holdout": "a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.79506
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.79506,
+  "noise_original": 0.0436,
+  "noise_adapter_pairs": {
+   "0-1": 0.0436,
+   "0-2": 0.044,
+   "1-2": 0.0464
+  },
+  "threshold": 0.0464,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seeds (adapter seed 0 = CatBoost 432013, LightGBM 1, encoding folds 111; original noise run 432014, 2, 112); the adapter at seed 1 reproduces the noise run's roc_auc 0.79495. The adapter's 313 features equal the original's feather files value for value and its 235 target encodings bit for bit. Two adapter runs at seed 0 give identical predictions (roc_auc 0.79506); about 19-20 min per adapter run with 4 threads, 4.7 GB peak; the original about 17-19 min on all cores, 2.9 GB. Model: the last submission, the 0.6/0.4 blend of CatBoost and LightGBM (21.10/1). Compatibility: no cuDF (no GPU), so frames go to xfeat as pandas; xfeat's CPU target encoder (one mask per category) does not finish on the 11-way combinations, so its _MeanEncoder.fit is replaced by the same means through a pandas groupby, as the cuDF path the author ran; LightGBM 4 verbose_eval -> log_evaluation. Label encodings and combinations are built over training and holdout rows together, as the author's train/test concatenation does (precedent skooch/xgboost); they use no target. Out-of-fold target encoding on the training part only (02.11 c)"
+ }
+}

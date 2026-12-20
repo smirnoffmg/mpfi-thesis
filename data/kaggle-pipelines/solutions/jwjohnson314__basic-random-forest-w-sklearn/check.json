@@ -1,0 +1,7 @@
+{
+ "competition": "liberty-mutual-group-property-inspection-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "base run fails on our training part: the script one-hots train and test apart (pd.get_dummies(X), pd.get_dummies(test), lines 16-17) and never aligns them; all five T1_V5 == 'E' rows fall into the shared training part (seed 20261020), so the model is fitted on 112 columns and asked to predict on 111 (T1_V5_E missing). Run with input/output patches only (pandas 3.0.6, scikit-learn 1.9.1): ValueError 'The feature names should match those that were passed during fit ... missing: T1_V5_E' at model.predict (line 21). Not version drift (20.10/7): the scikit-learn of 2015 rejects a 111-column array for a 112-feature forest as well, and any fix changes the author's logic; same rule as erfaneshghelahi/pipeline-donotgetkicked (draws.csv)"
+ }
+}

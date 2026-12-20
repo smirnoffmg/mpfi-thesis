@@ -1,0 +1,25 @@
+{
+ "competition": "DontGetKicked",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json and patches-noise.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows stratified by IsBadBuy (20.10/2)",
+ "carried_over": "pipe_1 of cells 37-38 on the transformed feature set: the author names PipeLine 1 best (cell 48) without naming the feature set and writes no submission; the transformed fit is the last fit of PipeLine 1, the pipe_1 the notebook keeps and shows (21.10/1 by analogy). On the author's split of our training part the original and transformed sets give the same F1 (0.29327; a tree is invariant to the monotone power transform), the discretized set 0.28959",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.677156
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.67716,
+  "noise_original": 0.001,
+  "noise_adapter_pairs": {
+   "0-1": 0.001,
+   "0-2": 0.0085,
+   "1-2": 0.0081
+  },
+  "threshold": 0.0085,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seeds (adapter seed 0: Isolation Forest 42, tree 111): 0 of 14597 labels differ; noise run of the original: Isolation Forest 43, tree 112, the author's 70/30 split (random_state 717) kept in both; adapter seed 1 gives the noise run's AUC 0.67563"
+ }
+}

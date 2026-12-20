@@ -1,0 +1,25 @@
+{
+ "competition": "liberty-mutual-group-property-inspection-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's run, xgboost default seed 0), patches-noise.json (noise run, seed 1)",
+ "holdout": "the competition's shared holdout (20.10/2): a random fifth, 10200 of 50999 rows; training part 40799 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "normalized_gini",
+  "adapter": 0.38129,
+  "note": "FLAG own-stat: the LabelEncoder of every column is fitted on training and holdout values together (lines 95-100), transferred as written as in the accepted eikedehling and rahulpawade; codes are ranks of the union of values, so a perturbation that brings new values into the holdout (or training rows) re-codes training rows too: the step carries a perturbation into training rather than damping it. The DictVectorizer of the second model is fitted on the training rows only (lines 113-115). No holdout row is filled or clipped by its own statistics. MSS columns T1_V2, T1_V1 (int) and T1_V11 (string) all reach both models: none is dropped, all three are label-coded over training and holdout together, and in the one-hot model T1_V11 is one-hot and T1_V1/T1_V2 numeric; none raises on an unseen string or a missing value (checked in the adapter env: LabelEncoder gives NaN its own code, DictVectorizer keeps a NaN as a numeric value, an unseen holdout string is fitted by the joint encoder and dropped by DictVectorizer). 04.11 (j): the dropped columns T2_V10, T2_V7, T1_V13, T1_V10 (lines 78-86), the xgboost settings (eta 0.01, min_child_weight 5, subsample 0.8, colsample_bytree 0.8, max_depth 8, 10000 rounds, early stopping 50; lines 20-35), the 4000 validation rows by position, the blend weights 2.6/7.4 (line 63) and 0.6/0.4 (line 120) are typed by hand; 04.11 (k): the xgboost_pred scheme and settings come from the Liberty benchmark kernel by Devin (header line 7; devinanzelmo/3xpreds1-plus-7xpreds2 in the frame has the same settings with offset 5000 and T2_V10 among its drops), itself based on Abhishek's Caterpillar benchmark (lines 4-5). 02.11 (h): possible copy of rocelot/nominal-ordinal-syndrome (same steps and model, only the dropped-column list differs). Seeds rule: the author sets no seed, all four boosters run on xgboost's library default seed 0, replaced by the run seed in the adapter; the validation rows (first 4000, then the last 4000 after the reversal) are fixed by position. The blend adds raw-Hazard boosters to log-Hazard boosters (lines 50-63) as written; normalized Gini scores ranks only. No author validation score is printed beyond rmse traces."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.38129,
+  "noise_original": 0.0131,
+  "noise_adapter_pairs": {
+   "0-1": 0.0131,
+   "0-2": 0.0134,
+   "1-2": 0.0141
+  },
+  "threshold": 0.0141,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "Regression compared by median relative difference (compare.py). Adapter seed 0 equals the author's run (xgboost default seed 0) and adapter seed 1 equals the noise run (seed 1) on all 10200 rows as float32, the precision both produce; the submission read with float_precision='round_trip' in float64 differs from the adapter's float32 scores by at most 1.8e-6 (max relative 5.7e-8), from float32 printing in the CSV. Repeat of the base run at seed 0: identical predictions. Scores: original seed_a 0.38129, seed_b 0.38096; adapter seeds 0/1/2: 0.38129/0.38096/0.38162. user/real: original 1.15 (smoke and full), adapter 1.37 (full)."
+ }
+}

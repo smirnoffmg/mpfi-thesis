@@ -1,0 +1,7 @@
+{
+ "competition": "springleaf-marketing-response",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only model is a Lasagne/Theano MLP (nolearn.lasagne.NeuralNet: Dense 256, dropout 0.5, Dense 256, softmax output over 2 classes; Nesterov momentum lr 0.1, momentum 0.9, TrainSplit 0.1, 150 epochs, nnet-lasagne-simple.py lines 74-100) on 140 standardised columns (ix 520:660 after dropping target and ID, fillna -1, lines 36, 57); sklearn supplies only LabelEncoder and StandardScaler, there is no sklearn/xgboost/lightgbm/catboost model in the script; the script also shuffles X with np.random.shuffle after taking labels (line 41), detaching rows from their targets; same reason as ouranos/lasagne-nn and the Keras MLPs excluded in springleaf and talkingdata"
+ }
+}

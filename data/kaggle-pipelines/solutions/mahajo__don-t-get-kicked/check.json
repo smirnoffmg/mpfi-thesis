@@ -1,0 +1,8 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md E70, «внешние данные»). Cell 50 of original/don-t-get-kicked.ipynb (adding_ruca) reads /kaggle/input/ruralurban-commuting-area-codes/RUCA2010zipcode.csv, the USDA 2010 Rural-Urban Commuting Area codes by ZIP from a separate Kaggle dataset, not a file of the competition, and merges it on VNZIP1 (applied in cell 54). Its RUCA2 column becomes UrbanRural (cell 51), which feeds the group means and ratios of cell 52; UrbanRural, Ratio_UrbanRural_MilesYear, Ratio_MilesYear_UrbanRuralState, Ratio_Cost_MakeSizeEngineAgeUrbanRural_MilesYear and Ratio_Warranty_MakeSizeEngineAgeUrbanRural_MilesYear are among the selected features of cell 60 that the submitted XGBClassifier (cell 67) is fitted on, so the external file reaches the submission.",
+  "note": "Not needed for the verdict, so not examined further: cells 46-49 also type in external facts by hand (salt-belt states, NOAA climate regions, precipitation and temperature classes of states), and cell 67 trains on GPU (tree_method 'gpu_hist', gpu_id 0); either would be a REVIEW question had the transfer been possible. No adapter, environment or run was made."
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "competition": "home-credit-default-risk",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json, patches-noise.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.74371,
+  "dummy": 0.5,
+  "review": "REVIEW: the LGBMClassifier hyperparameters (cell 77) are typed in after a random search on the full Kaggle train (RndSrch_Tune in cell 6, its call commented out in cell 76); transferred as written.",
+  "note": "The holdout is preprocessed by its own statistics, as the author does with the Kaggle test (open question to the user): 15 float columns filled with the holdout's own mean, 20.6 % of holdout rows affected (EXT_SOURCE_3 20.1 %, holdout mean 0.51203 vs training 0.51072; AMT_REQ_CREDIT_BUREAU_* 13.9 %, e.g. _YEAR 1.8935 vs 1.9117); NAME_TYPE_SUITE (0.4 %) and OCCUPATION_TYPE (31.4 %) filled with the holdout's own mode, the same as the training part's (Unaccompanied, Laborers); the LabelEncoder is fitted on the holdout alone (cell 63): the holdout has no Businessman or Maternity leave in NAME_INCOME_TYPE, so that column's code is shifted for 100 % of holdout rows (CODE_GENDER lacks only XNA, the last code: no shift); the columns to clip at the training part's IQR bounds are those where the holdout has outliers (cell 42); columns are dropped by each part's own 60 % fill count (same 73 columns in both parts). The MinMaxScaler column list (cell 72) is typed in; it equals every remaining feature but SK_ID_CURR. SK_ID_CURR stays a feature. No row filter."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.74371,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; threshold 0: LightGBM without bagging or feature subsampling (subsample and colsample_bytree default 1, no extra_trees) never uses its seed, the original's submissions at random_state 100 and 101 are byte-identical and the adapter's AUC is 0.74371 at seeds 0, 1, 2 and 100; this pipeline has no seed noise floor in CES. All 20000 holdout scores are nonzero and distinct."
+ }
+}

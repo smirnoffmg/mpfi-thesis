@@ -1,0 +1,21 @@
+{
+  "id": "askornyakov1977/predicting-a-biological-response",
+  "id_no": 46697105,
+  "title": "Predicting a Biological Response",
+  "code_file": "predicting-a-biological-response.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bioresponse"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:9ec82287ef36acb3450b497fe41880766d3ad0d8459f2b887709cb4f10367a2c",
+  "machine_shape": "None"
+}

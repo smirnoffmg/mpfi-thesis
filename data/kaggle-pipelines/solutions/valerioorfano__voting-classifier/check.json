@@ -1,0 +1,25 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.83429,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.83423,
+  "noise_original": 0.0008,
+  "noise_adapter_pairs": {
+   "0-1": 0.0003,
+   "0-2": 0.0005,
+   "1-2": 0.0004
+  },
+  "threshold": 0.0008,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 1729 (no holdout label differs). AdaBoost, ExtraTrees and GradientBoosting are unseeded in the script; seeded by decision 01.11 (a): model seed in the adapter, 1729 / 1730 in the original's author and noise runs. The author's printed AUC (0.82811 here) is on his own 20 % split of the training part, which the vote never learns from"
+ }
+}

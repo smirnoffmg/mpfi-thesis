@@ -1,0 +1,17 @@
+{"replace": [
+  ["GBDT_FILE = 'gbdt_imbalance_%s.txt' % file_time", "GBDT_FILE = '/work/out/gbdt_imbalance_%s.txt' % file_time"],
+  ["COEF_FILE = 'Logistic_coef_%s.txt' % file_time", "COEF_FILE = '/work/out/Logistic_coef_%s.txt' % file_time"],
+  ["check_output([\"ls\", \"../input\"])", "check_output([\"ls\", \"/work/\"])"],
+  ["pd.read_csv(\"../input/train.csv\")", "pd.read_csv(\"/work/train_part.csv\")"],
+  ["pd.read_csv(\"../input/test.csv\")", "pd.read_csv(\"/work/test_part.csv\")"],
+  ["to_csv('gbdt_lr_baseline.csv',index=False)", "to_csv('/work/out/gbdt_lr_baseline.csv',index=False)"],
+  ["xgbc = xgb.XGBClassifier(n_estimators=500, seed=1580)\nxgbc.fit(train[origin_cols],target)", "xgbc = xgb.XGBClassifier(n_estimators=500, seed=1580, nthread=4)\nxgbc.fit(train[origin_cols],target)"],
+  ["LogisticRegression(penalty='l1', C=0.25, random_state=1580, n_jobs=-1)", "LogisticRegression(penalty='l1', C=0.25, random_state=1580, n_jobs=4, solver='liblinear')"],
+  ["from sklearn.cross_validation import StratifiedKFold\n", "from sklearn.model_selection import StratifiedKFold\n"],
+  ["from sklearn.cross_validation import cross_val_score\n", "from sklearn.model_selection import cross_val_score\n"],
+  ["from sklearn.cross_validation import KFold\n", "from sklearn.model_selection import KFold\n"],
+  ["xgbc.fit(train[origin_cols],target)\nxgbc.booster().dump_model(GBDT_FILE)", "xgbc.fit(train[origin_cols],target)\nxgbc.get_booster().dump_model(GBDT_FILE)"],
+  ["skf1 = StratifiedKFold(train1.TARGET.values,\n                          n_folds=folds,\n                          shuffle=False,\n                          random_state=1580)", "skf1 = StratifiedKFold(n_splits=folds,\n                          shuffle=False).split(train1, train1.TARGET.values)\nskf1 = list(skf1)"],
+  ["skf2 = StratifiedKFold(train2.TARGET.values,\n                          n_folds=folds,\n                          shuffle=False,\n                          random_state=1580)", "skf2 = StratifiedKFold(n_splits=folds,\n                          shuffle=False).split(train2, train2.TARGET.values)"],
+  ["#feature encoder\nfor info in feature_set:", "#feature encoder\nfor info in sorted(feature_set):"]
+]}

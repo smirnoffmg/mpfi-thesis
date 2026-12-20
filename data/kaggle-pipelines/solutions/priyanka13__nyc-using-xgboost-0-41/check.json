@@ -1,0 +1,21 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.44504,
+  "dummy": 0.88493
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.44617,
+  "noise_original": 0.054,
+  "noise_adapter": 0.0508,
+  "threshold": 0.054,
+  "divergence": 0.0475,
+  "rule": "20.10/6, 20.10/7",
+  "note": "the whole divergence is the author's unseeded permutation and MiniBatchKMeans (cell 9): with np.random.seed(0) before the permutation and random_state=0 on MiniBatchKMeans the original equals the adapter at seed 0 (median relative difference 1.0e-08, max 5.9e-08, the float32 rounding of the submission csv). Review: the permutation and MiniBatchKMeans are seeded with the model seed in the adapter; the external tables of cell 1 are read but feed no feature, so they are not carried over and not read in the E71 run; the dummy is DummyRegressor (mean of trip_duration) on the training part"
+ }
+}

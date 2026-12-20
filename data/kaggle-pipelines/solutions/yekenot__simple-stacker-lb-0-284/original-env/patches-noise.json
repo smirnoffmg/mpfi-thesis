@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "from xgboost import XGBClassifier\n",
+   ""
+  ],
+  [
+   "from catboost import CatBoostClassifier\n",
+   ""
+  ],
+  [
+   "from rgf.sklearn import RGFClassifier     # https://github.com/fukatani/rgf_python\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/private/tmp/claude-501/-Users-m-my-masters/44e6c54a-ebd4-41c6-b35c-defe39f36e66/scratchpad/yekenot_stack/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/private/tmp/claude-501/-Users-m-my-masters/44e6c54a-ebd4-41c6-b35c-defe39f36e66/scratchpad/yekenot_stack/work/test_part.csv')"
+  ],
+  [
+   "lgb_params['seed'] = 99",
+   "lgb_params['seed'] = 1"
+  ],
+  [
+   "lgb_params2['seed'] = 99",
+   "lgb_params2['seed'] = 1"
+  ],
+  [
+   "lgb_params3['seed'] = 99",
+   "lgb_params3['seed'] = 1"
+  ]
+ ]
+}

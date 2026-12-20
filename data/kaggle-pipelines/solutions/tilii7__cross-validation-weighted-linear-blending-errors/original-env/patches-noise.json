@@ -1,0 +1,67 @@
+{
+ "skip_cells": [
+  7
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.tsv', sep='\\t')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.tsv', sep='\\t')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "te_ids = df_test['test_id'].values",
+   "te_ids = df_test['train_id'].values"
+  ],
+  [
+   "df_test.drop(['test_id'], axis=1, inplace=True)",
+   "df_test.drop(['train_id'], axis=1, inplace=True)"
+  ],
+  [
+   "res_list = []\nweights_list = []\n",
+   "res_list = []\nweights_list = []\nnp.random.seed(1002)\n"
+  ],
+  [
+   "sub_file = 'submission_blend-3fold-00-v1_' + str(blend_score) + '_' + str(\n    now.strftime('%Y-%m-%d-%H-%M')) + '.csv'\nprint('\\n Writing submission:  %s' % sub_file)\nresult.to_csv(sub_file, index=True, index_label='test_id', float_format='%.6f')",
+   "sub_file = '/work/out/submission_blend.csv'\nprint('\\n Writing submission:  %s' % sub_file)\nresult.to_csv(sub_file, index=True, index_label='test_id', float_format='%.17g')"
+  ],
+  [
+   "shuffle=True,\n                         verbose=0,\n                         random_state=1001)",
+   "shuffle=True,\n                         verbose=0,\n                         random_state=1002)"
+  ],
+  [
+   "fit_intercept=False,\n                  random_state=1001,",
+   "fit_intercept=False,\n                  random_state=1002,"
+  ],
+  [
+   "'seed': 1001",
+   "'seed': 1002"
+  ],
+  [
+   "]], sparse=True).values)",
+   "]], sparse=False).values.astype(float))"
+  ],
+  [
+   "kf = KFold(n_splits=folds, random_state=1001)",
+   "kf = KFold(n_splits=folds)"
+  ],
+  [
+   "lgb.Dataset(Xtrain, label=ytrain, max_bin=4095)",
+   "lgb.Dataset(Xtrain, label=ytrain, params={'max_bin': 4095})"
+  ],
+  [
+   "lgb.Dataset(Xval, label=yval, max_bin=4095)",
+   "lgb.Dataset(Xval, label=yval, params={'max_bin': 4095})"
+  ],
+  [
+   "early_stopping_rounds=100,\n                      verbose_eval=50)",
+   "callbacks=[lgb.early_stopping(100), lgb.log_evaluation(50)])"
+  ]
+ ]
+}

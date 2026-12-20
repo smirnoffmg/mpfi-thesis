@@ -1,0 +1,26 @@
+{
+ "skip_cells": [
+  12,
+  38,
+  40,
+  42
+ ],
+ "replace": [
+  [
+   "import matplotlib as mpl\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nsns.set(style=\"whitegrid\", color_codes=True)\n",
+   ""
+  ],
+  [
+   "train_file = '../input/train.csv'",
+   "train_file = '../train_part.csv'"
+  ],
+  [
+   "test_file = '../input/test.csv'",
+   "test_file = '../test_part.csv'"
+  ],
+  [
+   "combined = train_df_cat.append(test_df_cat, ignore_index=True)",
+   "combined = pd.concat([train_df_cat, test_df_cat], ignore_index=True)"
+  ]
+ ]
+}

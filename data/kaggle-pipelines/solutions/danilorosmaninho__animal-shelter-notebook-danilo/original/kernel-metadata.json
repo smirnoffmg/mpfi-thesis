@@ -1,0 +1,21 @@
+{
+  "id": "danilorosmaninho/animal-shelter-notebook-danilo",
+  "id_no": 19235759,
+  "title": "Animal Shelter Notebook Danilo",
+  "code_file": "animal-shelter-notebook-danilo.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "shelter-animal-outcomes"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:a6241bd0d98e81ea21f4cfba26ef48fc159646b112fc4986113d5ab219c6c26f",
+  "machine_shape": "None"
+}

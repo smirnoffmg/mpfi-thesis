@@ -1,0 +1,47 @@
+{
+ "skip_cells": [
+  8
+ ],
+ "replace": [
+  [
+   "from sklearn.cross_validation import cross_val_score, StratifiedKFold\n",
+   "from sklearn.model_selection import cross_val_score, StratifiedKFold\n"
+  ],
+  [
+   "from sklearn.cross_validation import StratifiedKFold\n",
+   "from sklearn.model_selection import StratifiedKFold\n"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport matplotlib\nimport seaborn as sns\nmatplotlib.style.use('ggplot') ",
+   "import os\nSEED = int(os.environ.get('SEED', '0'))  # 01.11 (a): the author's unseeded sample and PCA, seeded"
+  ],
+  [
+   ".sample(frac=0.05)",
+   ".sample(frac=0.05, random_state=SEED)"
+  ],
+  [
+   "clf = XGBClassifier(base_score=0.005)",
+   "clf = XGBClassifier(base_score=0.005, random_state=SEED)"
+  ],
+  [
+   "plt.hist(clf.feature_importances_[clf.feature_importances_>0])\n",
+   ""
+  ],
+  [
+   "clf_pipeline = Pipeline(steps=[('pca', PCA()), \n                            ('xgb', XGBClassifier()) ])",
+   "clf_pipeline = Pipeline(steps=[('pca', PCA(random_state=SEED)), \n                            ('xgb', XGBClassifier(random_state=SEED)) ])"
+  ],
+  [
+   "cvs = StratifiedKFold(y_new, n_folds = 2)",
+   "cvs = StratifiedKFold(n_splits=2)"
+  ],
+  [
+   "plt.plot(thresholds, mcc)\n",
+   ""
+  ],
+  [
+   "preds = (clf_pipeline.predict_proba(X_test)[:,1] > best_threshold).astype(np.int8)",
+   "preds = (clf_pipeline.predict_proba(X_test)[:,1] > best_threshold).astype(np.int8)\npd.DataFrame({'proba': clf_pipeline.predict_proba(X_test)[:,1]}).to_csv('proba.csv', index=False)\nprint('selected', len(important_indices), 'best_threshold', best_threshold)"
+  ]
+ ]
+}

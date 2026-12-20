@@ -1,0 +1,27 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seeds), patches-noise.json (noise run); patches.md",
+ "holdout": "the competition's shared holdout, a fifth of the rows stratified by TARGET (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.84507,
+  "dummy": 0.5,
+  "note": "04.11 (j): the replacement of -999999 by 2 (l. 35-37; see review), the xgboost hyperparameters (560 trees, learning rate 0.0202047, depth 5, subsample 0.6815, colsample_bytree 0.701, l. 123) and the 10 folds are typed in by the author, where they were chosen is not said. The zero count (l. 41-42) and the pair changes (x_i - x_j) / x_i (l. 89-93) are plain arithmetic computed in the script. Seeds rule: both GradientBoostingClassifier selectors carry the author's random_state 1729 and the boosters xgboost's library default seed (0); the run's model seed replaces both; KFold is unshuffled. Author bug kept: after round one the selected columns are renamed after the least important ones (l. 79-85), a renaming only. Feature selection and constant/duplicate removal are fitted on the training part only; nothing is fitted on the holdout. MSS columns: var15, saldo_medio_var5_hace2 and saldo_medio_var5_ult1 all pass round one of the selection at seed 1729 (24 columns kept of 302, var3 among them); none is dropped, filled or encoded on the holdout; no training filter. The script prints out-of-fold AUC 0.8357 on our training part (original run, author's seeds); holdout AUC 0.84484 (original) and 0.84507 (adapter).",
+  "review": "REVIEW: a hand-typed constant equal to a statistic of the data: the author replaces -999999 by 2 in every column (l. 35-37); only var3 holds -999999 (90 of 60816 training rows), and 2 is the mode of var3 (59307 of 60816 training rows). Closest rule 04.11 (j) (a constant found by EDA, transferred as written); whether it is (j) or (f) is the user's call. var3 is among the columns the model uses."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.84484,
+  "noise_original": 0.0047,
+  "noise_adapter_pairs": {
+   "0-1": 0.0072,
+   "0-2": 0.0054,
+   "1-2": 0.0051
+  },
+  "threshold": 0.0072,
+  "divergence": 0.0054,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "compared at model seed 0, the author's (default) xgboost seed; the adapter's seed 0 also reaches both selectors, which the author seeds with 1729, so the measured divergence is the selectors' seed change. With the selectors at 1729 and xgboost at 0, the adapter's holdout probabilities equal the original's (seed_a) on all 15204 rows as float32 (the original writes float32 to CSV), and so did 2000- and 10000-row slices. Noise run: selectors 1730, xgboost random_state 1. Base run and repeat at seed 0 give identical predictions (602 positive labels of 15204)."
+ }
+}

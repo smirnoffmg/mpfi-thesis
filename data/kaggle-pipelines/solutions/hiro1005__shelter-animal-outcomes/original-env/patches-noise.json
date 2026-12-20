@@ -1,0 +1,65 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "/kaggle/input/shelter-animal-outcomes/train.csv.gz",
+   "/work/train.csv.gz"
+  ],
+  [
+   "/kaggle/input/shelter-animal-outcomes/test.csv.gz",
+   "/work/test.csv.gz"
+  ],
+  [
+   "/kaggle/input/shelter-animal-outcomes/sample_submission.csv.gz",
+   "/work/sample_submission.csv.gz"
+  ],
+  [
+   ".replace(\"Transfer\",4)",
+   ".replace(\"Transfer\",4).infer_objects()"
+  ],
+  [
+   "rf = RandomForestClassifier()",
+   "rf = RandomForestClassifier(random_state=1)"
+  ],
+  [
+   "svc = SVC(verbose=True, random_state=0)",
+   "svc = SVC(verbose=True, random_state=1)"
+  ],
+  [
+   "lsvc = LinearSVC(verbose=True)",
+   "lsvc = LinearSVC(verbose=True, random_state=1)"
+  ],
+  [
+   "DecisionTreeClassifier(max_depth=3, random_state=0)",
+   "DecisionTreeClassifier(max_depth=3, random_state=1)"
+  ],
+  [
+   "sgd = SGDClassifier()",
+   "sgd = SGDClassifier(random_state=1)"
+  ],
+  [
+   "GradientBoostingClassifier(random_state=0)",
+   "GradientBoostingClassifier(random_state=1)"
+  ],
+  [
+   "xgb = XGBClassifier()",
+   "xgb = XGBClassifier(n_jobs=4)"
+  ],
+  [
+   "lgbm = LGBMClassifier()",
+   "lgbm = LGBMClassifier(n_jobs=4)"
+  ],
+  [
+   "catboost = CatBoostClassifier()",
+   "catboost = CatBoostClassifier(thread_count=4)"
+  ],
+  [
+   "vote = VotingClassifier(estimators=estimators)",
+   "vote = VotingClassifier(estimators=estimators, n_jobs=4)"
+  ],
+  [
+   "vote_prediction = vote.predict(test_feature)\n",
+   "vote_prediction = vote.predict(test_feature)\nos.makedirs('/work/seed_b', exist_ok=True)\npd.DataFrame({'ID': test['ID'].to_numpy(), 'OutcomeType': np.array(['Adoption', 'Died', 'Euthanasia', 'Return_to_owner', 'Transfer'])[vote_prediction.astype(int)]}).to_csv('/work/seed_b/submission.csv', index=False)\n"
+  ]
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "replace": [
+  [
+   "    train = pd.read_table(os.path.join(INPUT_PATH, 'train.tsv'),",
+   "    train = pd.read_csv('/work/train_part.csv',"
+  ],
+  [
+   "    test = pd.read_table(os.path.join(INPUT_PATH, 'test.tsv'),",
+   "    test = pd.read_csv('/work/test_part.csv',"
+  ],
+  [
+   "                         )\n    print(f'[{time() - start_time}] Finished to load data')",
+   "                         ).rename(columns={'train_id': 'test_id'})\n    print(f'[{time() - start_time}] Finished to load data')"
+  ],
+  [
+   "submission.to_csv(\"submission_ridge.csv\", index=False)",
+   "submission.to_csv(\"/work/out/submission_ridge.csv\", index=False)"
+  ],
+  [
+   "    stopwords = frozenset(['the', 'a', 'an', 'is', 'it', 'this', ])",
+   "    stopwords = ['the', 'a', 'an', 'is', 'it', 'this', ]"
+  ],
+  [
+   "            return dataframe[self.field].cat.codes[:, None]",
+   "            return dataframe[self.field].cat.codes.to_numpy()[:, None]"
+  ],
+  [
+   "max_iter=200, normalize=False, tol=0.01)",
+   "max_iter=200, tol=0.01)"
+  ],
+  [
+   "dataset['name'] = dataset['name'].str.replace(karats_regex, karats_repl)",
+   "dataset['name'] = dataset['name'].str.replace(karats_regex, karats_repl, regex=True)"
+  ],
+  [
+   "dataset['name'] = dataset['name'].str.replace(unit_regex, unit_repl)",
+   "dataset['name'] = dataset['name'].str.replace(unit_regex, unit_repl, regex=True)"
+  ],
+  [
+   "dataset['item_description'] = dataset['item_description'].str.replace(karats_regex, karats_repl)",
+   "dataset['item_description'] = dataset['item_description'].str.replace(karats_regex, karats_repl, regex=True)"
+  ],
+  [
+   "dataset['item_description'] = dataset['item_description'].str.replace(unit_regex, unit_repl)",
+   "dataset['item_description'] = dataset['item_description'].str.replace(unit_regex, unit_repl, regex=True)"
+  ]
+ ]
+}

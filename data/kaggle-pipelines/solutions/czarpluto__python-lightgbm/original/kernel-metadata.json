@@ -1,0 +1,23 @@
+{
+  "id": "czarpluto/python-lightgbm",
+  "id_no": 42239991,
+  "title": "python_lightgbm",
+  "code_file": "python-lightgbm.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [
+    ""
+  ],
+  "competition_sources": [
+    "springleaf-marketing-response"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:2b87137d46eb423469ea86ac4507cdab734e9d2637fd5ee7fc7f25480001aed6",
+  "machine_shape": "None"
+}

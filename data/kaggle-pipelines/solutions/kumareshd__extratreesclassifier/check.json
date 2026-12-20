@@ -1,0 +1,24 @@
+{
+ "competition": "homesite-quote-conversion",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "shared holdout of the competition (20.10/2), stratified a fifth of the rows; ROC AUC",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.501332
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.50133,
+  "noise_original": 0.1982,
+  "noise_adapter_pairs": {
+   "0-1": 0.1982,
+   "0-2": 0.2079,
+   "1-2": 0.1954
+  },
+  "threshold": 0.2079,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: probabilities of adapter and original at seed 0 differ by at most 8.3e-17 (CSV round-trip); the kernel is titled ExtraTreesClassifier but fits only an RBF SVC on unscaled features (forest and boosting commented out), max_iter 1000 stops it at 1000 support vectors per class and its probabilities lie in 0.1764-0.1788, hence ROC AUC about 0.50 (seeds 0/1/2: 0.50133, 0.51782, 0.52225) and the large seed noise; the author seeds the 40 000-row bootstrap sample nowhere, so seed_a seeds numpy's global generator with 0 (SVC random_state 0 is the author's) and seed_b with 1 (SVC 1); about 100 s per adapter run; a repeat of the adapter at seed 0 gives identical predictions"
+ }
+}

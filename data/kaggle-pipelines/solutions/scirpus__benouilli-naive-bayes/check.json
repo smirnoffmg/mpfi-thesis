@@ -1,0 +1,26 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 0) and patches-noise.json (seed 1)",
+ "holdout": "the competition's shared holdout, 20 % stratified (20.10/2); 80000 training rows, 20000 held out",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.76395,
+  "dummy": 0.5,
+  "note": "Model: per text column a BernoulliNB on one-hot indicators of the training categories replaces the column by its class-1 probability (in-sample target encoding from the training part's target only, 02.11 c; the holdout is encoded with the training categories and NBs, an unseen value gets all-zero indicators), then xgboost booster, 100 rounds with early stopping on the training matrix itself (all 100 rounds used: train logloss falls to round 99). The submission is the test-row probabilities (l. 90, 108); the competition's own metric is log loss, CES scores ROC AUC and labels at the class share (20.10/5). 04.11 (j): the drop list v22, v112, v125, v74, v1, v110, v47 (l. 22) and the xgboost hyperparameters (eta 0.01, min_child_weight 3, subsample 0.8, colsample_bytree 0.7, max_depth 10, 100 rounds, early stopping 50; l. 55-64, 81-83) are typed in by hand, chosen by the author outside the script; the v22 drop is the same as in the accepted khaledfayed/xgb-quick-hack1. Seeds rule: xgboost has no seed in the author's code, the library default seed 0 is replaced by the run seed; adapter seed 0 replays the author's run. MSS columns: v22 is dropped by the author (l. 22); v56 is cast to str, a gap becomes the category 'nan', an unseen holdout string gets all-zero indicators (nothing raises on a missing value or an unseen string); v50 is numeric, gaps filled with -1. The author prints only the training-row log loss (0.45397 on our part), no validation score; condition 3 by the dummy (0.5)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.76395,
+  "noise_original": 0.034,
+  "noise_adapter_pairs": {
+   "0-1": 0.034,
+   "0-2": 0.0368,
+   "1-2": 0.0341
+  },
+  "threshold": 0.0368,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: 0 of 20000 labels differ between adapter seed 0 and the original at the author's seed (library default 0); all 20000 holdout scores are nonzero (0.331-0.904). Adapter seed and original seed agree seed for seed: at seed 1 both give roc_auc 0.76315 and the same noise against seed 0 (0.0340). Base run and repeat at seed 0 give identical predictions. Timing: adapter 8 s and original 9.6 s per full run."
+ }
+}

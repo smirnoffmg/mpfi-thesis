@@ -1,0 +1,27 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed), patches-noise.json (noise run)",
+ "holdout": "the competition's shared holdout, 20 % of rows stratified (20.10/2)",
+ "carried_over": "XGBoost random search (submission.csv, cells 30-41), named the suitable model in the conclusion (cell 70; 21.10/1); the notebook also writes submission1.csv (random forest on SMOTE rows) and submission2.csv (kNN)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.86306,
+  "dummy": 0.5,
+  "note": "the row number 'Unnamed: 0' stays a feature, as in the author's model (cell 24 drops only the target); the holdout's gaps are filled with its own statistics, as the author fills cs-test.csv (cells 16-17; open question to the user): 4001 of 20000 holdout rows (20.0 %) lack MonthlyIncome, filled with the holdout mean 6883.16 against the training mean 6572.11, 551 rows (2.8 %) lack NumberOfDependents, filled with the mode 0 on both parts; hand-typed choices transferred as written (04.11 j): the search grid (cell 32), the 80/20 split with random_state 568 (cell 28), both typed in the notebook with no record of how they were chosen; the search is seeded with the run's seed (01.11 a), the booster's library default seed 0 replaced by the run seed"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.86306,
+  "noise_original": 0.0092,
+  "noise_adapter_pairs": {
+   "0-1": 0.0092,
+   "0-2": 0.0093,
+   "1-2": 0.0108
+  },
+  "threshold": 0.0108,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: with the search seeded 0 and xgboost's default seed 0 the original equals the adapter at seed 0 (ROC AUC 0.86306); the base run and its repeat give identical predictions"
+ }
+}

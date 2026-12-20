@@ -1,0 +1,25 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern-seed0.json and patches-modern-seed1.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2); the scaler is fitted on every row of the training part (cell 14), the author's 80/20 split (cell 17, random_state 42) is made inside the training part and the forest is fitted on its 80 % (cell 21), as in the notebook",
+ "carried_over": "RandomForestClassifier() of cell 20, the notebook's only submission (cells 34-35); the Keras network the title names (cells 25-32) is trained and evaluated but does not reach the submission",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.844246
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.844246,
+  "noise_original": 0.0456,
+  "noise_adapter_pairs": {
+   "0-1": 0.0456,
+   "0-2": 0.0423,
+   "1-2": 0.046
+  },
+  "threshold": 0.046,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10, 01.11 a",
+  "note": "the author seeds no forest; with random_state 0 the original matches the adapter's seed 0 exactly (accuracy 0.84425, divergence 0), and with random_state 1 the adapter's seed 1 (accuracy 0.84954)"
+ }
+}

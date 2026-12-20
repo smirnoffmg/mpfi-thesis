@@ -1,0 +1,26 @@
+{
+  "id": "chandrimad31/insurance-loss-severity-in-depth-model-analysis",
+  "id_no": 11087818,
+  "title": "Insurance Loss Severity: In-Depth Model Analysis ",
+  "code_file": "insurance-loss-severity-in-depth-model-analysis.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "adversarial learning",
+    "linear regression",
+    "random forest",
+    "beginner"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "allstate-claims-severity"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:c30b1345120ac9a8a275bfeb1b9b7ff11c95dd00c57a612211c0fbcaf8f5ba87",
+  "machine_shape": "None"
+}

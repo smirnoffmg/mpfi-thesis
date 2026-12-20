@@ -1,0 +1,24 @@
+{
+ "competition": "bioresponse",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "shared stratified fifth of the training rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.85528
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.85528,
+  "noise_original": 0.0932,
+  "noise_adapter_pairs": {
+   "0-1": 0.1172,
+   "0-2": 0.0746,
+   "1-2": 0.1092
+  },
+  "threshold": 0.1172,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10, 21.10/1",
+  "note": "exact match: same ROC AUC 0.855279698302954, probabilities differ by at most 1.1e-16 (CSV round trip); the LightGBM of submit_gb.csv (cells 40-45) at random_state 23, each part MinMax-scaled by its own minima and maxima as the author does; the notebook stops with a NameError at cell 59 (y_pred and RandomForest exist only in commented-out code), after submit_gb.csv is written, so that LightGBM is its last submission; the RandomizedSearchCV of cells 29-34 is skipped, its result is not used; original on n_jobs 2, adapter on 1; two adapter runs at seed 23 give identical predictions"
+ }
+}

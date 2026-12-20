@@ -1,0 +1,60 @@
+{
+ "replace": [
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "check_output([\"ls\", \"../input\"])",
+   "check_output([\"ls\", \"/work/\"])"
+  ],
+  [
+   "pd.read_csv('../input/events.csv')",
+   "pd.read_csv('/work/events.csv.zip')"
+  ],
+  [
+   "pd.read_csv('../input/phone_brand_device_model.csv')",
+   "pd.read_csv('/work/phone_brand_device_model.csv.zip')"
+  ],
+  [
+   "pd.read_csv('../input/gender_age_train.csv')",
+   "pd.read_csv('/work/gender_age_train.csv')"
+  ],
+  [
+   "pd.read_csv('../input/gender_age_test.csv')",
+   "pd.read_csv('/work/gender_age_test.csv')"
+  ],
+  [
+   "train = pd.merge(train,events,how='left',on='device_id',left_index=True)",
+   "train = pd.merge(train,events,how='left',on='device_id')"
+  ],
+  [
+   "train = pd.merge(train,phone_brand,how='left',on='device_id',left_index=True)",
+   "train = pd.merge(train,phone_brand,how='left',on='device_id')"
+  ],
+  [
+   "test = pd.merge(test,events,how='left',on='device_id',left_index=True)",
+   "test = pd.merge(test,events,how='left',on='device_id')"
+  ],
+  [
+   "test = pd.merge(test,phone_brand,how='left',on='device_id',left_index=True)",
+   "test = pd.merge(test,phone_brand,how='left',on='device_id')"
+  ],
+  [
+   "gbm.predict(dvalid,ntree_limit = gbm.best_iteration)",
+   "gbm.predict(dvalid,iteration_range = (0, gbm.best_iteration))"
+  ],
+  [
+   "gbm.predict(xgb.DMatrix(test[features]),ntree_limit = gbm.best_iteration)",
+   "gbm.predict(xgb.DMatrix(test[features]),iteration_range = (0, gbm.best_iteration))"
+  ],
+  [
+   "'booster':'gbtree'\n",
+   "'booster':'gbtree',\n    'nthread':4\n"
+  ],
+  [
+   "output.to_csv('output.csv',index=False)",
+   "output.to_csv('/work/out/output.csv',index=False)"
+  ]
+ ]
+}

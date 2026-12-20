@@ -1,0 +1,29 @@
+{
+  "id": "karansehgal13/random-forest-regressor-for-tmdb-b-o-prediction",
+  "id_no": 20274612,
+  "title": "Random Forest Regressor for TMDB B.O. Prediction",
+  "code_file": "random-forest-regressor-for-tmdb-b-o-prediction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "pandas",
+    "matplotlib",
+    "exploratory data analysis",
+    "data analytics",
+    "data visualization",
+    "numpy",
+    "data cleaning"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:a6241bd0d98e81ea21f4cfba26ef48fc159646b112fc4986113d5ab219c6c26f",
+  "machine_shape": "None"
+}

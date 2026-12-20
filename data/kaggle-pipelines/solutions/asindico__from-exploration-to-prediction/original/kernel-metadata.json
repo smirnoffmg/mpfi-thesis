@@ -1,0 +1,26 @@
+{
+  "id": "asindico/from-exploration-to-prediction",
+  "id_no": 316256,
+  "title": "From Exploration to Prediction",
+  "code_file": "from-exploration-to-prediction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "exploratory data analysis",
+    "data visualization"
+  ],
+  "dataset_sources": [
+    "mathijs/weather-data-in-new-york-city-2016"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

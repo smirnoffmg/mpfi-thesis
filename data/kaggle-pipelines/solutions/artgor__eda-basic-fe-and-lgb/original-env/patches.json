@@ -1,0 +1,139 @@
+{
+ "skip_cells": [
+  6,
+  10,
+  13,
+  16,
+  19,
+  21,
+  23,
+  26,
+  27,
+  30,
+  31,
+  33,
+  35,
+  37,
+  40,
+  46,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  70,
+  73,
+  80,
+  85,
+  86
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "from wordcloud import WordCloud\n",
+   ""
+  ],
+  [
+   "from nltk.corpus import stopwords\n",
+   ""
+  ],
+  [
+   "from nltk.util import ngrams\n",
+   ""
+  ],
+  [
+   "import xgboost as xgb\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "folder = '../input/'",
+   "folder = '/work/'"
+  ],
+  [
+   "'application_train.csv'",
+   "'train_part.csv'"
+  ],
+  [
+   "'application_test.csv'",
+   "'test_part.csv'"
+  ],
+  [
+   "bureau = pd.read_csv(os.path.join(folder, 'bureau.csv'))\n",
+   ""
+  ],
+  [
+   "bureau_balance = pd.read_csv(os.path.join(folder, 'bureau_balance.csv'))\n",
+   ""
+  ],
+  [
+   "POS_CASH_balance = pd.read_csv(os.path.join(folder, 'POS_CASH_balance.csv'))\n",
+   ""
+  ],
+  [
+   "credit_card_balance = pd.read_csv(os.path.join(folder, 'credit_card_balance.csv'))\n",
+   ""
+  ],
+  [
+   "previous_application = pd.read_csv(os.path.join(folder, 'previous_application.csv'))\n",
+   ""
+  ],
+  [
+   "installments_payments = pd.read_csv(os.path.join(folder, 'installments_payments.csv'))\n",
+   ""
+  ],
+  [
+   "sample_submission = pd.read_csv(os.path.join(folder, 'sample_submission.csv'))",
+   ""
+  ],
+  [
+   "sns.countplot(application_train['contact_info']);\nplt.title('Count of ways to contact client');",
+   ""
+  ],
+  [
+   "plt.hist(application_train['age']);\nplt.title('Histogram of age in years.');",
+   ""
+  ],
+  [
+   "plt.hist(application_train['years_employed']);\nplt.title('Length of working at current workplace in years.');",
+   ""
+  ],
+  [
+   "verbose = 100, early_stopping_rounds = 50)",
+   "callbacks=[lgb.early_stopping(50), lgb.log_evaluation(100)])"
+  ],
+  [
+   "sub.to_csv('sub.csv', index= False)",
+   "sub.to_csv('/work/out/sub.csv', index= False)"
+  ],
+  [
+   "pd.set_option('max_columns', 150)",
+   "pd.set_option('display.max_columns', 150)\npd.set_option('future.infer_string', False)"
+  ],
+  [
+   "application_train.loc[application_train['OBS_30_CNT_SOCIAL_CIRCLE'] > 1,",
+   "for _c in ['OBS_30_CNT_SOCIAL_CIRCLE', 'DEF_30_CNT_SOCIAL_CIRCLE', 'OBS_60_CNT_SOCIAL_CIRCLE', 'DEF_60_CNT_SOCIAL_CIRCLE']:\n    application_train[_c] = application_train[_c].astype(object)\napplication_train.loc[application_train['OBS_30_CNT_SOCIAL_CIRCLE'] > 1,"
+  ],
+  [
+   "application_test.loc[application_test['OBS_30_CNT_SOCIAL_CIRCLE'] > 1,",
+   "for _c in ['OBS_30_CNT_SOCIAL_CIRCLE', 'DEF_30_CNT_SOCIAL_CIRCLE', 'OBS_60_CNT_SOCIAL_CIRCLE', 'DEF_60_CNT_SOCIAL_CIRCLE']:\n    application_test[_c] = application_test[_c].astype(object)\napplication_test.loc[application_test['OBS_30_CNT_SOCIAL_CIRCLE'] > 1,"
+  ],
+  [
+   " 'min_split_gain': 0.01,",
+   " 'min_split_gain': 0.01,\n 'n_jobs': 4,"
+  ]
+ ]
+}

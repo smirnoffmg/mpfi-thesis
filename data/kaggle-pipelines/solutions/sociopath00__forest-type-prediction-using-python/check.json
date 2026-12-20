@@ -1,0 +1,25 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 42), patches-noise.json (forest seed 43)",
+ "holdout": "the competition's shared holdout, a fifth of the rows, stratified (20.10/2); 12096 training rows, 3024 held out",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.85747,
+  "note": "Seeds rule: the author seeds the forest with random_state 42 (cell 17); the run's model seed replaces it. The author's 70/30 check split train_test_split(random_state=42) (cell 16) stays fixed in the original; it only feeds the printed accuracy (cell 20, the author printed 0.863 on the full Kaggle train, our training part gives 0.85699), and the same forest is refitted on all rows (cell 22), so the adapter leaves it out. 04.11 (j): n_estimators 300 and class_weight 'balanced' typed by the author in cell 17, no search in the notebook. All three MSS columns (Elevation, Horizontal_Distance_To_Roadways, Horizontal_Distance_To_Fire_Points) reach the forest raw: nothing is dropped, encoded, filled or filtered, and no operation on them casts or looks values up. No predicted-label set was a single class (smoke 10000 rows: 7 classes, 400-456 each)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.85747,
+  "noise_original": 0.0218,
+  "noise_adapter_pairs": {
+   "0-1": 0.0251,
+   "0-2": 0.0235,
+   "1-2": 0.0241
+  },
+  "threshold": 0.0251,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "at the author's seed 42 adapter and original agree seed for seed: 0 of 3024 labels differ, accuracy 0.85747 in both; the original's forest predicts on its n_jobs=2 threads, the adapter's on one, which did not change any label here. Base run and repeat at seed 42 gave identical predictions."
+ }
+}

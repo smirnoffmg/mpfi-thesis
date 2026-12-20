@@ -1,0 +1,107 @@
+{
+ "skip_cells": [
+  11,
+  13,
+  15,
+  17,
+  19,
+  46,
+  47,
+  48,
+  49,
+  50,
+  52,
+  53,
+  55,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65
+ ],
+ "replace": [
+  [
+   "import pandas_profiling as pdp\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "plt.style.use('fivethirtyeight')",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/prudential-life-insurance-assessment/train.csv.zip')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/prudential-life-insurance-assessment/test.csv.zip')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "\ntrain.drop(columns=['Id'],axis=1, inplace=True)\ntest.drop(columns=['Id'],axis=1, inplace=True)",
+   "\ntrain.drop(columns=['Id'], inplace=True)\ntest.drop(columns=['Id'], inplace=True)"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/prudential-life-insurance-assessment/sample_submission.csv.zip\")",
+   "pd.DataFrame({'Id': pd.read_csv('test_part.csv')['Id'], 'Response': 0})"
+  ],
+  [
+   "submission_knn9.to_csv(\"submission_knn9.csv\", index=False)\nFileLink('submission_knn9.csv')",
+   "submission_knn9.to_csv(\"out/submission_knn9.csv\", index=False)"
+  ],
+  [
+   "all_data['Medical_History_1'].fillna(0, inplace=True)",
+   "all_data['Medical_History_1'] = all_data['Medical_History_1'].fillna(0)"
+  ],
+  [
+   "all_data['Medical_History_10'].fillna(0, inplace=True)",
+   "all_data['Medical_History_10'] = all_data['Medical_History_10'].fillna(0)"
+  ],
+  [
+   "all_data['Medical_History_15'].fillna(0, inplace=True)",
+   "all_data['Medical_History_15'] = all_data['Medical_History_15'].fillna(0)"
+  ],
+  [
+   "all_data['Medical_History_24'].fillna(0, inplace=True)",
+   "all_data['Medical_History_24'] = all_data['Medical_History_24'].fillna(0)"
+  ],
+  [
+   "all_data['Medical_History_32'].fillna(0, inplace=True)",
+   "all_data['Medical_History_32'] = all_data['Medical_History_32'].fillna(0)"
+  ],
+  [
+   "all_data['Family_Hist_2'].fillna(all_data['Family_Hist_3'].mean(), inplace=True)",
+   "all_data['Family_Hist_2'] = all_data['Family_Hist_2'].fillna(all_data['Family_Hist_3'].mean())"
+  ],
+  [
+   "all_data['Family_Hist_3'].fillna(all_data['Family_Hist_3'].mean(), inplace=True)",
+   "all_data['Family_Hist_3'] = all_data['Family_Hist_3'].fillna(all_data['Family_Hist_3'].mean())"
+  ],
+  [
+   "all_data['Family_Hist_4'].fillna(all_data['Family_Hist_3'].mean(), inplace=True)",
+   "all_data['Family_Hist_4'] = all_data['Family_Hist_4'].fillna(all_data['Family_Hist_3'].mean())"
+  ],
+  [
+   "all_data['Family_Hist_5'].fillna(all_data['Family_Hist_3'].mean(), inplace=True)",
+   "all_data['Family_Hist_5'] = all_data['Family_Hist_5'].fillna(all_data['Family_Hist_3'].mean())"
+  ],
+  [
+   "all_data['Employment_Info_1'].fillna(all_data['Employment_Info_1'].mean(), inplace=True)",
+   "all_data['Employment_Info_1'] = all_data['Employment_Info_1'].fillna(all_data['Employment_Info_1'].mean())"
+  ],
+  [
+   "all_data['Employment_Info_4'].fillna(all_data['Employment_Info_4'].mean(), inplace=True)",
+   "all_data['Employment_Info_4'] = all_data['Employment_Info_4'].fillna(all_data['Employment_Info_4'].mean())"
+  ],
+  [
+   "all_data['Employment_Info_6'].fillna(all_data['Employment_Info_6'].mean(), inplace=True)",
+   "all_data['Employment_Info_6'] = all_data['Employment_Info_6'].fillna(all_data['Employment_Info_6'].mean())"
+  ],
+  [
+   "all_data['Insurance_History_5'].fillna(all_data['Insurance_History_5'].mean(), inplace=True)",
+   "all_data['Insurance_History_5'] = all_data['Insurance_History_5'].fillna(all_data['Insurance_History_5'].mean())"
+  ]
+ ]
+}

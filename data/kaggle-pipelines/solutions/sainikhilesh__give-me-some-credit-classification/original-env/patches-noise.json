@@ -1,0 +1,80 @@
+{
+ "skip_cells": [
+  21,
+  23,
+  37,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "sampleEntry = pd.read_csv('../input/credit/sampleEntry.csv')\ntrain = pd.read_csv('../input/credit/cs-training.csv')\ntest = pd.read_csv('../input/credit/cs-test.csv')",
+   "train = pd.read_csv('/work/train_part.csv')\ntest = pd.read_csv('/work/test_part.csv')\ntest.insert(1, 'SeriousDlqin2yrs', np.nan)  # cs-test.csv carries the empty target column\nsampleEntry = pd.DataFrame({'Id': test['Unnamed: 0'], 'Probability': 0.0})"
+  ],
+  [
+   "xgb = XGBClassifier(n_jobs=-1)",
+   "xgb = XGBClassifier(n_jobs=4, random_state=1)"
+  ],
+  [
+   "xgb_randomgrid = RandomizedSearchCV(xgb, param_distributions=param_grid, cv=5)",
+   "xgb_randomgrid = RandomizedSearchCV(xgb, param_distributions=param_grid, cv=5, random_state=1)"
+  ],
+  [
+   "sampleEntry.to_csv(\"submission.csv\",index=False)",
+   "sampleEntry.to_csv(\"/work/out/submission.csv\",index=False)"
+  ],
+  [
+   "train['MonthlyIncome'].fillna(train['MonthlyIncome'].mean(),inplace=True)",
+   "train['MonthlyIncome'] = train['MonthlyIncome'].fillna(train['MonthlyIncome'].mean())"
+  ],
+  [
+   "train['NumberOfDependents'].fillna(train['NumberOfDependents'].mode()[0], inplace=True)",
+   "train['NumberOfDependents'] = train['NumberOfDependents'].fillna(train['NumberOfDependents'].mode()[0])"
+  ],
+  [
+   "test['MonthlyIncome'].fillna(test['MonthlyIncome'].mean(),inplace=True)",
+   "test['MonthlyIncome'] = test['MonthlyIncome'].fillna(test['MonthlyIncome'].mean())"
+  ],
+  [
+   "test['NumberOfDependents'].fillna(test['NumberOfDependents'].mode()[0], inplace=True)",
+   "test['NumberOfDependents'] = test['NumberOfDependents'].fillna(test['NumberOfDependents'].mode()[0])"
+  ],
+  [
+   "X = train.drop('SeriousDlqin2yrs',1)",
+   "X = train.drop('SeriousDlqin2yrs',axis=1)"
+  ],
+  [
+   "X_test = test.drop('SeriousDlqin2yrs',1)",
+   "X_test = test.drop('SeriousDlqin2yrs',axis=1)"
+  ]
+ ]
+}

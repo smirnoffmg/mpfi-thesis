@@ -1,0 +1,25 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 0), patches-noise.json (seed 1)",
+ "holdout": "the competition's shared holdout, a fifth of the rows stratified by Cover_Type (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.88194,
+  "note": "the author seeds neither the trees nor his 90/10 split; the run's model seed goes to random_state (01.11 a). Hand-typed constants of the features (Elevation // 50, 0.2 in EHDtH, /255 and /3) and n_estimators=400 are the author's (04.11 j), chosen in the notebook without a recorded search. The features are row-wise formulas computed on train and test concatenated (cell 5), so the concatenation changes nothing; RobustScaler is fitted on the training rows only (cell 35). The drop of Soil_Type7 and Soil_Type15 (cell 9) acts on df_train after all_data was built from it, so both columns reach the model, in the original and in the adapter. The 90/10 split, its fit and printed scores (cells 39-42) are not carried over: the submission refits on all training rows (cell 43)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.88194,
+  "noise_original": 0.0139,
+  "noise_adapter_pairs": {
+   "0-1": 0.0139,
+   "0-2": 0.0109,
+   "1-2": 0.0132
+  },
+  "threshold": 0.0139,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at seed 0 (author seeds nothing; original run with random_state 0, noise run with 1); the original's seed-1 run also has the adapter's seed-1 accuracy 0.88095"
+ }
+}

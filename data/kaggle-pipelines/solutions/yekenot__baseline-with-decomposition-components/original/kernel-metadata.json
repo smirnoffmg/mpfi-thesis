@@ -1,0 +1,27 @@
+{
+  "id": "yekenot/baseline-with-decomposition-components",
+  "id_no": 1175754,
+  "title": "Baseline with decomposition components",
+  "code_file": "baseline-with-decomposition-components.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "banking",
+    "finance",
+    "dimensionality reduction",
+    "catboost",
+    "regression"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-value-prediction-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:6dd711c2b4a1cb394f9c16db1697f54f27d5fad7a1dd4c596d3042209a5db80d",
+  "machine_shape": "None"
+}

@@ -1,0 +1,40 @@
+{
+ "skip_cells": [
+  11,
+  14
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv', na_values=-1)",
+   "pd.read_csv('/private/tmp/sudosudoohio/work/train_part.csv', na_values=-1)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', na_values=-1)",
+   "pd.read_csv('/private/tmp/sudosudoohio/work/test_part.csv', na_values=-1)"
+  ],
+  [
+   "dtype=np.float)",
+   "dtype=float)"
+  ],
+  [
+   "skf = StratifiedKFold(n_splits=kfold, random_state=42)",
+   "skf = StratifiedKFold(n_splits=kfold)"
+  ],
+  [
+   "mdl = xgb.train(params, d_train, 1600, watchlist, early_stopping_rounds=70, feval=gini_xgb, maximize=True, verbose_eval=100)",
+   "mdl = xgb.train(params, d_train, 1600, evals=watchlist, early_stopping_rounds=70, custom_metric=gini_xgb, maximize=True, verbose_eval=100)"
+  ],
+  [
+   "ntree_limit=mdl.best_ntree_limit)",
+   "iteration_range=(0, mdl.best_iteration+1))"
+  ],
+  [
+   "    'num_boost_round' : 700\n",
+   "    'num_boost_round' : 700,\n    'seed': 1\n"
+  ]
+ ]
+}

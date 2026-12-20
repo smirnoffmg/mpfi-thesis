@@ -1,0 +1,100 @@
+{
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "    display_importances(feature_importance_df)\n",
+   ""
+  ],
+  [
+   "submission_file_name = \"submission_kernel02.csv\"",
+   "submission_file_name = \"/work/out/submission_kernel02.csv\""
+  ],
+  [
+   "'../input/application_train.csv'",
+   "'/work/application_train.csv'"
+  ],
+  [
+   "'../input/application_test.csv'",
+   "'/work/application_test.csv'"
+  ],
+  [
+   "'../input/bureau.csv'",
+   "'/work/bureau.csv'"
+  ],
+  [
+   "'../input/bureau_balance.csv'",
+   "'/work/bureau_balance.csv'"
+  ],
+  [
+   "'../input/previous_application.csv'",
+   "'/work/previous_application.csv'"
+  ],
+  [
+   "'../input/POS_CASH_balance.csv'",
+   "'/work/POS_CASH_balance.csv'"
+  ],
+  [
+   "'../input/installments_payments.csv'",
+   "'/work/installments_payments.csv'"
+  ],
+  [
+   "'../input/credit_card_balance.csv'",
+   "'/work/credit_card_balance.csv'"
+  ],
+  [
+   "df = df.append(test_df).reset_index()",
+   "df = pd.concat([df, test_df]).reset_index()"
+  ],
+  [
+   "df[live].sum(axis=1)",
+   "df[live].sum(axis=1, numeric_only=True)"
+  ],
+  [
+   "df['DAYS_EMPLOYED'].replace(365243, np.nan, inplace= True)",
+   "df['DAYS_EMPLOYED'] = df['DAYS_EMPLOYED'].replace(365243, np.nan)"
+  ],
+  [
+   "if df[col].dtype == 'object']",
+   "if df[col].dtype == 'object' or pd.api.types.is_string_dtype(df[col])]"
+  ],
+  [
+   "prev['DAYS_FIRST_DRAWING'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_FIRST_DRAWING'] = prev['DAYS_FIRST_DRAWING'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_FIRST_DUE'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_FIRST_DUE'] = prev['DAYS_FIRST_DUE'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_LAST_DUE_1ST_VERSION'] = prev['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_LAST_DUE'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_LAST_DUE'] = prev['DAYS_LAST_DUE'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_TERMINATION'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_TERMINATION'] = prev['DAYS_TERMINATION'].replace(365243, np.nan)"
+  ],
+  [
+   "from lightgbm import LGBMClassifier\n",
+   "from lightgbm import LGBMClassifier, early_stopping, log_evaluation\n"
+  ],
+  [
+   "eval_metric= 'auc', verbose= 1000, early_stopping_rounds= 200)",
+   "eval_metric= 'auc', callbacks=[early_stopping(200), log_evaluation(1000)])"
+  ],
+  [
+   "        valid_x, valid_y = train_df[feats].iloc[valid_idx], train_df['TARGET'].iloc[valid_idx]\n",
+   "        valid_x, valid_y = train_df[feats].iloc[valid_idx], train_df['TARGET'].iloc[valid_idx]\n        train_x, valid_x = train_x.to_numpy(dtype=float), valid_x.to_numpy(dtype=float)\n"
+  ],
+  [
+   "clf.predict_proba(test_df[feats], num_iteration",
+   "clf.predict_proba(test_df[feats].to_numpy(dtype=float), num_iteration"
+  ]
+ ]
+}

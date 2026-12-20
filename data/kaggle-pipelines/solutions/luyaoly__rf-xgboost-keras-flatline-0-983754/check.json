@@ -1,0 +1,7 @@
+{
+ "competition": "flavours-of-physics",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the script writes one submission (line 164), the blend 0.3 RandomForestClassifier + 0.3 xgb.train + 0.2 Keras + 0.2 hep_ml UGradientBoostingClassifier (line 161), and the Keras part is a Sequential pyramidal MLP (dropout 0.13-0.07, Dense 75/50/30/25 + PReLU, softmax 2; rmsprop, categorical_crossentropy, batch 128, 150 epochs; lines 98-121) on StandardScaler-ed columns; 21.10/1 does not apply because there is a single submission and the alternative blends (lines 160, 162) are commented out and also contain the network; dropping the network would change the author's model; the Keras 0.x API (Dense(in, out), PReLU((n,)), nb_epoch, show_accuracy) does not run in a current environment either"
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "competition": "tmdb-box-office-prediction",
+  "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author's run), original-env/patches-noise.json (noise run); patches.md",
+  "holdout": "shared holdout of 20.10/2 (600 of 3000 rows, seed 20261020), all rows scored",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "rmsle",
+    "adapter": 2.06021,
+    "dummy": 3.02509,
+    "submission": "Blend 19 (blend_xgb_fs_tuned_lgb.csv), the last of 28 submissions of cell 229 (21.10/1)",
+    "note": "production_companies (corrected in agent review 29: not ces-inert, since CES perturbs the whole column in training and holdout at once, and the holdout column reaches the model through this line): cell 46 line 8 (train_df['production_companies'] = test_df.production_companies.fillna(...)) replaces it by the holdout's column aligned by index, so CES perturbing training rows of this column changes nothing; its holdout values do reach the model. FLAG own-stat: the holdout's production_companies become the companies of training rows 0-599 (rows 600-2399 get NaN -> 'nan'), so a perturbation of the holdout's column is carried into training; runtime of the holdout is filled by its own mode (cell 58: 1 of 600 holdout rows, holdout mode 98 vs training mode 100), release_date likewise (0 missing in the holdout). FLAG row-coupled: through the same line every submitted value depends on the other holdout rows' production_companies (they shape the training features and the top-10 company list). FLAG high-noise: threshold 0.1763 (median relative difference); adapter seed 0 predictions range 41503 to 645485699, 600 distinct values of 600. 05.11 (v): on the full Kaggle train (3000 rows, test 4398) every training film got some test film's companies; on our part (2400 training, 600 holdout) 1800 training rows get 'nan', which becomes the first top company (isTopProductionCompany_nan: 1800 training rows, 34 holdout rows). Other author bugs kept as written: cell 88 sets the test frame's num_of_male_crew to its total crew count; cell 98 looks producers up with the directors' pattern; cell 225 reads result_lgbm (the search of cell 203 on all features), not result_lgb of cell 223; isTopGenre_Other is set for the last top genre only; '%m/%d/%y' puts films before 1969 into 2000-2068 (Python's fixed two-digit pivot, not the clock: 115 of 2400 training films get a year after 2018). 02.11 (c): top actors, keywords, directors and 'producers' by summed training revenue and the top genres, countries and companies by median training revenue (cells 72-98, 140-167). 04.11 (j): column list of cell 172, top-10 cuts, SelectFromModel threshold 0.005 and max_features 200, both search spaces and n_iter 12, 10000/20000 trees with early stopping 1000, runtime/360, blend weights 0.5/0.5 - typed by the author (EDA on the full Kaggle train). Seeds rule: the author fixes train_test_split 42, the search folds (KFold shuffle, 42) and the final LightGBM's bagging_seed 11 - kept; the boosters, the search estimators and the searches use 42 and LightGBM its library defaults (data_random_seed 1, feature_fraction_seed 2, bagging_seed 3, drop_seed 4, objective_seed 5, extra_seed 6, read from LightGBM 4.7.0), library default seed replaced by the run seed through an offset mapping: run seed s gives 42 + s to the author's seeds and default + s to each LightGBM seed, so seed 0 is the author's run. MSS columns: production_companies (see above), cast (top actors from training revenue, cast counts by gender), budget (log1p). Probed whole-column mean_imputation, zero_fill (cast and production_companies '__ces_missing__') and gaussian_noise dose 1.0 on budget: none raises (noise makes 1075 log_budget cells NaN, which the boosters take; full runs under budget noise and cast zero_fill finish). Searches (BayesSearchCV) run inside fit (02.11 g: not AutoML). Constant model RMSLE 3.0251 (expm1 of the training mean of log1p), adapter 2.0602."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 2.06021,
+    "noise_original": 0.1763,
+    "noise_adapter_pairs": {
+      "0-1": 0.1622,
+      "0-2": 0.1499,
+      "1-2": 0.1309
+    },
+    "threshold": 0.1763,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "exact match: adapter seed 0 (the author's seeds under the offset mapping) equals the original's author run on all 600 rows, max abs difference 0 (saved .npz against the submission read with float_precision='round_trip'); feature matrices of both equal on all 104 columns, training and holdout. First attempt mapped the run seed directly (42 to the author's seeds, LightGBM random_state 42 instead of its defaults): adapter seed 42 RMSLE 2.50938, divergence 0.5116 against threshold 0.1763, not_equivalent; the same pipeline with LightGBM left on its defaults matched exactly, so the seed mapping was changed to the offset one (attempt 1 of 3). The noise run of the original (42 -> 43, LightGBM random_state 43) does not follow the adapter's mapping, so seed-for-seed agreement is shown only at the author's seed. Original seed_b RMSLE 2.10642; adapter seeds 1 and 2: 2.08962, 2.07389."
+  }
+}

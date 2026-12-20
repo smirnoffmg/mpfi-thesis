@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "pd.read_csv(\"../input/training.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "train=train.iloc[np.random.permutation(len(train))]",
+   "np.random.seed(3)  # 01.11 (a): the author's shuffle is unseeded\ntrain=train.iloc[np.random.permutation(len(train))]"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "random_state=3,learning_rate=0.245",
+   "random_state=3,learning_rate=0.245"
+  ],
+  [
+   "random_state=3,learning_rate=0.256",
+   "random_state=3,learning_rate=0.256"
+  ],
+  [
+   "result.to_csv('UBoost_classifier.csv', index=False, sep=',')",
+   "result.to_csv('/work/out/UBoost_classifier.csv', index=False, sep=',', float_format='%.17g')"
+  ]
+ ]
+}

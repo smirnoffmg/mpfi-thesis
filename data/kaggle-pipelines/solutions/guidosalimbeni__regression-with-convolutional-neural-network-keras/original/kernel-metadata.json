@@ -1,0 +1,32 @@
+{
+  "id": "guidosalimbeni/regression-with-convolutional-neural-network-keras",
+  "id_no": 6044961,
+  "title": "Regression with Convolutional Neural Network Keras",
+  "code_file": "regression-with-convolutional-neural-network-keras.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "cnn",
+    "data cleaning",
+    "feature engineering",
+    "deep learning",
+    "gpu",
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "keras",
+    "seaborn"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercedes-benz-greener-manufacturing"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:d1ef7c2cb52e49e712389d68215f2aba71de6169388704ed13bfd1937a1d9314",
+  "machine_shape": "NvidiaTeslaT4"
+}

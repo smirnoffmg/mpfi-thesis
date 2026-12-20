@@ -1,0 +1,8 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model — the notebook is a course exercise in preparation (DM weeks 02-05) and never predicts IsBadBuy: ydata-profiling EDA (cells 20-26), drops columns (cell 33), nulls out-of-range values (cell 41), fixes Transmission and Color codes and groups rare Color/Make (cells 51-56), screens features by CV, mode share and distinct share (cells 59-63), fills PRIMEUNIT/AUCGUART with 'unknown' after chi-square tests (cells 68-74), drops IsolationForest outliers (unsupervised, contamination 0.01, cells 78-80) and rows with 4+ missing prices or half the fields missing (cells 84-86), imputes by mode and median (cells 88-91), ChiMerge bins, one-hot and min-max scaling (cells 105-110), Box-Cox, one-hot and z-scaling saved to CSV (cells 113-120), RFECV with DecisionTreeRegressor as feature selection only (cell 130), PCA and LDA as feature extraction saved to CSV (cells 145-178); the train_test_split of cells 37/77 is never used for a fit, there is no predict on held-out rows and no submission, so a pipeline would mean inventing the author's model",
+  "rule": "hypothesis.md E70 exclusion reasons (transfer impossible); no vault decision names the no-model case explicitly"
+ }
+}

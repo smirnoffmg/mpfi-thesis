@@ -1,0 +1,26 @@
+{
+ "competition": "bosch-production-line-performance",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 6666) and patches-noise.json (seed 6667); author input files built by build_inputs.py",
+ "holdout": "the competition's shared fifth of the training rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.66454,
+  "review": "REVIEW: which file is the author's submission. The script writes per-row probabilities to rawxgbsubmission1.csv (l. 359-362) and, last, hard labels to xgbsubmission_1.csv at the threshold 1 - best_proba (l. 363-370). best_proba is the MCC-best training probability (0.064 here), so the threshold is 0.936 while the highest holdout probability is 0.086: the label file is all zeros on our holdout. Closest rule: 01.11 (b) judges constancy on what the author submits and asks for REVIEW, not a plain exclusion, when the constant result comes from author code that is broken on any data; 1 - best_proba looks like such a slip (that it gives all zeros on Kaggle's test as well is unverified). Finished by the 02.11 hard-label clause and 20.10/5: one model writes both files (21.10/1 picks a model, not a threshold), the adapter returns its probabilities, which differ between rows (19772 distinct values in 20000), and labels are set at the class share.",
+  "note": "Preprocessing over training and test rows together, as written (open question to the user): mindate_id_diff and mindate_id_diff_reverse are Id differences to the neighbours after sorting training and holdout rows by mindate and Id (l. 86-95). The test is filled with its own statistic (l. 181): in the target encoding of 12 columns from the even half of the training part, values the even half lacks and gaps take the mean of the encoded column over the rows being encoded; holdout rows filled per column 0.886-0.9998 for the seven categorical columns and 0.574 for the five date columns, fill value on holdout vs blind half e.g. L3_S30_D3496 0.007042 vs 0.006616, L3_S32_F3854 0.044949 vs 0.044173, L1_S24_F1510 0.009082 vs 0.009138. Target encoding from the training target only, 02.11 (c). The model fits on the odd half of the training rows only (40000 of 80000); the even half serves the encoding. Hand-typed choices made on the full Kaggle train outside the notebook, transferred as written (04.11 j): the 7 categorical, 5 date and 18 numeric columns of GrabData (l. 193-214, from the Scirpus and Faron kernels named in the title); the date columns of mindate, one per station plus stations 24 and 25 ('per raddar', l. 9-37; on our training part their minimum equals the minimum over all 1156 date columns in every one of 80000 rows); the xgboost settings, 95 rounds and base_score 0.005 (l. 288-297). The author's seed 6666 on the booster is replaced by the run seed. The author's hard-label threshold is not carried over (see review)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.66454,
+  "noise_original": 0.0003,
+  "noise_adapter_pairs": {
+   "0-1": 0.0007,
+   "0-2": 0.0074,
+   "1-2": 0.0067
+  },
+  "threshold": 0.0074,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match (adapter and original ROC AUC 0.66454 at seed 6666; noise run 0.66783); compared on the author's rawxgbsubmission1.csv probabilities as labels at the class share: 120 of 20000 rows, the 120th score is not tied; base run and repeat at seed 6666 identical; none of the MSS columns is among the author's features"
+ }
+}

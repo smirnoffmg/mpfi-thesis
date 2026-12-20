@@ -1,0 +1,40 @@
+{
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import scipy, pylab\n",
+   "import scipy\n"
+  ],
+  [
+   "from sklearn.preprocessing import Imputer\n",
+   "from sklearn.impute import SimpleImputer\n"
+  ],
+  [
+   "imp=Imputer(missing_values='NaN', strategy='mean', axis=0)",
+   "imp=SimpleImputer(missing_values=np.nan, strategy='mean')"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "dual=True).fit(train, target)",
+   "dual=True, random_state=1).fit(train, target)"
+  ],
+  [
+   "max_depth=30)",
+   "max_depth=30, random_state=1, n_jobs=4)"
+  ],
+  [
+   "final.to_csv(\"submission.csv\",index=False)",
+   "final.to_csv(\"/work/out/submission.csv\",index=False)"
+  ]
+ ]
+}

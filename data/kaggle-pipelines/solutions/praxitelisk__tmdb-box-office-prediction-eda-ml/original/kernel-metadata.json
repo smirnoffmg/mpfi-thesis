@@ -1,0 +1,26 @@
+{
+  "id": "praxitelisk/tmdb-box-office-prediction-eda-ml",
+  "id_no": 3814271,
+  "title": "TMDB Box Office Prediction EDA + ML",
+  "code_file": "tmdb-box-office-prediction-eda-ml.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "beginner",
+    "exploratory data analysis",
+    "regression",
+    "movies and tv shows"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:2d7668563c0156cd53247c766217fb4926c43fcb11c1828dd60a9abc8a430fa2",
+  "machine_shape": "None"
+}

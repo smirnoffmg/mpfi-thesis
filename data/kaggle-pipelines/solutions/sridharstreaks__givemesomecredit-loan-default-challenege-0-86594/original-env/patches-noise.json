@@ -1,0 +1,71 @@
+{
+ "skip_cells": [
+  10,
+  11,
+  21,
+  23,
+  28,
+  30,
+  35,
+  39,
+  45,
+  47,
+  51,
+  53,
+  65,
+  67,
+  73,
+  75,
+  80
+ ],
+ "replace": [
+  [
+   "import matplotlib\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "sns.set_style('darkgrid') #set sns plot background\n",
+   ""
+  ],
+  [
+   "matplotlib.rcParams['font.size'] = 14 #set the deafult plot font size for this notebook\n",
+   ""
+  ],
+  [
+   "matplotlib.rcParams['figure.figsize'] = (10, 6) #set the deafult plot size for this notebook\n",
+   ""
+  ],
+  [
+   "matplotlib.rcParams['figure.facecolor'] = '#00000000' #set matplotlib plot background\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/GiveMeSomeCredit/cs-training.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "test=pd.read_csv('/kaggle/input/GiveMeSomeCredit/cs-test.csv')",
+   "test=pd.read_csv('/work/test_part.csv')\ntest.insert(1, 'SeriousDlqin2yrs', np.nan)  # the empty target column of cs-test.csv"
+  ],
+  [
+   "submission=pd.read_csv('/kaggle/input/GiveMeSomeCredit/sampleEntry.csv')",
+   "submission=pd.DataFrame({'Id': test['Unnamed: 0'], 'Probability': 0.0})"
+  ],
+  [
+   "    'seed': 42\n",
+   "    'seed': 43,\n    'nthread': 4\n"
+  ],
+  [
+   "'/kaggle/working/submission_xgb_final.csv'",
+   "'/work/seed_b/submission_xgb_final.csv'"
+  ]
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.tsv', sep='\\t', index_col='train_id')",
+   "pd.read_csv('/work/train_part.csv', index_col='train_id')"
+  ],
+  [
+   "pd.read_csv('../input/test.tsv', sep='\\t', index_col='test_id')",
+   "pd.read_csv('/work/test_part.csv', index_col='train_id')"
+  ],
+  [
+   "to_csv('submission.csv', index=True)",
+   "to_csv('/work/out/submission.csv', index=True)"
+  ]
+ ]
+}

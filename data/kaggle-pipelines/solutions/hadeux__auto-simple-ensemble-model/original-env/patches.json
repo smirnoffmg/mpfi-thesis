@@ -1,0 +1,84 @@
+{
+ "skip_cells": [
+  17,
+  18,
+  23,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  41,
+  42,
+  43
+ ],
+ "replace": [
+  [
+   "dir_ad = '../input/../input/home-credit-default-risk'",
+   "dir_ad = '.'"
+  ],
+  [
+   "train = 'application_train.csv'",
+   "train = 'train_part.csv'"
+  ],
+  [
+   "test = 'application_test.csv'",
+   "test = 'test_part.csv'"
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "from statsmodels.formula.api import ols\n",
+   ""
+  ],
+  [
+   "from category_encoders.target_encoder import TargetEncoder\n",
+   ""
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "    data.loc[(data[col_name] < low_limit), col_name] = low_limit",
+   "    data[col_name] = data[col_name].astype(float)  # pandas 3 refuses a float limit in an int column; the author's pandas upcast it\n    data.loc[(data[col_name] < low_limit), col_name] = low_limit"
+  ],
+  [
+   "df_train = pd.get_dummies(df_train)",
+   "df_train = pd.get_dummies(df_train, dtype=np.uint8)"
+  ],
+  [
+   "df_test = pd.get_dummies(df_test)",
+   "df_test = pd.get_dummies(df_test, dtype=np.uint8)"
+  ],
+  [
+   "tree_method = 'gpu_hist'",
+   "tree_method = 'hist'"
+  ],
+  [
+   "test_xgb = pd.Series(xgb.predict(df_test.values), name=\"XGB\")\ntest_lgbm = pd.Series(lgbm.predict(df_test.values), name=\"LGBM\")\n\n# Concatenate all classifier results\nensemble_results = pd.concat([test_xgb,test_lgbm],axis=1)\n\ng= sns.heatmap(ensemble_results.corr(),annot=True)",
+   ""
+  ],
+  [
+   "estimators=[('xgb', xgb),('lgbm', lgbm)]",
+   "estimators=[('xgb', XGBClassifier),('lgbm', LGBClassifier)]"
+  ],
+  [
+   "submission.to_csv('submission.csv', index=False)",
+   "submission.to_csv('out/submission.csv', index=False)"
+  ]
+ ]
+}

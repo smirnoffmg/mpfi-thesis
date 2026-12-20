@@ -1,0 +1,26 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed), patches-noise.json (noise run)",
+ "holdout": "the competition's shared holdout, 20 % of rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.8281,
+  "dummy": 0.5,
+  "note": "Hand-typed choices kept as written (04.11 j): the author's 80/20 split of the training rows (test_size 0.20, random_state 1729, line 45; the seed stays fixed, the model is fitted on the 80 % only, the 20 % feed only his printed AUC), ExtraTreesClassifier with defaults and SelectFromModel's default mean threshold (lines 49, 61), XGBClassifier 110 trees, depth 4 (line 71); where they were chosen the script does not say. Constant and duplicate columns are found on the training rows only (lines 17-36); the selector keeps 35 columns at seed 1729 (36 in the noise run, as the title's 36). All three MSS columns (var15, saldo_medio_var5_hace2, saldo_medio_var5_ult1) pass the constant/duplicate drops and are kept by the selector at seed 1729; none is dropped, encoded or filled on the holdout, none sets a training filter. ExtraTrees seed 1729 and xgboost seed 1729 are replaced by the run seed (with subsample 1 the xgboost seed changes nothing)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.8281,
+  "noise_original": 0.0125,
+  "noise_adapter_pairs": {
+   "0-1": 0.0118,
+   "0-2": 0.0122,
+   "1-2": 0.0125
+  },
+  "threshold": 0.0125,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: labels at the training class share identical on all 15204 holdout rows; the adapter's base run and its repeat at seed 1729 give identical predictions. Noise run of the original: ROC AUC 0.83145."
+ }
+}

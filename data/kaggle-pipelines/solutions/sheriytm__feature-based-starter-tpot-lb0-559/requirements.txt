@@ -1,0 +1,23 @@
+# Pinned to the versions of the other Kaggle adapters, but scikit-learn 1.5.2: TPOT 0.12.2 (the last release with the author's TPOTRegressor(generations, population_size, verbosity) API) passes estimator classes to is_classifier, which scikit-learn 1.6+ refuses; setuptools below 81 for the pkg_resources that stopit imports; mpfi and ces_runner are installed apart.
+cffi==2.1.1
+cloudpickle==3.1.2
+deap==1.4.4
+joblib==1.6.0
+moocore==0.3.2
+narwhals==2.26.0
+numpy==2.5.3
+pandas==3.0.6
+platformdirs==4.14.2
+pyarrow==25.0.1
+pycparser==3.12
+python-dateutil==2.9.0.post0
+scikit-learn==1.5.2
+scipy==1.18.1
+setuptools==80.9.0
+six==1.17.0
+stopit==1.1.2
+threadpoolctl==3.7.0
+tpot==0.12.2
+tqdm==4.70.1
+update-checker==1.0.1
+xgboost==3.4.1

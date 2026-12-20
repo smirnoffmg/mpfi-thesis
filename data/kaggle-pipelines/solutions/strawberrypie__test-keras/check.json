@@ -1,0 +1,7 @@
+{
+ "competition": "flavours-of-physics",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: a neural network without an sklearn-compatible step (hypothesis.md, «Находка до переноса»). The only submission is a Keras Sequential MLP (original/test-keras.py lines 104-123, fit at 123, predicted at 130, submitted as test_probs = predskeras at 141, written at 144). The blends with rf, gbm and fb_preds at lines 140 and 142 are commented out and those models are never constructed or fitted in the script (imports at lines 4-5, 11-12 only), so 21.10/1 finds no submission on a library allowed by the protocol and 02.11 (d) forbids un-commenting or inventing them."
+ }
+}

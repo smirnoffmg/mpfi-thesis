@@ -1,0 +1,91 @@
+{
+ "skip_cells": [
+  27,
+  49,
+  50,
+  60,
+  61
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "import optuna\n",
+   "import optuna\ndisplay = print  # a notebook builtin\n"
+  ],
+  [
+   "train_num_part = pd.read_csv('../input/bosch-production-line-performance/train_numeric.csv.zip',",
+   "train_num_part = pd.read_csv('/work/train_numeric.csv',"
+  ],
+  [
+   "train_date_part = pd.read_csv('../input/bosch-production-line-performance/train_date.csv.zip',",
+   "train_date_part = pd.read_csv('/work/train_date.csv',"
+  ],
+  [
+   "for chunk in pd.read_csv('../input/bosch-production-line-performance/train_date.csv.zip',",
+   "for chunk in pd.read_csv('/work/train_date.csv',"
+  ],
+  [
+   "    train_num = pd.read_csv(\"../input/bosch-production-line-performance/train_numeric.csv.zip\",\n                           usecols=usecols)",
+   "    train_num = pd.read_csv(\"/work/train_numeric.csv\",\n                           usecols=usecols)"
+  ],
+  [
+   "train_date = pd.concat([train_date, chunk])",
+   "train_date = pd.concat([d for d in (train_date, chunk) if len(d)])  # pandas 3 no longer ignores the empty frame's object dtype"
+  ],
+  [
+   "test_date = pd.concat([test_date, chunk])",
+   "test_date = pd.concat([d for d in (test_date, chunk) if len(d)])  # pandas 3 no longer ignores the empty frame's object dtype"
+  ],
+  [
+   "normal = normal.sample(n=N, random_state=42)",
+   "normal = normal.sample(n=min(N, len(normal)), random_state=42)  # 02.11 (e): our part has fewer than N normal rows"
+  ],
+  [
+   "model = LGBMClassifier()\n",
+   "model = LGBMClassifier(n_jobs=4)\n"
+  ],
+  [
+   "                           learning_rate=learning_rate)",
+   "                           learning_rate=learning_rate, n_jobs=4)"
+  ],
+  [
+   "study = optuna.create_study(direction=\"maximize\")",
+   "study = optuna.create_study(direction=\"maximize\", sampler=optuna.samplers.TPESampler(seed=43))  # 01.11 (a)"
+  ],
+  [
+   "test_num_part = pd.read_csv('../input/bosch-production-line-performance/test_numeric.csv.zip',",
+   "test_num_part = pd.read_csv('/work/test_numeric.csv',"
+  ],
+  [
+   "test_date_part = pd.read_csv('../input/bosch-production-line-performance/test_date.csv.zip',",
+   "test_date_part = pd.read_csv('/work/test_date.csv',"
+  ],
+  [
+   "for chunk in pd.read_csv('../input/bosch-production-line-performance/test_date.csv.zip',",
+   "for chunk in pd.read_csv('/work/test_date.csv',"
+  ],
+  [
+   "    test_num = pd.read_csv('../input/bosch-production-line-performance/test_numeric.csv.zip',\n                          usecols=usecols)",
+   "    test_num = pd.read_csv('/work/test_numeric.csv',\n                          usecols=usecols)"
+  ],
+  [
+   "best_model = LGBMClassifier(**best_params)",
+   "best_model = LGBMClassifier(**best_params, n_jobs=4)"
+  ],
+  [
+   "preds = best_model.predict(X_test)\n",
+   "preds = best_model.predict(X_test)\nimport os\nos.makedirs('/work/seed_b', exist_ok=True)\npd.DataFrame({'Response': best_model.predict_proba(X_test)[:, 1]}).to_csv('/work/seed_b/proba.csv', index=False)\n"
+  ],
+  [
+   "submission = pd.read_csv(\"../input/bosch-production-line-performance/sample_submission.csv.zip\")",
+   "submission = pd.read_csv(\"/work/sample_submission.csv\")"
+  ],
+  [
+   "submission.to_csv(\"submission.csv\", index=False)",
+   "submission.to_csv(\"/work/submission_seed_b.csv\", index=False)"
+  ]
+ ]
+}

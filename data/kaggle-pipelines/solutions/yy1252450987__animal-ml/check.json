@@ -1,0 +1,21 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json; noise run patches-noise.json",
+ "holdout": "a fifth of the rows, stratified by OutcomeType (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 0.83907,
+  "dummy": 1.24314
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.83907,
+  "noise_original": 0.0002,
+  "noise_adapter": 0.0004,
+  "threshold": 0.0004,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "compared by hand: compare.py has no single-column comparison for mlogloss. Labels (class of highest probability) on all 5346 holdout rows; the author seeds nothing, so seed_a gives the GradientBoostingClassifier of cell 27 random_state 0 and seed_b 1 (decision 01.11 (a)); adapter seed 0 equals seed_a and seed 1 equals seed_b (0 labels differ; mlogloss 0.83907 and 0.83914), largest probability difference 1.1e-16 (CSV round trip). Adapter noise by pair 0-1 0.0002, 0-2 0.0002, 1-2 0.0004; adapter mlogloss at seed 2 0.83917. Dummy is the training part's class shares. Kept as written: features fitted on training part and holdout together (cell 1 concatenation); cell 6's first mask is true on every row, so the part of the day is the constant 0; a year counted as 12*52*7 days. Two adapter runs at seed 0 give identical predictions, about 13 s per run"
+ }
+}

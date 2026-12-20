@@ -1,0 +1,66 @@
+{
+ "skip_cells": [
+  13,
+  20,
+  23,
+  24,
+  27,
+  28,
+  29,
+  30,
+  55,
+  61,
+  95,
+  96,
+  97,
+  105,
+  106,
+  107,
+  110,
+  111,
+  112,
+  113
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/santander-customer-satisfaction/train.csv')",
+   "pd.read_csv('../train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/santander-customer-satisfaction/test.csv')",
+   "pd.read_csv('../test_part.csv')"
+  ],
+  [
+   "np.float(",
+   "float("
+  ],
+  [
+   ".astype(np.bool)",
+   ".astype(bool)"
+  ],
+  [
+   "pca.n_features_)",
+   "pca.n_features_in_)"
+  ],
+  [
+   "  find_pca_components(scaler.fit_transform(data))",
+   "  pass"
+  ],
+  [
+   "submission1.to_csv(\"/kaggle/working/submission.csv\",index=False)",
+   "submission1.to_csv(\"submission.csv\",index=False)"
+  ],
+  [
+   "colsample_bytree=0.85, seed=4242)\nxgb_mdl",
+   "colsample_bytree=0.85, seed=4243)\nxgb_mdl"
+  ]
+ ]
+}

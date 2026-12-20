@@ -1,0 +1,21 @@
+{
+  "id": "rushter/et-classifier",
+  "id_no": 48360,
+  "title": "ET classifier",
+  "code_file": "et-classifier.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bnp-paribas-cardif-claims-management"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

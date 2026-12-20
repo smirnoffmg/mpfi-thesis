@@ -1,0 +1,63 @@
+{
+ "skip_cells": [
+  31,
+  32,
+  33,
+  37,
+  41
+ ],
+ "replace": [
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "import matplotlib\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "plt.xkcd()\n",
+   ""
+  ],
+  [
+   "PATH = \"../input/\"",
+   "PATH = \"/private/tmp/mlisovyi/work/\""
+  ],
+  [
+   "pd.read_csv(file, parse_dates=True, keep_date_col=True)",
+   "pd.read_csv(file, parse_dates=True)"
+  ],
+  [
+   "import_data(PATH+'application_train.csv')",
+   "import_data(PATH+'train_part.csv')"
+  ],
+  [
+   "import_data(PATH+'application_test.csv')",
+   "import_data(PATH+'test_part.csv')"
+  ],
+  [
+   "fit_params={\"early_stopping_rounds\":30, \n",
+   "fit_params={\n"
+  ],
+  [
+   "            'verbose': 100,\n",
+   ""
+  ],
+  [
+   "\"eval_set\" : [(X_test,y_test)],",
+   "\"eval_set\" : [(X_test.to_numpy(dtype=float),y_test)],"
+  ],
+  [
+   "clf_final.fit(X_train, y_train, **fit_params, callbacks=[lgb.reset_parameter(learning_rate=learning_rate_010_decay_power_0995)])",
+   "clf_final.fit(X_train.to_numpy(dtype=float), y_train, **fit_params, callbacks=[lgb.early_stopping(30), lgb.log_evaluation(100), lgb.reset_parameter(learning_rate=learning_rate_010_decay_power_0995)])"
+  ],
+  [
+   "clf_final.predict_proba(application_test_ohe.drop(['SK_ID_CURR'], axis=1))",
+   "clf_final.predict_proba(application_test_ohe.drop(['SK_ID_CURR'], axis=1).to_numpy(dtype=float))"
+  ],
+  [
+   "submission.to_csv(\"submission.csv\", index=False)",
+   "submission.to_csv(os.path.join(os.environ[\"OUT\"], \"submission.csv\"), index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "competition": "santander-value-prediction-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seeds), patches-noise.json (noise run); patches.md",
+ "holdout": "a fifth of the rows (20.10/2, seed 20261020): 892 of 4459; training part 3567",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 1.32608,
+  "dummy": 1.70903,
+  "note": "FLAG ces-fails: partial_missing writes NaN into an MSS column, and PCA (line 379) raises 'Input X contains NaN' (checked on 600 rows); zero_fill (0) and noise run. MSS columns f190486d6, 024c577b9, 5c6487af1 are numeric, survive VarianceThreshold and UniqueTransformer on the training part (4991 -> 4674 -> 4661 columns) and reach the model through PCA, the forests and the row statistics; the author drops none of them, nothing is fitted on the holdout. Seeds rule: the author fixes random_state 123 on the forests (get_rfc, line 333) and 456 on the boosters (line 364); folds are unshuffled (StratifiedKFold 5 for the forests, KFold 10 for the boosters). PCA(100) has no seed and today's scikit-learn picks the randomized solver for this shape, so it is seeded under 01.11 (a): 0 in the author run, 1 in the noise run. The adapter maps the run seed s to forests 123+s, boosters 456+s, PCA s, so s = 0 replays the author run. 04.11 (j): every hyperparameter (xgb_params lines 350-365, early stopping 15, get_rfc lines 326-335, PCA 100, bins 2/3/5/auto, cv 5 and 10, the 150 row statistics with percentiles q = 0.05..0.95 percent as typed) is typed by the author, chosen outside the script (title: LB 1.38). Kept as written: the _digitize off-by-one (line 41) makes the 2-bin labels 30 rows at the maximum target vs 3537 others, 3 bins {0: 635, 2: 2902, 3: 30}, 5 bins {0: 318, 1: 541, 2: 921, 4: 1757, 5: 30}, 'auto' 22 classes; ClassifierTransformer.transform splits the rows it is given by an unshuffled KFold(5) (fit_transform passes no y), so on the training part the forests score rows partly in-sample, and each holdout row is scored by the forest of its position's fold. Author's printed CV score (fold RMSE on log1p) 1.33423 on our training part vs holdout RMSLE 1.32608: no author-bug flag. library drift (05.11 s): today's xgboost predicts at the best iteration of early stopping; the author's 2018 xgboost may have used every tree (unverified, not run)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1.32608,
+  "noise_original": 0.0636,
+  "noise_adapter_pairs": {
+   "0-1": 0.0636,
+   "0-2": 0.0588,
+   "1-2": 0.0656
+  },
+  "threshold": 0.0656,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: adapter seed 0 vs the original's author run, 0 of 892 predictions differ, max difference 0.0 (npz float32 vs the submission read with float_precision='round_trip'); adapter seed 1 vs the noise run (forests 124, boosters 457, PCA 1) also 0 of 892, max difference 0.0. Repeat of seed 0 identical. Full runs: adapter 345 s and 340 s (user/real 3.7, 3.8), original 345 s and 334 s (user/real 3.8); CES_N_JOBS=4, n_jobs=4 in the original. The adapter registers itself with cloudpickle by value so the loky workers of StatsTransformer can unpickle its classes (the module is loaded from a file path)."
+ }
+}

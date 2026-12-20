@@ -1,0 +1,21 @@
+{
+  "id": "pratik1120/customer-satisfaction-project",
+  "id_no": 24571182,
+  "title": "Customer Satisfaction Project",
+  "code_file": "customer-satisfaction-project.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-customer-satisfaction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:d471f720259244cbdb26178a5d2eeaf15ef8a23c9dccef1760b52c9b10feea21",
+  "machine_shape": "None"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "kittiyaneerungon/loan-default-prediction",
+  "id_no": 13885246,
+  "title": "Loan Default Prediction",
+  "code_file": "loan-default-prediction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": true,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "loan-default-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:c30b1345120ac9a8a275bfeb1b9b7ff11c95dd00c57a612211c0fbcaf8f5ba87",
+  "machine_shape": "TpuV38"
+}

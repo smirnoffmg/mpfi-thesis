@@ -1,0 +1,41 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "import umap\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "df_submission = pd.read_csv('/kaggle/input/shelter-animal-outcomes/sample_submission.csv.gz')\n",
+   ""
+  ],
+  [
+   "df_train = pd.read_csv('/kaggle/input/shelter-animal-outcomes/train.csv.gz')",
+   "df_train = pd.read_csv('../train_part.csv')\ndf_train.insert(4, 'OutcomeSubtype', float('nan'))"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/test.csv.gz')",
+   "pd.read_csv('../test_part.csv')"
+  ],
+  [
+   "km = KMeans(n_clusters = 5, random_state = 0, n_init = 'auto')\nkm.fit(X_val)\nykmeans = km.labels_\n\nagc = AgglomerativeClustering()\nagc.fit(X_val)\nyagc = agc.labels_\n\numapo = umap.UMAP(n_neighbors = 5, min_dist = 0.3, metric = 'correlation')\nxumap = umapo.fit_transform(X_val)\n\nplt.scatter(xumap[:, 0], xumap[:, 1], c=y_val, edgecolor='k', cmap = 'rainbow', s=120)\nplt.show()\n\nplt.scatter(xumap[:, 0], xumap[:, 1], c=ykmeans, edgecolor='k', cmap = 'rainbow', s=120)\nplt.show()\n\nplt.scatter(xumap[:, 0], xumap[:, 1], c=yagc, edgecolor='k', cmap = 'rainbow', s=120)\nplt.show()\n\n",
+   ""
+  ],
+  [
+   "RandomForestClassifier(n_estimators = 300, max_depth = 7, random_state = 0)",
+   "RandomForestClassifier(n_estimators = 300, max_depth = 7, random_state = 1)"
+  ],
+  [
+   "df[\"ID\"] = df_test.ID",
+   "df[\"ID\"] = df_test.AnimalID"
+  ],
+  [
+   "df.to_csv('output.csv', index=False)",
+   "df['OutcomeType'] = pd.Series(labels)[datos_finales.argmax(axis=1)].to_numpy()\ndf.to_csv('output.csv', index=False)"
+  ]
+ ]
+}

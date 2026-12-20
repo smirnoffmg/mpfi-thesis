@@ -1,0 +1,21 @@
+{
+  "id": "omarelgabry/bnp-correlation-predictions",
+  "id_no": 39296,
+  "title": "BNP Correlation & Predictions",
+  "code_file": "bnp-correlation-predictions.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bnp-paribas-cardif-claims-management"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

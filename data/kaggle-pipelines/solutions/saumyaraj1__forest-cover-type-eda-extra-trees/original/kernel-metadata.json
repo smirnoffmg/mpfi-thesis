@@ -1,0 +1,23 @@
+{
+  "id": "saumyaraj1/forest-cover-type-eda-extra-trees",
+  "id_no": 1715866,
+  "title": "Forest Cover Type EDA+ Extra trees",
+  "code_file": "forest-cover-type-eda-extra-trees.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "forest-cover-type-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:d3cabc99fdc5f936b07949575012fdfdd81625f47357cf098c5e8dec4e482b67",
+  "machine_shape": "NvidiaTeslaT4"
+}

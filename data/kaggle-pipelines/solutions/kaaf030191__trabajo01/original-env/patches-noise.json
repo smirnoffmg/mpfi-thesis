@@ -1,0 +1,43 @@
+{
+ "skip_cells": [
+  4
+ ],
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "df_submission = pd.read_csv('/kaggle/input/shelter-animal-outcomes/sample_submission.csv.gz')\n",
+   ""
+  ],
+  [
+   "df_train = pd.read_csv('/kaggle/input/shelter-animal-outcomes/train.csv.gz')",
+   "df_train = pd.read_csv('../train_part.csv')\ndf_train.insert(4, 'OutcomeSubtype', float('nan'))"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/test.csv.gz')",
+   "pd.read_csv('../test_part.csv')"
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import umap\n",
+   ""
+  ],
+  [
+   "RandomForestClassifier(n_estimators = 500, max_depth = 10, random_state = 0)",
+   "RandomForestClassifier(n_estimators = 500, max_depth = 10, random_state = 1)"
+  ],
+  [
+   "df[\"ID\"] = df_test.ID",
+   "df[\"ID\"] = df_test.AnimalID"
+  ],
+  [
+   "df.to_csv('output.csv', index=False)",
+   "df['OutcomeType'] = pd.Series(labels)[submission_data.argmax(axis=1)].to_numpy()\ndf.to_csv('output.csv', index=False)"
+  ]
+ ]
+}

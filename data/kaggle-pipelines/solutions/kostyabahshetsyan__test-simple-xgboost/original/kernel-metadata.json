@@ -1,0 +1,21 @@
+{
+  "id": "kostyabahshetsyan/test-simple-xgboost",
+  "id_no": 97204,
+  "title": "Test Simple XGBoost",
+  "code_file": "test-simple-xgboost.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bosch-production-line-performance"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

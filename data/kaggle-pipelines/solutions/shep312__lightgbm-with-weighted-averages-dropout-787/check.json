@@ -1,0 +1,25 @@
+{
+ "competition": "home-credit-default-risk",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "the competition's shared fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.78225,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.78225,
+  "noise_original": 0.033,
+  "noise_adapter_pairs": {
+   "0-1": 0.033,
+   "0-2": 0.0323,
+   "1-2": 0.0312
+  },
+  "threshold": 0.033,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: probabilities differ by at most 1e-16 on all 20000 holdout rows, the same AUC at seed 0 (0.78225) and adapter seed 1 gives the noise run's AUC 0.78464; argmax of the CV curve 552 rounds on both sides. The author gives LightGBM no seed: seeded 0 (author run, lgb.cv folds at their default seed 0) and 1 (noise run, params and folds) on both sides (01.11a). LightGBM 4 disables early stopping under dart, so the CV runs all 600 rounds on both sides. pandas 0.23 group max/min dropped text columns where a client mixes gaps and strings (NAME_TYPE_SUITE, PRODUCT_COMBINATION of previous applications); emulated on both sides, see patches.md. Label codes fitted on training part and holdout together, as the author does on train+test. Base run 93 s at 4 threads, a repeat with seed 0 gives identical predictions; original at num_threads 4, adapter at CES_N_JOBS=4."
+ }
+}

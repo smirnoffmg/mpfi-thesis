@@ -1,0 +1,21 @@
+{
+  "id": "niraligala/loan-default-prediction-n",
+  "id_no": 7540987,
+  "title": "Loan Default Prediction_N",
+  "code_file": "loan-default-prediction-n.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "loan-default-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:ad82f99d971e47a64c76b8db4e32bcb7f159fc0aebca6b9fb133dfe510016625",
+  "machine_shape": "None"
+}

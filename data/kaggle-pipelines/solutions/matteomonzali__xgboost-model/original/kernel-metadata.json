@@ -1,0 +1,21 @@
+{
+  "id": "matteomonzali/xgboost-model",
+  "id_no": 12514790,
+  "title": "XGBoost model",
+  "code_file": "xgboost-model.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "flavours-of-physics"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:ce73f7ad7ce990372ba55ac971aac15cac398423f437bb8032f1f82c7819c46c",
+  "machine_shape": "None"
+}

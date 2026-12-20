@@ -1,0 +1,56 @@
+{
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "np.random.seed(17)\n",
+   "np.random.seed(17)\nimport random\nrandom.seed(18)  # noise run, 01.11 (a): the search draws with Python's random, unseeded by the author\n"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "              'metric': 'auc'} ",
+   "              'metric': 'auc',\n              'num_threads': 4,\n              'seed': 1} "
+  ],
+  [
+   "pred_df.to_csv(\"lgbm_5m.csv\", index = False)",
+   "pred_df.to_csv(\"/work/seed_b/lgbm_5m.csv\", index = False)"
+  ],
+  [
+   "df_tn_z.replace(-1, np.NaN",
+   "df_tn_z.replace(-1, np.nan"
+  ],
+  [
+   "df_tt_z.replace(-1, np.NaN",
+   "df_tt_z.replace(-1, np.nan"
+  ],
+  [
+   "df_tn_z[zero_list] = df_tn_z[zero_list].fillna(0)",
+   "df_tn_z[list(dict.fromkeys(zero_list))] = df_tn_z[list(dict.fromkeys(zero_list))].fillna(0)"
+  ],
+  [
+   "df_tt_z[zero_list] = df_tt_z[zero_list].fillna(0)",
+   "df_tt_z[list(dict.fromkeys(zero_list))] = df_tt_z[list(dict.fromkeys(zero_list))].fillna(0)"
+  ],
+  [
+   "                        early_stopping_rounds=5,\n                        verbose_eval=5)",
+   "                        callbacks=[lgb.early_stopping(5), lgb.log_evaluation(5)])"
+  ],
+  [
+   "dtype=np.float)",
+   "dtype=float)"
+  ],
+  [
+   "lgb_s = lgb.Dataset(X, Y)",
+   "lgb_s = lgb.Dataset(X, Y, free_raw_data=False)"
+  ]
+ ]
+}

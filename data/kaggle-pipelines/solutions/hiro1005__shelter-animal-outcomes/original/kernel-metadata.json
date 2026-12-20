@@ -1,0 +1,21 @@
+{
+  "id": "hiro1005/shelter-animal-outcomes",
+  "id_no": 12055937,
+  "title": "Shelter Animal Outcomes",
+  "code_file": "shelter-animal-outcomes.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "shelter-animal-outcomes"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:af3e19d6210754b09d3ae97d30210712ff183877ab6d0fa71485a0dd7c1f33b3",
+  "machine_shape": "None"
+}

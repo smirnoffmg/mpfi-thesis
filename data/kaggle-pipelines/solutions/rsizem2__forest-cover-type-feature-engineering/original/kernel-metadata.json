@@ -1,0 +1,25 @@
+{
+  "id": "rsizem2/forest-cover-type-feature-engineering",
+  "id_no": 23620156,
+  "title": "Forest Cover Type - Feature Engineering",
+  "code_file": "forest-cover-type-feature-engineering.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "earth science",
+    "random forest",
+    "feature engineering"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "forest-cover-type-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:e8e4711f3eefd97688df1b282d8f08c95a346b1747722d677c2e82fd2bd94688",
+  "machine_shape": "None"
+}

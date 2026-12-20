@@ -1,0 +1,52 @@
+{
+ "skip_cells": [
+  7,
+  10,
+  16,
+  22,
+  23,
+  42,
+  58,
+  65,
+  68,
+  69,
+  70,
+  73,
+  75,
+  76
+ ],
+ "replace": [
+  [
+   "    'random_state': 2022\n}",
+   "    'random_state': 2022\n}\n\n# E71 compatibility (20.10/7): no plots (plotly is not in the environment); tune_sklearn 0.5.0\n# imports Ray's removed skopt searcher (unused here) and passes fit_params to cross_validate\n# (now params); Ray in local mode so the trials run in this process and see these shims.\nimport os, sys, types\n# torch and xgboost bring two libomp copies; on macOS they crash together unless OpenMP is single-threaded.\nos.environ['OMP_NUM_THREADS'] = '1'\nclass _NoPlot:\n    def __getattr__(self, name): return lambda *a, **k: _NoPlot()\nsys.modules['plotly'] = types.ModuleType('plotly')\nsys.modules['plotly.express'] = _NoPlot()\nsys.modules['plotly'].express = sys.modules['plotly.express']\nsys.modules['ray.tune.search.skopt'] = types.SimpleNamespace(SkOptSearch=None)\nimport os, ray\nos.environ.setdefault('RAY_USAGE_STATS_ENABLED', '0')\nray.init(local_mode=True, num_cpus=1, include_dashboard=False, log_to_driver=False, configure_logging=False)\nimport tune_sklearn._trainable as _tt\n_tt_cv = _tt.cross_validate\n_tt.cross_validate = lambda *a, fit_params=None, **k: _tt_cv(*a, params=fit_params, **k)\n"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/{}/train.csv'.format(config['data_name']))",
+   "pd.read_csv('/private/tmp/jay/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/{}/test.csv'.format(config['data_name']))",
+   "pd.read_csv('/private/tmp/jay/work/test_part.csv')"
+  ],
+  [
+   "                  binary_y_reshape = binary_y.astype('float32').reshape(-1,1)\n",
+   "                  import torch; torch.manual_seed(config['random_state'])  # 01.11 (a): the author does not seed torch\n                  binary_y_reshape = binary_y.astype('float32').reshape(-1,1)\n"
+  ],
+  [
+   "'clf__loss': ['log'],",
+   "'clf__loss': ['log_loss'],"
+  ],
+  [
+   "from tqdm import notebook\n",
+   "import tqdm as notebook  # tqdm.notebook needs Jupyter widgets\n"
+  ],
+  [
+   "rf_ordinal = OrdinalClassifier(RandomForestClassifier()).set_params(**eval(best_cv_df.loc[best_cv_df['model']=='rf', 'best_hyper_param'].values[0]))\n",
+   ""
+  ],
+  [
+   "res_df.to_csv('submission.csv', index=False)",
+   "res_df.to_csv('/private/tmp/jay/work/seed_a/submission.csv', index=False)"
+  ]
+ ]
+}

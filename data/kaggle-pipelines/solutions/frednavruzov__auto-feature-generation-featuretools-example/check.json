@@ -1,0 +1,22 @@
+{
+ "competition": "home-credit-default-risk",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's run, LightGBM default seeds), patches-noise.json (noise run, default seeds + 1); patches.md",
+ "holdout": "the competition's shared holdout (20.10/2): 20 % of the 100000-row frame, stratified; the model trains on the first 30000 rows of the 80000-row training part (author's nrows)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.75003,
+  "dummy": 0.5,
+  "note": "FLAG ces-inert: the model sees only a fixed slice of training rows by position, the first 30000 of the 80000-row training part (cell 6, nrows=30000); all three MSS columns (DAYS_BIRTH, DAYS_ID_PUBLISH, DAYS_EMPLOYED) reach LightGBM as numeric pass-through features, so CES still moves the model through those rows. FLAG own-stat: featuretools/woodwork infer column types and the category sets of the 41 text and FLAG_ columns over training rows and holdout together (cells 12, 26), and cell 28 factorizes object columns over both (none are left under woodwork); the MSS columns are numeric and untouched by these steps, so they neither damp nor carry a perturbation into training. No step on an MSS column raises on CES values: probe runs with zero_fill (0), partial_missing (None) and Gaussian noise on all three columns finished (AUC 0.74732, 0.74721, 0.74784). 05.11 (v): nrows=30000 keeps 30000 of our 80000 training rows (positive share 0.0812; first 30000 rows of the full Kaggle train 0.0801); previous_application is read as its first 90000 file rows (nrows*3), so the 60-day window leaves a previous application for 431 of our 50000 rows (on the author's rows, about 568 of 78744 clients by DAYS_DECISION >= -60). 04.11 (j), typed in by the author in the notebook with no source given: nrows 30000, cutoff date 2018-06-11, 365243 as the missing code of DAYS_ columns, the 60-day training window, the primitive list, max_features 1000, the LightGBM parameters of cell 30 and the factor 5/4 on the cv rounds. Seeds: the author fixes no LightGBM seed (library defaults data_random_seed 1, feature_fraction_seed 2, bagging_seed 3, ...); the adapter adds the run seed to each default, so seed 0 is the author's run; folds are StratifiedKFold(5) without shuffling (the author's random_state=42 had no effect and is removed, 20.10/7). drop_duplicates (cell 27) drops no row (50000 of 50000). library drift (05.11 s), unverified: in the author's featuretools 0.x the text columns stayed object and reached LightGBM as factorize codes; under featuretools 1.31/woodwork 0.31 they are pandas category and LightGBM splits them as categories, the same in adapter and original; lgb.train no longer accepts early_stopping_round without a validation set, so it is dropped in both. Predicted labels: 1619 positives of 20000 at every run, no single class."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.75003,
+  "noise_original": 0.0194,
+  "noise_adapter": 0.0223,
+  "threshold": 0.0223,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match: adapter seed 0 scores equal the original's author-seed submission (read with float_precision='round_trip') to the last bit, max abs difference 0.0 over 20000 rows; adapter seed 1 equals the noise run (default seeds + 1) to the last bit as well. The base run and its repeat at seed 0 give identical labels and AUC. Original and adapter full runs take 14 s each (user/real 1.2)."
+ }
+}

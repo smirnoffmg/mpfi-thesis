@@ -1,0 +1,57 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\nimport missingno as mno\n",
+   "import matplotlib\nmatplotlib.use('Agg')  # no display outside Jupyter\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport missingno as mno\n"
+  ],
+  [
+   "pd.read_csv(\"../input/GiveMeSomeCredit/cs-training.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/GiveMeSomeCredit/cs-test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\").assign(SeriousDlqin2yrs=np.nan)  # cs-test.csv carries an empty target column"
+  ],
+  [
+   "sample_entry = pd.read_csv(\"../input/GiveMeSomeCredit/sampleEntry.csv\")",
+   "sample_entry = pd.DataFrame({'Id': test_df['Unnamed: 0'], 'Probability': 0.5})"
+  ],
+  [
+   "train0=train_df[train_df['SeriousDlqin2yrs']==0].sample(frac=0.06684)",
+   "train0=train_df[train_df['SeriousDlqin2yrs']==0].sample(frac=0.06684, random_state=1)"
+  ],
+  [
+   "    df.loc[df[Att]<LL,Att]=LL\n",
+   "    df[Att] = df[Att].astype(float)  # pandas 3 refuses a float into an int64 column; old pandas upcast it\n    df.loc[df[Att]<LL,Att]=LL\n"
+  ],
+  [
+   "'model': RandomForestClassifier(),",
+   "'model': RandomForestClassifier(random_state=1, n_jobs=4),"
+  ],
+  [
+   "'model': DecisionTreeClassifier(),",
+   "'model': DecisionTreeClassifier(random_state=1),"
+  ],
+  [
+   "'model': XGBClassifier(),",
+   "'model': XGBClassifier(n_jobs=4, random_state=1),"
+  ],
+  [
+   "train_test_split(inputs, targets, test_size=0.30)",
+   "train_test_split(inputs, targets, test_size=0.30, random_state=1)"
+  ],
+  [
+   "from IPython.display import HTML",
+   "HTML = str  # IPython is not installed outside Jupyter; HTML only builds the download link shown in the notebook"
+  ],
+  [
+   "submission = pd.read_csv('../input/GiveMeSomeCredit/sampleEntry.csv') ",
+   "submission = pd.DataFrame({'Id': pd.read_csv('/work/test_part.csv')['Unnamed: 0'], 'Probability': 0.5})"
+  ],
+  [
+   "submission.to_csv('submission.csv', index=False)",
+   "submission.to_csv('/work/out/submission.csv', index=False, float_format='%.17g')"
+  ]
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "skip_cells": [
+  10,
+  11,
+  12,
+  14,
+  29,
+  31,
+  33,
+  40,
+  49,
+  53,
+  54,
+  61,
+  62,
+  63,
+  64,
+  84,
+  85,
+  87,
+  89,
+  91,
+  99,
+  108,
+  109,
+  111,
+  112,
+  116,
+  117,
+  121,
+  122
+ ],
+ "replace": [
+  [
+   "from sklearn.decomposition import PCA\n\n# Shuffle\ndata_le = data_le.iloc[np.random.permutation(len(data_le))]\nX = data_le.iloc[:, :130]\ny = data_le.iloc[:, 130:]\npca = PCA(n_components=2)\nX_reduced = pca.fit_transform(X)\n\nimport matplotlib.pyplot as plt\nplt.style.use('ggplot')\n\n# Train = 1, Test = 0\nplt.figure(figsize=(16,12))\nplt.scatter(X_reduced[:, 0], X_reduced[:, 1], c=np.array(y), \n            edgecolor='white', s=75,\n            cmap=plt.cm.get_cmap('Accent',2))\nplt.title('PCA transformed train and test sets')\nplt.xlabel('Principal Component 1')\nplt.ylabel('Principal Component 2')\nplt.colorbar()\nplt.show()",
+   "from sklearn.decomposition import PCA\n\n# Shuffle\ndata_le = data_le.iloc[np.random.permutation(len(data_le))]\nX = data_le.iloc[:, :130]\ny = data_le.iloc[:, 130:]\npca = PCA(n_components=2)\nX_reduced = pca.fit_transform(X)"
+  ],
+  [
+   "import plotly.express as px\nimport plotly.graph_objects as go\npca_3 = PCA(n_components=3)\nX_reduced_3 = pca_3.fit_transform(X)\nfig = px.scatter_3d(X_reduced_3, x=X_reduced_3[:,0], y=X_reduced_3[:, 1], z=X_reduced_3[:, 2], color=np.array(y), width=750, height=450, opacity=0.7)\nfig.update_layout(scene = dict(\n                    xaxis_title='PC1',\n                    yaxis_title='PC2',\n                    zaxis_title='PC3'))\nfig.show()",
+   "pca_3 = PCA(n_components=3)\nX_reduced_3 = pca_3.fit_transform(X)"
+  ],
+  [
+   "# Feature Transformation Trial 1 : Apply Log on Loss\n\ntrain_data['log_loss'] = np.log(train_data['loss'])\n\nplt.figure(figsize = (7, 4))\nplt.title('Loss Severity Distribution (Log Transformation)')\nplt.xlabel('Log Loss Severity')\nplt.ylabel('Frequency')\nsns.distplot(train_data['log_loss'], kde = True, hist_kws={'alpha': 0.60})\nplt.tight_layout()\nxt = plt.xticks(rotation=0)\nplt.xlim([-1,13])\nplt.ylim([-0.01,0.5])\nplt.show()",
+   "# Feature Transformation Trial 1 : Apply Log on Loss\n\ntrain_data['log_loss'] = np.log(train_data['loss'])"
+  ],
+  [
+   "# Feature Transformation Trial 2 : Apply Log on (loss+100)\n\ntrain_data['log_loss_+_100'] = np.log(100 + train_data['loss'])\n\nplt.figure(figsize = (7, 4))\nplt.title('Loss Severity Distribution (Log Transformation on Loss + 100)')\nplt.xlabel('Complex Log Loss Severity')\nplt.ylabel('Frequency')\nsns.distplot(train_data['log_loss_+_100'], kde = True, hist_kws={'alpha': 0.60}) \nplt.tight_layout()\nxt = plt.xticks(rotation=0)\nplt.ylim([-0.01,0.55])\nplt.show()",
+   "# Feature Transformation Trial 2 : Apply Log on (loss+100)\n\ntrain_data['log_loss_+_100'] = np.log(100 + train_data['loss'])"
+  ],
+  [
+   "import time\n\nstart_time = time.perf_counter()\nclf = Ridge()\ncoefs = []\n# this alpha parameter of scikit-learn's Ridge actually corresponds to our lambda\nalphas = np.logspace(-6, 9, 200)\n\nfor a in alphas:\n    clf.set_params(alpha=a)\n    clf.fit(X2, Y)\n    coefs.append(clf.coef_)\n\nplt.figure(figsize=(18, 6))\nplt.subplot(121)\nax = plt.gca()\nax.plot(alphas, coefs)\nax.set_xscale('log')\nplt.xlabel('alpha')\nplt.ylabel('beta coefficients')\nplt.title('Ridge coefficients (β) as a function of regularization parameter (α)')\nplt.axis('tight')\nplt.annotate('All coefficients are shrinked to zero at this point \\nfor Lasso (see proof later)', \nxy=(1, -0.5), xytext=(1, -0.3), arrowprops=dict(facecolor='black'), color='black')\nplt.grid(color='black', linestyle='dotted')\nplt.show()\n\nend_time = time.perf_counter()\nprint(\"Total Run Time:\")\nprint(end_time - start_time, \"Seconds\")",
+   "import time\n\nstart_time = time.perf_counter()\nclf = Ridge()\ncoefs = []\n# this alpha parameter of scikit-learn's Ridge actually corresponds to our lambda\nalphas = np.logspace(-6, 9, 200)\n\nfor a in alphas:\n    clf.set_params(alpha=a)\n    clf.fit(X2, Y)\n    coefs.append(clf.coef_)\n\n\nend_time = time.perf_counter()\nprint(\"Total Run Time:\")\nprint(end_time - start_time, \"Seconds\")"
+  ],
+  [
+   "start_time = time.perf_counter()\n\nclf = Ridge()\nerror = []\nalphas = np.logspace(-6, 9, 200)\n\nfor a in alphas:\n    clf.set_params(alpha=a)\n    mae_val = make_scorer(mean_absolute_error, greater_is_better=False)\n    error.append(cross_val_score(clf, X2, Y, cv=5, scoring=mae_val, n_jobs=1).mean())\n\nplt.figure(figsize=(18, 6))\n\nplt.subplot(121)\nax = plt.gca()\nax.plot(alphas, error)\nax.set_xscale('log')\nplt.xlabel('alpha')\nplt.ylabel('mean absolute error')\nplt.title('Mean absolute error as a function of regularization parameter (α)')\nplt.axis('tight')\n\nplt.annotate('Lasso is done at this point \\nand all coefficients would be \\nshrinked to zero (see proof later)', \nxy=(1, -0.65), xytext=(1, -0.62), arrowprops=dict(facecolor='black'), color='black')\nplt.annotate('', \nxy=(1000, -0.48), xytext=(1000, -0.51), arrowprops=dict(facecolor='black'), color='black')\nplt.grid(color='black', linestyle='dotted')\nplt.ylim([-0.68,-0.45])\nplt.show()\n\nend_time = time.perf_counter()\nprint(\"Total Run Time:\")\nprint(end_time - start_time, \"Seconds\")",
+   "start_time = time.perf_counter()\n\nclf = Ridge()\nerror = []\nalphas = np.logspace(-6, 9, 200)\n\nfor a in alphas:\n    clf.set_params(alpha=a)\n    mae_val = make_scorer(mean_absolute_error, greater_is_better=False)\n    error.append(cross_val_score(clf, X2, Y, cv=5, scoring=mae_val, n_jobs=1).mean())\n\n\nend_time = time.perf_counter()\nprint(\"Total Run Time:\")\nprint(end_time - start_time, \"Seconds\")"
+  ],
+  [
+   "start_time = time.perf_counter()\n\n#clf = Lasso(tol=0.00001, max_iter=10000)\nclf = Lasso()\ncoefs = []\nalphas = np.logspace(-6, 2, 200)\n\nfor a in alphas:\n    clf.set_params(alpha=a)\n    clf.fit(X2, Y)\n    coefs.append(clf.coef_)\n\nplt.figure(figsize=(18, 6))\nplt.subplot(121)\nax = plt.gca()\nax.plot(alphas, coefs)\nax.set_xscale('log')\nplt.xlabel('alpha')\nplt.ylabel('coefficients')\nplt.title('Lasso coefficients (β) as a function of regularization parameter (α)')\nplt.axis('tight')\n\nplt.annotate('see proof now', \nxy=(1, 0.1), xytext=(1, 0.3), arrowprops=dict(facecolor='black'), color='black')\nplt.grid(color='black', linestyle='dotted')\nplt.show()\n\nend_time = time.perf_counter()\nprint(\"Total Run Time:\")\nprint(end_time - start_time, \"Seconds\")",
+   "start_time = time.perf_counter()\n\n#clf = Lasso(tol=0.00001, max_iter=10000)\nclf = Lasso()\ncoefs = []\nalphas = np.logspace(-6, 2, 200)\n\nfor a in alphas:\n    clf.set_params(alpha=a)\n    clf.fit(X2, Y)\n    coefs.append(clf.coef_)\n\n\nend_time = time.perf_counter()\nprint(\"Total Run Time:\")\nprint(end_time - start_time, \"Seconds\")"
+  ],
+  [
+   "start_time = time.perf_counter()\n\nclf = Lasso()\nerror = []\nalphas = np.logspace(-6, 9, 200)\n\nfor a in alphas:\n    clf.set_params(alpha=a)\n    mae_val = make_scorer(mean_absolute_error, greater_is_better=False)\n    error.append(cross_val_score(clf, X2, Y, cv=5, scoring=mae_val, n_jobs=1).mean())\n\nplt.figure(figsize=(18, 6))\n\nplt.subplot(121)\nax = plt.gca()\nax.plot(alphas, error)\nax.set_xscale('log')\nplt.xlabel('alpha')\nplt.ylabel('mean absolute error')\nplt.title('Mean absolute error as a function of the regularization parameter (α)')\nplt.axis('tight')\n\nplt.annotate('Lasso is done at this point \\nand all weights are \\nshrinked to zero', \nxy=(1, -0.60), xytext=(1, -0.58), arrowprops=dict(facecolor='black'), color='black')\nplt.annotate('Ridge still perform good at this point', \nxy=(0.001, -0.49), xytext=(0.001, -0.51), arrowprops=dict(facecolor='black'), color='black')\nplt.grid(color='black', linestyle='dotted')\nplt.ylim([-0.68,-0.44])\nplt.show()\n\nend_time = time.perf_counter()\nprint(\"Total Run Time:\")\nprint(end_time - start_time, \"Seconds\")",
+   "start_time = time.perf_counter()\n\nclf = Lasso()\nerror = []\nalphas = np.logspace(-6, 9, 200)\n\nfor a in alphas:\n    clf.set_params(alpha=a)\n    mae_val = make_scorer(mean_absolute_error, greater_is_better=False)\n    error.append(cross_val_score(clf, X2, Y, cv=5, scoring=mae_val, n_jobs=1).mean())\n\n\nend_time = time.perf_counter()\nprint(\"Total Run Time:\")\nprint(end_time - start_time, \"Seconds\")"
+  ],
+  [
+   "lasso = Lasso(alpha=0.0001)\nlasso.fit(X_train, y_train)\nridge = Ridge(alpha=1,random_state=seed)\nridge.fit(X_train, y_train)\nlinear = LinearRegression()\nlinear.fit(X_train, y_train)\nenet = ElasticNet(alpha=0.0001, l1_ratio=0.5)\nenet.fit(X_train, y_train)\n\nplt.figure(figsize = (16, 6))\nplt.plot(enet.coef_, color='red', linewidth=0.5, marker='^', label='Elastic net coefficients with α = 0.0001 & L1 Ratio = 0.5')\nplt.plot(lasso.coef_, color='black', linewidth=0.5, marker='s', label='Lasso coefficients with α = 0.0001')\nplt.plot(ridge.coef_, color='green', linewidth=0.5, marker='x', label='Ridge coefficients with α = 1')\nplt.plot(linear.coef_, color='blue', linewidth=0.5, marker='o', label='Linear coefficients without regularization')\nplt.grid(color='black', linestyle='dotted')\nplt.ylim([-0.6,0.7])\nplt.xlim([-1,30])\nplt.legend(loc='best')\nplt.title('Coefficient Distribution According to the Linear Regression type')\nplt.xlabel('Variables in Ranked Order')\nplt.ylabel('Estimated Coefficient Value')\nplt.show()",
+   "lasso = Lasso(alpha=0.0001)\nlasso.fit(X_train, y_train)\nridge = Ridge(alpha=1,random_state=seed)\nridge.fit(X_train, y_train)\nlinear = LinearRegression()\nlinear.fit(X_train, y_train)\nenet = ElasticNet(alpha=0.0001, l1_ratio=0.5)\nenet.fit(X_train, y_train)\n"
+  ],
+  [
+   "from sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import roc_auc_score as AUC\nfrom sklearn.model_selection import cross_val_score\nimport warnings\n\nwarnings.filterwarnings('ignore')\n\nclf_lr = LogisticRegression()\nclf_lr.fit(x_train, y_train)\npred = clf_lr.predict_proba(x_test)[:,1]\nauc_lr = AUC(y_test, pred)\nprint(\"Logistic Regression ROC_AUC: {:.2%}\".format(auc_lr))\n\nclf_rf = RandomForestClassifier(n_estimators=100, n_jobs=-1)\nclf_rf.fit(x_train, y_train)\npred = clf_rf.predict_proba(x_test)[:,1]\nauc_rf = AUC(y_test, pred)\nprint(\"Random Forest ROC_AUC: {:.2%}\".format(auc_rf))\n\nscores_lr = cross_val_score(LogisticRegression(), x, y, scoring='roc_auc', cv=2)\nprint(\"Mean ROC_AUC for Logistic Regression : {:.2%}, std: {:.2%}\".format( scores_lr.mean(), scores_lr.std()))\n\nscores_rf = cross_val_score(RandomForestClassifier(n_estimators=100, n_jobs=-1), x, y, scoring='roc_auc', cv=2)\nprint(\"Mean ROC_AUC for Random Forest : {:.2%}, std: {:.2%}\".format( scores_rf.mean(), scores_rf.std()))",
+   "from sklearn.linear_model import LogisticRegression\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import roc_auc_score as AUC\nfrom sklearn.model_selection import cross_val_score\nimport warnings\n\nwarnings.filterwarnings('ignore')\n\nclf_lr = LogisticRegression()\nclf_lr.fit(x_train, y_train)\npred = clf_lr.predict_proba(x_test)[:,1]\nauc_lr = AUC(y_test, pred)\nprint(\"Logistic Regression ROC_AUC: {:.2%}\".format(auc_lr))\n\nclf_rf = RandomForestClassifier(n_estimators=100, n_jobs=4)\nclf_rf.fit(x_train, y_train)\npred = clf_rf.predict_proba(x_test)[:,1]\nauc_rf = AUC(y_test, pred)\nprint(\"Random Forest ROC_AUC: {:.2%}\".format(auc_rf))\n\nscores_lr = cross_val_score(LogisticRegression(), x, y, scoring='roc_auc', cv=2)\nprint(\"Mean ROC_AUC for Logistic Regression : {:.2%}, std: {:.2%}\".format( scores_lr.mean(), scores_lr.std()))\n\nscores_rf = cross_val_score(RandomForestClassifier(n_estimators=100, n_jobs=4), x, y, scoring='roc_auc', cv=2)\nprint(\"Mean ROC_AUC for Random Forest : {:.2%}, std: {:.2%}\".format( scores_rf.mean(), scores_rf.std()))"
+  ],
+  [
+   "from sklearn.ensemble import RandomForestRegressor\nrf = RandomForestRegressor(n_estimators = train_data.shape[1], # number of component trees\n                            max_depth = 8,\n                            min_samples_leaf = train_data.shape[1],\n                            max_features = 0.2, # each tree's 20% utility in the features\n                            n_jobs = -1)",
+   "from sklearn.ensemble import RandomForestRegressor\nrf = RandomForestRegressor(n_estimators = train_data.shape[1], # number of component trees\n                            max_depth = 8,\n                            min_samples_leaf = train_data.shape[1],\n                            max_features = 0.2, # each tree's 20% utility in the features\n                            n_jobs = 4)"
+  ],
+  [
+   "import statsmodels.api as sm\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.metrics import mean_absolute_error, make_scorer, SCORERS\n\nmodel1 = LinearRegression(n_jobs=-1)\nmae_val= make_scorer(mean_absolute_error, greater_is_better=False)\nresults1 = cross_val_score(model1, X_train, y_train, cv=5, scoring=mae_val, n_jobs=-1)\nprint(\"Linear Regression (Manual Tuning): ({0:.3f}) +/- ({1:.3f})\".format(-1*results1.mean(), results1.std()))",
+   "import statsmodels.api as sm\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.metrics import mean_absolute_error, make_scorer, SCORERS\n\nmodel1 = LinearRegression(n_jobs=4)\nmae_val= make_scorer(mean_absolute_error, greater_is_better=False)\nresults1 = cross_val_score(model1, X_train, y_train, cv=5, scoring=mae_val, n_jobs=4)\nprint(\"Linear Regression (Manual Tuning): ({0:.3f}) +/- ({1:.3f})\".format(-1*results1.mean(), results1.std()))"
+  ],
+  [
+   "from sklearn.ensemble import RandomForestRegressor\nstart_time = time.perf_counter()\n\nmodel5 = RandomForestRegressor(n_jobs=-1,n_estimators=300, max_features=12, random_state=seed)\nmae_val = make_scorer(mean_absolute_error, greater_is_better=False)\nresults5 = cross_val_score(model5, X_train, y_train, cv=5, scoring=mae_val, n_jobs=1)\nprint(\"Random Forest Regressor (Manual Tuning): ({0:.10f}) +/- ({1:.3f})\".format(-1*results5.mean(), results5.std()))\n\nend_time = time.perf_counter()\nprint(\"Total Run Time:\")\nprint(end_time - start_time, \"Seconds\")",
+   "from sklearn.ensemble import RandomForestRegressor\nstart_time = time.perf_counter()\n\nmodel5 = RandomForestRegressor(n_jobs=4,n_estimators=300, max_features=12, random_state=seed)\nmae_val = make_scorer(mean_absolute_error, greater_is_better=False)\nresults5 = cross_val_score(model5, X_train, y_train, cv=5, scoring=mae_val, n_jobs=1)\nprint(\"Random Forest Regressor (Manual Tuning): ({0:.10f}) +/- ({1:.3f})\".format(-1*results5.mean(), results5.std()))\n\nend_time = time.perf_counter()\nprint(\"Total Run Time:\")\nprint(end_time - start_time, \"Seconds\")"
+  ],
+  [
+   "start_time = time.perf_counter()\n\n# let's check forest performance with different no. of trees (n_estimators)\nh = [1, 2, 5, 10, 100, 500, 1000]\nscores = []\n\nfor val in h:\n    model = RandomForestRegressor(n_jobs=-1,n_estimators=val, max_features=12, random_state=seed)\n    mae_val = make_scorer(mean_absolute_error, greater_is_better=False)\n    results = cross_val_score(model, X_train, y_train, cv=2, scoring=mae_val, n_jobs=1)\n    scores.append(-1*results.mean())\n        \nend_time = time.perf_counter()\nprint(\"Total Run Time:\")\nprint(end_time - start_time, \"Seconds\")",
+   "start_time = time.perf_counter()\n\n# let's check forest performance with different no. of trees (n_estimators)\nh = [1, 2, 5, 10, 100, 500, 1000]\nscores = []\n\nfor val in h:\n    model = RandomForestRegressor(n_jobs=4,n_estimators=val, max_features=12, random_state=seed)\n    mae_val = make_scorer(mean_absolute_error, greater_is_better=False)\n    results = cross_val_score(model, X_train, y_train, cv=2, scoring=mae_val, n_jobs=1)\n    scores.append(-1*results.mean())\n        \nend_time = time.perf_counter()\nprint(\"Total Run Time:\")\nprint(end_time - start_time, \"Seconds\")"
+  ],
+  [
+   "from sklearn.ensemble import RandomForestRegressor\nmodel_1n = RandomForestRegressor(n_jobs=-1,n_estimators=1, max_features=12, random_state=seed)\nmodel_1n.fit(X_train, y_train)",
+   "from sklearn.ensemble import RandomForestRegressor\nmodel_1n = RandomForestRegressor(n_jobs=4,n_estimators=1, max_features=12, random_state=seed)\nmodel_1n.fit(X_train, y_train)"
+  ],
+  [
+   "model_10n = RandomForestRegressor(n_jobs=-1,n_estimators=10, max_features=12, random_state=seed)\nmodel_10n.fit(X_train, y_train)",
+   "model_10n = RandomForestRegressor(n_jobs=4,n_estimators=10, max_features=12, random_state=seed)\nmodel_10n.fit(X_train, y_train)"
+  ],
+  [
+   "model_10n_md = RandomForestRegressor(n_jobs=-1,n_estimators=10, max_features=12, max_depth=20, random_state=seed)\nmodel_10n_md.fit(X_train, y_train)",
+   "model_10n_md = RandomForestRegressor(n_jobs=4,n_estimators=10, max_features=12, max_depth=20, random_state=seed)\nmodel_10n_md.fit(X_train, y_train)"
+  ],
+  [
+   "model_1n_msl = RandomForestRegressor(n_jobs=-1,n_estimators=1, max_features=12, min_samples_leaf=6, max_depth=20, random_state=seed)\nmodel_1n_msl.fit(X_train, y_train)",
+   "model_1n_msl = RandomForestRegressor(n_jobs=4,n_estimators=1, max_features=12, min_samples_leaf=6, max_depth=20, random_state=seed)\nmodel_1n_msl.fit(X_train, y_train)"
+  ],
+  [
+   "model_10n_msl = RandomForestRegressor(n_jobs=-1,n_estimators=10, max_features=12, min_samples_leaf=6, max_depth=20, random_state=seed)\nmodel_10n_msl.fit(X_train, y_train)",
+   "model_10n_msl = RandomForestRegressor(n_jobs=4,n_estimators=10, max_features=12, min_samples_leaf=6, max_depth=20, random_state=seed)\nmodel_10n_msl.fit(X_train, y_train)"
+  ],
+  [
+   "model_1n_md = RandomForestRegressor(n_jobs=-1,n_estimators=1, max_features=12, max_depth=20, random_state=seed)\nmodel_1n_md.fit(X_train, y_train)",
+   "model_1n_md = RandomForestRegressor(n_jobs=4,n_estimators=1, max_features=12, max_depth=20, random_state=seed)\nmodel_1n_md.fit(X_train, y_train)"
+  ],
+  [
+   "type_descr=[np.object, np.number]",
+   "type_descr=[object, np.number]"
+  ],
+  [
+   "display(feature_importance)",
+   "print(feature_importance)"
+  ],
+  [
+   "from sklearn.model_selection import cross_val_score\nfrom sklearn.metrics import mean_absolute_error, make_scorer, SCORERS",
+   "from sklearn.model_selection import cross_val_score\nfrom sklearn.metrics import mean_absolute_error, make_scorer"
+  ],
+  [
+   "from sklearn.linear_model import Ridge\nfrom sklearn.metrics import mean_absolute_error, make_scorer, SCORERS",
+   "from sklearn.linear_model import Ridge\nfrom sklearn.metrics import mean_absolute_error, make_scorer"
+  ],
+  [
+   "pd.read_csv(\"../input/allstate-claims-severity/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/allstate-claims-severity/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "submission = pd.read_csv('../input/allstate-claims-severity/sample_submission.csv')",
+   "submission = pd.DataFrame({'id': test_data['id'], 'loss': 0.0})"
+  ],
+  [
+   "submission.to_csv('AllstateClaimsPred.csv', index=False)",
+   "submission.to_csv('/work/out/AllstateClaimsPred.csv', index=False)"
+  ]
+ ]
+}

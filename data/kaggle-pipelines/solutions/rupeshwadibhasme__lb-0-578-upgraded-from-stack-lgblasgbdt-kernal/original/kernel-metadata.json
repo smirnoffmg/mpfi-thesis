@@ -1,0 +1,21 @@
+{
+  "id": "rupeshwadibhasme/lb-0-578-upgraded-from-stack-lgblasgbdt-kernal",
+  "id_no": 306171,
+  "title": "LB 0.578 upgraded from Stack lgbLasGBDT kernal",
+  "code_file": "lb-0-578-upgraded-from-stack-lgblasgbdt-kernal.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercedes-benz-greener-manufacturing"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

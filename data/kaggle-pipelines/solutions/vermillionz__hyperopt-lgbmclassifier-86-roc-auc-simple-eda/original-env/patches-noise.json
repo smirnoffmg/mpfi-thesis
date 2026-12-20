@@ -1,0 +1,90 @@
+{
+ "skip_cells": [
+  6,
+  12,
+  13,
+  21,
+  23,
+  24,
+  25,
+  30,
+  38,
+  40,
+  44,
+  50
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   "import matplotlib\nmatplotlib.use('Agg')\n"
+  ],
+  [
+   "pd.read_csv('../input/GiveMeSomeCredit/cs-training.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/GiveMeSomeCredit/cs-test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "clf = RandomForestClassifier()",
+   "clf = RandomForestClassifier(n_jobs=4)"
+  ],
+  [
+   "Lgb = LGBMClassifier(objective='binary',metrics ='auc')",
+   "Lgb = LGBMClassifier(objective='binary',metrics ='auc', n_jobs=4)"
+  ],
+  [
+   "    lgbm= LGBMClassifier(**params)",
+   "    lgbm= LGBMClassifier(**params, n_jobs=1, data_random_seed=2, feature_fraction_seed=3, bagging_seed=4, drop_seed=5, objective_seed=6, extra_seed=7)"
+  ],
+  [
+   "cv=cv, n_jobs=-1).mean()",
+   "cv=cv, n_jobs=4).mean()"
+  ],
+  [
+   "                        reg_lambda= best['reg_lambda']\n",
+   "                        reg_lambda= best['reg_lambda'],\n                        n_jobs=4\n"
+  ],
+  [
+   "output.to_csv('submission.csv', index=False)",
+   "output.to_csv('/work/out/submission.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "df_append = df_train.append(df_test)",
+   "df_append = pd.concat([df_train, df_test])"
+  ],
+  [
+   "df_append['AgeGroup'].replace(mask_2,inplace=True)",
+   "df_append['AgeGroup'] = df_append['AgeGroup'].cat.rename_categories(mask_2)"
+  ],
+  [
+   "df_train['AgeGroup'].fillna(df_train['AgeGroup'].median(),inplace=True)",
+   "df_train['AgeGroup'] = df_train['AgeGroup'].fillna(df_train['AgeGroup'].astype(float).median())"
+  ],
+  [
+   "smote.fit_sample(X_train,y_train)",
+   "smote.fit_resample(X_train,y_train)"
+  ],
+  [
+   "df_train = df_append[0:146076]\ndf_test = df_append[146076:]",
+   "n_train = len(df_train)  # 146076 on the full Kaggle train (02.11 e)\ndf_train = df_append[0:n_train]\ndf_test = df_append[n_train:]"
+  ],
+  [
+   "df_append['MonthlyIncome'].fillna(df_append['MonthlyIncome'].median(),inplace=True)",
+   "df_append['MonthlyIncome'] = df_append['MonthlyIncome'].fillna(df_append['MonthlyIncome'].median())"
+  ],
+  [
+   "df_append['NumberOfDependents'].fillna(df_append['NumberOfDependents'].median(),inplace=True)",
+   "df_append['NumberOfDependents'] = df_append['NumberOfDependents'].fillna(df_append['NumberOfDependents'].median())"
+  ],
+  [
+   "rstate=np.random.RandomState(1)",
+   "rstate=np.random.default_rng(2)"
+  ],
+  [
+   "lgbm = LGBMClassifier(random_state=0,",
+   "lgbm = LGBMClassifier(random_state=1,"
+  ]
+ ]
+}

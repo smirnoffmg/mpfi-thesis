@@ -1,0 +1,26 @@
+{
+ "competition": "bosch-production-line-performance",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seed 0), patches-noise.json (seed 1); input files built by make_inputs.py from tools/parts.py output",
+ "holdout": "the competition's shared holdout (20.10/2), 20000 rows; training part 80000",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.57888,
+  "note": "the mindate sort features (Id differences in mindate order) are computed over the training part and the holdout together, as the author does over train and test (open question); the leave-one-out encoding takes the training part's target only (02.11 c), the holdout enters it with Response 0, scaled by its own N and gap-filled with its own mean, as written; the model is fitted on the odd rows of the training part, the even rows only feed the encoding; none of the MSS columns is among the author's 22 columns",
+  "review": "REVIEW: the 22 input columns (7 categorical, 5 date, 10 numeric) are typed in by hand, presumably chosen on the full Kaggle train (feature importance of earlier kernels); transferred by the closest precedent, the accepted dainq1594__kernel1e8a711495 with its hand-typed list of 30 bosch columns"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.57888,
+  "noise_original": 0.0011,
+  "noise_adapter_pairs": {
+   "0-1": 0.0011,
+   "0-2": 0.0005,
+   "1-2": 0.0015
+  },
+  "threshold": 0.0015,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; labels at the class share, 120 of 20000; 23 holdout rows share the score at the cut (rank 120), so labels inside that tie are set by row order"
+ }
+}

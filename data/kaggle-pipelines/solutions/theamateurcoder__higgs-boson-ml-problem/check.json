@@ -1,0 +1,7 @@
+{
+ "competition": "higgs-boson",
+ "e70": {
+  "status": "excluded",
+  "reason": "base run fails: cell 19 `training = training.drop('Weight', axis=1, inplace=True)` rebinds training to None (drop with inplace=True returns None in every pandas version), so cell 20 `training.loc[...]` raises AttributeError before any model is fitted; further down cell 32 uses the never-imported `neighbors` and cell 33 the undefined `eventIdSeries`; the break does not depend on our data or holdout, so no shared minimal patch of input/output exists (01.11/e) and fixing it would rewrite the author's code; same reason as manishkhati28/prudential-by-manish (draws.csv)"
+ }
+}

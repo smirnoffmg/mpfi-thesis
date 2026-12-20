@@ -1,0 +1,27 @@
+{
+ "competition": "bosch-production-line-performance",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run) and patches-noise.json (noise run); author input files built by make_inputs.py",
+ "holdout": "the competition's shared holdout, 20 % of rows stratified (20.10/2); the author's nrows=50000 covers all 20000 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.54385,
+  "dummy": 0.5,
+  "estimate": "adapter 6 s x 5 + original 6 s x 2 = about 1 min (original timed on 10000 and 25000 training rows read: 2.4 s and 4.2 s)",
+  "note": "FLAG ces-inert: none of the MSS columns (L1_S24_F1316, L1_S25_F2877, L1_S24_F1255) is among the author's 108 features, and the model sees only the first 50000 training rows by position (NROWS, l. 13); probes at seed 0 with the whole MSS columns perturbed in training and holdout (mean_imputation, zero_fill, gaussian_noise dose 1.0) and partial_missing 10 % (screening only) each gave AUC 0.54385 and 0 of 20000 labels differing from the base run; category_typo does not apply (numeric columns). FLAG own-stat: the holdout's gaps are filled with the holdout's own means (l. 227) and it is standardised by its own mean and deviation (l. 229), apart from the training rows (training means l. 152, scale of the Response == 0 rows l. 159); 100 % of holdout rows have at least one filled gap among the 108 features; |holdout mean - training mean| / training std over the features: median 0.010, max 0.128 (L3_S32_D3852), e.g. L3_S30_D3496 854.82 holdout vs 842.94 training. Per-part standardisation removes a whole-column shift from each part separately, so it damps a perturbation rather than carrying it into training. FLAG row-coupled: every holdout row's features are filled and standardised by statistics of the holdout's own rows (l. 227, 229). FLAG author-bug: the author's printed validation (l. 200-217) scores the positives unscaled against scaled inliers, so they are trivially outliers: printed MCC 0.768 (seed 0 split, our part) against MCC 0.031 of the author's labels on the holdout (ROC AUC 0.544); the validation feeds nothing into the test prediction and is not in the adapter. Submission: formatBin(clf.predict(X_test)) is computed and printed (l. 233-236), its file write is behind `if NROWS > 10000000000` (l. 239-241), which never holds: transferred as a model (02.11 d, the write alone disabled). The author submits hard labels to what the protocol scores by ROC AUC: the adapter returns the score behind them, -decision_function (its sign is the author's label), and labels at the class share (20.10/5). Author labels are not constant: 393 of 20000 positive at seed 0, 413 at seed 1; smoke 10000 rows 436 of 10000 test rows, timing 25000 rows 581 of 20000. Author's slice train.columns[1:-1] (l. 155) was meant to drop Id, which is already the index: it drops the first date column L3_S29_D3474 instead; kept as written. 05.11 (v): nrows=50000 read 50000 of the full Kaggle train's rows with 271 positives (share 0.00542); on our training part it reads 50000 of 80000 rows with 318 positives (0.00636); the test cap covers all 20000 holdout rows. 04.11 (j): the two column lists cols[0] (18 date columns) and cols[1] (91 numeric columns plus Response, three names duplicated) are typed by hand, chosen outside the script (source not named by the author); NROWS 50000, test_size 0.25, kernel rbf, gamma 'auto' typed by hand. 02.11 (c): the training rows are filtered by the training target (inliers only) and nu = positives / rows read comes from the training target; no holdout label reaches the model. Seeds: the author's train_test_split (l. 161) is unseeded: 01.11 (a), the run's model seed in the adapter, random_state 0 (author run) and 1 (noise run) in the original; OneClassSVM has no seed. Frame: the 18 author date columns are joined from train_date by Id at load (as dainq1594 joins StartTime); no MSS column is read, so no MSS operation can raise (probed above)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.54385,
+  "noise_original": 0.0011,
+  "noise_adapter_pairs": {
+   "0-1": 0.0011,
+   "0-2": 0.0009,
+   "1-2": 0.0012
+  },
+  "threshold": 0.0012,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact: -decision_function of the adapter at seed 0 against the original's seed_a score column read with float_precision='round_trip', max difference 0.0, 0 of 20000 author labels differ (393 positive in both); adapter seed 1 and the original's noise run (random_state 1) both give AUC 0.54281. Scores take 19922 distinct values on 20000 rows. The seed changes only which 75 % of the inliers the SVM is fitted on."
+ }
+}

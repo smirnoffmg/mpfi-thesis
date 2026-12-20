@@ -1,0 +1,81 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "buro_bal = pd.read_csv('../input/bureau_balance.csv')",
+   "buro_bal = pd.read_csv('input/bureau_balance.csv')"
+  ],
+  [
+   "buro = pd.read_csv('../input/bureau.csv')",
+   "buro = pd.read_csv('input/bureau.csv')"
+  ],
+  [
+   "prev = pd.read_csv('../input/previous_application.csv')",
+   "prev = pd.read_csv('input/previous_application.csv')"
+  ],
+  [
+   "pos = pd.read_csv('../input/POS_CASH_balance.csv')",
+   "pos = pd.read_csv('input/POS_CASH_balance.csv')"
+  ],
+  [
+   "cc_bal = pd.read_csv('../input/credit_card_balance.csv')",
+   "cc_bal = pd.read_csv('input/credit_card_balance.csv')"
+  ],
+  [
+   "inst = pd.read_csv('../input/installments_payments.csv')",
+   "inst = pd.read_csv('input/installments_payments.csv')"
+  ],
+  [
+   "data = pd.read_csv('../input/application_train.csv')\ntest = pd.read_csv('../input/application_test.csv')",
+   "data = pd.read_csv('input/application_train.csv')\ntest = pd.read_csv('input/application_test.csv')"
+  ],
+  [
+   "train = pd.read_csv('../input/application_train.csv')\ntest = pd.read_csv('../input/application_test.csv')",
+   "train = pd.read_csv('input/application_train.csv')\ntest = pd.read_csv('input/application_test.csv')"
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "avg_buro = buro_full.groupby('SK_ID_CURR').mean()",
+   "avg_buro = buro_full.groupby('SK_ID_CURR').mean(numeric_only=True)"
+  ],
+  [
+   "avg_prev = prev.groupby('SK_ID_CURR').mean()",
+   "avg_prev = prev.groupby('SK_ID_CURR').mean(numeric_only=True)"
+  ],
+  [
+   "avg_pos = pos.groupby('SK_ID_CURR').mean()",
+   "avg_pos = pos.groupby('SK_ID_CURR').mean(numeric_only=True)"
+  ],
+  [
+   "avg_cc_bal = cc_bal.groupby('SK_ID_CURR').mean()",
+   "avg_cc_bal = cc_bal.groupby('SK_ID_CURR').mean(numeric_only=True)"
+  ],
+  [
+   "train.columns = train.columns.str.replace('[^A-Za-z0-9_]', '_')",
+   "train.columns = train.columns.str.replace('[^A-Za-z0-9_]', '_', regex=True)"
+  ],
+  [
+   "test.columns = test.columns.str.replace('[^A-Za-z0-9_]', '_')",
+   "test.columns = test.columns.str.replace('[^A-Za-z0-9_]', '_', regex=True)"
+  ],
+  [
+   "alldata[c].fillna(alldata[c].mean(),inplace=True)",
+   "alldata[c] = alldata[c].fillna(alldata[c].mean())"
+  ],
+  [
+   "from lightgbm import LGBMClassifier\n",
+   "from lightgbm import LGBMClassifier\nimport lightgbm\n"
+  ],
+  [
+   "eval_metric='auc', verbose=100, early_stopping_rounds=100  #30",
+   "eval_metric='auc', callbacks=[lightgbm.early_stopping(100), lightgbm.log_evaluation(100)]  #30"
+  ],
+  [
+   "Submission.to_csv(\"hybrid.csv\", index=False)",
+   "Submission.to_csv(\"seed_a/hybrid.csv\", index=False)"
+  ]
+ ]
+}

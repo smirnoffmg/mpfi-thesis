@@ -1,0 +1,21 @@
+{
+  "id": "tunguz/rgf-target-encoding-0-282-on-lb",
+  "id_no": 431138,
+  "title": "RGF + Target Encoding + Upsampling",
+  "code_file": "rgf-target-encoding-0-282-on-lb.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

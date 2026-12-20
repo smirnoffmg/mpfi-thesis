@@ -1,0 +1,7 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only model is a Keras Sequential MLP (Dense 9 relu, Dropout 0.3, Dense 9 relu, Dense 1 sigmoid; Adam lr 0.001, binary_crossentropy, batch 1000, up to 500 epochs with EarlyStopping patience 20, cells 24-39) that writes the submission (cell 42); sklearn supplies only train_test_split and MinMaxScaler and imblearn the SMOTE resampling (cells 16-22), there is no sklearn/xgboost/lightgbm/catboost model in the notebook"
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "replace": [
+  [
+   "import gc\n",
+   "import gc\nimport os\nos.makedirs('/work/seed_b/labels', exist_ok=True)\n"
+  ],
+  [
+   "DATA_DIR = \"../input/\"",
+   "DATA_DIR = \"/work/\""
+  ],
+  [
+   "def get_date_features():\n    directory = '../input/'",
+   "def get_date_features():\n    directory = '/work/'"
+  ],
+  [
+   "def get_mindate():\n    directory = '../input/'",
+   "def get_mindate():\n    directory = '/work/'"
+  ],
+  [
+   "                  'train_ex.csv',\n",
+   "                  '/work/train_ex.csv',\n"
+  ],
+  [
+   "                 'test_ex.csv',\n",
+   "                 '/work/test_ex.csv',\n"
+  ],
+  [
+   "train.to_csv('train_ex.csv'",
+   "train.to_csv('/work/train_ex.csv'"
+  ],
+  [
+   "test.to_csv('test_ex.csv'",
+   "test.to_csv('/work/test_ex.csv'"
+  ],
+  [
+   "    params['silent'] = True\n",
+   "    params['silent'] = True\n    params['nthread'] = 4\n"
+  ],
+  [
+   "        'xgbsubmission20.csv', index=False)",
+   "        '/work/seed_b/labels/xgbsubmission20.csv', index=False)"
+  ],
+  [
+   "        'xgbsubmission30.csv', index=False)",
+   "        '/work/seed_b/labels/xgbsubmission30.csv', index=False)"
+  ],
+  [
+   "        'xgbsubmission40.csv', index=False) ",
+   "        '/work/seed_b/labels/xgbsubmission40.csv', index=False) \n    pd.DataFrame({\"Id\": test.Id.values, \"Response\": testpredictions/folds}).to_csv(\n        '/work/seed_b/proba.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "from sklearn.cross_validation import StratifiedKFold",
+   "from sklearn.model_selection import StratifiedKFold"
+  ],
+  [
+   "    train[\"StartTime\"] = -1\n    test[\"StartTime\"] = -1\n",
+   "    train[\"StartTime\"] = -1.0\n    test[\"StartTime\"] = -1.0\n"
+  ],
+  [
+   "train_ex.csv', Index=False)",
+   "train_ex.csv')"
+  ],
+  [
+   "test_ex.csv', Index=False)",
+   "test_ex.csv')"
+  ],
+  [
+   "                 on=columnName,\n                 left_index=True)['Response']",
+   "                 on=columnName)['Response']"
+  ],
+  [
+   "            blindtraindata.loc[:, col] = LeaveOneOut(",
+   "            blindtraindata[col] = LeaveOneOut("
+  ],
+  [
+   "            testdata.loc[:, col] = LeaveOneOut(",
+   "            testdata[col] = LeaveOneOut("
+  ],
+  [
+   "                        feval=mcc_eval,\n",
+   "                        custom_metric=mcc_eval,\n"
+  ],
+  [
+   "clf.predict(dvisibletrain, ntree_limit=limit)",
+   "clf.predict(dvisibletrain, iteration_range=(0, limit))"
+  ],
+  [
+   "clf.predict(dtest, ntree_limit=limit)",
+   "clf.predict(dtest, iteration_range=(0, limit))"
+  ],
+  [
+   "        best_proba, best_mcc, y_pred = eval_mcc(train.Response,\n",
+   "        best_proba, best_mcc, y_pred = eval_mcc(train.Response.values,\n"
+  ],
+  [
+   "    best_proba, best_mcc, y_pred = eval_mcc(train.Response,\n                                            trainpredictions",
+   "    best_proba, best_mcc, y_pred = eval_mcc(train.Response.values,\n                                            trainpredictions"
+  ],
+  [
+   "        params['seed'] = i\n",
+   "        params['seed'] = i + 1\n"
+  ]
+ ]
+}

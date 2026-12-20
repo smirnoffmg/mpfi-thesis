@@ -1,0 +1,10 @@
+{
+ "competition": "talkingdata-mobile-user-demographics",
+ "e70": {
+  "status": "excluded",
+  "reason": "constant model (decision 01.11/b): xgboost gblinear with the author's alpha 4, lambda 0, 25 rounds on our training part leaves every feature weight at 0, so all 14929 holdout rows get the same probabilities (bias only, argmax M23-26); the original notebook run in the adapter env gives the same constant output",
+  "metric": "mlogloss",
+  "adapter": 2.43154,
+  "original": 2.43154
+ }
+}

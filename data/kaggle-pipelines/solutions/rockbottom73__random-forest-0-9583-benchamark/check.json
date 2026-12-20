@@ -1,0 +1,24 @@
+{
+ "competition": "homesite-quote-conversion",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "shared holdout of the competition (20.10/2), stratified a fifth of the rows; ROC AUC",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.961211
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.96121,
+  "noise_original": 0.0256,
+  "noise_adapter_pairs": {
+   "0-1": 0.0256,
+   "0-2": 0.0273,
+   "1-2": 0.0269
+  },
+  "threshold": 0.0273,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: probabilities of adapter and original at seed 0 differ by at most 2.2e-16 (CSV round-trip), 299 features; the author seeds neither the 40 000-row bootstrap sample nor the forest (both draw from numpy's global generator), so seed_a seeds numpy with 0 and gives the forest random_state 0, seed_b uses 1 for both (decision 01.11 (a)); the author's split random_state 0 is kept, the forest is fitted on 70 % of the sample; the adapter runs the forest on 4 threads (same trees for a fixed random_state); about 19 s per adapter run, 72 s per original run on one thread; a repeat of the adapter at seed 0 gives identical predictions"
+ }
+}

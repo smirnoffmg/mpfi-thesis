@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "check_output([\"ls\", \"../input\"])",
+   "check_output([\"ls\", \"/work/\"])"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\").rename(columns={\"AnimalID\": \"ID\"})"
+  ],
+  [
+   "train_file.drop([\"Name\", \"OutcomeSubtype\"], axis=1, inplace=True)",
+   "train_file.drop([\"Name\"], axis=1, inplace=True)"
+  ],
+  [
+   "forest = RandomForestClassifier(n_estimators=500, n_jobs=2)",
+   "forest = RandomForestClassifier(n_estimators=500, n_jobs=2, random_state=0)"
+  ],
+  [
+   "results = pd.read_csv(\"../input/sample_submission.csv\")",
+   "results = pd.DataFrame({\"ID\": test_id[\"ID\"].to_numpy()})"
+  ],
+  [
+   "results.to_csv(\"submission.csv\", index=False)",
+   "results.to_csv(\"/work/out/submission.csv\", index=False, float_format='%.17g')"
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ]
+ ]
+}

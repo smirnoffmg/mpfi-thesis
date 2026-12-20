@@ -1,0 +1,22 @@
+{
+ "competition": "santander-value-prediction-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author run, seed 0), patches-noise.json (noise run, seed 1); make_sample_submission.py builds the sample_submission.csv cells 46 and 59 read",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 1.40778,
+  "dummy": 1.70903,
+  "note": "Submission: the last one, cell 69 (21.10/1); the earlier submissions of cells 46 and 59 run in the original but are not transferred. Seeds: KFold(shuffle=True) and the fold forests of cell 69 are unseeded in the notebook (random_state=None): both take the run's model seed (01.11 a); the original runs with 0 (author run) and 1 (noise run). 04.11 (j): the zero-share threshold 0.7 (cells 60-62) was typed in after the EDA of cells 36-41 on the full Kaggle train; the forest settings (200 trees, max_depth 30, max_features sqrt, min_samples_leaf 2, min_samples_split 5; cells 56-57, 59, 69) come from the author's RandomizedSearchCV on a split of the full Kaggle train (cell 52, the search call itself commented out) and are typed in. 04.11 (k): the rmsle function, runRF and the 10-fold averaging loop of cell 69 are taken from Haim Feldman's kernel haimfeld87/randomforest-with-50-features (named in cell 69; not in the frame). MSS: all three columns (f190486d6, 024c577b9, 5c6487af1) are among the 40 columns the zero-share filter keeps on our training part and reach the model; the filter is fitted on training rows only, so a perturbation that raises an MSS column's share of zeros on training rows to 0.7 or more drops the column from the model; no step raises on a missing value (the comparison != 0 counts NaN as non-zero, the forest accepts NaN). The model is fitted on log(target+1) and its predictions are returned as exp(.)-1, so RMSLE is computed in the target's units. Scores: the original's 10-fold CV mean on our training part 1.46141 (seed 0), the author's public LB 1.48 (cell 70); adapter holdout RMSLE 1.40778, constant mean of log1p 1.70903."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1.40778,
+  "noise_original": 0.0251,
+  "noise_adapter": 0.0251,
+  "threshold": 0.0251,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "Adapter and original agree seed for seed: seed 0 vs the author run and seed 1 vs the noise run, max absolute difference of the 892 predictions 0.0 (submissions read with float_precision='round_trip'), RMSLE 1.40778 and 1.40799 on both sides."
+ }
+}

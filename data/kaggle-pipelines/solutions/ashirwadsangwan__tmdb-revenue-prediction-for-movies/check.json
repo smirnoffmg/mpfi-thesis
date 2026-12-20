@@ -1,0 +1,25 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's run, forest seed 0) and patches-noise.json (noise run, forest seed 1); make_sample_submission.py builds the author's sample_submission.csv",
+ "holdout": "shared holdout of 20.10/2: 600 of 3000 rows, training part 2400",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 2.93568,
+  "note": "three submissions (linear regression, k-NN, random forest, cells 14-16), none named as chosen: the last, the forest, is carried over (21.10/1). The forest is unseeded (cell 16): seeded with the run seed (01.11 a). Hand-typed choices made on the full Kaggle train (04.11 j): the feature list runtime, budget, popularity, status (cell 13, after the correlation EDA of cells 4-7) and the validation split test_size 0.1, random_state 1 (cell 13), kept fixed; the forest is fitted on the 90 % that split keeps, as the author fits it. The test is prepared on its own (cell 14): runtime gaps filled forward from the previous row of the holdout itself (1 of 600 holdout rows, 1 of 2400 training rows), and status one-hot encoded on the holdout alone (all holdout rows are Released, coded 1 as in training) - an open question to the user, as in eikedehling and rahulpawade. The author selects the test columns in another order than the training ones (runtime, popularity, budget, status vs runtime, budget, popularity, status, cells 13-14); his scikit-learn matched them by position, so at prediction budget and popularity are swapped; kept in adapter and original (scikit-learn 1.9 refuses the reordered names, both predict on a bare matrix). Library drift (20.10/7): RandomForestRegressor() has 100 trees now, 10 in the author's 2019 scikit-learn (unverified); assigning the two-column get_dummies table to status takes its first column (Released), assumed to be the old pandas behaviour (unverified, as in skooch)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.93568,
+  "noise_original": 0.1225,
+  "noise_adapter_pairs": {
+   "0-1": 0.1225,
+   "0-2": 0.156,
+   "1-2": 0.1209
+  },
+  "threshold": 0.156,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: the adapter's predictions at seed 0 equal the original's (forest seed 0) bitwise, max abs difference 0.0; base run and repeat identical"
+ }
+}

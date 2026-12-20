@@ -1,0 +1,24 @@
+{
+ "competition": "bioresponse",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "shared stratified fifth of the training rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.873622
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.873622,
+  "noise_original": 0.0692,
+  "noise_adapter_pairs": {
+   "0-1": 0.0613,
+   "0-2": 0.0586,
+   "1-2": 0.0613
+  },
+  "threshold": 0.0692,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: same ROC AUC 0.8736215073424377, probabilities differ by at most 1.1e-16 (CSV round trip); the LightGBM of submission.csv (cells 39-45), the notebook's only submission, at random_state 314, MinMax fitted on the training part and applied to the holdout; no compatibility patches needed; original on n_jobs 2, adapter on 1; noise run seed_b sets random_state 314 -> 315; two adapter runs at seed 314 give identical predictions; ashtcoder/bio-response (kernel id 34340894, also in the frame) is a later copy of this notebook (id 10458822) with other LightGBM settings and per-part scaling"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "skip_cells": [
+  3,
+  4,
+  11,
+  14
+ ],
+ "replace": [
+  [
+   "from matplotlib.pyplot import *\nimport matplotlib.pyplot as plt\nfrom matplotlib import animation\nfrom matplotlib import cm\n",
+   ""
+  ],
+  [
+   "from IPython.display import HTML\n",
+   ""
+  ],
+  [
+   "from imblearn.under_sampling import RandomUnderSampler\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/nyc-taxi-trip-duration/train.zip')",
+   "pd.read_csv('/private/tmp/jinbonnie-subfinal/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/nyc-taxi-trip-duration/test.zip')",
+   "pd.read_csv('/private/tmp/jinbonnie-subfinal/work/test_part.csv')"
+  ],
+  [
+   "train.drop(['dropoff_datetime'], axis=1, inplace=True)",
+   "train.drop(['dropoff_datetime'], axis=1, inplace=True, errors='ignore')"
+  ],
+  [
+   "train['week'] = train.pickup_datetime.dt.week",
+   "train['week'] = train.pickup_datetime.dt.isocalendar().week"
+  ],
+  [
+   "test['week'] = test.pickup_datetime.dt.week",
+   "test['week'] = test.pickup_datetime.dt.isocalendar().week"
+  ],
+  [
+   "submission.to_csv('submission.csv', index=False)",
+   "submission.to_csv('/private/tmp/jinbonnie-subfinal/work/seed_a/submission.csv', index=False)"
+  ]
+ ]
+}

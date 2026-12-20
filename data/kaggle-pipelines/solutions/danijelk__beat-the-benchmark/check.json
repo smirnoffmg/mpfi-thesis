@@ -1,0 +1,7 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data — lines 90-99 read KNYC_Metars.csv from the non-competition dataset cabaki/knycmetars2016 (kernel-metadata dataset_sources), keep 2016 rows and left-merge the hourly temperature 'Temp.' on (month, day, hour) into train and test; the column is a feature of the final XGBoost model (xtrain/xtest, lines 102-103, model lines 122-129), and the competition's train.csv has no weather; same reason as jeffreycbw/nyc-taxi-trip-public-0-37399-private-0-37206"
+ }
+}

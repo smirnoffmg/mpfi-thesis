@@ -1,0 +1,21 @@
+{
+  "id": "ashu212/higgs",
+  "id_no": 56089682,
+  "title": "Higgs",
+  "code_file": "higgs.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "higgs-boson"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:16818676e778bfe1fe392473c3b38bc4ee9a6d5d7cde03a1cb11c5186639573b",
+  "machine_shape": "None"
+}

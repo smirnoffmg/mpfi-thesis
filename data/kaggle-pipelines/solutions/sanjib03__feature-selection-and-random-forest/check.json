@@ -1,0 +1,27 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 10) and patches-noise.json (seed 11)",
+ "holdout": "the competition's shared holdout, 20 % stratified (20.10/2); 60816 training rows, 15204 held out",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.83965,
+  "dummy": 0.5,
+  "note": "Seeds rule: the author fixes random_state=10 on both forests (lines 67-68, 93); the run's model seed goes to both, so seed 10 replays the author; GridSearchCV's 10 folds are an unshuffled StratifiedKFold with no seed. 04.11 (j): the first forest's hyperparameters, the top-50 cut (the comments say 40, the code takes 50, transferred as written), the grid n_estimators 50/80/100 x max_depth 5/10/15 and the var3 code -999999 -> 0 were typed in by the author from work on the full Kaggle train. The search is transferred inside fit (02.11 g); default accuracy scoring kept; on our part it picks max_depth 10, 50 trees at seed 10. All preprocessing (constant and duplicate columns, importances) is fitted on the training part only; the var3 replacement is stateless. MSS columns: all three reach the model (var15, saldo_medio_var5_hace2, saldo_medio_var5_ult1 rank 1, 5 and 7 of the 50 selected at seed 10); none is dropped, encoded or filled on the holdout, none sets a training filter; a perturbation that makes one constant on all training rows (zero_fill) gets it dropped by the std==0 rule (lines 42-48); None from partial_missing is accepted by the std check and by scikit-learn 1.9 forests (checked on a toy frame). Library drift (20.10/7): sklearn.grid_search moved to model_selection; old max_features 'auto' equals today's 'sqrt' for a classifier; pandas 3 Copy-on-Write would silently skip the author's inplace var3 replace, done here as written (original-env/patches.md)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.83965,
+  "original_noise_run": 0.8399,
+  "noise_original": 0.0138,
+  "noise_adapter_pairs": {
+   "0-1": 0.0118,
+   "0-2": 0.0091,
+   "1-2": 0.0128
+  },
+  "threshold": 0.0138,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "0 of 15204 labels differ; the adapter's own scores at seed 10 (one extra fit of its pipeline) against the original's submission read with float_precision='round_trip': max difference 5.55e-17 on 464 rows, the order in which the original's 4-thread forest predict adds its trees (the adapter predicts on one thread). Adapter seed and original agree seed for seed: both forests take the one seed. Every holdout row has a nonzero score (range 0.0026-0.587, 10010 distinct), so the 602 positive labels are set by score, not by row order. Base run and repeat at seed 10 identical. Times: adapter 60 s per full run, original 59 s (user/real 3.4 both)."
+ }
+}

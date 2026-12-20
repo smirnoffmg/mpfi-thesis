@@ -1,0 +1,21 @@
+{
+  "id": "omarelgabry/prudential-insurance-risk-predictions",
+  "id_no": 26658,
+  "title": "Prudential Insurance Risk Predictions",
+  "code_file": "prudential-insurance-risk-predictions.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "prudential-life-insurance-assessment"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

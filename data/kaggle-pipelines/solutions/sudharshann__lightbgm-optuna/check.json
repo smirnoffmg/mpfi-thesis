@@ -1,0 +1,25 @@
+{
+ "competition": "higgs-boson",
+ "original_env": "adapter env with compatibility patches (20.10/7)",
+ "holdout": "a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.90632,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.90632,
+  "noise_original": 0.0099,
+  "noise_adapter_pairs": {
+   "0-1": 0.0099,
+   "0-2": 0.0101,
+   "1-2": 0.0104
+  },
+  "threshold": 0.0104,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; the LGBMClassifier is unseeded by the author and gets random_state = model seed in both (0 for the check, 1 for the noise run); the Optuna study (cells 7-9) is not carried over because the author writes its best parameters out by hand in cell 10 and nothing reads the study; original stops at iteration 2178 (seed 0) and 2402 (seed 1); both runs on 2 threads (OMP_NUM_THREADS=2, CES_N_JOBS=2); a repeat of the adapter at seed 0 gives identical predictions"
+ }
+}

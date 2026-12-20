@@ -1,0 +1,21 @@
+{
+  "id": "tdevries/neural-network-example",
+  "id_no": 29456,
+  "title": "Neural Network Example",
+  "code_file": "neural-network-example.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "prudential-life-insurance-assessment"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

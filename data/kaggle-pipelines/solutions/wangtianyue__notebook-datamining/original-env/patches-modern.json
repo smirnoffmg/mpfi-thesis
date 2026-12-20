@@ -1,0 +1,13 @@
+{
+ "skip_cells": [16, 22, 23, 25, 30, 33, 36, 38, 40, 42],
+ "replace": [
+  ["import matplotlib.pyplot as plt\n", ""],
+  ["import seaborn as sns\n", ""],
+  ["pd.read_csv(\"/kaggle/input/GiveMeSomeCredit/cs-training.csv\")", "pd.read_csv(\"/work/train_part.csv\")"],
+  ["pd.read_csv(\"/kaggle/input/GiveMeSomeCredit/cs-test.csv\")", "pd.read_csv(\"/work/test_part.csv\")"],
+  ["fea_name = 'RevolvingUtilizationOfUnsecuredLines'\nfea_label_association(fea_name)", "fea_name = 'RevolvingUtilizationOfUnsecuredLines'"],
+  ["fea_name = 'DebtRatio'\nfea_label_association(fea_name)", "fea_name = 'DebtRatio'"],
+  ["           verbose=100,\n           early_stopping_rounds=35)", "           callbacks=[lgb.early_stopping(35), lgb.log_evaluation(100)])"],
+  ["res.to_csv(\"submission.csv\", index=None)", "res.to_csv(\"/work/out/submission.csv\", index=None)"]
+ ]
+}

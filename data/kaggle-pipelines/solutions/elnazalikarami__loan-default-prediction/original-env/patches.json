@@ -1,0 +1,49 @@
+{
+ "skip_cells": [
+  2,
+  4,
+  5,
+  6,
+  8,
+  10,
+  12,
+  18,
+  24,
+  25,
+  31
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\nsns.set(font_scale = 2)",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/loan-default-prediction/train_v2.csv.zip')",
+   "pd.read_csv('/private/tmp/elnaz-loan/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/loan-default-prediction/test_v2.csv.zip',index_col='id')",
+   "pd.read_csv('/private/tmp/elnaz-loan/work/test_part.csv',index_col='id')"
+  ],
+  [
+   "submission = pd.read_csv('../input/loan-default-prediction/sampleSubmission.csv')",
+   "submission = pd.DataFrame({'id': test_data.index, 'loss': 0})"
+  ],
+  [
+   "RandomForestClassifier(n_estimators = 10, criterion = 'entropy')",
+   "RandomForestClassifier(n_estimators = 10, criterion = 'entropy', random_state=0)"
+  ],
+  [
+   "eli5.show_weights(perm, feature_names = X_valid_trans.columns.tolist())",
+   ""
+  ],
+  [
+   "submission.to_csv('submission.csv', index=False, header=True)",
+   "submission.to_csv('/private/tmp/elnaz-loan/work/seed_a/submission.csv', index=False, header=True)"
+  ]
+ ]
+}

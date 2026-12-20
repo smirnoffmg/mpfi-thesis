@@ -1,0 +1,93 @@
+{
+ "skip_cells": [
+  4,
+  8,
+  10
+ ],
+ "replace": [
+  [
+   "import seaborn as sns \n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt \n",
+   ""
+  ],
+  [
+   "shelter_train = pd.read_csv(\"../input/train.csv\")",
+   "shelter_train = pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "shelter_test = pd.read_csv(\"../input/test.csv\")",
+   "shelter_test = pd.read_csv(\"/work/test_part.csv\").drop(columns=\"AnimalID\")\nshelter_test.insert(0, \"ID\", np.arange(1, len(shelter_test) + 1))"
+  ],
+  [
+   "dog_test[\"ID\"].as_matrix()",
+   "dog_test[\"ID\"].to_numpy()"
+  ],
+  [
+   "cat_test[\"ID\"].as_matrix()",
+   "cat_test[\"ID\"].to_numpy()"
+  ],
+  [
+   "\tshelter_train.drop(\"OutcomeSubtype\", axis=1, inplace=True)\n",
+   ""
+  ],
+  [
+   "shelter_train[\"SexuponOutcome\"].fillna(\"Spayed Female\", inplace=True)",
+   "shelter_train[\"SexuponOutcome\"] = shelter_train[\"SexuponOutcome\"].fillna(\"Spayed Female\")"
+  ],
+  [
+   "shelter_test[\"SexuponOutcome\"].fillna(\"Spayed Female\", inplace=True)",
+   "shelter_test[\"SexuponOutcome\"] = shelter_test[\"SexuponOutcome\"].fillna(\"Spayed Female\")"
+  ],
+  [
+   "shelter_train[\"AgeuponOutcome\"].fillna(\"1 month\", inplace=True)",
+   "shelter_train[\"AgeuponOutcome\"] = shelter_train[\"AgeuponOutcome\"].fillna(\"1 month\")"
+  ],
+  [
+   "shelter_test[\"AgeuponOutcome\"].fillna(\"1 month\", inplace=True)",
+   "shelter_test[\"AgeuponOutcome\"] = shelter_test[\"AgeuponOutcome\"].fillna(\"1 month\")"
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "train_test_split(dog_train, dog_train_outcome, test_size=0.3)",
+   "train_test_split(dog_train, dog_train_outcome, test_size=0.3, random_state=1)"
+  ],
+  [
+   "train_test_split(cat_train, cat_train_outcome, test_size=0.3)",
+   "train_test_split(cat_train, cat_train_outcome, test_size=0.3, random_state=1)"
+  ],
+  [
+   "    GradientBoostingClassifier()\n",
+   "    GradientBoostingClassifier(random_state=1)\n"
+  ],
+  [
+   "plt.figure(0)\nplt.title(\"Feature Importance\")\n",
+   ""
+  ],
+  [
+   "sns.barplot(y=dog_train.columns, x=importance)",
+   ""
+  ],
+  [
+   "plt.figure(1)\nplt.title(\"Feature Importance\")\n",
+   ""
+  ],
+  [
+   "sns.barplot(y=cat_train.columns, x=importance)",
+   ""
+  ],
+  [
+   "results = pd.read_csv(\"../input/sample_submission.csv\")",
+   "results = pd.DataFrame({\"ID\": shelter_test[\"ID\"]})"
+  ],
+  [
+   "results.to_csv(\"split_animal.csv\",index = False)",
+   "results[\"label\"] = results[[\"Adoption\", \"Died\", \"Euthanasia\", \"Return_to_owner\", \"Transfer\"]].idxmax(axis=1)\nresults.to_csv(\"/work/out/split_animal.csv\",index = False)"
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "currypurin/simple-lightgbm",
+  "id_no": 3087840,
+  "title": "Simple_LightGBM",
+  "code_file": "simple-lightgbm.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "home-credit-default-risk"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:776ae453ba35d235146e8e5658a84432a095ded539033b09c69402afd6954a06",
+  "machine_shape": "None"
+}

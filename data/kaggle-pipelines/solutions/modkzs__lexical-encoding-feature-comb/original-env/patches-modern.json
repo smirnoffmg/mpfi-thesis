@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "from sklearn.cross_validation import KFold",
+   "from sklearn.model_selection import KFold"
+  ],
+  [
+   "    directory = '../input/'",
+   "    directory = '/work/'"
+  ],
+  [
+   "pd.read_csv(directory + 'train.csv')",
+   "pd.read_csv(directory + 'train_part.csv')"
+  ],
+  [
+   "pd.read_csv(directory + 'test.csv')",
+   "pd.read_csv(directory + 'test_part.csv')"
+  ],
+  [
+   "                         feval=xg_eval_mae, maximize=False,\n                         verbose_eval=50, early_stopping_rounds=25)",
+   "                         custom_metric=xg_eval_mae, maximize=False,\n                         verbose_eval=50, early_stopping_rounds=25)"
+  ],
+  [
+   "            gbdt.predict(dtest, ntree_limit=gbdt.best_ntree_limit)\n        del dtrain",
+   "            gbdt.predict(dtest, iteration_range=(0, gbdt.best_iteration + 1))\n        del dtrain"
+  ],
+  [
+   "    submission = pd.read_csv(directory + 'sample_submission.csv')",
+   "    submission = pd.DataFrame({'id': test['id'].values, 'loss': 0.0})"
+  ],
+  [
+   "        submission.to_csv('xgbsubmission.csv', index=None)",
+   "        submission.to_csv('/work/out/xgbsubmission.csv', index=None)"
+  ]
+ ]
+}

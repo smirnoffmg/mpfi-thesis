@@ -1,0 +1,30 @@
+{
+  "competition": "mercedes-benz-greener-manufacturing",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+  "holdout": "the competition's shared holdout (20.10/2), 842 rows",
+  "e70": {
+    "status": "excluded",
+    "reason": "Leakage of test labels (12.10/5; user decision 05.11 (y), as rupeshwadibhasme after agent review 19): l. 337-371 hard-code leaderboard-probed targets for 32 Kaggle test IDs; excluded even though no such ID is in our holdout. The earlier equivalent verdict is kept in check.json before_review."
+  },
+  "before_review": {
+    "e70": {
+      "conditions_1_3": "pass",
+      "metric": "r2",
+      "adapter": 0.59541
+    },
+    "e71": {
+      "status": "equivalent",
+      "original": 0.59541,
+      "noise_original": 0.0043,
+      "noise_adapter_pairs": {
+        "0-1": 0.0043,
+        "0-2": 0.0042,
+        "1-2": 0.0037
+      },
+      "threshold": 0.0043,
+      "divergence": 0.0,
+      "rule": "20.10/6, 20.10/7, 20.10/10",
+      "note": "exact match (largest relative difference 1.6e-16); adapter seed 1 reproduces the original's noise run (R2 0.59784). The author's GradientBoostingRegressor has no seed and was seeded (01.11 a): 0 in the author run, 1 in the noise run. The LB-probe values of 32 Kaggle test IDs (l. 337-371) are kept; none of these IDs is in the competition's training table, so they change no holdout row."
+    }
+  }
+}

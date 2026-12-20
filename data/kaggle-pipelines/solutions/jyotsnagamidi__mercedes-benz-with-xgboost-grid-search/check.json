@@ -1,0 +1,25 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json; noise run patches-noise.json",
+ "holdout": "the competition's shared fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "r2",
+  "adapter": 0.604857,
+  "dummy": -0.001561
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.604857,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: the adapter's float32 predictions equal the original's bitwise (CSV written with %.17g, largest difference 1.4e-14); a seed changes nothing in either (XGBoost without subsampling; the author's split is fixed at random_state 10), a repeat is bitwise equal. The author's hard-coded test drop list (cell 141, zero-variance columns of his train) replaced by the training part's own list, three columns longer (X207, X259, X260), or the original fails at predict. Kept as written: rare-category grouping, label codes and PCA refitted on the test rows themselves (cells 142-149) — on the 842-row holdout every X0 and X5 becomes 'OT'; and perform_pca's index join, which after the outlier drop shifts the components of later training rows by one row and leaves the last one NaN"
+ }
+}

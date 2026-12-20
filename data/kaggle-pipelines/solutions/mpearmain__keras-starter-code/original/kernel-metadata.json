@@ -1,0 +1,21 @@
+{
+  "id": "mpearmain/keras-starter-code",
+  "id_no": 15331,
+  "title": "Keras Starter Code",
+  "code_file": "keras-starter-code.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "springleaf-marketing-response"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

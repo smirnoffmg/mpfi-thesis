@@ -1,0 +1,28 @@
+{
+  "id": "sheriytm/brewed-tpot-for-nyc-with-love-lb0-37",
+  "id_no": 316795,
+  "title": "Brewed-Tpot-for-NYC-With-Love [LB0.37+]",
+  "code_file": "brewed-tpot-for-nyc-with-love-lb0-37.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "exploratory data analysis",
+    "data visualization",
+    "feature engineering",
+    "travel"
+  ],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

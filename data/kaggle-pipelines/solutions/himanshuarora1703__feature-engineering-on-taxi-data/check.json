@@ -1,0 +1,7 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (02.11 d; hypothesis.md, exclusion 'перенос невозможен'). The notebook original/feature-engineering-on-taxi-data.ipynb is EDA and data cleaning only: cells 3-6 load train.csv, cell 9 drops id/dropoff_datetime/store_and_fwd_flag, cells 26-51 filter trip_duration <= 200 min, cells 55-59 drop lat/long rows outside the 0.2/99.8 percentiles, cell 75 drops passenger_count 0 and 8, cells 77-78 save and reload final_df.csv; cells 39-48 fit a PowerTransformer on the target only to compare skewness. No predictor is fitted, nothing is predicted for test rows and no submission is written (cell 79 is empty)."
+ }
+}

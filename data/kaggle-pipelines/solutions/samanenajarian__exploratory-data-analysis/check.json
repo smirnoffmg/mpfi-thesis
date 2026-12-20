@@ -1,0 +1,7 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (02.11 d). original/exploratory-data-analysis.ipynb is an EDA and data-preparation notebook: it reads only training.csv (cell 3), never test.csv, fits no predictor of IsBadBuy and writes no submission. The only fitted objects are IsolationForest(contamination=0.01, random_state=42) used to drop outlier rows (cells 30-31), SimpleImputer (cell 36), ChiMerge binning of VehBCost/WarrantyCost against the target (cell 43), OneHotEncoder and MinMaxScaler/StandardScaler (cells 45-46, 50-51) and a Box-Cox PowerTransformer (cell 49); the notebook ends by writing the prepared feature table encoded_FE.csv (cell 52, cell 53 empty). The train_test_split of cell 15 is never used by any model. Per 02.11 (d) the model is not invented, and hypothesis.md (E70) lists 'transfer impossible' among the exclusion reasons."
+ }
+}

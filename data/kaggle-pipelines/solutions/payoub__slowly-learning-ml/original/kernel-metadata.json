@@ -1,0 +1,21 @@
+{
+  "id": "payoub/slowly-learning-ml",
+  "id_no": 64180,
+  "title": "Slowly learning ML",
+  "code_file": "slowly-learning-ml.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "shelter-animal-outcomes"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

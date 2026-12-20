@@ -1,0 +1,21 @@
+{
+  "id": "fmuetsch/keras-nn-with-rec-layers-sentiment-etc-2",
+  "id_no": 459645,
+  "title": "Keras NN with Rec. Layers + Sentiment etc. #2",
+  "code_file": "keras-nn-with-rec-layers-sentiment-etc-2.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercari-price-suggestion-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

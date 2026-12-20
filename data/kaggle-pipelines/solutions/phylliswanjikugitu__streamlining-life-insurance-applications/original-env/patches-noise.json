@@ -1,0 +1,118 @@
+{
+ "skip_cells": [
+  9,
+  10,
+  24,
+  26,
+  28,
+  30,
+  33,
+  36,
+  41,
+  42,
+  45,
+  46,
+  56,
+  57,
+  58,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  68,
+  69,
+  71,
+  74,
+  75,
+  82,
+  84,
+  85,
+  86,
+  88,
+  94
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import optuna\n",
+   ""
+  ],
+  [
+   "import tensorflow as tf\n",
+   ""
+  ],
+  [
+   "from tensorflow import keras\n",
+   ""
+  ],
+  [
+   "import keras\n",
+   ""
+  ],
+  [
+   "import keras_tuner as kt\n",
+   ""
+  ],
+  [
+   "from tensorflow.keras import layers\n",
+   ""
+  ],
+  [
+   "from keras.models import Sequential\n",
+   ""
+  ],
+  [
+   "from keras.layers import Dense, Dropout\n",
+   ""
+  ],
+  [
+   "from keras.optimizers import Adam\n",
+   ""
+  ],
+  [
+   "from keras.utils import to_categorical\n",
+   ""
+  ],
+  [
+   "from keras_tuner import RandomSearch\n",
+   ""
+  ],
+  [
+   "from hyperopt import hp\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/prudential-life-insurance-assessment/train.csv.zip',index_col='Id')",
+   "pd.read_csv('/work/train_part.csv',index_col='Id')"
+  ],
+  [
+   "pd.read_csv('../input/prudential-life-insurance-assessment/test.csv.zip',index_col='Id')",
+   "pd.read_csv('/work/test_part.csv',index_col='Id')"
+  ],
+  [
+   "xgb_model = XGBClassifier(learning_rate =0.038, max_depth = 12, n_estimators = 130,\n                          objective ='multi:softmax', num_class = 8, random_state=1)",
+   "xgb_model = XGBClassifier(learning_rate =0.038, max_depth = 12, n_estimators = 130,\n                          objective ='multi:softmax', num_class = 8, random_state=2, n_jobs=4)"
+  ],
+  [
+   "xgb_model2 = XGBClassifier(learning_rate =0.35, max_depth = 8, n_estimators = 32,\n                          objective ='multi:softmax', num_class = 8, random_state=1)",
+   "xgb_model2 = XGBClassifier(learning_rate =0.35, max_depth = 8, n_estimators = 32,\n                          objective ='multi:softmax', num_class = 8, random_state=2, n_jobs=4)"
+  ],
+  [
+   "test_data['Product_Info_2'].replace(encoding_dict)",
+   "test_data['Product_Info_2'].replace(encoding_dict).infer_objects()"
+  ],
+  [
+   "to_csv('submissions.csv', index=False)",
+   "to_csv('/work/out/submissions.csv', index=False)"
+  ]
+ ]
+}

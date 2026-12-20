@@ -1,0 +1,40 @@
+{
+ "replace": [
+  [
+   "print(check_output([\"ls\", \"../input\"]).decode(\"utf8\"))",
+   ""
+  ],
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "import random\n",
+   "import random\nfrom sklearn.preprocessing import LabelBinarizer\ndef _log_loss_2016(y_true, y_pred, eps=1e-15):\n    # scikit-learn 0.17 log_loss: today's refuses scores outside [0, 1]\n    T = LabelBinarizer().fit_transform(y_true)\n    T = np.append(1 - T, T, axis=1)\n    Y = np.clip(y_pred, eps, 1 - eps)[:, np.newaxis]\n    Y = np.append(1 - Y, Y, axis=1)\n    Y /= Y.sum(axis=1)[:, np.newaxis]\n    return np.average(-(T * np.log(Y)).sum(axis=1))\n"
+  ],
+  [
+   "scores.append(metrics.log_loss(y,clf.predict(train[elt2 + [elt]])))",
+   "scores.append(_log_loss_2016(y,clf.predict(train[elt2 + [elt]])))"
+  ],
+  [
+   "clf=linear_model.LinearRegression(fit_intercept=False, normalize=True, copy_X=True, n_jobs=-1) \n                    clf.fit(train[elt2+[elt]], y)",
+   "clf=linear_model.LinearRegression(fit_intercept=False, copy_X=True, n_jobs=-1) \n                    clf.fit(train[elt2+[elt]], y)"
+  ],
+  [
+   "clf=linear_model.LinearRegression(fit_intercept=False, normalize=True, copy_X=True, n_jobs=-1) \n            clf.fit(train[elt], y)",
+   "clf=linear_model.LinearRegression(fit_intercept=False, copy_X=True, n_jobs=-1) \n            clf.fit(train[elt], y)"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"test_part.csv\")"
+  ],
+  [
+   "submission=pd.read_csv('../input/sample_submission.csv')\nsubmission.index=submission.ID\nsubmission.PredictedProb=pred_et[:,1]\nsubmission.to_csv('./addNNLinearFt.csv', index=False)\nsubmission.PredictedProb.hist(bins=30)",
+   "submission=pd.DataFrame({'ID': id_test, 'PredictedProb': pred_et[:,1]})\nsubmission.to_csv('out/addNNLinearFt.csv', index=False)"
+  ]
+ ]
+}

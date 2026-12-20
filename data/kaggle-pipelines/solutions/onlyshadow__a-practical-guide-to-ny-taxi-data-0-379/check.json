@@ -1,0 +1,7 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md, replacement reasons). The model's features come from three datasets outside the competition: OSRM fastest routes (total_distance, total_travel_time, number_of_steps, right/left turns; original/a-practical-guide-to-ny-taxi-data-0-379.ipynb cells 20, 28, joined in cells 26, 29, 31), KNYC METAR weather (Temp., Precip, snow, Visibility; cells 48, 50, 53, 54) and NYC 2016 holidays (rest_day; cells 12, 15); kernel-metadata.json lists cabaki/knycmetars2016 and pceccon/nyc2016holidays as dataset sources. All of them enter the XGBoost features in cell 98."
+ }
+}

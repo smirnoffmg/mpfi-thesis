@@ -1,0 +1,64 @@
+{
+ "skip_cells": [
+  7,
+  8,
+  15,
+  26,
+  28,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  42
+ ],
+ "replace": [
+  [
+   "input = !ls /kaggle/input\ninput = '/kaggle/input/{}/'.format(input[0])\noutput = '/kaggle/working/'",
+   "input = '/work/'\noutput = '/work/out/'"
+  ],
+  [
+   "np.random.seed(2021)",
+   "np.random.seed(2021)\ndisplay = lambda *args, **kwargs: None  # outside Jupyter"
+  ],
+  [
+   "df_train[\"NumberOfDependents\"].fillna(int(df_train[\"NumberOfDependents\"].mean()),inplace=True)",
+   "df_train[\"NumberOfDependents\"] = df_train[\"NumberOfDependents\"].fillna(int(df_train[\"NumberOfDependents\"].mean()))"
+  ],
+  [
+   "df_train['MonthlyIncome'].fillna(df_train['MonthlyIncome'].mean(),inplace=True)",
+   "df_train['MonthlyIncome'] = df_train['MonthlyIncome'].fillna(df_train['MonthlyIncome'].mean())"
+  ],
+  [
+   "cs_test[\"NumberOfDependents\"].fillna(int(cs_test[\"NumberOfDependents\"].mean()),inplace=True)",
+   "cs_test[\"NumberOfDependents\"] = cs_test[\"NumberOfDependents\"].fillna(int(cs_test[\"NumberOfDependents\"].mean()))"
+  ],
+  [
+   "cs_test['MonthlyIncome'].fillna(cs_test['MonthlyIncome'].mean(),inplace=True)",
+   "cs_test['MonthlyIncome'] = cs_test['MonthlyIncome'].fillna(cs_test['MonthlyIncome'].mean())"
+  ],
+  [
+   "predict.to_csv('predict.csv', header=True)",
+   "predict.to_csv('/work/out/predict.csv', header=True)"
+  ],
+  [
+   "    display(box[col].style.bar(color=['#d65f5f', '#5fba7d'], align='mid', subset=['bad_rate','woe']))\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "cs_test_woe['MonthlyIncome'].fillna(cs_test_woe['MonthlyIncome'].value_counts().index[0], inplace=True)\ncs_test_woe['NumberOfOpenCreditLinesAndLoans'].fillna(cs_test_woe['NumberOfOpenCreditLinesAndLoans'].value_counts().index[0], inplace=True)\ncs_test_woe['NumberOfDependents'].fillna(cs_test_woe['NumberOfDependents'].value_counts().index[0], inplace=True)",
+   "# The author fills the columns his test file left empty; any column can be empty on another holdout.\nfor _col in cs_test_woe.columns:\n    cs_test_woe[_col] = cs_test_woe[_col].fillna(cs_test_woe[_col].value_counts().index[0])"
+  ]
+ ]
+}

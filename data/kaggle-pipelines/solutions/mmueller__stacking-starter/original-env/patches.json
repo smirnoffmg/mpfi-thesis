@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "from sklearn.cross_validation import KFold",
+   "from sklearn.model_selection import KFold"
+  ],
+  [
+   "DATA_DIR = \"../input\"",
+   "DATA_DIR = \"/work/\""
+  ],
+  [
+   "TRAIN_FILE = \"{0}/train.csv\"",
+   "TRAIN_FILE = \"{0}/train_part.csv\""
+  ],
+  [
+   "TEST_FILE = \"{0}/test.csv\"",
+   "TEST_FILE = \"{0}/test_part.csv\""
+  ],
+  [
+   "y_train = train[TARGET].ravel()",
+   "y_train = train[TARGET].to_numpy().ravel()"
+  ],
+  [
+   "kf = KFold(ntrain, n_folds=NFOLDS, shuffle=True, random_state=SEED)",
+   "kf = list(KFold(n_splits=NFOLDS, shuffle=True, random_state=SEED).split(np.arange(ntrain)))"
+  ],
+  [
+   "show_stdv=True, feval=xg_eval_mae, maximize=False)",
+   "show_stdv=True, custom_metric=xg_eval_mae, maximize=False)"
+  ],
+  [
+   "submission.to_csv('xgstacker_starter_v2.sub.csv', index=None)",
+   "submission.to_csv('/work/out/xgstacker_starter_v2.sub.csv', index=None)"
+  ]
+ ]
+}

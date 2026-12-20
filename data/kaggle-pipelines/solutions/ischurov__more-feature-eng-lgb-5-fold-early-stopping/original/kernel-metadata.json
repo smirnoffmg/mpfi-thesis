@@ -1,0 +1,21 @@
+{
+  "id": "ischurov/more-feature-eng-lgb-5-fold-early-stopping",
+  "id_no": 1351200,
+  "title": "More feature eng + LGB + 5-fold early stopping",
+  "code_file": "more-feature-eng-lgb-5-fold-early-stopping.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "costa-rican-household-poverty-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:93d8dca0dec26d400c75e69c7177f4fae209d6d1971286b5bd7a75511d23c67e",
+  "machine_shape": "None"
+}

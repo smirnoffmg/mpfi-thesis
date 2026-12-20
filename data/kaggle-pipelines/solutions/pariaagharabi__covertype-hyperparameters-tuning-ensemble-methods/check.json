@@ -1,0 +1,26 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author's seed 42), original-env/patches-noise.json (noise run, forest seed 43); patches.md",
+ "holdout": "the competition's shared holdout, a fifth of the rows stratified by Cover_Type (20.10/2), 3024 rows; the training part 12096 rows, of which the model sees the author's 80 % (9676)",
+ "carried_over": "the notebook's only submission: hard VotingClassifier of the random forest of cell 168 and the 1-NN of cell 116, fitted on the author's 80 % after RobustScaler (cells 87, 90, 185, 188)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.835648,
+  "note": "04.11 (j): the hyperparameters of the vote's members are typed in by hand after the author's grid searches on the full Kaggle train (KNN leaf_size 1, n_neighbors 1, p 1 in cell 116 after cells 110-115; forest gini, n_estimators 400, min_samples_leaf 1, min_samples_split 2 in cell 168 after cells 162-167), and the pair forest + KNN for the vote is chosen in cell 185 after the train-score table of cell 183; the grid searches themselves print only and are not part of the model. Seeds: the split's random_state 42 (cell 87) stays fixed; the forest's random_state 42 (cell 168) is replaced by the run seed; KNN has no seed. Train and test are concatenated (cell 70) only to drop Id and Cover_Type and split back (cell 79): nothing is fitted on them together; RobustScaler is fitted on the training 80 % (cell 90). MSS columns (Elevation, Horizontal_Distance_To_Roadways, Horizontal_Distance_To_Fire_Points) are neither dropped, nor encoded or filled on the holdout alone, nor used in a filter."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.835648,
+  "noise_original": 0.01455,
+  "noise_adapter_pairs": {
+   "0-1": 0.01455,
+   "0-2": 0.016204,
+   "1-2": 0.016865
+  },
+  "threshold": 0.016865,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 42 (accuracy 0.835648 both); noise run of the original 0.835979. The original runs every grid search and cross-validation of the notebook (about 16 min a run on 4 cores); the adapter carries only the submitted vote (about 1.2 s)"
+ }
+}

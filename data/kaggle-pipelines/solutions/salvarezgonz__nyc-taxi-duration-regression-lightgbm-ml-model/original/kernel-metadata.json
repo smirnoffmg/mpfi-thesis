@@ -1,0 +1,21 @@
+{
+  "id": "salvarezgonz/nyc-taxi-duration-regression-lightgbm-ml-model",
+  "id_no": 32875983,
+  "title": "NYC Taxi Duration - Regression LightGBM ML model",
+  "code_file": "nyc-taxi-duration-regression-lightgbm-ml-model.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:b6e76e491faf320ee0199256d68e26763370b8fd5a86b19b4780ea9b306d85cf",
+  "machine_shape": "None"
+}

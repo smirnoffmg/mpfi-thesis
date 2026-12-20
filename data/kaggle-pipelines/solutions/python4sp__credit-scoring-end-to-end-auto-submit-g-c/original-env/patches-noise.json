@@ -1,0 +1,38 @@
+{
+ "skip_cells": [
+  18,
+  20,
+  21,
+  23
+ ],
+ "replace": [
+  [
+   "import numpy as np\nimport matplotlib.pyplot as plt\nimport seaborn as sns",
+   "import numpy as np"
+  ],
+  [
+   "random.seed(4)\n\nimport matplotlib.pyplot as plt\nimport seaborn as sns",
+   "random.seed(4)\n"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/GiveMeSomeCredit/cs-training.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/GiveMeSomeCredit/cs-test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "sample_entry = pd.read_csv(\"/kaggle/input/GiveMeSomeCredit/sampleEntry.csv\")",
+   "sample_entry = pd.DataFrame({'Id': test_df['Unnamed: 0'], 'Probability': 0.0})"
+  ],
+  [
+   "rf = RandomForestClassifier(random_state=4)",
+   "rf = RandomForestClassifier(random_state=5)"
+  ],
+  [
+   "sample_entry.to_csv('sampleEntry.csv', index=False)",
+   "sample_entry.to_csv('/work/seed_b/sampleEntry.csv', index=False)"
+  ]
+ ]
+}

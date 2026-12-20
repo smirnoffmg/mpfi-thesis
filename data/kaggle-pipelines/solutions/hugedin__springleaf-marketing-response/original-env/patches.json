@@ -1,0 +1,33 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "pd.read_csv('/kaggle/input/springleaf-marketing-response/train.csv.zip')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/springleaf-marketing-response/test.csv.zip')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "df_train = df_train.sample(n=20000)",
+   "df_train = df_train.sample(n=20000, random_state=0)"
+  ],
+  [
+   "         'eval_metric': 'auc'}",
+   "         'eval_metric': 'auc',\n         'nthread': 4}"
+  ],
+  [
+   "submission.to_csv(\"xgboost_submission.csv\", index=False)",
+   "submission.to_csv(\"/work/out/xgboost_submission.csv\", index=False)"
+  ],
+  [
+   "df_train = df_train.drop((missing_data[missing_data['Total'] > 1]).index,1)",
+   "df_train = df_train.drop((missing_data[missing_data['Total'] > 1]).index, axis=1)"
+  ],
+  [
+   "df_test = df_test.drop((missing_data[missing_data['Total'] > 1]).index,1)",
+   "df_test = df_test.drop((missing_data[missing_data['Total'] > 1]).index, axis=1)"
+  ]
+ ]
+}

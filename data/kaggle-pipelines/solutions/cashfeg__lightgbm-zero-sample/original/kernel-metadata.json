@@ -1,0 +1,21 @@
+{
+  "id": "cashfeg/lightgbm-zero-sample",
+  "id_no": 40313231,
+  "title": "LightGBM_zero_sample",
+  "code_file": "lightgbm-zero-sample.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bnp-paribas-cardif-claims-management"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:d2f09699142ac3d86f36bbf34d11eca049746bda49676fc5a3f7c7d513bce141",
+  "machine_shape": "None"
+}

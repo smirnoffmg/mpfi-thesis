@@ -1,0 +1,31 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env, no compatibility patches needed (20.10/7); patches.json (author run, random_state 0), patches-noise.json (noise run, random_state 1), patches.md",
+ "holdout": "the competition's shared holdout (20.10/2), 5346 rows; training part 21383 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 1.63771,
+  "dummy": 1.24314,
+  "reason": "transferred by the user decision of 05.11: the submission is per-row probabilities scored by log loss (33 distinct probability rows over the 5346 holdout rows), not a constant model, although its largest column is Euthanasia on every row; near-constant, kept (02.11 i); the author's row/column-order bugs are transferred as written (05.11 r); all three MSS columns reach the model",
+  "note": "FLAG author-bug: holdout mlogloss 1.63771 against the author's own validation log loss 1.53790 (cell 16, printed by our run of the original; the stored notebook kept no outputs) and 1.24314 for a constant model of the training part's class shares. Causes, all kept as written: cell 10 puts only train_df into the model's column order, test_df keeps the order cells 3-8 made, and cells 14/18 feed both by position, so the holdout's age sits in the name-code slot, name codes in the animal-type slot, animal type in the sex slot and sex in the age slot (name count and columns 6-12 line up); cell 6 encodes train and test each on its own (author's TODO in cell 7), so a holdout code means another value than in training for all holdout Name rows (missing names counted as different), 95.8% of SexuponOutcome, 91.7% of Breed, 93.0% of Color and 0% of AnimalType rows; cell 18 names the probability columns alphabetically while column i holds the class coded i in order of first appearance in training (Return_to_owner, Euthanasia, Adoption, Transfer, Died), so the column scored as Euthanasia is the model's Adoption. The predicted label (largest named column) is Euthanasia for all 5346 rows in every run (adapter seeds 0, 1, 2 and repeat, original random_state 0 and 1); CES churn on these labels can only come from a perturbation that moves the largest column. Train+test preprocessing: the name counts of cell 5 are taken over test and train rows together, transferred as written (as in the accepted eikedehling and rahulpawade). Seeds: the author leaves AdaBoost's random_state unset (cell 14), seeded with the run's model seed (01.11 a); the seed has no effect (SAMME reweights rather than resamples, and the depth-2 trees use all features, so the random feature order only breaks ties, which do not occur here). Hand-typed (04.11 j): AdaBoost(DecisionTree max_depth=2, n_estimators=100, learning_rate=0.1) chosen by the author after trying RandomForest and GradientBoosting (markdown before cell 14, by leaderboard/validation); missing age -1 and missing name count 99999 (cells 3, 5); unit constants 52 weeks per year and 4.5 weeks per month (cell 3, 05.11 q). MSS columns: DateTime is cut by position and passed to int() (cell 8), which raises on a missing value or a value not in the 'YYYY-MM-DD HH:MM' format; Name is counted over both parts (cell 5) and encoded on the holdout alone (cell 6); SexuponOutcome is encoded on the holdout alone (cell 6); both reach the model in other features' slots on the holdout. No row filter. Library drift: today's AdaBoost has only SAMME, the author's default was SAMME.R (20.10/7, not run in the old version)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1.63771,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "Compared by hand (compare.py has no mlogloss), as in the accepted gouxute1: adapter probabilities from adapter.probabilities at seeds 0, 1, 2 against the original's submission columns. Read with pandas' default float parser the largest probability difference adapter seed 0 vs original random_state 0 is 8.3e-17 (mean 3.9e-17); read with float_precision='round_trip' it is 0, so the adapter matches the original to the last bit and the residue is CSV parsing. Labels (largest named column) agree on all 5346 rows. Adapter seed and original agree seed for seed. Threshold 0: random_state 0 vs 1 in the original and seeds 0-1, 0-2, 1-2 in the adapter give identical probabilities (max difference 0), so this pipeline has no seed noise floor in CES. Base run and repeat at seed 0 give identical predictions and metric."
+ },
+ "before_review": {
+  "status": "excluded",
+  "reason": "constant model (01.11 b): the submitted model gives every holdout row the same label, Euthanasia (all 5346 rows), in the adapter at seed 0 (base run and repeat identical) and in the original run at random_state 0 and 1 (cell 18 of wasting-time-on-kaggle-competitions.ipynb)",
+  "metric": "accuracy",
+  "adapter": 0.05817,
+  "original": 0.05817,
+  "decided": "05.11: not constant, the submission is per-row probabilities scored by log loss; transfer and run E71"
+ }
+}

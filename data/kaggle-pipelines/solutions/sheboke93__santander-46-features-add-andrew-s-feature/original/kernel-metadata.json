@@ -1,0 +1,21 @@
+{
+  "id": "sheboke93/santander-46-features-add-andrew-s-feature",
+  "id_no": 1284771,
+  "title": "Santander_46_features Add Andrew's Feature",
+  "code_file": "santander-46-features-add-andrew-s-feature.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-value-prediction-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:93d8dca0dec26d400c75e69c7177f4fae209d6d1971286b5bd7a75511d23c67e",
+  "machine_shape": "None"
+}

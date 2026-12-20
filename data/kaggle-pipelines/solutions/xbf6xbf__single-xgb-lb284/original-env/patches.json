@@ -1,0 +1,44 @@
+{
+ "replace": [
+  [
+   "check_output([\"ls\", \"../input\"])",
+   "check_output([\"ls\", \"/work/\"])"
+  ],
+  [
+   "root_dir = '../input/'",
+   "root_dir = '/work/'"
+  ],
+  [
+   "os.path.join(root_dir, 'train.csv')",
+   "os.path.join(root_dir, 'train_part.csv')"
+  ],
+  [
+   "os.path.join(root_dir, 'test.csv')",
+   "os.path.join(root_dir, 'test_part.csv')"
+  ],
+  [
+   "df_train.drop([149161], axis=0, inplace=True)",
+   "df_train.drop([149161], axis=0, inplace=True, errors='ignore')"
+  ],
+  [
+   "'nthread': 5,",
+   "'nthread': 4,"
+  ],
+  [
+   "cv_model.predict(dtest, ntree_limit=best_rounds)",
+   "cv_model.predict(dtest, iteration_range=(0, best_rounds))"
+  ],
+  [
+   "cv_model.predict(dval, ntree_limit=best_rounds)",
+   "cv_model.predict(dval, iteration_range=(0, best_rounds))"
+  ],
+  [
+   "sub_filename='sub_single_xgb_001_test.csv',",
+   "sub_filename='/work/out/sub_single_xgb_001_test.csv',"
+  ],
+  [
+   "train_filename='single_xgb_001_train.csv'",
+   "train_filename='/work/oof/single_xgb_001_train.csv'"
+  ]
+ ]
+}

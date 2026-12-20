@@ -1,0 +1,21 @@
+{
+ "competition": "talkingdata-mobile-user-demographics",
+ "original_env": "adapter env with compatibility patches (20.10/7)",
+ "holdout": "the competition's shared holdout (20.10/2) in place of the Kaggle test; the author's unseeded 80/20 train_test_split (cell 116) is kept inside the model, seeded with the model seed (01.11 (a)), the 20 % only watched",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 2.3163,
+  "dummy": 2.42791
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.3163,
+  "divergence": 0.0,
+  "note": "compared by hand: compare.py has no comparison for mlogloss (it exits); same rule on argmax labels. Argmax labels of adapter seed 0 and original random_state 0 identical, largest probability difference 3.0e-8; the original builds its features itself from the raw event tables and brand file, so features match too. Noises are argmax-label disagreement (original random_state 0 vs 1; adapter seed pairs 0-1, 0-2, 1-2 = 0.3273, 0.3425, 0.3149), large because the probabilities are flat; repeat of the adapter at seed 0 identical",
+  "noise_original": 0.3273,
+  "noise_adapter": 0.3425,
+  "threshold": 0.3425,
+  "rule": "20.10/6, 20.10/7, 20.10/10"
+ }
+}

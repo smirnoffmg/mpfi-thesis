@@ -1,0 +1,40 @@
+{
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "clf=RandomForestClassifier()",
+   "clf=RandomForestClassifier(random_state=1, n_jobs=4)"
+  ],
+  [
+   "rf = RandomForestClassifier(n_estimators=500)",
+   "rf = RandomForestClassifier(n_estimators=500, random_state=1, n_jobs=4)"
+  ],
+  [
+   "submission.to_csv('homesite_special.csv', index=False)",
+   "rf.n_jobs = 1\nsubmission[\"proba\"] = rf.predict_proba(X_special_test)[:, 1]\nsubmission.to_csv('/work/out/homesite_special.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "        special_features.append(X_train.ix[:,f].name)",
+   "        special_features.append(X_train.iloc[:,f].name)"
+  ]
+ ]
+}

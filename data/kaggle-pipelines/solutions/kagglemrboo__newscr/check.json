@@ -1,0 +1,27 @@
+{
+ "competition": "bosch-production-line-performance",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seed), patches-noise.json (noise run); author input files built by make_inputs.py; patches.md",
+ "holdout": "the competition's shared holdout, a fifth of the frame's rows, stratified (20.10/2): 80000 training rows, 20000 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.6692,
+  "dummy": 0.5,
+  "note": "FLAG ces-inert: none of the MSS columns (L1_S24_F1316, L1_S25_F2877, L1_S24_F1255) is among the author's 15 numeric, 7 categorical or 6 date columns, so no MSS column reaches the model; the booster is fitted only on the odd-position half of the training rows (40000 rows, 245 positives, l. 285-286), the even half (234 positives) only feeds the target encoding, so the training filter drops half the rows. FLAG own-stat: Duration, test_1-test_4 (Id differences in file order and after sorting by StartTime, l. 439-452) and mindate_id_diff(_reverse) (l. 91-103) are computed over training and holdout rows together, identical to the magic features of the accepted dainq1594 of the same competition; a holdout value of a categorical, date or ex column unseen among the visible rows is filled with the mean of the holdout's own encoded column (LeaveOneOut fillna, l. 183): share of filled holdout rows vs blind training rows e.g. L1_S24_F1559 0.889/0.892 (fill 0.00936/0.00936), L3_S30_D3496 0.574/0.570 (0.00704/0.00662), StartTime 0.498/0.499 (0.00553/0.00575), test_1 0.159/0.001 (0.00545/0.00588), test_3 0.955/0.955 (0.00941/0.00535), test_4 0.955/0.956 (0.00906/0.01007); these steps would carry a perturbation of the holdout into the holdout's own fill values, but no MSS column enters them. Target encoding from the even training rows' Response (LeaveOneOut with useLOO=False, l. 167-183, 288-295) is 02.11 (c): no holdout label reaches the model (the test gets Response 0 as a dummy, l. 284, never used for the encoding). Seeds rule: params['seed'] = i with one fold, so the author's seed is 0 (l. 343); the adapter's model seed replaces it. 04.11 (j): column lists of l. 197-218 (chosen by the author, presumably on the full Kaggle train, not stated), hyperparameters eta 0.06, max_depth 7, colsample_bytree 0.82, min_child_weight 3, base_score 0.005 (near the full-train positive share 0.0058 that dainq1594 types, not equal), lambda 5, 50 rounds, early stopping 20 (l. 315-326, 348), thresholds 0.2/0.25/0.3 (l. 384-386). 04.11 (k): the date-column rule 'per raddar' (l. 13-41, one column per station except S24/S25), credited in the file to forum user raddar; it reads only the header. 05.11 (v): the Id-difference features change meaning on our 100000-row sample of the 1183747-row train (Ids 11-2367472, so the gaps are about 24 times Kaggle's), as in dainq1594. 02.11 (e) as in dainq1594: the zip over training and test date chunks (l. 409) would stop after the first test chunk of 20000 rows and leave 45000 of 80000 training rows at -1; split into one loop per file in adapter and original. 21.10/1 and 05.11 (x): the last submission (cut at 0.3, l. 386) is not written at the author's seed because no row passes 0.3 (resultsToCsv writes only when count1 > 0); the last written one is xgbsubmission25 with 5 positive labels (seed_a); the noise run writes all three (17, 8, 3 positives); all three are labels of one probability, which the adapter returns as labels at the class share, scored by ROC AUC. Not transferred: the MCC search on training predictions (l. 354-359) and their fold sum (l. 364-367), which feed nothing in the submission. On a 10000-row smoke slice the original's LeaveOneOut merge raised on L1_S24_F1582 (float in the test file, str in training: 9 non-null values in the 100000-row frame); the adapter takes both parts from one frame column and never raises; no MSS column is affected.",
+  "review": "REVIEW: (agent review 27) the 02.11 (e) patch over the zip split went in before any run, following the accepted dainq1594 of the same competition, without an error; under 05.11 (v) a step that silently changes on our part is transferred as written. Which is stronger: the accepted E70 adapter (keep the patch, A) or the later 05.11 (v) (drop the patch and redo E71, B)? The note's '45000 of 80000 training rows at -1' was not measured."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.6692,
+  "noise_original": 0.0019,
+  "noise_adapter_pairs": {
+   "0-1": 0.0019,
+   "0-2": 0.0024,
+   "1-2": 0.0014
+  },
+  "threshold": 0.0024,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "0 of 20000 labels differ; adapter seed 0 vs original seed_a and adapter seed 1 vs original seed_b agree seed for seed (ROC AUC 0.66920 and 0.68239 each); max abs difference of the probabilities against proba.csv read with float_precision='round_trip' 1.40e-08 (seed 0) and 1.39e-08 (seed 1): the original writes float32 scores as their shortest decimal, which parsed back to float32 equals the adapter's float32 scores in all 20000 rows. Every holdout row has a nonzero score (19936 distinct at seed 0); labels at the class share are the top 120. Base run and repeat at seed 0 identical. Early stopping did not trigger within 50 rounds (best_iteration 47 at seed 0, 49 at seed 1)."
+ }
+}

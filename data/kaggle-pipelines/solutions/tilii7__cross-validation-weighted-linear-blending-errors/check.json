@@ -1,0 +1,22 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seed 1001), patches-noise.json (seed 1002); patches.md",
+ "holdout": "the competition's shared holdout (20.10/2): 20 % of rows, seed 20261020; 80000 training rows, 20000 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.49563,
+  "dummy": 0.73539,
+  "note": "FLAG ces-fails: partial_missing on name raises - the author fills category_name, brand_name and item_description (cell 1) but not name, and CountVectorizer refuses None ('np.nan is an invalid document'); zero_fill ('__ces_missing__'), category_typo ('~') and noise on name, category_name and brand_name pass (no dictionary, astype or length limit). FLAG own-stat: the 2500 most frequent brands and the vocabularies and idf of the four vectorizers are fitted on training part and holdout together (cell 1), as in the accepted sjoly123 of this competition; a perturbation of training brands is damped slightly (holdout counts keep a brand among the 2500) and the holdout's text enters the vocabularies, no holdout label reaches the model. MSS columns: all three (name, category_name, brand_name) reach the model; none is dropped; category_name and brand_name are filled ('Other', 'unknown') and brand_name capped to the top 2500 over both parts. Submission (21.10/1): cell 9 writes SGD, Ridge, LightGBM and blend submissions; the last one, the blend, is transferred. Seeds rule: the author seeds SGDRegressor, Ridge (sag) and LightGBM ('seed' sets all its seeds) with 1001; the run's model seed replaces them; KFold(random_state=1001) without shuffle has no effect, positional folds kept. 01.11 (a): the 20 starting points of the L-BFGS-B weight search (cell 5) come from unseeded global numpy; seeded with the model seed (adapter) and np.random.seed(1001)/(1002) (original). 04.11 (j)/(k): NUM_BRANDS 2500, NAME_MIN_DF 10, MAX_FEAT_DESCP 50000 and the fill values come with the processing the author credits to apapiu/ridge-script (cell 0); SGD, Ridge and LightGBM hyperparameters, 3 folds, weight bounds (-1, 1) and 20 starts are typed by the author (cells 3, 5), chosen outside the notebook. No training filter; the 51 training rows priced 0 stay, as in the author's code. Blend weights at seed 1001 on our part: [-0.0291, 0.8175, 0.2130] (SGD, Ridge, LightGBM)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.49563,
+  "noise_original": 0.0163,
+  "noise_adapter": 0.0177,
+  "threshold": 0.0177,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match to the last bit: adapter seed 1001 against the original with every author seed at 1001 and np.random.seed(1001) before the weight search, max abs difference 0.0 over 20000 holdout prices (submission read with float_precision='round_trip', written with '%.17g'); feature matrices bitwise equal (indptr, indices, data). Transfer error fixed: the shipping passthrough was a dense block, which made scipy sort each row's terms (max relative difference 0.053 before the fix); a CSR block keeps the author's order. Adapter noise by pairs 0-1 0.0163, 0-2 0.0171, 1-2 0.0177 (median relative difference); seed changes the SGD, Ridge sag and LightGBM bagging draws and the weight-search starts."
+ }
+}

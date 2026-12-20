@@ -1,0 +1,70 @@
+{
+ "skip_cells": [
+  0,
+  6,
+  9,
+  11,
+  12,
+  13,
+  16,
+  17,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  49
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\nplt.style.use(\"fivethirtyeight\")",
+   ""
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/GiveMeSomeCredit/cs-training.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/GiveMeSomeCredit/cs-test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "data_excel = pd.read_excel(\"/kaggle/input/GiveMeSomeCredit/Data Dictionary.xls\")\n",
+   ""
+  ],
+  [
+   "sample_data = pd.read_csv(\"/kaggle/input/GiveMeSomeCredit/sampleEntry.csv\")\n",
+   ""
+  ],
+  [
+   "precision_score(y_val, predict_val_xgb).round(4)",
+   "round(precision_score(y_val, predict_val_xgb), 4)"
+  ],
+  [
+   "recall_score(y_val, predict_val_xgb).round(4)",
+   "round(recall_score(y_val, predict_val_xgb), 4)"
+  ],
+  [
+   "f1_score(y_val, predict_val_xgb).round(4)",
+   "round(f1_score(y_val, predict_val_xgb), 4)"
+  ],
+  [
+   "submission_df.to_csv('submission.csv', index=False)",
+   "submission_df.to_csv('/work/out/submission.csv', index=False)"
+  ]
+ ]
+}

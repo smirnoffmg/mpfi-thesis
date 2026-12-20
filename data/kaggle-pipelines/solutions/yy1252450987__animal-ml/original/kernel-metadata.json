@@ -1,0 +1,21 @@
+{
+  "id": "yy1252450987/animal-ml",
+  "id_no": 763548,
+  "title": "animal-ML",
+  "code_file": "animal-ml.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "shelter-animal-outcomes"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:fdff6e75ec643c267e1fa287ba9c4eeec6eb04ef4e09cd5604ab0a66c4dd7ea6",
+  "machine_shape": "None"
+}

@@ -1,0 +1,22 @@
+{
+ "competition": "home-credit-default-risk",
+ "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author's seed run), original-env/patches-noise.json (noise run); inputs built by original-env/make_inputs.py",
+ "holdout": "the competition's shared holdout, 20 % of the capped training table stratified (20.10/2): 80000 training rows, 20000 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.78452,
+  "dummy": 0.5,
+  "note": "FLAG own-stat: the application's 16 text columns are one-hot encoded over training and holdout rows together (lines 55-62), as the script does with train and test; no holdout row has a category absent from training, and the MSS columns are numeric, so the step neither damps a perturbation nor carries it into training. Seeds rule: the author leaves LightGBM's default seeds (library default seed replaced by the run seed: run seed s adds s to data_random_seed 1, feature_fraction_seed 2, bagging_seed 3, drop_seed 4, objective_seed 5, extra_seed 6, so seed 0 reproduces the author's run); the KFold seed 546789 is the author's and stays fixed. 04.11 (k): the LightGBM hyperparameters are taken from ashishpatel26/home-credit-default-analysis and the fold loop from ogrellier/good-fun-with-ligthgbm, as the script's header says; not a copy of the frame solution ogrellier/good-fun-with-ligthgbm (other features: one-hot application, bureau_balance status counts, installments max and min; other hyperparameters). 04.11 (j): the 80 % missing threshold (line 149) and n_estimators/early stopping 200 are typed by the author; the eight STATUS_* names (line 72) follow the bureau_balance status codes. Side tables (bureau, bureau_balance, previous_application, POS_CASH, credit_card, installments) are read whole from the Kaggle download, holding no labels, as the author reads them; their client aggregates are frame columns. Author quirk kept as written: NUNIQUE_STATUS and NUNIQUE_STATUS2 of POS_CASH and credit_card are assigned by index alignment of a client-indexed Series to a RangeIndex frame (lines 104-105, 113-114), so row i gets the value of client id i. MSS columns DAYS_BIRTH, DAYS_ID_PUBLISH, DAYS_EMPLOYED are numeric, never missing in training, not dropped by the 80 % filter and go to the model as they are; no operation on them raises under the protocol perturbations or the screening candidates. The training fold passed as an eval set is not carried into the adapter: LightGBM 4.7 skips the training set in early stopping (callback._is_train_set), so it only prints scores. library drift (05.11 s): early stopping watches both validation AUC and log loss and ignores the training set in LightGBM 4.7; whether the author's 2018 LightGBM counted the training eval set is unverified. Holdout AUC 0.78452 against the author's own out-of-fold print 0.776771 on our training part."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.78452,
+  "noise_original": 0.0064,
+  "noise_adapter": 0.0065,
+  "threshold": 0.0065,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact: adapter seed 0 scores (one extra fit through adapter.scores) against the original's seed_a submission read with float_precision='round_trip': max difference 0.0, 0 of 20000 rows differ. Adapter seed 1 against the noise run (default seeds + 1): 0 of 20000 labels differ, AUC 0.78496 both. Base run and repeat at seed 0 give identical .npz. Adapter AUC at seeds 0/1/2: 0.78452/0.78496/0.78446; original 0.78452 and 0.78496; max score difference between the original's two runs 0.0461. All 20000 holdout scores nonzero and distinct (0.0033-0.8047); 1619 labels at the class share 0.0809625."
+ }
+}

@@ -1,0 +1,236 @@
+{
+ "skip_cells": [
+  8,
+  10,
+  12,
+  13,
+  16,
+  22,
+  26,
+  30,
+  40,
+  42,
+  62,
+  64,
+  66,
+  68,
+  70,
+  127,
+  129,
+  138,
+  141,
+  143,
+  145,
+  147,
+  149,
+  150,
+  154,
+  156,
+  158,
+  160,
+  162,
+  164,
+  165,
+  171,
+  173,
+  175,
+  176,
+  183,
+  190,
+  197,
+  204,
+  210,
+  219,
+  229
+ ],
+ "replace": [
+  [
+   "print(os.listdir(\"../input\"))",
+   "print(os.listdir(\"/work/\"))"
+  ],
+  [
+   "from wordcloud import WordCloud, STOPWORDS, ImageColorGenerator\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "sub_df = pd.read_csv('../input/sample_submission.csv')",
+   ""
+  ],
+  [
+   "predictions_test_baseline_lgb_tuned_extra_trees = (0.5 * predictions_test_lgb) + (0.5 * predictions_extra_trees_tuned_test)",
+   "predictions_test_baseline_lgb_tuned_extra_trees = (0.5 * predictions_test_lgb) + (0.5 * predictions_extra_trees_tuned_test)\n\n# Blend 19 of cell 229, the last submission (21.10/1)\nimport os as _os\n_os.makedirs('/work/seed_a/', exist_ok=True)\npd.DataFrame({'id': test_df['id'], 'revenue': predictions_test_xgb_fs_tuned_lgb}).to_csv('/work/seed_a/blend_xgb_fs_tuned_lgb.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "clf_stra_xgb = xgb.XGBRegressor(n_estimators=10000, seed=42, nthread=-1)",
+   "clf_stra_xgb = xgb.XGBRegressor(n_estimators=10000, seed=42, nthread=4)"
+  ],
+  [
+   "            nthread = -1,\n            objective = 'reg:linear',",
+   "            nthread = 2,\n            objective = 'reg:linear',"
+  ],
+  [
+   "                                    nthread = -1)\n\n    clf_stra_tuned_xgb.fit",
+   "                                    nthread = 4)\n\n    clf_stra_tuned_xgb.fit"
+  ],
+  [
+   "clf_stra_fs_xgb = xgb.XGBRegressor(n_estimators=10000, seed=42, nthread = -1)",
+   "clf_stra_fs_xgb = xgb.XGBRegressor(n_estimators=10000, seed=42, nthread = 4)"
+  ],
+  [
+   "                                    nthread = -1)\n\n    clf_stra_fs_tuned_xgb.fit",
+   "                                    nthread = 4)\n\n    clf_stra_fs_tuned_xgb.fit"
+  ],
+  [
+   "train_df.select(lambda col: col.startswith('isTopGenre_'), axis=1)",
+   "train_df.loc[:, [col for col in train_df.columns if col.startswith('isTopGenre_')]]"
+  ],
+  [
+   "train_df.select(lambda col: col.startswith('isTopProductionCompany_'), axis=1)",
+   "train_df.loc[:, [col for col in train_df.columns if col.startswith('isTopProductionCompany_')]]"
+  ],
+  [
+   "train_df.select(lambda col: col.startswith('isTopProductionCountry_'), axis=1)",
+   "train_df.loc[:, [col for col in train_df.columns if col.startswith('isTopProductionCountry_')]]"
+  ],
+  [
+   "train_df.select(lambda col: col.startswith('has_top_actor_'), axis=1)",
+   "train_df.loc[:, [col for col in train_df.columns if col.startswith('has_top_actor_')]]"
+  ],
+  [
+   "train_df.select(lambda col: col.startswith('has_top_keyword_'), axis=1)",
+   "train_df.loc[:, [col for col in train_df.columns if col.startswith('has_top_keyword_')]]"
+  ],
+  [
+   "train_df.select(lambda col: col.startswith('has_top_director_'), axis=1)",
+   "train_df.loc[:, [col for col in train_df.columns if col.startswith('has_top_director_')]]"
+  ],
+  [
+   "train_df.select(lambda col: col.startswith('has_top_producer_'), axis=1)",
+   "train_df.loc[:, [col for col in train_df.columns if col.startswith('has_top_producer_')]]"
+  ],
+  [
+   "import scikitplot as skplt\nimport time\nimport random\n\nimport xgboost as xgb",
+   "import time\nimport random\n\nimport xgboost as xgb"
+  ],
+  [
+   "import scikitplot as skplt\n\n# create a 70/30 stratified split of the data \nxtrain, xvalid, ytrain, yvalid = train_test_split(X, y, random_state=42, test_size=0.3)\n\npredictions_extra_trees_test = ",
+   "\n# create a 70/30 stratified split of the data \nxtrain, xvalid, ytrain, yvalid = train_test_split(X, y, random_state=42, test_size=0.3)\n\npredictions_extra_trees_test = "
+  ],
+  [
+   "import scikitplot as skplt\n\n# create a 70/30 stratified split of the data \nxtrain, xvalid, ytrain, yvalid = train_test_split(X, y, random_state=42, test_size=0.3)\n\npredictions_extra_trees_tuned_test = ",
+   "\n# create a 70/30 stratified split of the data \nxtrain, xvalid, ytrain, yvalid = train_test_split(X, y, random_state=42, test_size=0.3)\n\npredictions_extra_trees_tuned_test = "
+  ],
+  [
+   "import scikitplot as skplt\n\n# create a 70/30 stratified split of the data \nxtrain, xvalid, ytrain, yvalid = train_test_split(X, y, random_state=42, test_size=0.3)\n\npredictions_random_forest_test = ",
+   "\n# create a 70/30 stratified split of the data \nxtrain, xvalid, ytrain, yvalid = train_test_split(X, y, random_state=42, test_size=0.3)\n\npredictions_random_forest_test = "
+  ],
+  [
+   "import scikitplot as skplt\n\n# create a 70/30 stratified split of the data \nxtrain, xvalid, ytrain, yvalid = train_test_split(X, y, random_state=42, test_size=0.3)\n\npredictions_random_forest_tuned_test = ",
+   "\n# create a 70/30 stratified split of the data \nxtrain, xvalid, ytrain, yvalid = train_test_split(X, y, random_state=42, test_size=0.3)\n\npredictions_random_forest_tuned_test = "
+  ],
+  [
+   "predictions_test_xgb = np.zeros(len(test_df))\nnum_fold = 0\nnum_of_splits = kfold_splits\noof_rmse = 0\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False, random_state = 42)",
+   "predictions_test_xgb = np.zeros(len(test_df))\nnum_fold = 0\nnum_of_splits = kfold_splits\noof_rmse = 0\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False)"
+  ],
+  [
+   "predictions_test_xgb_tuned = np.zeros(len(test_df))\nnum_fold = 0\noof_rmse = 0\nnum_of_splits = kfold_splits\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False, random_state = 42)",
+   "predictions_test_xgb_tuned = np.zeros(len(test_df))\nnum_fold = 0\noof_rmse = 0\nnum_of_splits = kfold_splits\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False)"
+  ],
+  [
+   "predictions_extra_trees_test = np.zeros(len(test_df))\nnum_fold = 0\nnum_of_splits = kfold_splits\noof_rmse = 0\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False, random_state = 42)",
+   "predictions_extra_trees_test = np.zeros(len(test_df))\nnum_fold = 0\nnum_of_splits = kfold_splits\noof_rmse = 0\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False)"
+  ],
+  [
+   "predictions_extra_trees_tuned_test = np.zeros(len(test_df))\nnum_fold = 0\nnum_of_splits = kfold_splits\noof_rmse = 0\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False, random_state = 42)",
+   "predictions_extra_trees_tuned_test = np.zeros(len(test_df))\nnum_fold = 0\nnum_of_splits = kfold_splits\noof_rmse = 0\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False)"
+  ],
+  [
+   "predictions_random_forest_test = np.zeros(len(test_df))\nnum_fold = 0\nnum_of_splits = kfold_splits\noof_rmse = 0\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False, random_state = 42)",
+   "predictions_random_forest_test = np.zeros(len(test_df))\nnum_fold = 0\nnum_of_splits = kfold_splits\noof_rmse = 0\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False)"
+  ],
+  [
+   "predictions_random_forest_tuned_test = np.zeros(len(test_df))\nnum_fold = 0\nnum_of_splits = kfold_splits\noof_rmse = 0\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False, random_state = 42)",
+   "predictions_random_forest_tuned_test = np.zeros(len(test_df))\nnum_fold = 0\nnum_of_splits = kfold_splits\noof_rmse = 0\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False)"
+  ],
+  [
+   "predictions_test_lgb = np.zeros(len(test_df))\nnum_fold = 0\noof_rmse = 0\nnum_of_splits = kfold_splits\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False, random_state = 42)",
+   "predictions_test_lgb = np.zeros(len(test_df))\nnum_fold = 0\noof_rmse = 0\nnum_of_splits = kfold_splits\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False)"
+  ],
+  [
+   "predictions_test_lgb_tuned = np.zeros(len(test_df))\nnum_fold = 0\noof_rmse = 0\nnum_of_splits = kfold_splits\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False, random_state = 42)",
+   "predictions_test_lgb_tuned = np.zeros(len(test_df))\nnum_fold = 0\noof_rmse = 0\nnum_of_splits = kfold_splits\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False)"
+  ],
+  [
+   "predictions_test_xgb_fs = np.zeros(len(test_df))\nnum_fold = 0\noof_rmse = 0\nnum_of_splits = kfold_splits\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False, random_state = 42)",
+   "predictions_test_xgb_fs = np.zeros(len(test_df))\nnum_fold = 0\noof_rmse = 0\nnum_of_splits = kfold_splits\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False)"
+  ],
+  [
+   "predictions_test_xgb_fs_tuned = np.zeros(len(test_df))\nnum_fold = 0\noof_rmse = 0\nnum_of_splits = kfold_splits\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False, random_state = 42)",
+   "predictions_test_xgb_fs_tuned = np.zeros(len(test_df))\nnum_fold = 0\noof_rmse = 0\nnum_of_splits = kfold_splits\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False)"
+  ],
+  [
+   "predictions_test_lgb_fs = np.zeros(len(test_df))\nnum_fold = 0\noof_rmse = 0\nnum_of_splits = kfold_splits\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False, random_state = 42)",
+   "predictions_test_lgb_fs = np.zeros(len(test_df))\nnum_fold = 0\noof_rmse = 0\nnum_of_splits = kfold_splits\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False)"
+  ],
+  [
+   "predictions_test_lgb_fs_tuned = np.zeros(len(test_df))\nnum_fold = 0\noof_rmse = 0\nnum_of_splits = kfold_splits\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False, random_state = 42)",
+   "predictions_test_lgb_fs_tuned = np.zeros(len(test_df))\nnum_fold = 0\noof_rmse = 0\nnum_of_splits = kfold_splits\n\nfolds = KFold(n_splits=num_of_splits, shuffle=False)"
+  ],
+  [
+   "clf_stra_xgb.fit(xtrain_stra, ytrain_stra, eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], \n                early_stopping_rounds=1000, eval_metric='rmse', verbose=100)",
+   "clf_stra_xgb.set_params(early_stopping_rounds=1000, eval_metric='rmse')  # xgboost 2+: on the estimator\n    clf_stra_xgb.fit(xtrain_stra, ytrain_stra, eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], \n                verbose=100)"
+  ],
+  [
+   "clf_stra_tuned_xgb.fit(xtrain_stra, ytrain_stra, eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], \n                early_stopping_rounds=1000, eval_metric='rmse', verbose=100)",
+   "clf_stra_tuned_xgb.set_params(early_stopping_rounds=1000, eval_metric='rmse')  # xgboost 2+: on the estimator\n    clf_stra_tuned_xgb.fit(xtrain_stra, ytrain_stra, eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], \n                verbose=100)"
+  ],
+  [
+   "clf_stra_fs_xgb.fit(xtrain_stra, ytrain_stra, eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], \n                early_stopping_rounds=1000, eval_metric='rmse', verbose=100)",
+   "clf_stra_fs_xgb.set_params(early_stopping_rounds=1000, eval_metric='rmse')  # xgboost 2+: on the estimator\n    clf_stra_fs_xgb.fit(xtrain_stra, ytrain_stra, eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], \n                verbose=100)"
+  ],
+  [
+   "clf_stra_fs_tuned_xgb.fit(xtrain_stra, ytrain_stra, eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], \n                early_stopping_rounds=1000, eval_metric='rmse', verbose=100)",
+   "clf_stra_fs_tuned_xgb.set_params(early_stopping_rounds=1000, eval_metric='rmse')  # xgboost 2+: on the estimator\n    clf_stra_fs_tuned_xgb.fit(xtrain_stra, ytrain_stra, eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], \n                verbose=100)"
+  ],
+  [
+   "    result = bayes_cv_tuner.fit(xtrain, ytrain, callback = status_print)",
+   "    result = bayes_cv_tuner.fit(xtrain, ytrain)  # scikit-learn 1.x sets cv_results_ only after the search, status_print read it during"
+  ],
+  [
+   "    result_extra_trees = bayes_cv_tuner.fit(xtrain, ytrain, callback = status_print)",
+   "    result_extra_trees = bayes_cv_tuner.fit(xtrain, ytrain)  # scikit-learn 1.x sets cv_results_ only after the search, status_print read it during"
+  ],
+  [
+   "    result_random_forest = bayes_cv_tuner.fit(xtrain, ytrain, callback = status_print)",
+   "    result_random_forest = bayes_cv_tuner.fit(xtrain, ytrain)  # scikit-learn 1.x sets cv_results_ only after the search, status_print read it during"
+  ],
+  [
+   "    result_lgbm = bayes_cv_tuner.fit(xtrain, ytrain, callback = status_print)",
+   "    result_lgbm = bayes_cv_tuner.fit(xtrain, ytrain)  # scikit-learn 1.x sets cv_results_ only after the search, status_print read it during"
+  ],
+  [
+   "    model_lgb.fit(xtrain_stra, ytrain_stra, \n        eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], eval_metric='rmse',\n        verbose=100, early_stopping_rounds=1000)",
+   "    model_lgb.fit(xtrain_stra, ytrain_stra, \n        eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], eval_metric='rmse',\n        callbacks=[lgb.early_stopping(1000), lgb.log_evaluation(100)])  # LightGBM 4: callbacks"
+  ],
+  [
+   "    model_lgb_tuned.fit(xtrain_stra, ytrain_stra, \n        eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], eval_metric='rmse',\n        verbose=100, early_stopping_rounds=1000)",
+   "    model_lgb_tuned.fit(xtrain_stra, ytrain_stra, \n        eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], eval_metric='rmse',\n        callbacks=[lgb.early_stopping(1000), lgb.log_evaluation(100)])  # LightGBM 4: callbacks"
+  ],
+  [
+   "    model_lgb_fs.fit(xtrain_stra, ytrain_stra, \n        eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], eval_metric='rmse',\n        verbose=100, early_stopping_rounds=1000)",
+   "    model_lgb_fs.fit(xtrain_stra, ytrain_stra, \n        eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], eval_metric='rmse',\n        callbacks=[lgb.early_stopping(1000), lgb.log_evaluation(100)])  # LightGBM 4: callbacks"
+  ],
+  [
+   "    model_lgb_fs_tuned.fit(xtrain_stra, ytrain_stra, \n        eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], eval_metric='rmse',\n        verbose=100, early_stopping_rounds=1000)",
+   "    model_lgb_fs_tuned.fit(xtrain_stra, ytrain_stra, \n        eval_set=[(xtrain_stra, ytrain_stra), (xvalid_stra, yvalid_stra)], eval_metric='rmse',\n        callbacks=[lgb.early_stopping(1000), lgb.log_evaluation(100)])  # LightGBM 4: callbacks"
+  ]
+ ]
+}

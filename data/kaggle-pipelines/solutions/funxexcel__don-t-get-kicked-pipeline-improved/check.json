@@ -1,0 +1,25 @@
+{
+ "competition": "DontGetKicked",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author seed 0), patches-noise.json (seed 11)",
+ "holdout": "the competition's shared holdout (20.10/2), 14597 rows; training part 58386 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.75344,
+  "note": "FLAG own-stat: the six mean prices by Make/Model/Trim/SubModel/Color/Transmission (cells 10-11) are computed on the holdout by its own groups, as the author does on the Kaggle test: every holdout row gets an own-statistic mean, differing from the training-part mean in 96.9-100% of holdout rows (median relative difference 0.12% Transmission to 2.0% Model; 0.25% of holdout rows have a Model unseen in training); the step carries a perturbation of Model (an MSS column and a group key) into the mean features of every row of the group, in the training part and in the holdout alike, rather than damping it. Hand-typed choices (04.11 j): the search grid (n_estimators linspace 100..1000 x 50, max_features, max_depth 2/4/6/8; cells 25-26), n_iter 5, cv 3, scoring f1, KNNImputer(2), SelectKBest k 50 and the 0.09 label threshold (cell 39), all typed in the notebook with no source shown. Seeds rule: the author's train_test_split(test_size 0.3, random_state 0) of the training part (cell 19) stays fixed; the model is fitted on its 70% (40870 of 58386 rows), the 30% feed only the printed scores and the group means (computed before the split). RandomizedSearchCV and RandomForestClassifier are unseeded in the notebook and take the model seed (01.11 a); original runs with 0 (author run) and 11 (noise). Hard labels to a ranking metric: the author submits predict_proba > 0.09 labels (cells 37-39); the adapter returns the probabilities for ROC AUC and labels at the class share. MSS columns: VehOdo (numeric; KNNImputer fitted on training, MinMaxScaler; kept by SelectKBest), WheelType (categorical; SimpleImputer 'missing', OneHotEncoder handle_unknown ignore; 3 dummies kept), Model (categorical, one-hot with 8 dummies kept, and the group key of a mean feature, which on a missing value gives NaN filled by KNNImputer); none is dropped by the author and no operation on them raises on a missing value or an unseen string; SelectKBest is refitted each run, so a perturbation can change the kept columns (kept lists from a fit on the 40870 fit rows). Compatibility (20.10/7): max_features 'auto' -> 'sqrt' (removed in scikit-learn 1.3, meant sqrt for a classifier; same grid size, same draws), np.float -> float in the printed Gini; see original-env/patches.md."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.75344,
+  "noise_original": 0.0052,
+  "noise_adapter_pairs": {
+   "0-1": 0.0062,
+   "0-2": 0.0082,
+   "1-2": 0.0086
+  },
+  "threshold": 0.0086,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "at the author run adapter seed 0 and original seed 0 give the same ROC AUC to 16 digits (0.7534390517846489, original probabilities read with float_precision='round_trip'), 0 of 14597 labels differ; the adapter stores labels, so per-row probabilities were not compared, only AUC and labels (agent review 27: not 'exact'). Adapter seed and original seed agree seed for seed (the search and the forest take the same seed in both). Base run and repeat at seed 0: identical labels and metric. Every holdout row has a nonzero score (14597 of 14597, 14575 distinct). Author's 0.09 threshold labels in the original: 7213/7384 (seed 0), 7241/7356 (seed 11), not a single class."
+ }
+}

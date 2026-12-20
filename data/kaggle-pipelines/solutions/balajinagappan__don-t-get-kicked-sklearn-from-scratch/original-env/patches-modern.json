@@ -1,0 +1,140 @@
+{
+ "skip_cells": [
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  19,
+  22,
+  23,
+  24,
+  25,
+  27,
+  28,
+  30,
+  31,
+  32,
+  35,
+  40,
+  47,
+  49,
+  50,
+  51,
+  52,
+  55,
+  56,
+  57,
+  58,
+  60,
+  61
+ ],
+ "replace": [
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "import matplotlib\nfrom matplotlib import pyplot as plt\nimport seaborn as sns\nimport plotly.express as px\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/DontGetKicked/training.csv\")",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/DontGetKicked/test.csv\")",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/DontGetKicked/example_entry.csv\")",
+   "pd.DataFrame({'RefId': test_df['RefId']})"
+  ],
+  [
+   "submissions_df.to_csv('Submissions.csv',index=False)",
+   "submissions_df.to_csv('out/Submissions.csv',index=False)"
+  ],
+  [
+   "train_df[\"Transmission\"].replace(\"Manual\",\"MANUAL\",inplace=True)",
+   "train_df[\"Transmission\"] = train_df[\"Transmission\"].replace(\"Manual\",\"MANUAL\")"
+  ],
+  [
+   "encoder=OneHotEncoder(sparse=False,handle_unknown='ignore')",
+   "encoder=OneHotEncoder(sparse_output=False,handle_unknown='ignore')"
+  ],
+  [
+   "encoder.get_feature_names(categorical_cols)",
+   "encoder.get_feature_names_out(categorical_cols)"
+  ],
+  [
+   "train_df.Transmission.fillna('Trans_unk',inplace=True)",
+   "train_df['Transmission'] = train_df['Transmission'].fillna('Trans_unk')"
+  ],
+  [
+   "train_df.WheelType.fillna('WheelType_unk',inplace=True)",
+   "train_df['WheelType'] = train_df['WheelType'].fillna('WheelType_unk')"
+  ],
+  [
+   "train_df.Nationality.fillna('Nationality_unk',inplace=True)",
+   "train_df['Nationality'] = train_df['Nationality'].fillna('Nationality_unk')"
+  ],
+  [
+   "train_df.Size.fillna('Trans_unk',inplace=True)",
+   "train_df['Size'] = train_df['Size'].fillna('Trans_unk')"
+  ],
+  [
+   "train_df.TopThreeAmericanName.fillna('TopThreeAmericanName_unk',inplace=True)",
+   "train_df['TopThreeAmericanName'] = train_df['TopThreeAmericanName'].fillna('TopThreeAmericanName_unk')"
+  ],
+  [
+   "train_df.PRIMEUNIT.fillna('PRIMEUNIT_unk',inplace=True)",
+   "train_df['PRIMEUNIT'] = train_df['PRIMEUNIT'].fillna('PRIMEUNIT_unk')"
+  ],
+  [
+   "train_df.AUCGUART.fillna('AUCGUART_unk',inplace=True)",
+   "train_df['AUCGUART'] = train_df['AUCGUART'].fillna('AUCGUART_unk')"
+  ],
+  [
+   "train_df.Color.fillna('Color_unk',inplace=True)",
+   "train_df['Color'] = train_df['Color'].fillna('Color_unk')"
+  ],
+  [
+   "test_df.TopThreeAmericanName.fillna('Trans_unk',inplace=True)",
+   "test_df['TopThreeAmericanName'] = test_df['TopThreeAmericanName'].fillna('Trans_unk')"
+  ],
+  [
+   "test_df.Size.fillna('Trans_unk',inplace=True)",
+   "test_df['Size'] = test_df['Size'].fillna('Trans_unk')"
+  ],
+  [
+   "test_df.WheelType.fillna('Trans_unk',inplace=True)",
+   "test_df['WheelType'] = test_df['WheelType'].fillna('Trans_unk')"
+  ],
+  [
+   "test_df.Nationality.fillna('Trans_unk',inplace=True)",
+   "test_df['Nationality'] = test_df['Nationality'].fillna('Trans_unk')"
+  ],
+  [
+   "test_df.Transmission.fillna('Trans_unk',inplace=True)",
+   "test_df['Transmission'] = test_df['Transmission'].fillna('Trans_unk')"
+  ],
+  [
+   "test_df.PRIMEUNIT.fillna('PRIMEUNIT_unk',inplace=True)",
+   "test_df['PRIMEUNIT'] = test_df['PRIMEUNIT'].fillna('PRIMEUNIT_unk')"
+  ],
+  [
+   "test_df.AUCGUART.fillna('AUCGUART_unk',inplace=True)",
+   "test_df['AUCGUART'] = test_df['AUCGUART'].fillna('AUCGUART_unk')"
+  ],
+  [
+   "test_df.Color.fillna('Color_unk',inplace=True)",
+   "test_df['Color'] = test_df['Color'].fillna('Color_unk')"
+  ]
+ ]
+}

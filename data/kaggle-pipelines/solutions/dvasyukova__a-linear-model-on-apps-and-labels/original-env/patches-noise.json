@@ -1,0 +1,58 @@
+{
+ "skip_cells": [
+  22,
+  24,
+  26,
+  28
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "from sklearn.cross_validation import StratifiedKFold",
+   "from sklearn.model_selection import StratifiedKFold"
+  ],
+  [
+   "datadir = '../input'",
+   "datadir = '/Users/m/my/masters/dataset/kaggle_data/talkingdata-mobile-user-demographics/data'"
+  ],
+  [
+   "pd.read_csv(os.path.join(datadir,'gender_age_train.csv'),",
+   "pd.read_csv('/private/tmp/dvasyukova_lin/work/train_part.csv', usecols=['device_id', 'group'],"
+  ],
+  [
+   "pd.read_csv(os.path.join(datadir,'gender_age_test.csv'),",
+   "pd.read_csv('/private/tmp/dvasyukova_lin/work/test_part.csv', usecols=['device_id'],"
+  ],
+  [
+   "os.path.join(datadir,'phone_brand_device_model.csv')",
+   "os.path.join(datadir,'phone_brand_device_model.csv.zip')"
+  ],
+  [
+   "os.path.join(datadir,'events.csv')",
+   "os.path.join(datadir,'events.csv.zip')"
+  ],
+  [
+   "os.path.join(datadir,'app_events.csv')",
+   "os.path.join(datadir,'app_events.csv.zip')"
+  ],
+  [
+   "os.path.join(datadir,'app_labels.csv')",
+   "os.path.join(datadir,'app_labels.csv.zip')"
+  ],
+  [
+   "clf = LogisticRegression(C=0.02, multi_class='multinomial',solver='lbfgs')",
+   "clf = LogisticRegression(C=0.02, solver='lbfgs')  # scikit-learn 1.9: multi_class removed, lbfgs is multinomial"
+  ],
+  [
+   "pred.to_csv('logreg_subm.csv',index=True)",
+   "pred.to_csv('/private/tmp/dvasyukova_lin/work/seed_b/logreg_subm.csv',index=True)"
+  ]
+ ]
+}

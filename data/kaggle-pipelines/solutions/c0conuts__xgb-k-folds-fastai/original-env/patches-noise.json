@@ -1,0 +1,41 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "from fastai.structured import *\nfrom fastai.column_data import *\n",
+   "# fastai 0.7.0 (PyPI, 2018-05-13) structured.py: the functions this notebook calls, verbatim without docstrings\nimport numpy as np, pandas as pd, warnings, sklearn\n# sklearn_pandas 2.2.0 fails to import under scikit-learn 1.9 (sklearn.utils.tosequence removed); a stand-in\n# for DataFrameMapper with default options, as scale_vars uses it: each [column] fitted apart on X[[column]].values,\n# outputs stacked with np.hstack, transformed_names_ set by transform ('_'.join of the column list).\nclass DataFrameMapper:\n    def __init__(self, features):\n        self.features = features\n    def fit(self, X, y=None):\n        for columns, transformer in self.features:\n            transformer.fit(X[columns].values)\n        return self\n    def transform(self, X):\n        self.transformed_names_ = ['_'.join(map(str, columns)) for columns, _ in self.features]\n        return np.hstack([transformer.transform(X[columns].values) for columns, transformer in self.features])\nfrom sklearn.preprocessing import StandardScaler\nfrom pandas.api.types import is_string_dtype, is_numeric_dtype\ndef get_sample(df,n):\n    idxs = sorted(np.random.permutation(len(df))[:n])\n    return df.iloc[idxs].copy()\ndef apply_cats(df, trn):\n    for n,c in df.items():\n        if (n in trn.columns) and (trn[n].dtype.name=='category'):\n            df[n] = pd.Categorical(c, categories=trn[n].cat.categories, ordered=True)\ndef fix_missing(df, col, name, na_dict):\n    if is_numeric_dtype(col):\n        if pd.isnull(col).sum() or (name in na_dict):\n            df[name+'_na'] = pd.isnull(col)\n            filler = na_dict[name] if name in na_dict else col.median()\n            df[name] = col.fillna(filler)\n            na_dict[name] = filler\n    return na_dict\ndef numericalize(df, col, name, max_n_cat):\n    if not is_numeric_dtype(col) and ( max_n_cat is None or col.nunique()>max_n_cat):\n        df[name] = col.cat.codes+1\ndef scale_vars(df, mapper):\n    warnings.filterwarnings('ignore', category=sklearn.exceptions.DataConversionWarning)\n    if mapper is None:\n        map_f = [([n],StandardScaler()) for n in df.columns if is_numeric_dtype(df[n])]\n        mapper = DataFrameMapper(map_f).fit(df)\n    df[mapper.transformed_names_] = mapper.transform(df)\n    return mapper\ndef proc_df(df, y_fld=None, skip_flds=None, ignore_flds=None, do_scale=False, na_dict=None,\n            preproc_fn=None, max_n_cat=None, subset=None, mapper=None):\n    if not ignore_flds: ignore_flds=[]\n    if not skip_flds: skip_flds=[]\n    if subset: df = get_sample(df,subset)\n    ignored_flds = df.loc[:, ignore_flds]\n    df.drop(ignore_flds, axis=1, inplace=True)\n    df = df.copy()\n    if preproc_fn: preproc_fn(df)\n    if y_fld is None: y = None\n    else:\n        if not is_numeric_dtype(df[y_fld]): df[y_fld] = df[y_fld].cat.codes\n        y = df[y_fld].values\n        skip_flds += [y_fld]\n    df.drop(skip_flds, axis=1, inplace=True)\n\n    if na_dict is None: na_dict = {}\n    for n,c in df.items(): na_dict = fix_missing(df, c, n, na_dict)\n    if do_scale: mapper = scale_vars(df, mapper)\n    for n,c in df.items(): numericalize(df, c, n, max_n_cat)\n    df = pd.get_dummies(df, dummy_na=True)\n    df = pd.concat([ignored_flds, df], axis=1)\n    res = [df, y, na_dict]\n    if do_scale: res = res + [mapper]\n    return res\n"
+  ],
+  [
+   "from IPython.display import HTML, display\n",
+   ""
+  ],
+  [
+   "dataframe['Extreme_conditions_flag'] = (dataframe['abastaguano'] & dataframe['noelec'] & dataframe['sanitario1'] & dataframe['energcocinar1'])",
+   "dataframe['Extreme_conditions_flag'] = (dataframe['abastaguano'].astype(int) & dataframe['noelec'].astype(int) & dataframe['sanitario1'].astype(int) & dataframe['energcocinar1'].astype(int))"
+  ],
+  [
+   "groupper = train_df.groupby('idhogar')\ninteractions = (pd.DataFrame(dict(\n                head_partner_escolari=train_df.parentesco2.astype(int) * train_df.escolari.astype(int)))\n                .groupby(train_df.idhogar)\n                .max())\nmy_features = (groupper.mean()[['escolari', 'age', 'male', 'meaneduc', 'SQBdependency']]\n                .join(groupper.std()[['escolari', 'age']], \n                      rsuffix='_std')\n                .join(groupper[['escolari', 'age']].min(), rsuffix=\"_min\")\n                .join(groupper[['escolari', 'age']].max(), rsuffix=\"_max\")\n                .join(groupper[['dis']].sum())\n                .join(interactions)\n                .join(groupper[['computer', 'television', 'qmobilephone', 'v18q1']].mean().sum(axis=1).rename('technics')))",
+   "groupper = train_df.groupby('idhogar')\ninteractions = (pd.DataFrame(dict(\n                head_partner_escolari=train_df.parentesco2.astype(int) * train_df.escolari.astype(int)))\n                .groupby(train_df.idhogar)\n                .max())\nmy_features = (groupper.mean(numeric_only=True)[['escolari', 'age', 'male', 'meaneduc', 'SQBdependency']]\n                .join(groupper.std(numeric_only=True)[['escolari', 'age']], \n                      rsuffix='_std')\n                .join(groupper[['escolari', 'age']].min(), rsuffix=\"_min\")\n                .join(groupper[['escolari', 'age']].max(), rsuffix=\"_max\")\n                .join(groupper[['dis']].agg(lambda d: d.astype(int).sum()))\n                .join(interactions)\n                .join(groupper[['computer', 'television', 'qmobilephone', 'v18q1']].mean(numeric_only=True).sum(axis=1).rename('technics')))"
+  ],
+  [
+   "groupper = test_df.groupby('idhogar')\ninteractions = (pd.DataFrame(dict(\n                head_partner_escolari=test_df.parentesco2.astype(int) * test_df.escolari.astype(int)))\n                .groupby(test_df.idhogar)\n                .max())\nmy_features = (groupper.mean()[['escolari', 'age', 'male', 'meaneduc', 'SQBdependency']]\n                .join(groupper.std()[['escolari', 'age']], \n                      rsuffix='_std')\n                .join(groupper[['escolari', 'age']].min(), rsuffix=\"_min\")\n                .join(groupper[['escolari', 'age']].max(), rsuffix=\"_max\")\n                .join(groupper[['dis']].sum())\n                .join(interactions)\n                .join(groupper[['computer', 'television', 'qmobilephone', 'v18q1']].mean().sum(axis=1).rename('technics')))",
+   "groupper = test_df.groupby('idhogar')\ninteractions = (pd.DataFrame(dict(\n                head_partner_escolari=test_df.parentesco2.astype(int) * test_df.escolari.astype(int)))\n                .groupby(test_df.idhogar)\n                .max())\nmy_features = (groupper.mean(numeric_only=True)[['escolari', 'age', 'male', 'meaneduc', 'SQBdependency']]\n                .join(groupper.std(numeric_only=True)[['escolari', 'age']], \n                      rsuffix='_std')\n                .join(groupper[['escolari', 'age']].min(), rsuffix=\"_min\")\n                .join(groupper[['escolari', 'age']].max(), rsuffix=\"_max\")\n                .join(groupper[['dis']].agg(lambda d: d.astype(int).sum()))\n                .join(interactions)\n                .join(groupper[['computer', 'television', 'qmobilephone', 'v18q1']].mean(numeric_only=True).sum(axis=1).rename('technics')))"
+  ],
+  [
+   "train_df = pd.read_csv(PATH+'train.csv')",
+   "train_df = pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "test_df = pd.read_csv(PATH+'test.csv')",
+   "test_df = pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "        'seed': 27}",
+   "        'seed': 28,\n        'nthread': 4}"
+  ],
+  [
+   "sub.to_csv('sample_submission.csv', index=False)",
+   "sub.to_csv('/work/out/sample_submission.csv', index=False)"
+  ]
+ ]
+}

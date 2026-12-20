@@ -1,0 +1,21 @@
+{
+  "id": "samratp/lightgbm-xgboost-catboost",
+  "id_no": 1175423,
+  "title": "LightGBM + XGBoost + Catboost",
+  "code_file": "lightgbm-xgboost-catboost.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-value-prediction-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:725469ddf2ad00d5d0ea1bb199314f52a36bef73b0ae7862b63652cd31bf70db",
+  "machine_shape": "None"
+}

@@ -1,0 +1,84 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "input_dir = os.path.join(os.pardir, 'input')",
+   "input_dir = os.environ['E71_WORK']"
+  ],
+  [
+   "pd.read_csv(os.path.join(input_dir, 'application_train.csv'), nrows=sample_size)",
+   "pd.read_csv(os.path.join(input_dir, 'train_part.csv'), nrows=sample_size).loc[:, :'AMT_REQ_CREDIT_BUREAU_YEAR']"
+  ],
+  [
+   "pd.read_csv(os.path.join(input_dir, 'application_test.csv'), nrows=sample_size)",
+   "pd.read_csv(os.path.join(input_dir, 'test_part.csv'), nrows=sample_size).loc[:, :'AMT_REQ_CREDIT_BUREAU_YEAR']"
+  ],
+  [
+   "prev_app_df['DAYS_LAST_DUE'].replace(365243, np.nan, inplace=True)",
+   "prev_app_df['DAYS_LAST_DUE'] = prev_app_df['DAYS_LAST_DUE'].replace(365243, np.nan)"
+  ],
+  [
+   "prev_app_df['DAYS_TERMINATION'].replace(365243, np.nan, inplace=True)",
+   "prev_app_df['DAYS_TERMINATION'] = prev_app_df['DAYS_TERMINATION'].replace(365243, np.nan)"
+  ],
+  [
+   "prev_app_df['DAYS_FIRST_DRAWING'].replace(365243, np.nan, inplace=True)",
+   "prev_app_df['DAYS_FIRST_DRAWING'] = prev_app_df['DAYS_FIRST_DRAWING'].replace(365243, np.nan)"
+  ],
+  [
+   "prev_app_df['DAYS_FIRST_DUE'].replace(365243, np.nan, inplace=True)",
+   "prev_app_df['DAYS_FIRST_DUE'] = prev_app_df['DAYS_FIRST_DUE'].replace(365243, np.nan)"
+  ],
+  [
+   "prev_app_df['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan, inplace=True)",
+   "prev_app_df['DAYS_LAST_DUE_1ST_VERSION'] = prev_app_df['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan)"
+  ],
+  [
+   "    agg_df = right_df.groupby('SK_ID_CURR').agg(agg_method)\n",
+   "    # pandas 0.23 (20.10/7): mean drops text columns; max/min drop a text column where a\n    # client mixes gaps and strings (np.max on such a group raised TypeError, column skipped)\n    grouped = right_df.groupby('SK_ID_CURR')\n    if agg_method == 'mean':\n        agg_df = grouped.agg('mean', numeric_only=True)\n    else:\n        text = [c for c in right_df.columns if right_df[c].dtype == object and c != 'SK_ID_CURR']\n        if text:\n            counts, sizes = grouped[text].count(), grouped.size()\n            mixed = [c for c in text if ((counts[c] > 0) & (counts[c] < sizes)).any()]\n            agg_df = right_df.drop(columns=mixed).groupby('SK_ID_CURR').agg(agg_method)\n        else:\n            agg_df = grouped.agg(agg_method)\n"
+  ],
+  [
+   "credit_card_avgs = credit_card_df.groupby('SK_ID_CURR').agg(wm)",
+   "credit_card_avgs = credit_card_df.loc[:, credit_card_df.dtypes != 'object'].groupby('SK_ID_CURR').agg(wm)"
+  ],
+  [
+   "['CNT_INSTALMENT','CNT_INSTALMENT_FUTURE',\n                                                 'SK_DPD', 'SK_DPD_DEF']",
+   "[['CNT_INSTALMENT','CNT_INSTALMENT_FUTURE',\n                                                 'SK_DPD', 'SK_DPD_DEF']]"
+  ],
+  [
+   "merged_df.to_csv('processed_input_data.csv', index=False)",
+   ""
+  ],
+  [
+   "    'drop_rate': 0.02\n}",
+   "    'drop_rate': 0.02,\n    'seed': 0,\n    'num_threads': 4\n}"
+  ],
+  [
+   "                     early_stopping_rounds=50,\n                     verbose_eval=50,\n",
+   "                     callbacks=[lgbm.early_stopping(50), lgbm.log_evaluation(50)],\n"
+  ],
+  [
+   "np.argmax(cv_results['auc-mean'])",
+   "np.argmax(cv_results['valid auc-mean'])"
+  ],
+  [
+   "np.max(cv_results['auc-mean'])",
+   "np.max(cv_results['valid auc-mean'])"
+  ],
+  [
+   "out_df.to_csv('submission.csv', index=False)",
+   "out_df.to_csv(os.path.join(os.environ['E71_OUT'], 'submission.csv'), index=False)"
+  ],
+  [
+   "fig, (ax, ax1) = plt.subplots(1, 2, figsize=[11, 7])\nlgbm.plot_importance(clf, ax=ax, max_num_features=20, importance_type='split')\nlgbm.plot_importance(clf, ax=ax1, max_num_features=20, importance_type='gain')\nax.set_title('Importance by splits')\nax1.set_title('Importance by gain')\nplt.tight_layout()\nplt.savefig('feature_importance.png')",
+   ""
+  ]
+ ]
+}

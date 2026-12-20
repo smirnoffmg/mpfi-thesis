@@ -1,0 +1,22 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed run) and patches-noise.json (noise run)",
+ "holdout": "the competition's shared holdout, 20 % of rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.54508,
+  "dummy": 0.73539,
+  "note": "the author codes category_name, brand_name and the three category levels over train and test values together (l. 64-79); transferred as written: the steps before the model are fitted on the training part and the holdout's features together, price statistics on training prices only (target-derived features of the training part, decision 02.11 c). Open question to the user: encoders fitted over train+test"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.54508,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "median relative difference 0; largest relative difference 2.1e-16 (the mean over the four boosters summed in another order). Seeds change nothing in either (measured); presumably because no bagging or feature sampling is set and the rows are fewer than bin_construct_sample_cnt (unverified). The author's category codes follow a Python set's order; the two original runs, each in its own process with a random hash seed, gave identical predictions"
+ }
+}

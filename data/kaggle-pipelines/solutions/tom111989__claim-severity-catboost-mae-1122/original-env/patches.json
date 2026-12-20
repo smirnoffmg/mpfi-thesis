@@ -1,0 +1,54 @@
+{
+ "skip_cells": [
+  8,
+  10,
+  15,
+  22,
+  23,
+  25,
+  26,
+  28,
+  30,
+  50,
+  51,
+  52,
+  53,
+  55,
+  62,
+  65
+ ],
+ "replace": [
+  [
+   "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "sns.set_style('darkgrid')\nsns.set_palette('viridis', n_colors=10)\ncolours = sns.color_palette('viridis', n_colors=10)\n",
+   ""
+  ],
+  [
+   "pd.read_csv(file, parse_dates=True, keep_date_col=True)",
+   "pd.read_csv(file, parse_dates=True)"
+  ],
+  [
+   "import_data('../input/allstate-claims-severity/train.csv')",
+   "import_data('/work/train_part.csv')"
+  ],
+  [
+   "import_data('../input/allstate-claims-severity/test.csv')",
+   "import_data('/work/test_part.csv')"
+  ],
+  [
+   "df_test['loss'] = np.NaN",
+   "df_test['loss'] = np.nan"
+  ],
+  [
+   "model = CatBoostRegressor(iterations=5000, \n                          verbose=300, \n                          random_seed=101, \n                          loss_function='MAE',\n                          task_type='GPU')",
+   "model = CatBoostRegressor(iterations=5000, \n                          verbose=300, \n                          random_seed=101, \n                          loss_function='MAE',\n                          task_type='CPU', thread_count=4)"
+  ],
+  [
+   "submission.to_csv('submission.csv')",
+   "submission.to_csv('/work/out/submission.csv')"
+  ]
+ ]
+}

@@ -1,0 +1,31 @@
+{
+  "competition": "prudential-life-insurance-assessment",
+  "original_env": "adapter env, no compatibility patches needed (20.10/7); patches.json (author's SEED 42), patches-noise.json (SEED 1)",
+  "holdout": "the shared holdout, 20 % of rows stratified by Response (20.10/2)",
+  "carried_over": "five-fold XGBoost regression with the OOF-fitted OptimizedRounder; the notebook never predicts a test table (the X_test/dtest/test_preds lines are commented out), so the holdout gets the mean of the five fold boosters cut by the final thresholds, the same lines added as the original's output patch",
+  "before_review": {
+    "e70": {
+      "conditions_1_3": "pass",
+      "metric": "quadratic_kappa",
+      "adapter": 0.57535
+    },
+    "e71": {
+      "status": "equivalent",
+      "original": 0.57535,
+      "noise_original": 0.1628,
+      "noise_adapter_pairs": {
+        "0-1": 0.1276,
+        "0-2": 0.1331,
+        "1-2": 0.1924
+      },
+      "threshold": 0.1924,
+      "divergence": 0.0,
+      "rule": "20.10/6, 20.10/7, 20.10/10",
+      "note": "exact match at the author's seed 42; a repeat of the adapter at seed 42 gives identical predictions"
+    }
+  },
+  "e70": {
+    "status": "excluded",
+    "reason": "transfer impossible: no model (user decision 02.11 (d)), set by the agent review of batch 17: cell 27 comments out X_test, dtest = xgb.DMatrix(X_test) and test_preds ('Uncomment if using test_df'), and the notebook never predicts or submits a test table; the agent wrote that prediction step itself, which (d) forbids"
+  }
+}

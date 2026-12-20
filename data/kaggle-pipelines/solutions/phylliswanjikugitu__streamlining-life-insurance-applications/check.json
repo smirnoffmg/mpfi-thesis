@@ -1,0 +1,27 @@
+{
+ "competition": "prudential-life-insurance-assessment",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed), patches-noise.json (noise run)",
+ "holdout": "the competition's shared holdout, a fifth of the rows stratified by Response (20.10/2)",
+ "carried_over": "XGBClassifier(lr 0.35, depth 8, 32 trees) on the RFE-selected features (cell 80), the only submission (cells 89-92)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "quadratic_kappa",
+  "adapter": 0.50733,
+  "note": "The test table's gaps are filled with the test's own column means (cell 17), transferred as written: the holdout is filled with its own means (open question to the user). The 75/25 split (random_state 1, cell 49) stays fixed; only its 75 % trains the models.",
+  "review": "REVIEW: hyperparameters typed in by hand from a search on the full Kaggle train: cell 72 carries '#Best Parameters: {learning_rate =0.038, max_depth = 12, n_estimators = 130,}' from the Optuna study of cell 71 (commented out), scored on X_val, a 25 % split of the full Kaggle train that contains our holdout; the submitted booster's lr 0.35, depth 8, 32 trees (cell 80, 'optimized hyperparameters', cell 81) are typed in the same way with no search left in the notebook. Transferred as written, by the closest rule (decisions name hyperparameter searches only when they run inside fit, 02.11 g)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.50733,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; the seed changes neither model (no row or column sampling), so both noises are zero; the repeat at seed 1 gives identical predictions"
+ }
+}

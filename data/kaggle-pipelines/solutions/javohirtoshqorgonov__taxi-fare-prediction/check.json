@@ -1,0 +1,25 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "shared 20 % of the 100 000-row check-data frame (20.10/2), 20 000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmse",
+  "adapter": 4.837641,
+  "dummy": 10.008634
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 4.83764,
+  "noise_original": 0.0188,
+  "noise_adapter_pairs": {
+   "0-1": 0.0188,
+   "0-2": 0.0298,
+   "1-2": 0.0223
+  },
+  "threshold": 0.0298,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: predictions differ by at most 7.1e-15 (CSV text round trip), 18 026 of 20 000 bitwise equal; both stop early at iteration 176; the original runs with the author's nthread 4, the adapter with CES_N_JOBS 1; colsample_bytree is the only seeded draw (bagging_fraction 1 outranks subsample 0.8, LightGBM warns so in both); cleaning of cells 21-22 exercised on the training part (80 000 -> 78 403 rows), the model is fitted on 90 % of them; the adapter is deterministic (repeat at seed 0 identical)"
+ }
+}

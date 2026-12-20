@@ -1,0 +1,29 @@
+{
+  "id": "nikosraftogiannis/movie-revenue-evaluator",
+  "id_no": 14837978,
+  "title": "\ud83c\udfa5 Movie Revenue Evaluator",
+  "code_file": "movie-revenue-evaluator.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "matplotlib",
+    "sklearn",
+    "regression",
+    "beginner",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:5831c200326312de2750f7baf9989ca02aec0850a65df0d8ce1a044c4e351aaf",
+  "machine_shape": "None"
+}

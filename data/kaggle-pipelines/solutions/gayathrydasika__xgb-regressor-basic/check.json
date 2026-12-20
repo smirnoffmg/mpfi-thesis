@@ -1,0 +1,26 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed), patches-noise.json (noise run)",
+ "holdout": "shared holdout of the competition (20.10/2): 842 rows, training part 3367 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "r2",
+  "adapter": 0.23678,
+  "dummy": -0.00156,
+  "note": "FLAG author-bug: FLAG own-stat: the author fits a LabelEncoder on the training part's text columns (cell 4) and a fresh one on the test's own values (cell 7), so a code names different categories in the two parts: on our holdout 100 % of the rows carry at least one code that differs from the training part's code for the same category (X0 99.4 %, X1 76.3 %, X2 96.6 %, X4 99.9 %, X5 11.1 % of rows; X3, X6, X8 0 %); transferred as written (02.11 e, as eikedehling and rahulpawade keep train+test preprocessing). Holdout R2 0.23678 against the author's public leaderboard score 0.54928 (cell 9) and 0.508 with the training encoder applied to the holdout (a diagnostic run, not transferred); a constant (training mean) gives -0.00156 (05.11 r). The step carries a perturbation rather than damping it: a perturbation of X0 that adds or removes a category in either part shifts the codes of every category sorted after it. MSS columns: X0 (text) is label encoded on the training part and on the holdout alone, each by its own values; X127 and X314 (0/1) enter as they are; none is dropped and none sets a filter; LabelEncoder takes a new string or a NaN mixed with strings without raising (checked). The test matrix is filled with -999 (cell 7; hand-typed constant, 04.11 j): 0 holdout rows have a gap. Seeds rule: the author sets no seed, xgboost's default seed 0 is replaced by the run seed; default XGBRegressor (no subsampling) is not random. The submission's to_csv is commented out in cell 8; the test prediction is computed and is what is transferred (02.11 d)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.23678,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: adapter seed 0 against the original's Output_1.csv read with float_precision='round_trip', max absolute difference 0.0 on 842 of 842 rows (the original writes with float_format '%.17g'; with pandas' default float32 repr the first comparison gave max 4.0e-6, median relative 1.2e-8, see patches.md). Threshold 0: XGBRegressor with the library defaults has subsample 1 and colsample 1, so the seed changes nothing (original seeds 0 and 1, adapter seeds 0, 1, 2 all give identical predictions); this pipeline has no seed noise floor in CES. Adapter seed and original agree seed for seed (seed 0 and seed 1 tested on the original), max score difference 0.0. user/real: adapter 0.27 (1.82 s / 6.73 s, most of it imports), original 0.96."
+ }
+}

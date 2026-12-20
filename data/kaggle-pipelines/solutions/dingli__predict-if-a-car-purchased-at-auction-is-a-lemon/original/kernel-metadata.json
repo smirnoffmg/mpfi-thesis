@@ -1,0 +1,21 @@
+{
+  "id": "dingli/predict-if-a-car-purchased-at-auction-is-a-lemon",
+  "id_no": 27648506,
+  "title": "Predict if a car purchased at auction is a lemon",
+  "code_file": "predict-if-a-car-purchased-at-auction-is-a-lemon.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "DontGetKicked"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:d9d5312f31b4a40782b19a219c8b2a3fef6f62863d330cae84fb1a5627cb137b",
+  "machine_shape": "None"
+}

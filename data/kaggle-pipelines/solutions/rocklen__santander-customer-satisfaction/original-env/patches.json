@@ -1,0 +1,63 @@
+{
+ "skip_cells": [
+  4,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  18,
+  19,
+  24,
+  30,
+  35,
+  36,
+  43
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "from xgboost import XGBClassifier\n",
+   ""
+  ],
+  [
+   "from lightgbm import LGBMClassifier\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/santander-customer-satisfaction/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/santander-customer-satisfaction/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "sample = pd.read_csv(\"../input/santander-customer-satisfaction/sample_submission.csv\")",
+   ""
+  ],
+  [
+   "sampler = RandomUnderSampler()",
+   "sampler = RandomUnderSampler(random_state = 0)"
+  ],
+  [
+   "cla = CatBoostClassifier(task_type = 'GPU')",
+   "cla = CatBoostClassifier(thread_count = 4)"
+  ],
+  [
+   "predicted = cla.predict(x_test)\n",
+   "predicted = cla.predict(x_test)\npd.DataFrame({'ID': test_id, 'proba': cla.predict_proba(x_test)[:, 1]}).to_csv('/work/out/proba.csv', index = False)\n"
+  ],
+  [
+   "submit.to_csv('Submission1.csv', index = False)",
+   "submit.to_csv('/work/out/Submission1.csv', index = False)"
+  ]
+ ]
+}

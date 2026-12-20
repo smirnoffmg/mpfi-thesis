@@ -1,0 +1,20 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "the competition's shared holdout, 20 % of rows stratified by target (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "normalized_gini",
+  "adapter": 0.20000
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.20000,
+  "noise_original": 0.0482,
+  "noise_adapter": 0.0470,
+  "threshold": 0.0482,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match: adapter seed 0 adds 0 to LightGBM's default seeds, which the author's run uses"
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "theamateurcoder/higgs-boson-ml-problem",
+  "id_no": 13724034,
+  "title": "Higgs Boson ML Problem",
+  "code_file": "higgs-boson-ml-problem.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "higgs-boson"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:993897c5431c85530f48a9fe6546d01decc42d91ab05f4d9eb31ab0da835fe90",
+  "machine_shape": "None"
+}

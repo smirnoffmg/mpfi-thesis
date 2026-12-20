@@ -1,0 +1,25 @@
+{
+  "id": "danil328/ligthgbm-with-bayesian-optimization",
+  "id_no": 1393350,
+  "title": "LigthGBM with Bayesian Optimization",
+  "code_file": "ligthgbm-with-bayesian-optimization.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [
+    "johnfarrell/breaking-lb-fresh-start-with-lag-selection"
+  ],
+  "competition_sources": [
+    "santander-value-prediction-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:26cb3763509ea3cd7faac66cd46954c03156dd3208fa2a0142998c9f78b5c0df",
+  "machine_shape": "None"
+}

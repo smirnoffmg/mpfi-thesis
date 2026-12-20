@@ -1,0 +1,28 @@
+{
+  "id": "cuijamm/allstate-claims-severity-score-1113-12994",
+  "id_no": 5942025,
+  "title": "Allstate Claims Severity (Score : 1113.12994)",
+  "code_file": "allstate-claims-severity-score-1113-12994.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "beginner",
+    "gpu",
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "seaborn"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "allstate-claims-severity"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:98f3677125735912625f17bc0209fa7f76e79962514a9e21fade2a260cc92103",
+  "machine_shape": "NvidiaTeslaT4"
+}

@@ -1,0 +1,25 @@
+{
+ "competition": "home-credit-default-risk",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "the competition's shared fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.78522,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.78522,
+  "noise_original": 0.0105,
+  "noise_adapter_pairs": {
+   "0-1": 0.0114,
+   "0-2": 0.0121,
+   "1-2": 0.0119
+  },
+  "threshold": 0.0121,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 47 (same AUC 0.78522), and adapter seed 1 gives the noise run's AUC 0.78591; both sides select the same 106 of 709 features. REVIEW: the kernel says it is based on jsaguiar/lightgbm-with-simple-features, a solution of the frame (fork); transferred as any other. The author gives LightGBM no random_state: seeded with the KFold seed (47 / noise run 1) on both sides (01.11a). shap 2018 returned LightGBM pred_contrib; pred_contrib is used directly on both sides. Base run 286 s at 4 threads, a repeat with seed 47 gives identical predictions; original at nthread 4, adapter at CES_N_JOBS=4."
+ }
+}

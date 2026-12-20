@@ -1,0 +1,25 @@
+{
+ "competition": "DontGetKicked",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 0) and patches-noise.json (seed 1)",
+ "holdout": "the competition's shared holdout: a fifth of the rows, stratified, seed 20261020 (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.75242,
+  "note": "Open question to the user: the author label-encodes the test table on its own (cell 21), so codes follow each table's own values; transferred as written. On our holdout the codes of Make differ from the training codes for the same text in 28.3 % of rows, Model 97.4 %, Trim 76.6 %, SubModel 99.5 %, Transmission 0.01 %; every holdout row has at least one such code. RefId stays a feature, as in the author's train2. The forest is unseeded in the author's code (cell 26); it takes the run's model seed (01.11 (a)). No hand-typed choices: RandomForestClassifier with sklearn defaults."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.75242,
+  "noise_original": 0.0564,
+  "noise_adapter_pairs": {
+   "0-1": 0.0564,
+   "0-2": 0.0563,
+   "1-2": 0.0559
+  },
+  "threshold": 0.0564,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: adapter seed 0 and original random_state 0 give the same labels on all 14597 holdout rows, and the same AUC 0.75242; adapter seed 1 and original random_state 1 both give 0.75384. 14314 rows have a nonzero score against round(share*n) = 1795 labels, so no label is set by row order."
+ }
+}

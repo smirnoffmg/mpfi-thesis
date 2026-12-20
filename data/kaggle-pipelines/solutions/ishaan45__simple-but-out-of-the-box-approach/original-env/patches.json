@@ -1,0 +1,47 @@
+{
+ "skip_cells": [
+  4,
+  5,
+  9,
+  10,
+  12,
+  14,
+  17,
+  18,
+  21
+ ],
+ "replace": [
+  [
+   "from plotly.offline import init_notebook_mode, iplot\ninit_notebook_mode(connected=True)\nimport plotly.graph_objs as go\n",
+   ""
+  ],
+  [
+   "print(os.listdir(\"../input\"))",
+   "print(os.listdir(\"/work/\"))"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "feat = SelectKBest(mutual_info_regression,k=200)",
+   "from functools import partial\nfeat = SelectKBest(partial(mutual_info_regression, random_state=0),k=200)"
+  ],
+  [
+   "pd.read_csv('../input/sample_submission.csv')",
+   "pd.DataFrame({'ID': test_data['ID']})"
+  ],
+  [
+   "sub.to_csv('sub_las.csv', index=False)",
+   "sub.to_csv('/work/out/sub_las.csv', index=False)"
+  ]
+ ]
+}

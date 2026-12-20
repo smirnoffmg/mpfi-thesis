@@ -1,0 +1,46 @@
+{
+ "skip_cells": [
+  7,
+  8,
+  9,
+  10,
+  11,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  27,
+  29,
+  38,
+  39,
+  43,
+  44,
+  47,
+  56
+ ],
+ "replace": [
+  [
+   "from IPython.display import display\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.tsv',delimiter='\\t',low_memory=True,dtype=types_dict_train)",
+   "pd.read_csv('/work/train_part.csv',low_memory=True,dtype=types_dict_train)"
+  ],
+  [
+   "pd.read_csv('../input/test.tsv',delimiter='\\t',low_memory= True,dtype=types_dict_test)",
+   "pd.read_csv('/work/test_part.csv',low_memory= True,dtype=types_dict_test).rename(columns={'train_id': 'test_id'})"
+  ],
+  [
+   "RandomForestRegressor(n_jobs=-1,min_samples_leaf=3,n_estimators=200)",
+   "RandomForestRegressor(n_jobs=4,min_samples_leaf=3,n_estimators=200,random_state=0)"
+  ],
+  [
+   "submit.to_csv(\"./rf_v3.csv\", index=False)",
+   "submit.to_csv(\"/work/out/rf_v3.csv\", index=False)"
+  ]
+ ]
+}

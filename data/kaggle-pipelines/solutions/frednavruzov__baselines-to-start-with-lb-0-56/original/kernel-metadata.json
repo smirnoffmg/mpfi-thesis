@@ -1,0 +1,24 @@
+{
+  "id": "frednavruzov/baselines-to-start-with-lb-0-56",
+  "id_no": 273661,
+  "title": "Baselines-To-Start-With(LB=0.56+)",
+  "code_file": "baselines-to-start-with-lb-0-56.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "xgboost",
+    "pca"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercedes-benz-greener-manufacturing"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

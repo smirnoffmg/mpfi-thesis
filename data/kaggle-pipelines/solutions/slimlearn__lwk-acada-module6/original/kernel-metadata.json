@@ -1,0 +1,25 @@
+{
+  "id": "slimlearn/lwk-acada-module6",
+  "id_no": 15274948,
+  "title": "LWK_ACADA_Module6",
+  "code_file": "lwk-acada-module6.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "pandas",
+    "matplotlib",
+    "seaborn"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "shelter-animal-outcomes"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:576cb2833a48cd4badc3c23b3b4bb455f265fed516e8260178064e984690b30e",
+  "machine_shape": "None"
+}

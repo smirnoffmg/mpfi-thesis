@@ -1,0 +1,8 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (02.11 d). The notebook (original/excercise-pro-carvana-2.ipynb, 116 cells) is a course exercise that only prepares data: cell 27 splits the author's training.csv 80/20 (random_state=42) but X_test is never used again; cells 30-107 clean, filter, impute, discretise (ChiMerge), one-hot encode and scale the training part only; the only fitted estimators are IsolationForest for outlier removal (cell 63) and RFECV(DecisionTreeRegressor(random_state=29)) as a feature selector (cell 114), whose selected training columns are written to X_train_wrapper_fs.csv (cell 115). No predictor is ever applied to new rows (no predict on X_test or on the Kaggle test, no submission file); a fitted model that never predicts new rows is no model under 02.11 (d), and the prediction step is not written in.",
+  "notes": "Kernel data source is the author's dataset amintaghavifar/carvana-training-dataset (training.csv, cell 1); not examined further since the no-model exclusion settles the case."
+ }
+}

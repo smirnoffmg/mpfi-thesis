@@ -1,0 +1,48 @@
+{
+ "replace": [
+  [
+   "print(check_output([\"ls\", \"../input\"]).decode(\"utf8\"))",
+   "print(check_output([\"ls\", \"/work/\"]).decode(\"utf8\"))"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "colsample_bytree = 0.701)",
+   "colsample_bytree = 0.701, n_jobs=4, random_state=1)"
+  ],
+  [
+   ".to_csv('submission.csv',index=False)",
+   ".to_csv('/work/out/submission.csv',index=False)"
+  ],
+  [
+   "from sklearn.cross_validation import StratifiedKFold\nfrom sklearn.cross_validation import cross_val_score",
+   "from sklearn.model_selection import StratifiedKFold\nfrom sklearn.model_selection import cross_val_score"
+  ],
+  [
+   "from sklearn.cross_validation import KFold",
+   "from sklearn.model_selection import KFold"
+  ],
+  [
+   "kf = KFold(train.shape[0], n_folds=10)",
+   "kf = KFold(n_splits=10)"
+  ],
+  [
+   "for trainIndex, testIndex in kf:",
+   "for trainIndex, testIndex in kf.split(train):"
+  ],
+  [
+   "#ROUND ONE\nCols = train.columns.values.tolist()\nclf = GradientBoostingClassifier(random_state=1729)",
+   "#ROUND ONE\nCols = train.columns.values.tolist()\nclf = GradientBoostingClassifier(random_state=1730)"
+  ],
+  [
+   "#ROUND TWO\nCols = train.columns.values.tolist()\nclf = GradientBoostingClassifier(random_state=1729)",
+   "#ROUND TWO\nCols = train.columns.values.tolist()\nclf = GradientBoostingClassifier(random_state=1730)"
+  ]
+ ]
+}

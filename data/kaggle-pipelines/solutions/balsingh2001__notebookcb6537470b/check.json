@@ -1,0 +1,25 @@
+{
+ "competition": "higgs-boson",
+ "original_env": "adapter env with compatibility patches (20.10/7)",
+ "holdout": "a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.90609,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.90637,
+  "noise_original": 0.0081,
+  "noise_adapter_pairs": {
+   "0-1": 0.0084,
+   "0-2": 0.0075,
+   "1-2": 0.0076
+  },
+  "threshold": 0.0084,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10, 21.10/1",
+  "note": "exact match (adapter at seed 42 vs original seed_a: same labels, probabilities within 1.1e-16; adapter seed 42 AUC 0.90637 = original, seed 1 AUC 0.90634 = original noise run); carried over is the last submission, the 0.4/0.4/0.2 blend of XGBoost, LightGBM and XGBoost on PCA of cell 83 (21.10/1), with the author's 80/20 split (random_state 42) as the early-stopping set; mutual_info_classif is unseeded by the author and gets random_state = model seed in the adapter, 42 in the original check run and 1 in the noise run, together with PCA and the three boosters (01.11 (a)); the first comparison differed by up to 0.0015 in probability (labels equal) because column-major arrays gave scaler means different in the last bits (1.2e-11), fixed by a row-major array in the adapter; both runs on 4 threads (OMP_NUM_THREADS=4, CES_N_JOBS=4); a repeat of the adapter at seed 0 gives identical predictions (AUC 0.90609)"
+ }
+}

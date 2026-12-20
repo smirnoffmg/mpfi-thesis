@@ -1,0 +1,26 @@
+{
+  "id": "shivamb/costa-rica-poverty-exploration-kernel",
+  "id_no": 1321272,
+  "title": "Costa Rica Poverty Exploration Kernel",
+  "code_file": "costa-rica-poverty-exploration-kernel.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "data visualization",
+    "exploratory data analysis",
+    "beginner",
+    "social issues and advocacy"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "costa-rican-household-poverty-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:d21eb1160babb4fbc5fe674d600ca99f61cf231015b5972d064a630e4f09889a",
+  "machine_shape": "None"
+}

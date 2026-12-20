@@ -1,0 +1,7 @@
+{
+ "competition": "prudential-life-insurance-assessment",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model — the script never fits a predictor of Response: the only fits are a LabelEncoder on Product_Info_2's letter over train+test (line 17) and a StandardScaler (line 61); the prediction is three fixed genetic-programming formulas Response1-3 (lines 67-111) with hard-coded constants, blended with fixed weights 0.32018/0.35505 and cut into 8 classes at seven fixed thresholds (lines 120-129); the GP search that produced the formulas, weights and cuts is not in the script and was run outside it on Kaggle's train, which contains our holdout rows, so the model cannot be retrained on perturbed data (26.10/1) and its evaluation on the shared holdout would leak; building a pipeline would mean inventing the author's learner (model-families frame: no final fit)"
+ }
+}

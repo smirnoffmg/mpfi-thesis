@@ -1,0 +1,21 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 6) and patches-noise.json (booster seed 7)",
+ "holdout": "the competition's shared holdout (20.10/2): 20 % of the 100 000-row frame, stratified; 80 000 training rows, 20 000 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "normalized_gini",
+  "adapter": 0.23312,
+  "note": "Hand-typed author choices, transferred as written under 04.11 (j): dropping every ps_calc_* column (chosen from the correlation heatmap of cells 10-11) and the two LightGBM parameter sets (cell 31; their origin is not stated). The Gini function of cell 27 comes from kernel mashavasilenko/porto-seguro-xgb-modeling-and-parameters-tuning (04.11 k), but it only prints the out-of-fold score and is not transferred. Test-on-its-own preprocessing kept as written (the open question already collected): the holdout is filled with its own column modes (cell 19). The only column whose mode differs is ps_reg_03, holdout 0.63048 vs training 0.58790, filling the 17.56 % of holdout rows where it is missing; the other gaps get the same mode in both parts. The holdout is also one-hot encoded on its own (cell 25) and meets the training matrix by position. On the shared holdout all 14 *cat columns have the same levels in both parts (198 columns each). A perturbation that adds or removes a level in one part changes its width, and LightGBM refuses it, so that run fails. The author's random_state 6 seeds both the folds and the boosters (cell 0): folds stay at 6 as an author-fixed fold seed, and the boosters take the run seed. The author submits probabilities; the adapter returns labels at the class share (20.10/5). The title's LB 0.29132 is a score on the full Kaggle data; the stored notebook has no outputs to compare with."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.23312,
+  "noise_original": 0.0071,
+  "noise_adapter": 0.0076,
+  "threshold": 0.0076,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match after one compatibility patch. Under pandas 3 Copy-on-Write, cell 19's df[col].fillna(..., inplace=True) leaves the frame unfilled. The first E71 run, without the patch, diverged by 0.0131 at a threshold of 0.0079. With the patch, the original's feature matrices equal the adapter's element for element. The repeat run at seed 6 gives identical predictions. Every one of the 20 000 holdout rows has a nonzero score, with 18 727 distinct values in the 6-decimal submission."
+ }
+}

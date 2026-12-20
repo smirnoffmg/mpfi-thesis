@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "    directory = '../input/'",
+   "    directory = '/work/'"
+  ],
+  [
+   "    ids = pd.read_csv('input/test.csv')['id']",
+   "    ids = pd.read_csv(directory + 'test.csv')['id']"
+  ],
+  [
+   "    sub_file = 'output/submission_5fold-average-xgb_fairobj_' + str(score) + '_' + str(\n        now.strftime(\"%Y-%m-%d-%H-%M\")) + '.csv'",
+   "    sub_file = '/work/out/submission.csv'"
+  ],
+  [
+   "from sklearn.cross_validation import KFold",
+   "from sklearn.model_selection import KFold"
+  ],
+  [
+   "    kf = KFold(train.shape[0], n_folds=n_folds)\n    for i, (train_index, test_index) in enumerate(kf):",
+   "    kf = KFold(n_splits=n_folds)\n    for i, (train_index, test_index) in enumerate(kf.split(train_x)):"
+  ],
+  [
+   "                        obj=fair_obj,\n                        feval=xg_eval_mae)",
+   "                        obj=fair_obj,\n                        custom_metric=xg_eval_mae)"
+  ],
+  [
+   "        scores_val = clf.predict(d_valid, ntree_limit=clf.best_ntree_limit)",
+   "        scores_val = clf.predict(d_valid, iteration_range=(0, clf.best_iteration + 1))"
+  ],
+  [
+   "        y_pred = np.exp(clf.predict(d_test, ntree_limit=clf.best_ntree_limit)) - shift",
+   "        y_pred = np.exp(clf.predict(d_test, iteration_range=(0, clf.best_iteration + 1))) - shift"
+  ]
+ ]
+}

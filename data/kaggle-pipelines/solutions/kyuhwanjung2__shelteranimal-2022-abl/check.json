@@ -1,0 +1,22 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run) and patches-noise.json (noise run); author input files from build_inputs.py",
+ "holdout": "the competition's shared holdout (20.10/2), stratified, 5346 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 1.32449,
+  "dummy": 1.24314,
+  "note": "TF-IDF of Breed and its 5-component TruncatedSVD are fitted on train and holdout rows together (cells 4, 8, 15), transferred as written; label encoding is fitted on each part apart (cells 21-22: the holdout is encoded on its own, so its codes need not name the same values as the training codes), transferred as written. Hand-typed choices (04.11 j), made in the notebook with no tuning shown: dropped columns (cell 20), n_components 5 (cell 14), learning_rate 0.1 and n_estimators 1000 (cell 24). TruncatedSVD is unseeded (cell 14): seeded with the run seed (01.11 a); LightGBM's library default seed replaced by the run seed (no bagging or feature sampling, so it changes nothing). No row filter. The 1000 unregularised trees give overconfident probabilities: log loss 1.32449 is above the class-prior 1.24314 on the holdout, while accuracy is 0.57538 against a majority share of 0.40292; the notebook prints no score and the model is not constant (3890 distinct probability rows). MSS columns by 20.10/4 are DateTime, Name and SexuponOutcome; the author drops the first two. Predictions are str labels (argmax class), as ces_runner loads .npz without pickle."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1.32449,
+  "noise_original": 0.1014,
+  "noise_adapter": 0.1062,
+  "threshold": 0.1062,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "compared by hand: compare.py has no mlogloss; the adapter runs were stored with compare.py run (seeds 0, 1, 2; repeat of 0 apart), the original's submissions turned into labels by the argmax of their five probability columns, and disagreement taken as the share of different labels over all 5346 holdout rows (adapter pairs 0-1 0.1014, 0-2 0.1062, 1-2 0.1027). Adapter seed 0 and the original author run (SVD random_state 0) give the same labels and the same log loss 1.32449; the noise run (SVD and LightGBM random_state 1) gives 1.30666, as the adapter at seed 1. The repeat at seed 0 gives identical labels; its log loss differs by 2.2e-16 (LightGBM float sums over 4 threads)."
+ }
+}

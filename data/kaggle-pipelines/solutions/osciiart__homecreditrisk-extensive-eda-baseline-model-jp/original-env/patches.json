@@ -1,0 +1,109 @@
+{
+ "skip_cells": [
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24,
+  26,
+  28,
+  30,
+  32,
+  34,
+  36,
+  38,
+  40,
+  42,
+  44,
+  46,
+  48,
+  52,
+  54,
+  56,
+  60,
+  62,
+  64,
+  66,
+  68,
+  80
+ ],
+ "replace": [
+  [
+   "from plotly.offline import init_notebook_mode, iplot\n",
+   ""
+  ],
+  [
+   "from wordcloud import WordCloud\n",
+   ""
+  ],
+  [
+   "import plotly.graph_objs as go\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import plotly.plotly as py\n",
+   ""
+  ],
+  [
+   "from plotly import tools\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "init_notebook_mode(connected=True)\n",
+   ""
+  ],
+  [
+   "path = \"../input/\"",
+   "path = \"/work/\""
+  ],
+  [
+   "pd.read_csv('../input/application_test.csv')",
+   "pd.read_csv(path + 'application_test.csv')"
+  ],
+  [
+   "if df[col].dtype == 'object']",
+   "if df[col].dtype == 'object' or pd.api.types.is_string_dtype(df[col])]"
+  ],
+  [
+   "previous_application.groupby('SK_ID_CURR').mean()",
+   "previous_application.groupby('SK_ID_CURR').mean(numeric_only=True)"
+  ],
+  [
+   "bureau.groupby('SK_ID_CURR').mean()",
+   "bureau.groupby('SK_ID_CURR').mean(numeric_only=True)"
+  ],
+  [
+   "lgb.Dataset(data=x_train, label=y_train)",
+   "lgb.Dataset(data=x_train.to_numpy(dtype=float), label=y_train)"
+  ],
+  [
+   "lgb.Dataset(data=x_val, label=y_val)",
+   "lgb.Dataset(data=x_val.to_numpy(dtype=float), label=y_val)"
+  ],
+  [
+   "early_stopping_rounds=150, verbose_eval=200)",
+   "callbacks=[lgb.early_stopping(150), lgb.log_evaluation(200)])"
+  ],
+  [
+   "preds = model.predict(testX)",
+   "preds = model.predict(testX.to_numpy(dtype=float))"
+  ],
+  [
+   "sub_lgb.to_csv(\"lgb_baseline.csv\", index=False)",
+   "sub_lgb.to_csv(\"/work/out/lgb_baseline.csv\", index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "competition": "home-credit-default-risk",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step (hypothesis.md, replacement reasons; 21.10/1). The only model the notebook fits and submits is a Keras functional network (original/entity-embedding-neural-network-keras-lb-0-748.ipynb, cell 18 build_embedding_network: 13 Embedding inputs plus a 176-column numeric input, Dense 128-64-32-1 with dropout, adam, binary_crossentropy), trained per StratifiedKFold fold with EarlyStopping on the fold's validation loss (cell 30); the submission is the mean of the five fold networks' test predictions (cell 33). No sklearn, xgboost, lightgbm or catboost model is fitted anywhere in the notebook, so 21.10/1 has no alternative submission to pick; the notebook also requires the GPU-enabled Keras 2.x API (keras.layers.Merge, keras.layers.embeddings, cell 1; kernel-metadata.json enable_gpu true)."
+ }
+}

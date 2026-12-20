@@ -1,0 +1,25 @@
+{
+ "competition": "allstate-claims-severity",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "a fifth of the rows, the competition's shared holdout (20.10/2); 80000 training rows, 20000 held out",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 1158.996071,
+  "repeat_same_seed": "identical predictions (seed 17, two runs)"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1158.996071,
+  "noise_original": 0.0492,
+  "noise_adapter_pairs": {
+   "0-1": 0.0502,
+   "0-2": 0.0509,
+   "1-2": 0.051
+  },
+  "threshold": 0.051,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 17 (median relative difference 0, largest 1.3e-16 from the CSV round trip of the submission); noise run SEED 17 -> 18; both run with 4 threads"
+ }
+}

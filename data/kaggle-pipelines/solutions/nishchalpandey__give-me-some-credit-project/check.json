@@ -1,0 +1,27 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 45) and patches-noise.json (XGBoost random_state 46)",
+ "holdout": "the competition's shared holdout (20.10/2), 20000 of 100000 rows, stratified",
+ "carried_over": "XGBoost pipeline of cells 45-46, the only submission (cell 51); the logistic regressions and the random forest of cells 25-44 are not submitted",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.85767,
+  "note": "preprocess() (cell 19) runs on train and test apart (cell 20), so the holdout is filled and clipped with its own statistics, transferred as written as in the accepted eikedehling and rahulpawade (open question to the user): 4227 holdout rows (21.1 %) get MonthlyIncome from the holdout's age-group medians (holdout 1600/3972.5/5644.5/6200/6000/4363 vs training 1600/3800/5583/6300/6000/4500; 2688 rows, 13.4 %, get a value other than the training median), and the IQR clip bounds are the holdout's own (DebtRatio upper 1.9153 vs 1.9004, MonthlyIncome upper 12456.25 vs 12675, RevolvingUtilization upper 1.3629 vs 1.3599, NumberRealEstateLoansOrLines equal); 5741 holdout rows (28.7 %) differ in some value from what training statistics would give. The clip bounds are a rule on the table (Q1 - 1.5 IQR, Q3 + 1.5 IQR), not typed in. Typed in by hand: age bins 0/25/35/45/55/70 and the past-due cut 0 / 1-4 / 5+ (cell 19). NumberOfDependents becomes 0 if zero else 1, a gap is not zero and becomes 1, the mode fill after it is a no-op (kept). The row number 'Unnamed: 0' stays among the features and reaches XGBoost through remainder='passthrough' (cells 23, 25); on our parts both come from cs-training, on Kaggle the test ids restart at 1. scale_pos_weight is negatives/positives of the author's 80 % fit rows (cell 45), a training-target weight allowed by 02.11 (c). The author's split seed 45 stays fixed.",
+  "review": "REVIEW: hyperparameters typed in by hand (XGBoost 200 trees, depth 4, eta 0.1, cell 45) while cell 1 imports GridSearchCV and cross_val_score that are never used; and the four columns clipped by IQR (cell 19, outliers_col) are a list typed in by hand after the boxplots of the full Kaggle train (cell 12, markdown cell 18). Transferred as written."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.85767,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match on all 20000 holdout rows; base run and repeat at seed 45 give identical predictions. Threshold 0: the only seeded step is XGBoost's random_state, and with subsample and colsample_bytree at their default 1 the boosting draws nothing at random, so the seed has no effect and this pipeline has no seed noise floor in CES. All 20000 holdout scores are nonzero (min 0.0058), above round(share*n) = 1342."
+ }
+}

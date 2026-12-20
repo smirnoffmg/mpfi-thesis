@@ -1,0 +1,33 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "from sklearn.externals import joblib\n",
+   ""
+  ],
+  [
+   "train_file = '../input/train.csv'",
+   "train_file = '/work/train_part.csv'"
+  ],
+  [
+   "test_file = '../input/test.csv'",
+   "test_file = '/work/test_part.csv'"
+  ],
+  [
+   "model_xgb.predict(dtest, ntree_limit=model_xgb.best_ntree_limit)",
+   "model_xgb.predict(dtest, iteration_range=(0, model_xgb.best_iteration + 1))"
+  ],
+  [
+   "sub = pd.read_csv('../input/sample_submission.csv')",
+   "sub = pd.DataFrame({'ID': test_ID})"
+  ],
+  [
+   "sub.to_csv('sub_XGB_Aggregate_v2.csv', index=False)",
+   "sub.to_csv('/work/out/sub_XGB_Aggregate_v2.csv', index=False)"
+  ],
+  [
+   "'random_state': 42,",
+   "'random_state': 43,"
+  ]
+ ]
+}

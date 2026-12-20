@@ -1,0 +1,13 @@
+{
+ "competition": "talkingdata-mobile-user-demographics",
+ "original_env": "adapter-style env with compatibility patches (20.10/7), patches.json; no noise run (excluded)",
+ "holdout": "shared holdout of 20.10/2: 14929 of 74645 devices, stratified by group",
+ "e70": {
+  "status": "excluded",
+  "reason": "constant model (01.11 b, 05.11 s): the submitted xgboost gblinear (cell 21: eta 0.005, lambda 3, alpha 2; cell 23: 1000 rounds) gives the same 12 probabilities to every one of the 14929 holdout rows in the author's run on our training part (one distinct row read with round_trip precision, argmax M23-26 for all; mlogloss 2.42817 against 2.42791 of the training-part prior), constant under xgboost 3.4.1, as hypothesis.md records for the same gblinear penalties; whether the author's 2016 xgboost gave a non-constant model is unverified.",
+  "metric": "mlogloss",
+  "original": 2.42817,
+  "dummy": 2.42791,
+  "note": "Original run with patches.json, xgboost default seed 0 (05.11 m), fold seed 4242 kept: 76.7 s real, 125.9 s user, all 1000 rounds (eval mlogloss 2.42822 at round 999, no early stop). Smoke run on a random 10000-row slice: also one distinct probability row, all 14929 labels M32-38. No adapter run: the exclusion is judged on the author's submission. The kernel states it is based on anokas/sparse-xgboost-starter-2-26857 and dvasyukova/a-linear-model-on-apps-and-labels (cell 0) and adds region, time-of-day and weekday features, so it is not a step-by-step copy. library drift (05.11 s): pandas 3 aligns the mode() of cell 5 by event_id, so all lat/lng regions are 0 and timeadj is 0; unverified for the author's pandas."
+ }
+}

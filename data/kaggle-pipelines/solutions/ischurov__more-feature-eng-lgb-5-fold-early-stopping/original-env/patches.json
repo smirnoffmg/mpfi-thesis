@@ -1,0 +1,39 @@
+{
+ "skip_cells": [
+  15
+ ],
+ "replace": [
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"test_part.csv\")"
+  ],
+  [
+   "predict.to_csv(\"output.csv\")",
+   "predict.to_csv(\"out/output.csv\")"
+  ],
+  [
+   "groupper.mean()[[",
+   "groupper.mean(numeric_only=True)[["
+  ],
+  [
+   "groupper.std()[[",
+   "groupper.std(numeric_only=True)[["
+  ],
+  [
+   "mk_categoricals(groupper.mean(),",
+   "mk_categoricals(groupper.mean(numeric_only=True),"
+  ],
+  [
+   "early_stopping_rounds=20)",
+   "callbacks=[lgb.early_stopping(20)])"
+  ],
+  [
+   "StratifiedKFold(n_splits=5, shuffle=True)",
+   "StratifiedKFold(n_splits=5, shuffle=True, random_state=0)"
+  ]
+ ]
+}

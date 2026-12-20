@@ -1,0 +1,37 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "color = sns.color_palette()\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"../train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"../test_part.csv\")"
+  ],
+  [
+   "usable_columns = list(set(train_df.columns) - set(['y']))",
+   "usable_columns = [c for c in train_df.columns if c != 'y']  # the set's names in the table's order, not the hash seed's"
+  ],
+  [
+   "TPOTRegressor(generations=2, population_size=6, verbosity=2)",
+   "TPOTRegressor(generations=2, population_size=6, verbosity=2, random_state=0)"
+  ],
+  [
+   "train_size=0.75, test_size=0.25)",
+   "train_size=0.75, test_size=0.25, random_state=0)"
+  ]
+ ]
+}

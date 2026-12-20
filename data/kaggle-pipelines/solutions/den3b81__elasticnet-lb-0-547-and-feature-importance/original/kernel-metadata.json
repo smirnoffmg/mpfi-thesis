@@ -1,0 +1,21 @@
+{
+  "id": "den3b81/elasticnet-lb-0-547-and-feature-importance",
+  "id_no": 276751,
+  "title": "ElasticNet (LB 0.547+) and feature importance",
+  "code_file": "elasticnet-lb-0-547-and-feature-importance.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercedes-benz-greener-manufacturing"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

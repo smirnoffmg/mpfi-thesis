@@ -1,0 +1,23 @@
+{
+  "id": "hadeux/auto-simple-ensemble-model",
+  "id_no": 22125225,
+  "title": "Auto Simple\ud83e\udd16 Ensemble Model\ud83d\udcb8",
+  "code_file": "auto-simple-ensemble-model.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "home-credit-default-risk"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:7b500f6081e92f812db283da919abe5e305c17a7130d456ddd8ddbd7da786e50",
+  "machine_shape": "Gpu"
+}

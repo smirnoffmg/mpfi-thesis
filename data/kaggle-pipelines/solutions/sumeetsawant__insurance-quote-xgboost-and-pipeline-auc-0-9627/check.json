@@ -1,0 +1,7 @@
+{
+ "competition": "homesite-quote-conversion",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data — cell 4 reads every input from the non-competition dataset ../input/insurancefeatures-homesite/ (train.csv, mutual_info_features.csv, RFE_features.csv; kernel-metadata dataset_sources is empty), and the two models' feature sets are exactly the column lists stored in mutual_info_features.csv and RFE_features.csv, produced by the author's separate Part1 notebook (mutual information and RFE, about 50 of 298 columns, per the cell 0 text); the notebook names none of these columns (only that RFE_columns contains Original_Quote_Date and SalesField8, dropped in cell 4), so the two OrdinalEncoder + LGBMClassifier pipelines of cell 8 cannot be rebuilt on the competition's training part; also noted, not the reason: the kernel is titled XGBoost but fits only LightGBM, and the stored notebook has no outputs"
+ }
+}

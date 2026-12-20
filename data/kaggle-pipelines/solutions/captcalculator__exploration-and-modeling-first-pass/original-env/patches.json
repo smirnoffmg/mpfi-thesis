@@ -1,0 +1,41 @@
+{
+ "skip_cells": [
+  2,
+  3,
+  6,
+  9,
+  11,
+  13,
+  16,
+  19,
+  20,
+  32,
+  41
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "plt.style.use('ggplot')\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv', index_col='Id')",
+   "pd.read_csv('/work/train_part.csv', index_col='Id')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', index_col='Id')",
+   "pd.read_csv('/work/test_part.csv', index_col='Id')"
+  ],
+  [
+   "sub_lgbm.to_csv('sub_lgbm1.csv', index=False)",
+   "sub_lgbm.to_csv('/work/out/sub_lgbm1.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "lgb.LGBMClassifier(class_weight='balanced')",
+   "lgb.LGBMClassifier(class_weight='balanced', n_jobs=1)"
+  ]
+ ]
+}

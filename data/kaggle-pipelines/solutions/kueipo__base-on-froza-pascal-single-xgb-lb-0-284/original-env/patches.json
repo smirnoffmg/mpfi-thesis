@@ -1,0 +1,64 @@
+{
+ "replace": [
+  [
+   "from multiprocessing import *\n",
+   "from multiprocessing import *\nset_start_method('fork')\n"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "sub.to_csv('Froza_and_Pascal.csv',index=False)",
+   "sub.to_csv('/work/seed_a/Froza_and_Pascal.csv',index=False)"
+  ],
+  [
+   "np.array_split(df, cpu_count())",
+   "[df.iloc[i] for i in np.array_split(np.arange(len(df)), cpu_count())]"
+  ],
+  [
+   "d_median[c]).astype(np.int)",
+   "d_median[c]).astype(int)"
+  ],
+  [
+   "d_mean[c]).astype(np.int)",
+   "d_mean[c]).astype(int)"
+  ],
+  [
+   "== val).astype(np.int)",
+   "== val).astype(int)"
+  ],
+  [
+   "5000,  watchlist, feval=gini_xgb,",
+   "5000,  evals=watchlist, custom_metric=gini_xgb,"
+  ],
+  [
+   "sub['target'] = model.predict(xgb.DMatrix(test), ntree_limit=model.best_ntree_limit)\n\n### Submission\n\nsub['target'] = model.predict(xgb.DMatrix(test), ntree_limit=model.best_ntree_limit)",
+   "sub['target'] = model.predict(xgb.DMatrix(test), iteration_range=(0, model.best_iteration + 1))\n\n### Submission\n\nsub['target'] = model.predict(xgb.DMatrix(test), iteration_range=(0, model.best_iteration + 1))"
+  ],
+  [
+   "train['ps_reg_A'].replace(19,-1, inplace=True)",
+   "train['ps_reg_A'] = train['ps_reg_A'].replace(19,-1)"
+  ],
+  [
+   "train['ps_reg_M'].replace(51,-1, inplace=True)",
+   "train['ps_reg_M'] = train['ps_reg_M'].replace(51,-1)"
+  ],
+  [
+   "test['ps_reg_A'].replace(19,-1, inplace=True)",
+   "test['ps_reg_A'] = test['ps_reg_A'].replace(19,-1)"
+  ],
+  [
+   "test['ps_reg_M'].replace(51,-1, inplace=True)",
+   "test['ps_reg_M'] = test['ps_reg_M'].replace(51,-1)"
+  ],
+  [
+   "'eval_metric': 'auc', 'seed': 99, 'silent': True}",
+   "'eval_metric': 'auc', 'seed': 99, 'silent': True, 'nthread': 4}"
+  ]
+ ]
+}

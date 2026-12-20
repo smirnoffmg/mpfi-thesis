@@ -1,0 +1,24 @@
+{
+  "competition": "flavours-of-physics",
+  "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author's seed 2), original-env/patches-noise.json (seed 3), inputs by original-env/build_inputs.py; patches.md",
+  "holdout": "a fifth of the rows, stratified by signal (20.10/2)",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "roc_auc",
+    "adapter": 0.91879,
+    "dummy": 0.5,
+    "review": "REVIEW: the author writes the submission only when the KS (check_agreement) and CvM (check_correlation) checks pass (cell 12; the comment says not every run passes, i.e. the author re-ran until they did). On our training part KS fails at the author's seed 2 (0.0929 > 0.09) and at seed 3 (0.0949), so the original as written writes no submission. Closest rule 02.11 (e): a minimal patch around the submission, the same in adapter and original — the gate is printed and the submission written either way, the adapter has no gate. (e) speaks of failures caused by our holdout; this one comes from the model trained on our smaller training part and does not touch the holdout, and the alternative reading is a base-run failure (exclusion). Also open for CES: whether a perturbed run that fails the author's gate should count as a failed run; the adapter never applies the gate. Agent review 27: on the 8000-row smoke slice the gate passed (KS 0.0439), so whether the gate fails depends on seed and size; a conditional to_csv may be closer to 02.11 (d)/(x) than to (e).",
+    "note": "FLAG high-noise: threshold 0.1119 (original seed 2 vs 3); adapter scores 1.8e-08 to 1.0, 11817 distinct of 13511, one row at the label boundary score 0.84806 (8335 positive labels at share 0.6169); no single-class run. Training filter (cell 4): min_ANNmuon <= 0.4 drops 23584 of 54042 training rows (43.6 %, more than a third), signal share 0.617 -> 0.794; min_ANNmuon is a training-only column (12.10/12) read on training rows only, transferred under 02.11 (c) by 05.11 (w), joined back to the frame by id, not among MSS_COLUMNS and never a feature. The threshold 0.4 and the hyperparameters of cell 7 (eta 0.4, max_depth 6, min_child_weight 3, subsample 0.5, colsample_bytree 0.7, 300 rounds) are typed by the author, where chosen is not recorded in the notebook: 04.11 (j). The KS < 0.09 and CvM < 0.002 limits of the gate are the competition's published checks: 05.11 (q). Seeds rule: the author's \"seed\": 2 on the booster is replaced by the run's model seed; there is no other random step. SPDhits and id are dropped by the author (not MSS). MSS columns IPSig, IP and dira reach the model as raw features; no operation on them raises on a missing value (xgboost takes NaN). No preprocessing is fitted, nothing is filled or encoded on the holdout.",
+    "decision": "User decision 06.11 (af): kept with the patch."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.91879,
+    "noise_original": 0.1119,
+    "noise_adapter": 0.1092,
+    "threshold": 0.1119,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "Adapter seed 2 and the original's seed 2 agree seed for seed: 0 of 13511 labels differ; max score difference 2.98e-08 against the submission read with float_precision='round_trip' — the original writes xgboost's float32 scores as text, and float32 of that text equals the adapter's float32 score on every row (measured). Original seed 3: roc_auc 0.92137; adapter seeds 0/1/2: 0.92014/0.92304/0.91879; adapter noise by pairs 0-1 0.1039, 0-2 0.1092, 1-2 0.1058. Both original runs fail the author's KS gate (0.0929, 0.0949) and write the submission only through the 02.11 (e) patch (see review). Base run and repeat at seed 2: identical labels and metric."
+  }
+}

@@ -1,0 +1,87 @@
+{
+ "skip_cells": [
+  2,
+  3,
+  5,
+  6,
+  9,
+  10,
+  17,
+  19,
+  27,
+  30,
+  31,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  45,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/loan-default-prediction/train_v2.csv.zip')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/loan-default-prediction/test_v2.csv.zip')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "corr_matrix = df.corr().abs()\nsns.heatmap(df.corr())",
+   "corr_matrix = df.corr(numeric_only=True).abs()"
+  ],
+  [
+   "test_float_train.drop('f5', axis = 1)",
+   "test_float_train.drop('f5', axis = 1, errors='ignore')"
+  ],
+  [
+   "test_float_train.drop('f531', axis = 1)",
+   "test_float_train.drop('f531', axis = 1, errors='ignore')\ntest_float_train = test_float_train.drop('f419', axis = 1)"
+  ],
+  [
+   "loss_fact0_float_no_out.append(loss_fact1_float_no_out)",
+   "pd.concat([loss_fact0_float_no_out, loss_fact1_float_no_out])"
+  ],
+  [
+   "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)",
+   "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=17)"
+  ],
+  [
+   "write_to_submission_file(classifier.predict(test_float_train), out_file=\"logistic_regression_loan_default_prediction.csv\")",
+   "write_to_submission_file(classifier.predict(test_float_train.to_numpy()), out_file=\"/work/out/logistic_regression_loan_default_prediction.csv\")"
+  ]
+ ]
+}

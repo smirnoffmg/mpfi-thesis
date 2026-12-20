@@ -1,0 +1,20 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "df_sub.to_csv('submission.csv', index=False)",
+   "df_sub.to_csv('/work/out/submission.csv', index=False)"
+  ],
+  [
+   "xform_data = self.transform_.transform(X, y)",
+   "xform_data = self.transform_.transform(X)"
+  ]
+ ]
+}

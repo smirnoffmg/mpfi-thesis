@@ -1,0 +1,27 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run, seed 0), patches-noise.json (noise run, seed 1)",
+ "holdout": "a fifth of the rows, seed 20261020 (20.10/2); RMSLE on revenue",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 2.15547,
+  "dummy": 3.02509,
+  "review": "REVIEW: cell 35 encodes original_language as 1 for 'en', 2 for 'zh', 0 otherwise, values typed in by hand as 'the highest grossing' after the revenue-by-language plot of cell 34, presumably read on the full Kaggle train (which contains our holdout); transferred as written by the closest rule (02.11 c: target-informed choices on the training data are kept), the question is whether a category list chosen on the full train is leakage (02.11 f).",
+  "note": "21.10/1: four submissions (random forest cell 67, LightGBM 74, XGBoost 79, GradientBoosting 81), none named as chosen; the last, GradientBoostingRegressor with defaults fitted on the 80 % train_test_split of cell 70, is carried over. Author bug kept as written: cell 38 sets the test's release_date from the training frame, aligned by index, so holdout row i gets the weekday of training row i (73.7 % of holdout rows get a weekday other than their own). Test filled with its own statistics (open question to the user): runtime gaps of the holdout filled with the holdout mean (cell 51), 1 of 600 holdout rows (0.17 %), mean 108.17 on the holdout vs 107.78 on the training part. The split and the booster are unseeded in the notebook and get the model seed (01.11 a)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.15547,
+  "noise_original": 0.2118,
+  "noise_adapter_pairs": {
+   "0-1": 0.2118,
+   "0-2": 0.21,
+   "1-2": 0.2326
+  },
+  "threshold": 0.2326,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match, largest relative difference 2.2e-16; the noise comes from the seeded 80 % split of cell 70"
+ }
+}

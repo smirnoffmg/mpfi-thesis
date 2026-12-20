@@ -1,0 +1,8 @@
+{
+ "competition": "springleaf-marketing-response",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md, E70 exclusion reasons; 02.11 (f)). The model reads train.csv and test.csv from /kaggle/input/email-resposne-eng/ (original/python-lightgbm.ipynb cells 2 and 6), a user dataset outside the competition's files and not listed in kernel-metadata.json dataset_sources; the notebook takes it as an already numeric matrix (train.iloc[:, :-1].values, test.values straight into LGBMClassifier, cells 2, 4, 7), so the preprocessing that turned the springleaf tables into it was done outside the notebook and is not available to replay on our training part and holdout.",
+  "note": "Everything inside the notebook is transferable (LGBMClassifier with hand-typed hyperparameters and scale_pos_weight = neg/pos from the training target, cells 3-4), but its input features come from the external dataset; if that dataset was derived from the full Kaggle train it would also fall under 02.11 (f). Not run: no adapter, environment or E71 check was built."
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data — the notebook (the Kaggle Intro to ML course exercises) reads no file of new-york-city-taxi-fare-prediction: its inputs are melb_data.csv from the non-competition dataset dansbecker/melbourne-housing-snapshot (cells 2, 13), train.csv from dansbecker/home-data-for-ml-course (cell 3) and train.csv/test.csv of house-prices-advanced-regression-techniques (cell 18); every model (DecisionTreeRegressor cells 6-14, RandomForestRegressor cells 16 and 18, the final rf_model_on_full_data and submission of cell 18) predicts house Price/SalePrice from housing columns (LotArea, YearBuilt, Rooms, Landsize, ...) that the taxi frame (pickup/dropoff coordinates, datetime, passenger_count, target fare_amount) does not have, so no pipeline of the author can run on this competition's training part; the competition appears only in kernel-metadata competition_sources"
+ }
+}

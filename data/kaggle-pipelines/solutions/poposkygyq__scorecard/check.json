@@ -1,0 +1,8 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model — the notebook only cleans cs-training.csv and never predicts SeriousDlqin2yrs: drops rows with missing NumberOfDependents (cell 2), imputes MonthlyIncome with a RandomForestRegressor (random_state 0, 200 trees, depth 3) fitted on the rows where it is known (cells 3-4), drops remaining NaN and duplicates and writes MissingData.csv (cell 5), then counts a column 'default.payment.next.month' that this data does not have (cell 6), leaves cell 7 empty and stops at an indented fragment (cell 8, IndentationError); the only fit/predict is the income imputer, there is no classifier, no prediction on held-out rows and no submission, and roc_auc_score is imported but never called, so building a pipeline would mean inventing the author's model",
+  "rule": "user decision 02.11 (d): no model -> transfer impossible"
+ }
+}

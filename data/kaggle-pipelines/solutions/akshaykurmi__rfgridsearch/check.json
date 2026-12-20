@@ -1,0 +1,24 @@
+{
+ "competition": "homesite-quote-conversion",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "shared holdout of the competition (20.10/2), stratified a fifth of the rows; ROC AUC",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.936854
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.93685,
+  "noise_original": 0.0168,
+  "noise_adapter_pairs": {
+   "0-1": 0.0168,
+   "0-2": 0.0159,
+   "1-2": 0.0151
+  },
+  "threshold": 0.0168,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; the author seeds nothing, so seed_a gives the forest random_state 0 and seed_b 1; the feature matrices of adapter and original are bitwise equal on both parts; the search picks max_features 9, min_samples_leaf 20, 200 trees at seed 0; about 2 min per run on 4 threads; a repeat of the adapter at seed 0 gives identical predictions"
+ }
+}

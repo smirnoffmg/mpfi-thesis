@@ -1,0 +1,43 @@
+{
+ "skip_cells": [
+  4
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "training_samples = df_train.as_matrix()",
+   "training_samples = df_train.to_numpy()"
+  ],
+  [
+   "test_samples = df_test.as_matrix()",
+   "test_samples = df_test.to_numpy()"
+  ],
+  [
+   "training_samples = training_samples.astype(np.float)",
+   "training_samples = training_samples.astype(float)"
+  ],
+  [
+   "test_samples = test_samples.astype(np.float)",
+   "test_samples = test_samples.astype(float)"
+  ],
+  [
+   "xgb_cv_res.plot(y=['test-mae-mean', 'train-mae-mean'], grid=True, logx=True)\nplt.xlabel('Round')\nplt.ylabel('mae')\nplt.show()\n",
+   ""
+  ],
+  [
+   "df_res.to_csv('result.csv', index=False)",
+   "df_res.to_csv('/work/out/result.csv', index=False)"
+  ]
+ ]
+}

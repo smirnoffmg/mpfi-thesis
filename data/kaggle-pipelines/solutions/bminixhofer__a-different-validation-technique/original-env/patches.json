@@ -1,0 +1,61 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "import xgboost as xgb\n",
+   ""
+  ],
+  [
+   "sns.jointplot(predictions_sample.index, predictions_sample, size=10, stat_func=None,\n              marginal_kws=dict(bins=15), joint_kws=dict(s=3))",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "import psutil\nfrom tqdm._tqdm_notebook import tqdm_notebook as tqdm\n\ntqdm.pandas()\nsns.set(style=\"white\", color_codes=True)\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "row.iloc[row.nonzero()]",
+   "row.iloc[np.flatnonzero(row.to_numpy())]"
+  ],
+  [
+   "train.iloc[:, 2:].progress_apply(",
+   "train.iloc[:, 2:].apply("
+  ],
+  [
+   "test.iloc[:, 1:].progress_apply(",
+   "test.iloc[:, 1:].apply("
+  ],
+  [
+   "early_stopping_rounds=100, \n                      verbose_eval=2000, \n                      evals_result=evals_result)\n\n    valid_preds = model.predict(",
+   "callbacks=[lgb.early_stopping(100), lgb.log_evaluation(2000), lgb.record_evaluation(evals_result)])\n\n    valid_preds = model.predict("
+  ],
+  [
+   "early_stopping_rounds=100, \n                      verbose_eval=2000, \n                      evals_result=evals_result)\n    \n    valid_preds = np.exp(",
+   "callbacks=[lgb.early_stopping(100), lgb.log_evaluation(2000), lgb.record_evaluation(evals_result)])\n    \n    valid_preds = np.exp("
+  ],
+  [
+   "np.save('weights.npy', predictions.values)",
+   "np.save('/work/seed_a/weights.npy', predictions.values)"
+  ],
+  [
+   "    'metric': 'rmse',\n",
+   "    'metric': 'rmse',\n    'seed': 100,\n"
+  ],
+  [
+   "submission.to_csv('submission.csv', index=False)",
+   "submission.to_csv('/work/seed_a/submission.csv', index=False)"
+  ]
+ ]
+}

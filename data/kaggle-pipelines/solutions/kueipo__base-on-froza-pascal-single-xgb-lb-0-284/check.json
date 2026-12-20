@@ -1,0 +1,28 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 99) and patches-noise.json (seed 1); patches.md",
+ "holdout": "the competition's shared holdout (20.10/2): 80000 training rows, 20000 holdout rows, stratified",
+ "e70": {
+  "status": "excluded",
+  "reason": "leakage under 02.11 (f), user decision 05.11 (l), agent review of batch 20: the ps_reg_03 reconstruction (l. 43-57) is Pascal's decoding of the column, found by studying Kaggle data outside the script (the full train contains our holdout); a decoded or reconstructed feature is (f), unlike plain label-free arithmetic on columns."
+ },
+ "before_review": {
+  "e70": {
+   "conditions_1_3": "pass",
+   "metric": "normalized_gini",
+   "adapter": 0.26903,
+   "note": "The XGBoost hyperparameters (eta 0.025, max_depth 4, min_child_weight 100, alpha 4, subsample and colsample) are typed in by hand; the script shows no search for them. Medians, means and one-hot values are fitted on the training part only, and the holdout is transformed with them, as the author's test is. There is no row filter. The split for early stopping keeps the author's fixed random_state 99, and the booster seed is the run's model seed. MSS column ps_calc_02 is dropped by the author (l. 33-35).",
+   "review": "REVIEW: does 02.11 (f) cover Pascal's reconstruction of ps_reg_03 into ps_reg_A and ps_reg_M (l. 43-57), a formula found outside the script (Pascal's kernel, cited at l. 14) on Kaggle data, and the drop of every ps_calc_* column, typed in by hand (l. 33-35) and presumably chosen on the full Kaggle train that contains our holdout? Both use feature values only and no holdout label reaches the model, so both were transferred as written by the closest rule, 02.11 (c)."
+  },
+  "e71": {
+   "status": "equivalent",
+   "original": 0.26903,
+   "noise_original": 0.0075,
+   "noise_adapter": 0.0089,
+   "threshold": 0.0089,
+   "divergence": 0.0,
+   "rule": "20.10/6, 20.10/7, 20.10/10",
+   "note": "exact match: 0 of 20000 labels differ at the class share (734 positive), and the repeat at seed 99 is bitwise identical. Adapter noise by pair: 0-1 0.0074, 0-2 0.0081, 1-2 0.0089. Every holdout score is nonzero."
+  }
+ }
+}

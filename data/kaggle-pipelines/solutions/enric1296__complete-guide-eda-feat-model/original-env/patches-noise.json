@@ -1,0 +1,171 @@
+{
+ "skip_cells": [
+  7,
+  9,
+  11,
+  12,
+  14,
+  26,
+  27,
+  30,
+  31,
+  41,
+  44,
+  46,
+  47,
+  54,
+  61,
+  62,
+  67,
+  78,
+  83,
+  98,
+  100,
+  102,
+  112,
+  114,
+  115,
+  119,
+  120,
+  122,
+  128,
+  130,
+  131,
+  132,
+  133,
+  137,
+  142,
+  145,
+  147
+ ],
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\nimport sys\nOUT = sys.argv[1]\n"
+  ],
+  [
+   "import seaborn as sns \n",
+   ""
+  ],
+  [
+   "path = '../input/'",
+   "path = '/private/tmp/enric1296/work/'"
+  ],
+  [
+   "pd.read_csv(path + 'train.csv')",
+   "pd.read_csv(path + 'train_part.csv')"
+  ],
+  [
+   "pd.read_csv(path + 'test.csv')",
+   "pd.read_csv(path + 'test_part.csv')"
+  ],
+  [
+   "train.runtime[train.id == 391] = 86 #Il peor natagle de la meva vida",
+   "train.loc[train.id == 391, 'runtime'] = 86 #Il peor natagle de la meva vida"
+  ],
+  [
+   "train.runtime[train.id == 592] = 90 #А поутру они проснулись",
+   "train.loc[train.id == 592, 'runtime'] = 90 #А поутру они проснулись"
+  ],
+  [
+   "train.runtime[train.id == 925] = 95 #¿Quién mató a Bambi?",
+   "train.loc[train.id == 925, 'runtime'] = 95 #¿Quién mató a Bambi?"
+  ],
+  [
+   "train.runtime[train.id == 978] = 93 #La peggior settimana della mia vita",
+   "train.loc[train.id == 978, 'runtime'] = 93 #La peggior settimana della mia vita"
+  ],
+  [
+   "train.runtime[train.id == 1256] = 92 #Cipolla Colt",
+   "train.loc[train.id == 1256, 'runtime'] = 92 #Cipolla Colt"
+  ],
+  [
+   "train.runtime[train.id == 1542] = 93 #Все и сразу",
+   "train.loc[train.id == 1542, 'runtime'] = 93 #Все и сразу"
+  ],
+  [
+   "train.runtime[train.id == 1875] = 86 #Vermist",
+   "train.loc[train.id == 1875, 'runtime'] = 86 #Vermist"
+  ],
+  [
+   "train.runtime[train.id == 2151] = 108 #Mechenosets",
+   "train.loc[train.id == 2151, 'runtime'] = 108 #Mechenosets"
+  ],
+  [
+   "train.runtime[train.id == 2499] = 108 #Na Igre 2. Novyy Uroven",
+   "train.loc[train.id == 2499, 'runtime'] = 108 #Na Igre 2. Novyy Uroven"
+  ],
+  [
+   "train.runtime[train.id == 2646] = 98 #同桌的妳",
+   "train.loc[train.id == 2646, 'runtime'] = 98 #同桌的妳"
+  ],
+  [
+   "train.runtime[train.id == 2786] = 111 #Revelation",
+   "train.loc[train.id == 2786, 'runtime'] = 111 #Revelation"
+  ],
+  [
+   "train.runtime[train.id == 2866] = 96 #Tutto tutto niente niente",
+   "train.loc[train.id == 2866, 'runtime'] = 96 #Tutto tutto niente niente"
+  ],
+  [
+   "test.runtime[test.id == 4074] = 103 #Shikshanachya Aaicha Gho",
+   "test.loc[test.id == 4074, 'runtime'] = 103 #Shikshanachya Aaicha Gho"
+  ],
+  [
+   "test.runtime[test.id == 4222] = 93 #Street Knight",
+   "test.loc[test.id == 4222, 'runtime'] = 93 #Street Knight"
+  ],
+  [
+   "test.runtime[test.id == 4431] = 100 #Плюс один",
+   "test.loc[test.id == 4431, 'runtime'] = 100 #Плюс один"
+  ],
+  [
+   "test.runtime[test.id == 5520] = 86 #Glukhar v kino",
+   "test.loc[test.id == 5520, 'runtime'] = 86 #Glukhar v kino"
+  ],
+  [
+   "test.runtime[test.id == 5845] = 83 #Frau Müller muss weg!",
+   "test.loc[test.id == 5845, 'runtime'] = 83 #Frau Müller muss weg!"
+  ],
+  [
+   "test.runtime[test.id == 5849] = 140 #Shabd",
+   "test.loc[test.id == 5849, 'runtime'] = 140 #Shabd"
+  ],
+  [
+   "test.runtime[test.id == 6210] = 104 #Le dernier souffle",
+   "test.loc[test.id == 6210, 'runtime'] = 104 #Le dernier souffle"
+  ],
+  [
+   "test.runtime[test.id == 6804] = 145 #Chaahat Ek Nasha..",
+   "test.loc[test.id == 6804, 'runtime'] = 145 #Chaahat Ek Nasha.."
+  ],
+  [
+   "test.runtime[test.id == 7321] = 87 #El truco del manco",
+   "test.loc[test.id == 7321, 'runtime'] = 87 #El truco del manco"
+  ],
+  [
+   "train['Year'] = train.release_date.dt.year\n",
+   "train['Year'] = train.release_date.dt.year.astype('int64')\n"
+  ],
+  [
+   "test['Year'] = test.release_date.dt.year\n",
+   "test['Year'] = test.release_date.dt.year.astype('int64')\n"
+  ],
+  [
+   "xgb_pred = np.expm1(xgb_model.predict(xgb.DMatrix(X_test), ntree_limit=xgb_model.best_ntree_limit))\npd.DataFrame({'id': test.id, 'revenue': xgb_pred}).to_csv('xgbsubmission.csv', index=False)",
+   ""
+  ],
+  [
+   "pd.DataFrame({'id': test.id, 'revenue': ens_pred}).to_csv('enssubmission.csv', index=False)",
+   "pd.DataFrame({'id': test.id, 'revenue': ens_pred}).to_csv(OUT + '/submission.csv', index=False)"
+  ],
+  [
+   "          seed = 12, n_estimators = 2000)",
+   "          seed = 13, n_estimators = 2000)"
+  ],
+  [
+   "                                 random_seed=12)",
+   "                                 random_seed=13)"
+  ]
+ ]
+}

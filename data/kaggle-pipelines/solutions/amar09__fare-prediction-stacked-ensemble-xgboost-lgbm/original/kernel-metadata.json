@@ -1,0 +1,25 @@
+{
+  "id": "amar09/fare-prediction-stacked-ensemble-xgboost-lgbm",
+  "id_no": 1441105,
+  "title": "Fare prediction: Stacked ensemble XGBoost & LGBM",
+  "code_file": "fare-prediction-stacked-ensemble-xgboost-lgbm.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "beginner",
+    "xgboost",
+    "ensembling"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:6cf88ef21d663c3bff1f767c43b8bcc02676927f2f371b8e5a773cf35e2aa517",
+  "machine_shape": "None"
+}

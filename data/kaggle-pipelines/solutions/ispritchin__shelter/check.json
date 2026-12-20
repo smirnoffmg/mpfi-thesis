@@ -1,0 +1,22 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run, seed 0) and patches-noise.json (noise run, seed 10000)",
+ "holdout": "the competition's shared stratified fifth (20.10/2): 21383 training rows, 5346 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 0.77772,
+  "dummy": 1.24314,
+  "note": "Submitted model: the default GradientBoostingClassifier of cell 61 refitted on all training rows, predict_proba submitted (cell 62); the author's random_state is unset and takes the run seed (01.11 a). The validation split and the 500-tree model of cell 57 are unseeded and stay so in the original (05.11 p): their output is only printed. Preprocessing is fitted on the training part only (cells 48-51). Hand-typed choices (04.11 j): the eight selected features of cell 54, chosen by the author on the full Kaggle train (the importances of cell 58 and the plots of cells 17-39); unit constants of string_to_day (52.1429 weeks, 365.25 days per year) and the month-to-season map, external facts (05.11 q). MSS columns (20.10/4): all three reach the model, none is dropped, encoded or filled on the holdout alone, none sets a training filter. DateTime is parsed with the author's strict format '%Y-%m-%d %H:%M:%S' (cell 9; pd.to_datetime with that format in the adapter), so a perturbed value that is not such a date string raises and the run fails. Name becomes its length (cell 30), a missing name 0 by the imputer fitted on training (28.6 % missing in training, 29.3 % in the holdout). SexuponOutcome becomes the IsIntact and IsUnknown flags by substring; under pandas 3 str columns a missing value gives False and the most-frequent fill never fires (one training row, A667395; 05.11 s, no imitation of the old object behaviour). Not constant: 5141 distinct probability rows of 5346, labels of all five classes (Adoption 2525, Died 7, Euthanasia 85, Return_to_owner 939, Transfer 1790)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.77772,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "compare.py has no mlogloss (it stops: 'compare by hand'); compared by hand by its multiclass rule, the share of differing labels (argmax of the submitted probabilities) on all 5346 holdout rows, from the saved adapter .npz files of seeds 0, 1, 2 and the two submissions. Adapter seed 0 vs original seed 0: 0 labels differ, and the probabilities agree to the last bit at seed 0 and at seed 10000 (max difference 0.0 with float_precision='round_trip'; 1.1e-16 with pandas' default CSV float parser); adapter and original agree seed for seed. Threshold 0: with subsample 1.0 and max_features None the seed only permutes the candidate features of each split, which matters only for ties in the split gain; original seeds 0 and 10000 change the probabilities of 9 rows (max 0.0359) and no label, adapter mlogloss 0.77772 / 0.77779 / 0.77780 at seeds 0 / 1 / 2 with identical labels. This pipeline has no seed noise floor on labels in CES. Base run and repeat at seed 0 give identical predictions. Original runs 21.5 s each, adapter 6.7 s."
+ }
+}

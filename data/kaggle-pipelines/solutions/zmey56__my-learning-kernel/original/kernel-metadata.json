@@ -1,0 +1,23 @@
+{
+  "id": "zmey56/my-learning-kernel",
+  "id_no": 2894153,
+  "title": "My learning kernel",
+  "code_file": "my-learning-kernel.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "beginner"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bioresponse"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:73a9abfa5306e065bf0be3a7875ff2ec0318bc8174164148b340348042f7af63",
+  "machine_shape": "None"
+}

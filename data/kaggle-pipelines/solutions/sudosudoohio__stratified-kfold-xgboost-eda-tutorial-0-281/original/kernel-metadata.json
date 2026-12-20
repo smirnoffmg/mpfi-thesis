@@ -1,0 +1,26 @@
+{
+  "id": "sudosudoohio/stratified-kfold-xgboost-eda-tutorial-0-281",
+  "id_no": 379640,
+  "title": "Stratified KFold+XGBoost+EDA Tutorial(0.281)",
+  "code_file": "stratified-kfold-xgboost-eda-tutorial-0-281.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "xgboost",
+    "exploratory data analysis",
+    "decision tree",
+    "gradient boosting"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

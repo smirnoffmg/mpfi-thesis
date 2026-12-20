@@ -1,0 +1,89 @@
+{
+ "skip_cells": [
+  2,
+  30,
+  32,
+  35,
+  38,
+  41,
+  44,
+  47,
+  50,
+  102,
+  106
+ ],
+ "replace": [
+  [
+   "train_data = pd.read_csv(\"train.tsv\", sep='\\t') ",
+   "train_data = pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "test_data = pd.read_csv(\"../input/mercari-price-suggestion-challenge/test_stg2.tsv.zip\" , sep='\\t')",
+   "test_data = pd.read_csv('/work/test_part.csv').rename(columns={'train_id': 'test_id'})"
+  ],
+  [
+   "submission.to_csv(\"submission.csv\", index = False)",
+   "submission.to_csv(\"/work/out/submission.csv\", index = False, float_format='%.17g')"
+  ],
+  [
+   "lgbm_reg = lightgbm.LGBMRegressor()\nprint(\"LGBM Regression\")",
+   "lgbm_reg = lightgbm.LGBMRegressor(n_jobs=4)\nprint(\"LGBM Regression\")"
+  ],
+  [
+   "lgbm_reg = lightgbm.LGBMRegressor()\nprint(\"LGBM Regression (After",
+   "lgbm_reg = lightgbm.LGBMRegressor(n_jobs=4)\nprint(\"LGBM Regression (After"
+  ],
+  [
+   "xgb_reg = xgboost.XGBRegressor(**xgb_params)\nprint(\"XGBoost Regression\")",
+   "xgb_reg = xgboost.XGBRegressor(**xgb_params, n_jobs=4)\nprint(\"XGBoost Regression\")"
+  ],
+  [
+   "xgb_reg = xgboost.XGBRegressor(**xgb_params)\nprint(\"XGB Regression (After",
+   "xgb_reg = xgboost.XGBRegressor(**xgb_params, n_jobs=4)\nprint(\"XGB Regression (After"
+  ],
+  [
+   "ridge_reg = linear_model.Ridge(solver = \"saga\", fit_intercept=False)",
+   "ridge_reg = linear_model.Ridge(solver = \"saga\", fit_intercept=False, random_state=0)"
+  ],
+  [
+   "import pandas as pd\ntrain_data = ",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\ntrain_data = "
+  ],
+  [
+   "    data.category_name.fillna(value = \"Other/Other/Other\", inplace = True)",
+   "    data['category_name'] = data.category_name.fillna(value = \"Other/Other/Other\")"
+  ],
+  [
+   "    data.brand_name.fillna(value = \"Unknown brand\", inplace = True)",
+   "    data['brand_name'] = data.brand_name.fillna(value = \"Unknown brand\")"
+  ],
+  [
+   "    data.item_description.fillna(value = \"No description\", inplace = True)",
+   "    data['item_description'] = data.item_description.fillna(value = \"No description\")"
+  ],
+  [
+   "    df['category_name'].fillna(value='missing', inplace=True)",
+   "    df['category_name'] = df['category_name'].fillna(value='missing')"
+  ],
+  [
+   "    df['brand_name'].fillna(value='None', inplace=True)",
+   "    df['brand_name'] = df['brand_name'].fillna(value='None')"
+  ],
+  [
+   "    df['item_description'].fillna(value='None', inplace=True)",
+   "    df['item_description'] = df['item_description'].fillna(value='None')"
+  ],
+  [
+   "    Y_train = Y_train[:, np.newaxis].ravel()",
+   "    Y_train = np.asarray(Y_train)[:, np.newaxis].ravel()"
+  ],
+  [
+   "combined_data[['item_condition_id', 'shipping']], sparse=True).values)",
+   "combined_data[['item_condition_id', 'shipping']], sparse=False).values.astype(float))"
+  ],
+  [
+   "vocab = cvectorizer.get_feature_names()",
+   "vocab = cvectorizer.get_feature_names_out()"
+  ]
+ ]
+}

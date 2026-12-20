@@ -1,0 +1,22 @@
+{
+  "competition": "santander-value-prediction-challenge",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 17), patches-noise.json (seed 18)",
+  "holdout": "the shared 20 % of rows, seed 20261020, not stratified (regression; 20.10/2): 3567 training rows, 892 holdout rows",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "rmsle",
+    "adapter": 1.39417,
+    "dummy": 1.70903,
+    "note": "FLAG ces-fails: the author's zero count (line 20, [...][0] over value_counts) raises IndexError for a column with no zero value; probe (probe.log): mean_imputation and gaussian_noise (doses 0.01 and 1.0 probed; every row gets noise, so no zero is left) raise IndexError on all three MSS columns f190486d6, 024c577b9, 5c6487af1; zero_fill does not raise but makes the column all zeros, so the 98 % zero filter drops it and it no longer reaches the model; (screening only) partial_missing raises ValueError in PCA ('Input X contains NaN'); category_typo does not apply to these numeric columns (CES raises PerturbationNotApplicable and skips it; agent review 30). FLAG high-noise: threshold 0.1373 (median relative difference between seeds); adapter scores at seed 17 range 71028 to 31675509, 887 distinct of 892 (regression, no label boundary). Seeds rule: the author typed random_state=17 on all six decompositions and random_seed=17 on CatBoost; all take the run's seed (seed 17 is the author's run, original noise run 18); the KFold seed 546789 stays fixed. 04.11 (j): PERC_TRESHOLD 0.98 and N_COMP 22 (lines 14-15) and the CatBoost hyperparameters (lines 102-113) are typed by the author, chosen outside the script on the full Kaggle train; transferred as written. The zero filter keeps 2079 of 4991 feature columns on our training part; it drops no rows. All three MSS columns are zero in 65-69 % of training rows and pass the filter in the base run. Decompositions are fitted on training rows only and applied to the holdout; no own-stat step. library drift (05.11 s): FastICA's default whiten changed from True (arbitrary variance) to 'unit-variance' in scikit-learn 1.3; kept in both adapter and original. Author's out-of-fold RMSLE on our training part 1.42530 (original run, seed 17) against holdout 1.39417."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 1.39417,
+    "noise_original": 0.1326,
+    "noise_adapter": 0.1373,
+    "threshold": 0.1373,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7",
+    "note": "exact: adapter seed 17 vs original seed 17 (submission read with float_precision='round_trip'), max absolute difference 0.0 over 892 rows; repeat run at seed 17 gives identical predictions"
+  }
+}

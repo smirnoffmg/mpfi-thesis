@@ -1,0 +1,25 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seeds), patches-noise.json (noise run)",
+ "holdout": "shared holdout of the competition, 20 % of rows, seed 20261020 (20.10/2); 3367 training rows, 842 held out",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "r2",
+  "adapter": 0.6048,
+  "note": "Label encoding of the text columns over the training and test rows together (l. 48-53) is transferred as written, as in the accepted eikedehling; MSS column X0 is encoded this way over training part and holdout together, so an unseen string does not raise. X127 and X314 (binary) and X0 reach all three models; the decompositions and LassoLarsCV refuse a missing value in them. No MSS column is dropped or filled; no training filter. Seeds rule: the author fixes random_state 420 on TruncatedSVD, PCA, FastICA, GaussianRandomProjection and SparseRandomProjection (l. 60-80) and xgboost runs on its library default seed 0 (library default seed replaced by the run seed); GradientBoostingRegressor (l. 141) is unseeded and takes the run seed (01.11 a). The column list is a set difference whose order follows the hash seed (l. 86); fixed to the table order in adapter and both patches files (01.11 a). 04.11 (j): n_comp 12 (l. 57), the xgb dict and 1250 rounds (l. 117-132), the stacked pipeline and its hyperparameters (l. 139-144; the boilerplate line 127 'Make sure that the class is labeled class' is TPOT's export header, so the stack was exported from a TPOT search run outside the script: a fixed, hand-typed structure, not AutoML inside fit, 02.11 g), and the blend weights 0.75/0.25 (l. 159), all typed by hand; the script names no source kernel. ID is a feature of all models, as the author has it. The printed in-sample R2 uses other weights (0.2855/0.7145, l. 153) and is not transferred."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.60483,
+  "noise_original": 0.0024,
+  "noise_adapter_pairs": {
+   "0-1": 0.0018,
+   "0-2": 0.0014,
+   "1-2": 0.0019
+  },
+  "threshold": 0.0024,
+  "divergence": 0.0006,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "compare.py at seed 420: divergence 0.000609 (median relative difference) against threshold 0.002425 (original seed_a vs seed_b). Seed 420 sets all seven random parts in the adapter, while the author's run keeps xgboost at its default seed 0 (05.11 m), so no single model seed replays it; with decompositions and GradientBoostingRegressor at 420 and xgboost at 0, the adapter matches the original exactly (median relative difference 0.0, largest absolute difference 1.4e-14). Adapter base run and repeat at seed 420 are identical."
+ }
+}

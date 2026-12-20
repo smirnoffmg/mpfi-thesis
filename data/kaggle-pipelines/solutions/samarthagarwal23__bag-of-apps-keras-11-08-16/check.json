@@ -1,0 +1,7 @@
+{
+ "competition": "talkingdata-mobile-user-demographics",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: a neural network without an sklearn-compatible step (hypothesis.md, E70 replacement reasons). The only submitted model is a Keras Sequential net (Dense-PReLU-Dropout x2, softmax; original/bag-of-apps-keras-11-08-16.py lines 322-336) trained with model.fit_generator on a custom sparse batch generator (line 338) and predicted with predict_generator (line 341), written to the submission at line 351; KerasClassifier is imported (line 35) but never used, and no scikit-learn or boosting model is fitted (xgboost, ensemble, KNeighbors imports are unused)."
+ }
+}

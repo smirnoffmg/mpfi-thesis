@@ -1,0 +1,61 @@
+{
+ "skip_cells": [
+  3,
+  7,
+  9
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "sns.set(style='white', context='notebook', palette='deep')\n",
+   ""
+  ],
+  [
+   "sns.set_palette(palette = mycols, n_colors = 4)\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "sample_submission = pd.read_csv(\"../input/sample_submission.csv\")",
+   "sample_submission = pd.read_csv('/work/test_part.csv', usecols=['Id'])"
+  ],
+  [
+   "sample_submission.to_csv('Stacking.csv', index=False)",
+   "sample_submission.to_csv('/work/out/Stacking.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "lgb_model_1 = LGBMClassifier(**lgb_params_1)",
+   "lgb_model_1 = LGBMClassifier(**{**lgb_params_1, 'seed': 100}, n_jobs=4)"
+  ],
+  [
+   "lgb_model_2 = LGBMClassifier(**lgb_params_2)",
+   "lgb_model_2 = LGBMClassifier(**{**lgb_params_2, 'seed': 100}, n_jobs=4)"
+  ],
+  [
+   "lgb_model_3 = LGBMClassifier(**lgb_params_3)",
+   "lgb_model_3 = LGBMClassifier(**{**lgb_params_3, 'seed': 100}, n_jobs=4)"
+  ],
+  [
+   "min_samples_split=10, random_state=10)",
+   "min_samples_split=10, random_state=11)"
+  ],
+  [
+   " seed=27)",
+   " seed=28)"
+  ],
+  [
+   "from xgboost.sklearn import XGBClassifier ",
+   "from xgboost.sklearn import XGBClassifier as _XGBClassifier\nfrom sklearn.preprocessing import LabelEncoder\n\n\nclass XGBClassifier(_XGBClassifier):\n    # xgboost 3 takes labels 0..n-1 only; the author's xgboost encoded 1..4 itself (20.10/7).\n    def fit(self, X, y, **kwargs):\n        self.encoder_ = LabelEncoder().fit(y)\n        return super().fit(X, self.encoder_.transform(y), **kwargs)\n\n    def predict(self, X, **kwargs):\n        return self.encoder_.inverse_transform(super().predict(X, **kwargs))\n"
+  ]
+ ]
+}

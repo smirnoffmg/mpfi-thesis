@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv', index_col=0)",
+   "pd.read_csv('/private/tmp/al0708/work/train_part.csv', index_col=0)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', index_col=0)",
+   "pd.read_csv('/private/tmp/al0708/work/test_part.csv', index_col=0)"
+  ],
+  [
+   "preds1 = model.predict(xgtest,ntree_limit=model.best_iteration)",
+   "preds1 = model.predict(xgtest,iteration_range=(0, model.best_iteration))"
+  ],
+  [
+   "preds2 = model.predict(xgtest,ntree_limit=model.best_iteration)",
+   "preds2 = model.predict(xgtest,iteration_range=(0, model.best_iteration))"
+  ],
+  [
+   "vec.fit_transform(train.append(test).T.to_dict().values())",
+   "vec.fit_transform(pd.concat([train, test]).T.to_dict().values())"
+  ],
+  [
+   "preds.to_csv('xgboost_alo708.csv')",
+   "preds.to_csv('/private/tmp/al0708/work/out/xgboost_alo708.csv')"
+  ]
+ ]
+}

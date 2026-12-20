@@ -1,0 +1,28 @@
+{
+  "id": "somang1418/eda-lgb-xgb-modelings-with-a-cute-panda-meme",
+  "id_no": 2894584,
+  "title": "EDA + LGB/XGB Modelings with a Cute(!) Panda Meme",
+  "code_file": "eda-lgb-xgb-modelings-with-a-cute-panda-meme.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "beginner",
+    "exploratory data analysis",
+    "data visualization",
+    "movies and tv shows"
+  ],
+  "dataset_sources": [
+    "kamalchhirang/tmdb-box-office-prediction-more-training-data"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:794b70072929e24dccd5f51c528655adf345760de454d694c2bb78ddc21655d6",
+  "machine_shape": "None"
+}

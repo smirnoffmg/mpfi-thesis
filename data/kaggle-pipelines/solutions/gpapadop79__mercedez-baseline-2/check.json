@@ -1,0 +1,25 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "the competition's shared holdout, 20 % of rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "r2",
+  "adapter": 0.59736,
+  "dummy": -0.001561
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.59736,
+  "noise_original": 0.00299,
+  "noise_adapter_pairs": {
+   "0-1": 0.00275,
+   "0-2": 0.00128,
+   "1-2": 0.00305
+  },
+  "threshold": 0.00305,
+  "divergence": 1.2e-08,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "match up to float rounding of the submission CSV (largest absolute difference 3.8e-06); adapter at model seed 42 = author's seed of PCA/FastICA, xgb.train seeded 42 in the original (01.11 a)"
+ }
+}

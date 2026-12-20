@@ -1,0 +1,7 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only model is a TensorFlow 1.x tf.estimator.Estimator MLP with a custom model_fn (tf.layers.dense 1024, 512, 256, 128 with relu, dropout 0.4 in training, dense 5 logits with softmax; weighted sparse_softmax_cross_entropy, Adam lr 0.01; numpy_input_fn batch 128, 50 epochs, shuffle, cells 9-11), and its probabilities are the submission (cell 14); sklearn supplies only LabelBinarizer, LabelEncoder, StandardScaler and train_test_split (cells 4, 7, 8), there is no sklearn/xgboost/lightgbm/catboost model in the notebook; same reason as the Keras MLPs excluded in talkingdata (draws.csv)"
+ }
+}

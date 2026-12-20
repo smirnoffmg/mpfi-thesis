@@ -1,0 +1,21 @@
+{
+  "id": "noewilbertipomamani/shelter-animal-outcomes-t1",
+  "id_no": 58201598,
+  "title": "Shelter Animal Outcomes T1",
+  "code_file": "shelter-animal-outcomes-t1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "shelter-animal-outcomes"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:7251358b29231b2d9eab6dfe950c0cfcc37fdf4fc1fe998b4d8e2caf393f3e8a",
+  "machine_shape": "NvidiaTeslaT4"
+}

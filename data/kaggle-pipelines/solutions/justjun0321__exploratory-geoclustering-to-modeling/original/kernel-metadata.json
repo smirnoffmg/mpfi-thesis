@@ -1,0 +1,29 @@
+{
+  "id": "justjun0321/exploratory-geoclustering-to-modeling",
+  "id_no": 1640526,
+  "title": "Exploratory + GeoClustering to modeling",
+  "code_file": "exploratory-geoclustering-to-modeling.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "feature engineering",
+    "clustering",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn",
+    "sklearn"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:f02613d3dc3818f8d579d92231ba61a30db377409fde665922641570b6c448d5",
+  "machine_shape": "None"
+}

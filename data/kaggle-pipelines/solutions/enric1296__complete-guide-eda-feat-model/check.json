@@ -1,0 +1,25 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2), 600 of 3000",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 1.92081,
+  "dummy": 3.7132
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1.92345,
+  "noise_original": 0.0665,
+  "noise_adapter_pairs": {
+   "0-1": 0.0664,
+   "0-2": 0.0685,
+   "1-2": 0.0701
+  },
+  "threshold": 0.0701,
+  "divergence": 0.0546,
+  "rule": "20.10/6, 20.10/7, 20.10/10, 21.10/1",
+  "note": "last of four submissions carried over by 21.10/1 (cell 144: 0.3 XGBRegressor full + 0.7 CatBoostRegressor, both on log1p revenue); compared at the author's seed 12, noise run seed 13 for both boosters; divergence is of the size of seed noise: a diagnostic run of the same script found X (2400x63), y (after the author's hand fixes of cell 19 and the x10^6 of cell 24) and X_test (600x63) bit-identical to the adapter's except the six TruncatedSVD components of production companies and countries (max abs difference 0.012 and 5e-5), which the author leaves unseeded and the adapter seeds with the model seed; the adapter also runs xgboost and CatBoost on one thread (CES_N_JOBS), the original on all; repeat of the adapter at seed 12 identical (max abs difference 0.0); three compatibility patches (patches.md): object strings, cell 22 runtime fixes as .loc (pandas 3 copy-on-write drops the chained assignment), Year as int64; the CatBoost early stopping watches rows it is fitted on and runs all 10000 iterations, kept; dummy is the training mean of revenue after the author's fixes; 20 s per run"
+ }
+}

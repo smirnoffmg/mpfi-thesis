@@ -1,0 +1,25 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run, mutual information seed 42), patches-noise.json (noise run, seed 1)",
+ "holdout": "the competition's shared holdout, 20 % of rows, seed 20261020 (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "r2",
+  "adapter": 0.5813,
+  "note": "Training rows with y above Q3 + 1.5 IQR of the training part's target are dropped (cells 10-13; 42 of 3367 rows; 02.11 c, a filter computed from the training target in the notebook); the IQR rule, the 80/20 split with random_state 42 (cell 18, kept fixed, the model is fitted on the 80 %: 2660 rows) and k = 30 of SelectKBest (cell 33) are the author's hand-typed choices, chosen in the notebook without a printed search (04.11 j). mutual_info_regression is unseeded in the author's code and takes the run's model seed (01.11 a). OrdinalEncoder, imputer and scaler are fitted on the training 80 % only; holdout categories unseen there (X2: 5 rows, X4: 1, X5: 1) become NaN and are filled with the training median, as the author's code does with test. Base run and repeat at seed 42 give identical predictions."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.5813,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match, largest absolute difference 1.4e-14; the threshold is 0: the only random step is the jitter of mutual_info_regression, and although its scores move with the seed (30th score 0.0742-0.0822 over seeds 0, 1, 2, 42), the same 30 features are selected at every seed (gap to the 31st 0.003-0.009), and the rest (ordinal encoding, median, scaling, least squares) is deterministic, so this pipeline has no seed noise floor in CES"
+ }
+}

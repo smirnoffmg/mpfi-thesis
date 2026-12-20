@@ -1,0 +1,25 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "r2",
+  "adapter": 0.566883,
+  "dummy": -0.001561
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.566883,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: largest absolute difference 1.4e-14 (CSV round trip), median relative 0; nothing random in the submission path (VarianceThreshold 0.03 and Ridge alpha 1 on all training rows, cell 43), so both noises are zero and a repeat is bitwise equal. Kept as written: training and test one-hot apart (cell 14), test '_bb' columns dropped and both cut to the common columns (cell 16) — vocabulary of the holdout's features only, no target. Exploration cells 12, 38, 40, 42 skipped in the original; they feed nothing into the submission"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "pd.read_csv('../input/GiveMeSomeCredit/cs-training.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "test = pd.read_csv('../input/GiveMeSomeCredit/cs-test.csv')",
+   "test = pd.read_csv('/work/test_part.csv')\ntest.insert(1, 'SeriousDlqin2yrs', np.nan)  # Kaggle's cs-test.csv has the target column, empty"
+  ],
+  [
+   "submission = pd.read_csv('../input/GiveMeSomeCredit/sampleEntry.csv')",
+   "submission = pd.DataFrame({'Id': test['Unnamed: 0'], 'Probability': 0.0})"
+  ],
+  [
+   "cross_val_score(lr, X, y, scoring='roc_auc', cv=cv, n_jobs=-1)",
+   "cross_val_score(lr, X, y, scoring='roc_auc', cv=cv, n_jobs=4)"
+  ],
+  [
+   "model_sub.to_csv('submission_file.csv', index = False)",
+   "model_sub.to_csv('/work/out/submission_file.csv', index = False)"
+  ]
+ ]
+}

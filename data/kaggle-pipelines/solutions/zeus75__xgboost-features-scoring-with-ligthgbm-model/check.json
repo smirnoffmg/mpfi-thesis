@@ -1,0 +1,7 @@
+{
+ "competition": "santander-value-prediction-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "leakage (condition 11, 12.10/5) and external data (transfer impossible, hypothesis.md): cells 4 and 14 of original/xgboost-features-scoring-with-ligthgbm-model.ipynb (0-based cell index) read train_leak.csv and test_leak.csv from the output of the kernel johnfarrell/breaking-lb-fresh-start-with-lag-selection (kernel-metadata.json kernel_sources), a 'compiled_leak' column of target values recovered from lagged rows of the full Kaggle train and test; log_leak is a feature of every model in cells 6 and 16, the feature selection threshold 0.7955 in cell 11 is chosen on scores with it, and cell 18 overwrites the submitted prediction with the leak value wherever it exists (test target values found outside the notebook, 12.10/5 and 02.11 (f); recovered leak, not leaderboard-probed labels)"
+ }
+}

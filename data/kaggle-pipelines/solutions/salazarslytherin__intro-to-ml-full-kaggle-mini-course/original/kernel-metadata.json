@@ -1,0 +1,25 @@
+{
+  "id": "salazarslytherin/intro-to-ml-full-kaggle-mini-course",
+  "id_no": 11170051,
+  "title": "Intro to ML full kaggle mini course  ",
+  "code_file": "intro-to-ml-full-kaggle-mini-course.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "dansbecker/home-data-for-ml-course",
+    "dansbecker/melbourne-housing-snapshot"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "house-prices-advanced-regression-techniques",
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:ebdbdb5b7debaf62389b5fee0012ee3855fb010de63f7e8c117e6b88fed82bad",
+  "machine_shape": "None"
+}

@@ -1,0 +1,24 @@
+{
+ "competition": "homesite-quote-conversion",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "shared holdout of the competition (20.10/2), stratified a fifth of the rows; ROC AUC",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.961118
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.96112,
+  "noise_original": 0.0475,
+  "noise_adapter_pairs": {
+   "0-1": 0.0475,
+   "0-2": 0.0462,
+   "1-2": 0.0438
+  },
+  "threshold": 0.0475,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: probabilities of adapter and original at seed 0 differ by at most 3.0e-08 (float32 written to CSV); the author's columns 1-297 by position keep the 296 table columns and weekday (Year and Month fall past position 297, kept), SelectKBest(f_classif, k=290) then drops seven on the training part (PersonalField28, PropertyField6, GeographicField10A, 10B, 56A, 58A, 61A); the author's booster seed is 0 ('seed': 0; the variable seed = 1718 is unused), so seed_a is the script as written and seed_b sets 'seed': 1; the original's thread count is set to 4 (all cores by default); about 3 s per adapter run on 4 threads, 5 s per original run; a repeat of the adapter at seed 0 gives identical predictions"
+ }
+}

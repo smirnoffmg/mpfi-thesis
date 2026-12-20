@@ -1,0 +1,32 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv', index_col='Id')",
+   "pd.read_csv('/work/train_part.csv', index_col='Id')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', index_col='Id')",
+   "pd.read_csv('/work/test_part.csv', index_col='Id')"
+  ],
+  [
+   "to_csv('submission_file.csv')",
+   "to_csv('/work/out/submission_file.csv')"
+  ],
+  [
+   "from sklearn.cross_validation import cross_val_score",
+   "from sklearn.model_selection import cross_val_score"
+  ],
+  [
+   "\tn_jobs=-1, verbose=1\n)\n\nprint(\"Cross-validation kappa\",",
+   "\tn_jobs=4, verbose=1\n)\n\nprint(\"Cross-validation kappa\","
+  ],
+  [
+   "#\n# Plot the distribution of output predictions before and after calibration\n#\nimport matplotlib.pyplot as plt\n\n# Make another pipeline without the calibration step.\np2 = Pipeline(p.steps[:-1])\n\nscore = cross_val_score(p2, X_train.values, y_train,\n\tscoring=make_scorer(quadratic_weighted_kappa),\n\tn_jobs=-1, verbose=1\n)\nprint(\"Cross-validation kappa (Uncalibrated)\", np.mean(score), np.std(score))\n\nplt.hist([\n\ttransform_output(p2.predict(X_train.values)),\n\ty_train_predict,\n\tresponse_train,\n], bins=np.linspace(0.5, 8.5, 9), label=['regression model', 'calibrated', 'true'])\nplt.legend(loc=\"upper center\")\nplt.savefig('output_distribution.png')\n",
+   ""
+  ],
+  [
+   "\t\tself.params = fmin_powell(obj, params0)\n\t\treturn self\n",
+   "\t\tself.params = fmin_powell(obj, params0)\n\t\treturn self\n\n\tdef __sklearn_is_fitted__(self):\n\t\treturn hasattr(self, 'params')\n"
+  ]
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "skip_cells": [
+  31,
+  32,
+  33,
+  34,
+  35,
+  37,
+  38,
+  39,
+  40
+ ],
+ "replace": [
+  [
+   "df = pd.read_csv('/kaggle/input/DontGetKicked/training.csv')",
+   "pd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\ndf = pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/DontGetKicked/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "processed_data['PRIMEUNIT'].fillna('unknown', inplace=True)",
+   "processed_data['PRIMEUNIT'] = processed_data['PRIMEUNIT'].fillna('unknown')"
+  ],
+  [
+   "processed_data['AUCGUART'].fillna('unknown', inplace=True)",
+   "processed_data['AUCGUART'] = processed_data['AUCGUART'].fillna('unknown')"
+  ],
+  [
+   "        data.loc[outlier_index, col] = median_value",
+   "        data[col] = data[col].astype(float)  # pandas 3 refuses a fractional median in an int64 column; old pandas upcast\n        data.loc[outlier_index, col] = median_value"
+  ],
+  [
+   "submission_df.to_csv('submission.csv', index=False)",
+   "submission_df.to_csv('/work/submission.csv', index=False)\npd.DataFrame({'RefId': test.index, 'proba': pipe.predict_proba(test)[:, 1]}).to_csv('/work/out/proba.csv', index=False)"
+  ]
+ ]
+}

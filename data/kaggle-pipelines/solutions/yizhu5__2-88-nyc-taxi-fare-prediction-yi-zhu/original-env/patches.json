@@ -1,0 +1,43 @@
+{
+ "skip_cells": [
+  4,
+  6,
+  7,
+  9,
+  10,
+  11,
+  12,
+  13,
+  23
+ ],
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv',",
+   "pd.read_csv('train_part.csv',"
+  ],
+  [
+   "pd.read_csv('../input/test.csv',",
+   "pd.read_csv('test_part.csv',"
+  ],
+  [
+   "format='%Y%m%d %H:%M:%S'",
+   "format='%Y-%m-%d %H:%M:%S'"
+  ],
+  [
+   "early_stopping_rounds=500,",
+   "callbacks=[lgbm.early_stopping(500), lgbm.log_evaluation(100)],"
+  ],
+  [
+   "verbose_eval=100,\n",
+   ""
+  ],
+  [
+   "# model = LGBMmodel(X_train,X_test,y_train,y_test,params)",
+   "model = LGBMmodel(X_train,X_test,y_train,y_test,params)"
+  ],
+  [
+   "# prediction = model.predict(test_df, num_iteration = model.best_iteration) ",
+   "prediction = model.predict(test_df, num_iteration = model.best_iteration)\npd.DataFrame({'fare_amount': prediction}).to_csv('out/submission.csv', index=False)"
+  ]
+ ]
+}

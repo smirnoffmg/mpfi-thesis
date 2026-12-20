@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "sub.to_csv('stacked-models.csv', index=False)",
+   "sub.to_csv('/work/out/stacked-models.csv', index=False)"
+  ],
+  [
+   "components\n\nusable_columns = list(set(train.columns) - set(['y']))",
+   "components\n\nusable_columns = [c for c in train.columns if c != 'y']"
+  ],
+  [
+   "    'silent': 1\n}",
+   "    'silent': 1,\n    'nthread': 4\n}"
+  ],
+  [
+   "min_samples_split=14, subsample=0.7)",
+   "min_samples_split=14, subsample=0.7, random_state=420)"
+  ],
+  [
+   "    if train[c].dtype == 'object':",
+   "    if train[c].dtype == 'object' or pd.api.types.is_string_dtype(train[c]):"
+  ],
+  [
+   "StackingEstimator(estimator=LassoLarsCV(normalize=True))",
+   "StackingEstimator(estimator=make_pipeline(StandardScaler(with_mean=False), LassoLarsCV()))"
+  ]
+ ]
+}

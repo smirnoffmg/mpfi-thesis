@@ -1,0 +1,28 @@
+{
+  "id": "hyunhp/eda-baseline-model-by-aiswarya",
+  "id_no": 20150135,
+  "title": "EDA + Baseline Model(By Aiswarya)",
+  "code_file": "eda-baseline-model-by-aiswarya.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "travel",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn",
+    "sklearn"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:4cda61fbd285e85b119b24ecab50c72b4e695d6defd48f0816e051901cf7e608",
+  "machine_shape": "Gpu"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "arshiyakishore/forest-cover-type-prediction-arshiya",
+  "id_no": 53326194,
+  "title": "Forest Cover Type Prediction-Arshiya",
+  "code_file": "forest-cover-type-prediction-arshiya.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "forest-cover-type-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:24ca49e254f48e56cb9b636f989b4237af10a8dcb54f94ebb78d92bdcf7bea3e",
+  "machine_shape": "None"
+}

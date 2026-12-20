@@ -1,0 +1,19 @@
+# Pinned to the versions of the other Kaggle adapters plus the author's libraries (torch, skorch, tune-sklearn, hyperopt, tqdm) as resolved on 05.11.2026; ray pinned to 2.40.0 for ray.init(local_mode=True) (see the adapter docstring). mpfi and ces_runner are installed apart.
+cloudpickle==3.1.2
+hyperopt==0.3.0
+joblib==1.6.0
+narwhals==2.26.0
+numpy==2.5.3
+pandas==3.0.6
+pyarrow==25.0.1
+python-dateutil==2.9.0.post0
+ray[tune]==2.40.0
+scikit-learn==1.9.1
+scipy==1.18.1
+six==1.17.0
+skorch==1.4.0
+threadpoolctl==3.7.0
+torch==2.15.0
+tqdm==4.70.1
+tune-sklearn==0.5.0
+xgboost==3.4.1

@@ -1,0 +1,33 @@
+{
+  "id": "sumeetsawant/insurance-quote-xgboost-and-pipeline-auc-0-9627",
+  "id_no": 16594714,
+  "title": "Insurance Quote: XGboost and  Pipeline AUC 0.9627",
+  "code_file": "insurance-quote-xgboost-and-pipeline-auc-0-9627.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "sklearn",
+    "classification",
+    "united states",
+    "insurance",
+    "canada",
+    "binary classification",
+    "business",
+    "lightgbm",
+    "pandas"
+  ],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "homesite-quote-conversion"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:648f97c8be132f304cff3d397339f2d815de79721f3695f43c08a6aec3bc0a5d",
+  "machine_shape": "None"
+}

@@ -1,0 +1,7 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step; the model is a Keras GRU network (weight 0.76 in the final blend submission_rnn_ridge_sgdr.csv), the earlier submission myNN*.csv is the same network alone, and Ridge/SGDRegressor (0.16/0.08) never form a submission of their own, so 21.10/1 leaves no submission built only from allowed libraries"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "carried_over": "random forest on SMOTE rows (submission_RF_S.csv, cells 59-68); the notebook also writes submission_RF.csv of the forest without SMOTE and names neither (21.10/1)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.850345
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.850689,
+  "noise_original": 0.0073,
+  "noise_adapter_pairs": {
+   "0-1": 0.0126,
+   "0-2": 0.0112,
+   "1-2": 0.0093
+  },
+  "threshold": 0.0126,
+  "divergence": 0.0111,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "the author seeds neither the random search nor the forest (SMOTE is seeded 0); with both seeded 0 the original matches the adapter's seed 0 exactly (ROC AUC 0.850345, divergence 0)"
+ }
+}

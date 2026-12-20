@@ -1,0 +1,23 @@
+{
+  "id": "eaturner/neural-network-solution",
+  "id_no": 317776,
+  "title": "Neural Network Solution",
+  "code_file": "neural-network-solution.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "mathijs/weather-data-in-new-york-city-2016"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

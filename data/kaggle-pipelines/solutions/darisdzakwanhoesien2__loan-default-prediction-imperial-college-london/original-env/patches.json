@@ -1,0 +1,49 @@
+{
+ "skip_cells": [
+  3,
+  5,
+  9,
+  11,
+  13,
+  14,
+  16,
+  17,
+  19,
+  22,
+  24
+ ],
+ "replace": [
+  [
+   "pd.read_csv(\"../input/loan-default-prediction/test_v2.csv.zip\", low_memory=True)",
+   "pd.read_csv(\"/private/tmp/claude-501/ldp-dz/work_na/test_part.csv\", low_memory=True)"
+  ],
+  [
+   "pd.read_csv(\"../input/loan-default-prediction/train_v2.csv.zip\", low_memory=True)",
+   "pd.read_csv(\"/private/tmp/claude-501/ldp-dz/work_na/train_part.csv\", low_memory=True)"
+  ],
+  [
+   "submission = pd.read_csv(\"../input/loan-default-prediction/sampleSubmission.csv\")",
+   "submission = pd.DataFrame(index=range(len(test)))"
+  ],
+  [
+   "ts = time.time()\n",
+   "ts = time.time()\n# xgboost 3 refuses values past float32, which xgboost 1.1-1.2 took as +-inf (20.10/7)\n_big = float(np.finfo(np.float32).max)\nx_train, x_val, x_test = (d.astype(np.float32).clip(lower=-_big, upper=_big) for d in (x_train, x_val, x_test))\n"
+  ],
+  [
+   "    seed=42)",
+   "    seed=42, eval_metric=\"rmse\", early_stopping_rounds=20)"
+  ],
+  [
+   "    eval_metric=\"rmse\", \n",
+   ""
+  ],
+  [
+   "    verbose=True, \n    early_stopping_rounds = 20)",
+   "    verbose=True)"
+  ],
+  [
+   "submission.to_csv('submission_xgb.csv',index=False)",
+   "submission.to_csv('/private/tmp/claude-501/ldp-dz/work_na/seed_a/submission_xgb.csv',index=False)"
+  ]
+ ]
+}

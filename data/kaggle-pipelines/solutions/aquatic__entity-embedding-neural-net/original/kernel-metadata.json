@@ -1,0 +1,24 @@
+{
+  "id": "aquatic/entity-embedding-neural-net",
+  "id_no": 433757,
+  "title": "Entity Embedding Neural Net",
+  "code_file": "entity-embedding-neural-net.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "neural networks",
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:0d45942ef07f876f60dcac4ce82814354f7869e6cfb920caf8fc121ca930d281",
+  "machine_shape": "NvidiaTeslaT4"
+}

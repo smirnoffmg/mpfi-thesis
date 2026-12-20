@@ -1,0 +1,21 @@
+{
+  "id": "dipayan/all-a-home-need-is-some-xgbooster",
+  "id_no": 31457,
+  "title": "All a home need is some XgBooster",
+  "code_file": "all-a-home-need-is-some-xgbooster.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "homesite-quote-conversion"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

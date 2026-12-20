@@ -1,0 +1,24 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.83373,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.83373,
+  "noise_original": 0.0137,
+  "noise_adapter_pairs": {
+   "0-1": 0.0137,
+   "0-2": 0.0137,
+   "1-2": 0.0154
+  },
+  "threshold": 0.0154,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; the author's xgboost seed 1729 against the adapter's 0 changes nothing (no subsampling). The author's own AUC (0.906 here) is measured on the training rows: cell 6 sets test to a copy of train. The original writes no submission; the commented-out one was restored on the holdout through the author's selector"
+ }
+}

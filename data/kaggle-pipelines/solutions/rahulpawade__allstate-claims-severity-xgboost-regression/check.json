@@ -1,0 +1,23 @@
+{
+ "competition": "allstate-claims-severity",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 1205.538654
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1205.538654,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; xgboost defaults without subsampling, the seed changes nothing; the original's float32 losses equal the adapter's bitwise (raw CSV read differs by median 1.2e-8 from float32 printing)"
+ }
+}

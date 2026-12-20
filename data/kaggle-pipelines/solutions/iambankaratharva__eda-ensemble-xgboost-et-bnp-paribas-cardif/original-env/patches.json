@@ -1,0 +1,43 @@
+{
+ "skip_cells": [
+  8,
+  9,
+  10,
+  14,
+  15,
+  20,
+  21,
+  22,
+  25,
+  27,
+  28,
+  29,
+  30
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/bnp-paribas-cardif-claims-management/train.csv.zip')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/bnp-paribas-cardif-claims-management/test.csv.zip')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "train = train.fillna(value=train.mean())\ntest = test.fillna(value=train.mean())",
+   "train = train.fillna(value=train.mean(numeric_only=True))\ntest = test.fillna(value=train.mean(numeric_only=True))"
+  ],
+  [
+   "n_jobs = -1)\netc.fit(X,y)",
+   "n_jobs = 4, random_state = 432013)\netc.fit(X,y)"
+  ],
+  [
+   "X_submission.to_csv('Submission_etc_cat_0.7_0.3.csv',index=False)",
+   "X_submission.to_csv('/work/out/Submission_etc_cat_0.7_0.3.csv',index=False)"
+  ]
+ ]
+}

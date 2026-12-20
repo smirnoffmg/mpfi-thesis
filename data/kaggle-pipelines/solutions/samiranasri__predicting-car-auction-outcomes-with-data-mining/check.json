@@ -1,0 +1,7 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (user decision 02.11 (d); exclusion reasons of hypothesis.md). The notebook is a CRISP-DM preprocessing exercise: after train_test_split (cell 23) X_test is never used again; RFECV over DecisionTreeClassifier (cell 108) only selects features, PCA (cell 115) and LinearDiscriminantAnalysis (cells 125-128) only extract components, and the notebook ends by writing train_pca_fe.csv and train_lda_fe.csv (cells 122, 130). No predictor of IsBadBuy is fitted for prediction, nothing is scored and no submission is written."
+ }
+}

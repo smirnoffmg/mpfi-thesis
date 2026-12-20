@@ -1,0 +1,21 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seeds) and patches-noise.json (noise run)",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.3682,
+  "note": "Trains on heads of household only (cell 21): 2375 of the 7596 training-part rows are kept, more than a third dropped. Hand-typed choices made outside the notebook, transferred as written (04.11 j): the LightGBM hyperparameters, copied from Misha Lisovyi's hyperopt kernel (cell 23 says so), and the 13 dropped columns of cell 22; the drop takes SQBmeaned and SQBdependency, two of the three MSS columns, so only meaneduc reaches the model. Cell 5 sets rez_esc 99 to 5 in the test part after the host's answer on the forum (cell 4); no row of the competition's training table has rez_esc above 5, so it changes no row of our holdout and needs no ruling here. The test part's features are computed on the test part alone, but every one of them is per row or per household (households are whole in each part) and the gaps are set to the constant 0, so nothing is fitted on training and test rows together. LGBMClassifier random_state=None (LightGBM default seeds): library default seed replaced by the run seed; the fold seed 2018 stays fixed. Compatibility patch (20.10/7, 02.11 e), in the adapter and the original: metric 'None' -> 'multi_logloss', because LightGBM 2.1.0-2.1.2 LGBMClassifier.fit wrote its default eval_metric 'multi_logloss' over params['metric'] (read in the PyPI sdist sources, not run; the kernel's LightGBM version is not recorded, 2.2.0 of 18.09.2018 no longer had that default) and LightGBM 4.7 refuses early stopping without a metric. The submission is hard labels, the majority vote of the five fold models, as the metric needs."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.36335,
+  "noise_original": 0.0535,
+  "noise_adapter": 0.0485,
+  "threshold": 0.0535,
+  "divergence": 0.0535,
+  "rule": "20.10/6, 20.10/7",
+  "note": "598 heads of household compared. The author's run leaves LightGBM at its default seeds, which no integer random_state reproduces, so adapter seed 0 differs from it as much as a change of seed does (0.0535, at the threshold). The noise run of the original (random_state=1) and the adapter at seed 1 give identical labels on all 598 rows (checked by hand from the saved .npz and seed_b/submission.csv): the transfer itself is exact."
+ }
+}

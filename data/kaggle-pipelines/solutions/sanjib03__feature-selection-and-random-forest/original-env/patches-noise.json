@@ -1,0 +1,48 @@
+{
+ "replace": [
+  [
+   "print(check_output([\"ls\", \"../input\"]).decode(\"utf8\"))",
+   "print(check_output([\"ls\", \"/work/\"]).decode(\"utf8\"))"
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "min_samples_split=100, random_state=10)",
+   "min_samples_split=100, random_state=11, n_jobs=4)"
+  ],
+  [
+   "# Plot the top 40 important features\nimp_feat_rf = pd.Series(rf_clf.feature_importances_, index=train_x.columns).sort_values(ascending=False)\nimp_feat_rf[:40].plot(kind='bar', title='Feature Importance with Random Forest', figsize=(12,8))\nplt.ylabel('Feature Importance values')\nplt.subplots_adjust(bottom=0.25)\nplt.savefig('FeatImportance.png')\nplt.show()\n",
+   ""
+  ],
+  [
+   "RandomForestClassifier(random_state=10)",
+   "RandomForestClassifier(random_state=11, n_jobs=4)"
+  ],
+  [
+   "submission.to_csv('submission.csv', index=False)",
+   "submission.to_csv('/work/out/submission.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "from sklearn.grid_search import GridSearchCV",
+   "from sklearn.model_selection import GridSearchCV"
+  ],
+  [
+   "train_x['var3'].replace(-999999,0, inplace=True)",
+   "train_x['var3'] = train_x['var3'].replace(-999999,0)"
+  ],
+  [
+   "test['var3'].replace(-999999,0, inplace=True)",
+   "test['var3'] = test['var3'].replace(-999999,0)"
+  ]
+ ]
+}

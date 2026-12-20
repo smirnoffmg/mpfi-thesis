@@ -1,0 +1,12 @@
+{
+ "skip_cells": [5, 8, 13, 14, 17, 19, 21, 22, 23, 25, 27, 30, 31, 32, 33, 34, 35, 36, 39, 40, 43, 45, 47, 56, 57],
+ "replace": [
+  ["from IPython.display import HTML\n", ""],
+  ["pd.set_option('max_columns', 50)", "pd.set_option('display.max_columns', 50)"],
+  ["sampleEntry = pd.read_csv('/kaggle/input/GiveMeSomeCredit/sampleEntry.csv')\n", ""],
+  ["train = pd.read_csv('/kaggle/input/GiveMeSomeCredit/cs-training.csv')", "train = pd.read_csv('/work/train_part.csv')"],
+  ["test = pd.read_csv('/kaggle/input/GiveMeSomeCredit/cs-test.csv')", "test = pd.read_csv('/work/test_part.csv')\ntest.insert(1, 'SeriousDlqin2yrs', np.nan)  # cs-test.csv carries the empty target column\nsampleEntry = pd.DataFrame({'Id': test['Unnamed: 0'], 'Probability': np.nan})"],
+  ["test=test.drop([\"SeriousDlqin2yrs\",\"Unnamed: 0\"],1)", "test=test.drop([\"SeriousDlqin2yrs\",\"Unnamed: 0\"],axis=1)"],
+  ["sampleEntry.to_csv(\"submission.csv\",index=False)", "sampleEntry.to_csv(\"/work/out/submission.csv\",index=False)"]
+ ]
+}

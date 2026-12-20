@@ -1,0 +1,21 @@
+{
+  "id": "aditya1702/adversarial-val-lgbm-xgb-model-lb-1-40",
+  "id_no": 1256382,
+  "title": "Adversarial Val, LGBM+XGB Model[LB - 1.40]",
+  "code_file": "adversarial-val-lgbm-xgb-model-lb-1-40.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-value-prediction-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:a3483bdfa8ee38347cabeee2cc741327ec8c1f796ad133c847652e01f63d8112",
+  "machine_shape": "None"
+}

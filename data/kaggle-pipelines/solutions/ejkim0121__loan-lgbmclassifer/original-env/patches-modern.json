@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "pd.read_csv(\"/kaggle/input/GiveMeSomeCredit/cs-training.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/GiveMeSomeCredit/cs-test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\").assign(SeriousDlqin2yrs=np.nan)"
+  ],
+  [
+   "test=test.drop([\"SeriousDlqin2yrs\",\"Unnamed: 0\"],1)",
+   "test_ids=test[\"Unnamed: 0\"]\ntest=test.drop([\"SeriousDlqin2yrs\",\"Unnamed: 0\"],axis=1)"
+  ],
+  [
+   "learning_rate=0.0075)",
+   "learning_rate=0.0075, random_state=0)"
+  ],
+  [
+   "sample=pd.read_csv(\"/kaggle/input/GiveMeSomeCredit/sampleEntry.csv\")",
+   "sample=pd.DataFrame({\"Id\": test_ids, \"Probability\": 0.0})"
+  ],
+  [
+   "sample.to_csv(\"20191007_LGBMClassifier.csv\",index=False)",
+   "sample.to_csv(\"/work/out/20191007_LGBMClassifier.csv\",index=False)"
+  ]
+ ]
+}

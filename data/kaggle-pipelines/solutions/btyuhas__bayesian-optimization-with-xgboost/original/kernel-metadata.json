@@ -1,0 +1,25 @@
+{
+  "id": "btyuhas/bayesian-optimization-with-xgboost",
+  "id_no": 1374905,
+  "title": "Bayesian Optimization with XGBoost",
+  "code_file": "bayesian-optimization-with-xgboost.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "feature engineering",
+    "xgboost",
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:0d45942ef07f876f60dcac4ce82814354f7869e6cfb920caf8fc121ca930d281",
+  "machine_shape": "NvidiaTeslaT4"
+}

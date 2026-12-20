@@ -1,0 +1,24 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env, no compatibility patches needed (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.80977
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.80977,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; the author seeds neither the searches nor the two regressors, seeded 0 (author run) and 1 (noise run) per 01.11 (a). Every run, adapter and original at any seed, picks GradientBoostingRegressor(n_estimators 50, max_depth 3, learning_rate 0.1), whose fit on all features without subsampling does not depend on the seed, so both noises are zero"
+ }
+}

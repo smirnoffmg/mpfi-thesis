@@ -1,0 +1,57 @@
+{
+ "skip_cells": [
+  1,
+  10,
+  35
+ ],
+ "replace": [
+  [
+   "os.listdir(\"../input\")",
+   "os.listdir(\"/work/\")"
+  ],
+  [
+   "train_path  = '../input/train.csv'",
+   "train_path  = '/work/train_part.csv'"
+  ],
+  [
+   "to_feather('nyc_taxi_data_raw.feather')",
+   "to_feather('/work/nyc_taxi_data_raw.feather')"
+  ],
+  [
+   "read_feather('nyc_taxi_data_raw.feather')",
+   "read_feather('/work/nyc_taxi_data_raw.feather')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "train_set = lgbm.Dataset(x_train, y_train, silent=False,",
+   "train_set = lgbm.Dataset(x_train, y_train,"
+  ],
+  [
+   "valid_set = lgbm.Dataset(x_test, y_test, silent=False,",
+   "valid_set = lgbm.Dataset(x_test, y_test,"
+  ],
+  [
+   "num_boost_round=10000,early_stopping_rounds=1000,verbose_eval=500, valid_sets=valid_set)",
+   "num_boost_round=10000, valid_sets=valid_set, callbacks=[lgbm.early_stopping(1000), lgbm.log_evaluation(500)])"
+  ],
+  [
+   "model.predict(df_test, num_iteration = model.best_iteration)",
+   "model.predict(df_test, num_iteration = model.best_iteration, predict_disable_shape_check=True)"
+  ],
+  [
+   "df_test.drop(columns=[\"pickup_datetime\",'key'], axis=1, inplace=True)",
+   "df_test.drop(columns=[\"pickup_datetime\",'key'], inplace=True)"
+  ],
+  [
+   "submission.to_csv('taxi_fare_submission.csv'",
+   "submission.to_csv('/work/out/taxi_fare_submission.csv'"
+  ],
+  [
+   "'num_rounds':50000",
+   "'num_rounds':50000,\n        'seed': 1"
+  ]
+ ]
+}

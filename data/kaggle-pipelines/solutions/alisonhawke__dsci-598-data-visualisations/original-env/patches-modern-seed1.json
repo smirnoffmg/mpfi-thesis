@@ -1,0 +1,39 @@
+{
+ "skip_cells": [
+  19,
+  21,
+  31,
+  34,
+  37,
+  39,
+  49,
+  51,
+  52
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\nimport plotly.express as px\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/forest-cover-type-prediction/train.csv', dtype = str)",
+   "pd.read_csv('train_part.csv', dtype = str)"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/forest-cover-type-prediction/test.csv', dtype = str)",
+   "pd.read_csv('test_part.csv', dtype = str)"
+  ],
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/train.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "submission.to_csv('submission.csv', header = True, index = False)",
+   "submission.to_csv('out/submission.csv', header = True, index = False)"
+  ],
+  [
+   "RandomForestClassifier(n_estimators = 1000, bootstrap = True, oob_score = True)",
+   "RandomForestClassifier(n_estimators = 1000, bootstrap = True, oob_score = True, random_state=1)"
+  ]
+ ]
+}

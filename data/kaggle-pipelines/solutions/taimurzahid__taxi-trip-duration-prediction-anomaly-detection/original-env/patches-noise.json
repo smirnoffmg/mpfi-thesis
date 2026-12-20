@@ -1,0 +1,78 @@
+{
+ "skip_cells": [
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  22,
+  25,
+  32,
+  33,
+  36,
+  40
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "zf = zipfile.ZipFile('/kaggle/input/nyc-taxi-trip-duration/train.zip') \ntrain = pd.read_csv(zf.open('train.csv'))",
+   "train = pd.read_csv('/work/train_part_author.csv')"
+  ],
+  [
+   "zf = zipfile.ZipFile('/kaggle/input/nyc-taxi-trip-duration/test.zip') \ntest = pd.read_csv(zf.open('test.csv'))",
+   "test = pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "'/kaggle/input/nyc-taxi-trip-duration/sample_submission.zip'",
+   "'/work/sample_submission.zip'"
+  ],
+  [
+   "train = train.loc[train['Anomaly'] == 1].copy()\nsns.scatterplot(data=train, x=\"distance\", y=\"trip_duration\")",
+   "train = train.loc[train['Anomaly'] == 1].copy()"
+  ],
+  [
+   "reg = xgb.XGBRegressor()",
+   "reg = xgb.XGBRegressor(n_jobs=4, random_state=43)"
+  ],
+  [
+   "submission.to_csv(\"submission.csv\",index=False)",
+   "submission.to_csv(\"/work/seed_b/submission.csv\",index=False, float_format='%.17g')"
+  ],
+  [
+   "from fbprophet import Prophet\nfrom fbprophet.plot import plot_plotly, plot_components_plotly",
+   "from prophet import Prophet\nfrom prophet.plot import plot_plotly, plot_components_plotly"
+  ],
+  [
+   "from tensorflow.keras.models import Sequential\nfrom tensorflow.keras.layers import Dense\nfrom tensorflow.keras.optimizers import Adam\nfrom tensorflow.keras.layers import Dropout\n",
+   ""
+  ],
+  [
+   "X_test = X_test[['distance',",
+   "X_test = X_test.reindex(fill_value=0, columns=['distance',"
+  ],
+  [
+   "'vendor_id_1', 'vendor_id_2']]",
+   "'vendor_id_1', 'vendor_id_2'])"
+  ],
+  [
+   "reg.fit(X.values, y.values)",
+   "X = X.reindex(fill_value=0, columns=['distance', 'pickup_cluster_0', 'pickup_cluster_1', 'pickup_cluster_2',\n               'pickup_cluster_3', 'pickup_cluster_4', 'dropoff_cluster_0',\n               'dropoff_cluster_1', 'dropoff_cluster_2', 'dropoff_cluster_3',\n               'dropoff_cluster_4', 'store_and_fwd_flag_N', 'store_and_fwd_flag_Y',\n               'passenger_count_0', 'passenger_count_1', 'passenger_count_2',\n               'passenger_count_3', 'passenger_count_4', 'passenger_count_5',\n               'passenger_count_6', 'passenger_count_7', 'passenger_count_8',\n               'passenger_count_9', 'vendor_id_1', 'vendor_id_2'])\nreg.fit(X.values, y.values)"
+  ],
+  [
+   "IsolationForest(random_state = 42, contamination = 0.01)",
+   "IsolationForest(random_state = 43, contamination = 0.01)"
+  ],
+  [
+   "kmeans = KMeans(n_clusters=5, random_state=42).fit(train[['pickup_longitude','pickup_latitude']])\npickup_clusters = ",
+   "kmeans = KMeans(n_clusters=5, random_state=43).fit(train[['pickup_longitude','pickup_latitude']])\npickup_clusters = "
+  ],
+  [
+   "kmeans = KMeans(n_clusters=5, random_state=42).fit(train[['dropoff_longitude','dropoff_latitude']])\ndropoff_clusters = ",
+   "kmeans = KMeans(n_clusters=5, random_state=43).fit(train[['dropoff_longitude','dropoff_latitude']])\ndropoff_clusters = "
+  ]
+ ]
+}

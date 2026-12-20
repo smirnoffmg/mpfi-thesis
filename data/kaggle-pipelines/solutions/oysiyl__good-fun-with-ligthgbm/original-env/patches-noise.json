@@ -1,0 +1,72 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "from threadpoolctl import threadpool_limits\nthreadpool_limits(1)\nimport pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv('../input/application_train.csv')",
+   "pd.read_csv('/work/application_train.csv')"
+  ],
+  [
+   "pd.read_csv('../input/application_test.csv')",
+   "pd.read_csv('/work/application_test.csv')"
+  ],
+  [
+   "pd.read_csv('../input/previous_application.csv')",
+   "pd.read_csv('/work/previous_application.csv')"
+  ],
+  [
+   "pd.read_csv('../input/bureau.csv')",
+   "pd.read_csv('/work/bureau.csv')"
+  ],
+  [
+   "pd.read_csv('../input/bureau_balance.csv')",
+   "pd.read_csv('/work/bureau_balance.csv')"
+  ],
+  [
+   "pd.read_csv('../input/credit_card_balance.csv')",
+   "pd.read_csv('/work/credit_card_balance.csv')"
+  ],
+  [
+   "pd.read_csv('../input/POS_CASH_balance.csv')",
+   "pd.read_csv('/work/POS_CASH_balance.csv')"
+  ],
+  [
+   "pd.read_csv('../input/installments_payments.csv')",
+   "pd.read_csv('/work/installments_payments.csv')"
+  ],
+  [
+   "pd.read_csv('../input/sample_submission.csv')",
+   "pd.read_csv('/work/sample_submission.csv')"
+  ],
+  [
+   "        verbose=-1,\n        )",
+   "        verbose=-1,\n        n_jobs=4,\n        data_random_seed=2, feature_fraction_seed=3, bagging_seed=4,\n        drop_seed=5, objective_seed=6, extra_seed=7,\n        )"
+  ],
+  [
+   "from lightgbm import LGBMClassifier\n",
+   "from lightgbm import LGBMClassifier, early_stopping, log_evaluation\n"
+  ],
+  [
+   "eval_metric='auc', verbose=100, early_stopping_rounds=200  #30",
+   "eval_metric='auc', callbacks=[early_stopping(200), log_evaluation(100)]  #30"
+  ],
+  [
+   "trn_x, trn_y = data[feats].iloc[trn_idx], y.iloc[trn_idx]",
+   "trn_x, trn_y = data[feats].iloc[trn_idx].to_numpy(dtype=float), y.iloc[trn_idx]"
+  ],
+  [
+   "val_x, val_y = data[feats].iloc[val_idx], y.iloc[val_idx]",
+   "val_x, val_y = data[feats].iloc[val_idx].to_numpy(dtype=float), y.iloc[val_idx]"
+  ],
+  [
+   "clf.predict_proba(test[feats], num_iteration",
+   "clf.predict_proba(test[feats].to_numpy(dtype=float), num_iteration"
+  ],
+  [
+   "to_csv('1submission.csv', index=False)",
+   "to_csv('/work/out/1submission.csv', index=False, float_format='%.17g')"
+  ]
+ ]
+}

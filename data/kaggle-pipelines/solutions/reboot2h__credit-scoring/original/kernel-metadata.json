@@ -1,0 +1,21 @@
+{
+  "id": "reboot2h/credit-scoring",
+  "id_no": 35805037,
+  "title": "Credit Scoring",
+  "code_file": "credit-scoring.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "GiveMeSomeCredit"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:3ddeed23c2c0b927c3c80d676e0fe5babcff0c0e429aa1c445ff268897f1a087",
+  "machine_shape": "None"
+}

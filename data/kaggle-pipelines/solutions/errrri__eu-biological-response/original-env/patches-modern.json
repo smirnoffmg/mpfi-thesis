@@ -1,0 +1,64 @@
+{
+ "skip_cells": [
+  10,
+  22,
+  40,
+  41,
+  42,
+  44,
+  46,
+  48,
+  49,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  67,
+  68,
+  69,
+  71,
+  72,
+  73,
+  74,
+  76,
+  77,
+  78
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\nfrom matplotlib.font_manager import FontProperties\n",
+   "display = lambda *args, **kwargs: None  # outside Jupyter\n"
+  ],
+  [
+   "df_train = pd.read_csv('/kaggle/input/bioresponse/train.csv')\nprint(df_train.shape)",
+   "df_train = pd.read_csv('/work/train_part.csv')\nprint(df_train.shape)"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/bioresponse/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "              early_stopping_rounds=100,\n              verbose=10,\n",
+   "              callbacks=[lgb.early_stopping(100), lgb.log_evaluation(10)],\n"
+  ],
+  [
+   "y_test_pred = model.predict(x_test)",
+   "y_test_pred = model.predict(x_test)\nproba = model.predict_proba(x_test)[:, 1]\npd.DataFrame({'MoleculeId': id_test + 1, 'proba': proba}).to_csv('/work/out/proba.csv', index=False)"
+  ],
+  [
+   "df_submit.to_csv('baseline_24012902.csv', index=None)",
+   "df_submit.to_csv('/work/out/baseline_24012902.csv', index=None)"
+  ]
+ ]
+}

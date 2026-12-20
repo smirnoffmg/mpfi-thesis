@@ -1,0 +1,26 @@
+{
+  "id": "mikhailtokar/ml-rgr-dgk",
+  "id_no": 17245327,
+  "title": "ML_RGR_DGK",
+  "code_file": "ml-rgr-dgk.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "DontGetKicked"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:648f97c8be132f304cff3d397339f2d815de79721f3695f43c08a6aec3bc0a5d",
+  "machine_shape": "None"
+}

@@ -1,0 +1,26 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": ["patches.json", "patches-noise.json"],
+ "holdout": "the competition's shared holdout (20.10/2): 600 of 3000 rows, seed 20261020",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 2.07607,
+  "dummy": 3.02509,
+  "note": "FLAG ces-fails: 5 of 21 cells raise, 0 drop the column: gaussian_noise on budget at all five doses (seeds 0 and 1 probed on the full adapter), ValueError 'Input X contains NaN', because log1p (cell 69) of a budget below -1 is NaN and 27 % of training budgets are 0; the other 16 cells do not raise. Screening only: partial_missing, partial_missing_mnar, sentinel and outliers on budget raise the same error; unit_error, precision_loss and monotone_scale pass; slice_offset and column_swap are not applicable to budget (no other numeric MSS column). FLAG ces-inert (partial): production_companies and cast do not reach the model: cells 30 and 34 turn them into company_count and total_staff, which cell 89's list omits; every applicable cell on them, the four screening ones included, changed 0 of 600 predictions. mean_imputation and zero_fill on budget make it constant (rmsle 2.44656 at seed 0, 2.42460 at seed 1, equal for the two). FLAG own-stat: the holdout's release_date gaps take the holdout's own mode (cell 19); 0 of 600 holdout rows are missing and release_date is not an MSS column, so the step neither damps nor carries a perturbation. FLAG high-noise: threshold 0.2165 (median relative difference between seeds, max_features sqrt); predictions 12105 to 1083850028, 600 distinct, no label boundary (regression). Submission: the last one, cell 89 (21.10/1), which the author says improved on cell 77's public 2.10761. Author seed: random_state=1 typed in cell 89, replaced by the run's seed (Seeds rule), seed 1 is the author's run. 04.11 (j), chosen on the full Kaggle train and typed: sfs_fatures (from the SFS of cell 88), the hyperparameters of cell 89, the year cutoff 2020 (after the EDA of cell 22), runtime gaps as 0 (cell 15). 05.11 (n): 'Released' (cell 17) equals status's mode; status does not reach the model. library drift (05.11 s): sklearn 1.9.1 accepts criterion='friedman_mse' with a FutureWarning, 'It has no effect', and splits on squared_error whatever the data, perturbed included; the author's result under the old criterion is unverified. No FLAG clock: pandas parses release_date through dateutil's two-digit-year window, raw years move at the next boundary (7 of 3000 rows at clock year 2027) but the author's -100 above 2020 cancels it: 0 rows of release_year and 0 of 600 predictions change at clock years 2027, 2036, 2045, 2071; the first measured change is 2072 (1 row). The kernel metadata asks for a GPU, but the code has no GPU settings; 05.11 (u) does not apply."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.07607,
+  "noise_original": 0.2165,
+  "noise_adapter_pairs": {
+   "0-1": 0.2118,
+   "0-2": 0.2152,
+   "1-2": 0.2165
+  },
+  "threshold": 0.2165,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: max score difference 0.0 on 600 rows against the submission read with float_precision='round_trip', at seed 1 against seed_a and at seed 2 against seed_b (random_state=2); repeat of seed 1 identical. Adapter seed and original agree seed for seed. Original 1052.69 s and 1072.26 s per full run, user/real 2.09 and 2.13."
+ }
+}

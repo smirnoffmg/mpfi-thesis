@@ -1,0 +1,21 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seeds), patches-noise.json (noise run), make_inputs.py (sample_submission.csv of the holdout), patches.md",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.36913,
+  "note": "FLAG high-noise: threshold 0.1371 > 0.1 (label disagreement on 598 heads of household); the model returns hard labels (multi:softmax), no scores, 4 distinct labels in every run, macro F1 0.352-0.374 over adapter seeds 0, 1, 2, 42 and both original runs; the search itself moves with the seed (10 Bayesian points over 13 hyperparameters). Submission: the notebook writes xgb.csv (RandomizedSearchCV, cells 26-31), xgb1.csv (GridSearchCV, cells 34-38) and xgb2.csv (BayesSearchCV, cells 40-47) and names none as chosen; the last, xgb2.csv, is carried over (21.10/1); the search runs inside fit (02.11 g: search over a fixed XGBClassifier, not AutoML). Seeds rule: StratifiedKFold random_state 42 of the search stays fixed; BayesSearchCV random_state 42 takes the run's seed; the booster has no random_state (xgboost's library default seed 0), replaced by the run's seed. 04.11 (j): the search space, n_iter 10, accuracy scoring, the booster settings (multi:softmax, tree_method approx) and the dropped columns (SQB*, agesq, hhsize, female, area2) are typed by hand in cells 16 and 42. 05.11 (l): the ratio, difference and adult-household aggregate features of cells 12 and 16 are plain arithmetic and counts on columns, no labels; the same code (FEATS_DIV, FEATS_SUB, agg18 aggregates, the ratio list) is in the accepted skooch/xgboost of this competition; the notebook names no source kernel. The yes/no -> 1/0 map of dependency, edjefe, edjefa (cell 13) is the dataset documentation's coding (05.11 q). The author fits on every person of train and predicts every person of test (cell 22); the adapter fits on all persons of the training part and is scored on the holdout's heads of household. Train and test are processed apart (cells 12-20): household aggregates over adults within a part, idhogar label encoded within a part (then dropped), gaps filled with the constant 0; a household is never split between the parts, so no holdout statistic beyond its own household reaches a row (no own-stat). is_test (cell 8) is 0 on every training row and 1 on the holdout: constant in training, the trees never split on it. Cell 10 (dependency cleaning) changes only df_all, which nothing reads: not in the adapter, kept in the original. MSS columns: SQBmeaned and SQBdependency are dropped by the author (cell 16); only meaneduc reaches the model, as a raw feature with gaps filled by 0 (cell 20); no step on it raises on zero_fill 0, partial_missing None or Gaussian noise. xgboost 3 warns that silent and scale_pos_weight are not used (scale_pos_weight is binary-only); kept as written in both."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.3666,
+  "noise_original": 0.1171,
+  "noise_adapter": 0.1371,
+  "threshold": 0.1371,
+  "divergence": 0.0987,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "Labels compared on 598 heads of household of 1961 holdout rows. With every author seed set as in the original (search 42, booster at xgboost's default seed 0, the adapter's booster_seed=None) the adapter gives 0 of 598 labels differing from seed_a (macro F1 0.36660 both); the adapter at seed 1 (search 1, booster 1) gives 0 of 598 labels differing from the original noise run seed_b (macro F1 0.35201 both). The divergence 0.0987 at seed 42 is the booster seed (42 vs default 0) alone. Predictions are hard labels (multi:softmax), so no score difference exists to measure. Base run and repeat at seed 42 identical (0.36913)."
+ }
+}

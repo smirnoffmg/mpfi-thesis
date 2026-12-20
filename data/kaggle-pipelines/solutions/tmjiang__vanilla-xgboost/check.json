@@ -1,0 +1,9 @@
+{
+ "competition": "springleaf-marketing-response",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "e70": {
+  "status": "excluded",
+  "reason": "REVIEW: base run fails on any data: original/vanilla-xgboost.py hashes the float32 matrix of the 'number' branch (lines 663-670) with FeatureHasher(input_type='string') (line 711), which raises TypeError 'feature names must be strings' at feature_encoder.fit_transform (line 731); closest rule is the E70 exclusion 'base run fails' (hypothesis.md), since 20.10/7 covers only breakage by a newer library and 02.11 (e) only failures caused by our holdout",
+  "review": "REVIEW: author code that fails on any data and needs a repair one has to choose. The same type check is in scikit-learn 0.16.1 and 0.17.1 _hashing.pyx (source read, not run: unverified by a run), so the 2015 script could not have run as stored either, although its title reports .78346. Candidate repairs differ in what the model sees: cast the branch to str as the 'semi-number' branch does (line 677), or drop the branch; neither is a 20.10/7 compatibility patch. Recorded as excluded by the closest rule until the user decides."
+ }
+}

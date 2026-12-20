@@ -1,0 +1,22 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run) and patches-noise.json (noise run)",
+ "holdout": "the competition's shared holdout, 20 % of rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.48117,
+  "dummy": 0.73539,
+  "note": "The script prints no validation score (get_rmsle is defined, never called): condition 3 against the constant exp(mean log1p price), 0.73539. Train+test preprocessing transferred as written, as in the accepted eikedehling and rahulpawade: the brand list of brands_filling (exact lookup of the first words of name and description among the brands seen, which empties 42663 brands to 15538 on our parts), the vectorizers with min_df 2 and DropColumnsByDf, TF-IDF and the column intersection (319574 of 612337 columns kept) are all fitted on the 79949 training rows and the 20000 holdout rows together (l. 452, 493, 645-664); no holdout column is filled with its own statistics. Training filter price > 0 drops 51 of 80000 rows (l. 447). MSS columns: name, category_name and brand_name all reach the model; brand_name is the column brands_filling fills, from a dictionary that includes holdout brands; category_name goes through split_cat, whose bare except maps any value without three levels to other/other/other (l. 361-367); no operation on them raises on a missing value or an unseen string (fillna('') before lower). 04.11 (j): alpha 0.4, tol 0.01, max_iter 200, n_features 2**27, min_df 2, the six stop words, the karat/unit regexes and the brand-word character class are typed in by the author (title: LB 0.41943); meta_params (l. 545-557) is never used. Seeds: the author sets none and nothing in the script draws (hashing, counts, TF-IDF, Ridge auto = sparse_cg on sparse input with an intercept); Ridge's random_state takes the model seed and changes nothing."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.48117,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "Threshold 0: no step draws anything (sparse_cg, hashing), so the seed has no effect and this pipeline has no seed noise floor in CES; adapter seeds 0, 1, 2 and the original with random_state unset (author run) and 1 (noise run) give identical predictions, seed for seed (05.11 m). Adapter seed 0 vs original seed_a: max abs difference 2.8e-14 as compare.py reads the CSV, 0 (exact, all 20000 rows) when the CSV is parsed with float_precision='round_trip'. No author seed exists; 0 was passed to compare.py as the model seed."
+ }
+}

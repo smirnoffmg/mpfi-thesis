@@ -1,0 +1,7 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step (hypothesis.md, E70 replacement reasons). The only submission (main(), lines 959-980) is expm1-blend 0.10 wordbatch FTRL + 0.30 wordbatch FM_FTRL + 0.60 a TensorFlow 1.x graph network (tf_method, lines 481-944: embeddings, conv1d/average pooling, dense 512-256-128-64, Adam); the network carries the largest weight and has no sklearn-compatible counterpart, and no submission from an allowed library alone exists to pick under 21.10/1."
+ }
+}

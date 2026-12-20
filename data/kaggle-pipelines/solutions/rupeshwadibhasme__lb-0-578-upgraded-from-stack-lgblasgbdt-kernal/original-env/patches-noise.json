@@ -1,0 +1,76 @@
+{
+ "replace": [
+  [
+   "check_output\nprint(check_output([\"ls\", \"../input\"])",
+   "check_output\nprint(check_output([\"ls\", \"/work/\"])"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "    df.columns = new_columns\n",
+   "    df.columns = [str(c) for c in new_columns]  # scikit-learn 1.2+ refuses mixed int/str column names\n"
+  ],
+  [
+   "            Final = Final.append(X_test,ignore_index=True)\n        i+=1\n    lgb_train_",
+   "            Final = pd.concat([Final, X_test], ignore_index=True)\n        i+=1\n    lgb_train_"
+  ],
+  [
+   "            Final = Final.append(X_test,ignore_index=True)\n        i+=1\n    print('Start Training')",
+   "            Final = pd.concat([Final, X_test], ignore_index=True)\n        i+=1\n    print('Start Training')"
+  ],
+  [
+   "learning_rate=0.005,max_depth=4)",
+   "learning_rate=0.005,max_depth=4,random_state=1)"
+  ],
+  [
+   "TruncatedSVD(n_components=n_comp, random_state=420)",
+   "TruncatedSVD(n_components=n_comp, random_state=421)"
+  ],
+  [
+   " PCA(n_components=n_comp, random_state=420)",
+   " PCA(n_components=n_comp, random_state=421)"
+  ],
+  [
+   "FastICA(n_components=n_comp, random_state=420)",
+   "FastICA(n_components=n_comp, random_state=421)"
+  ],
+  [
+   "eps=0.1, random_state=420)",
+   "eps=0.1, random_state=421)"
+  ],
+  [
+   "dense_output=True, random_state=420)",
+   "dense_output=True, random_state=421)"
+  ],
+  [
+   "Lasso(alpha=5,random_state=42)",
+   "Lasso(alpha=5,random_state=43)"
+  ],
+  [
+   "'bagging_seed': 42,",
+   "'bagging_seed': 43,"
+  ],
+  [
+   "'feature_fraction_seed': 42,",
+   "'feature_fraction_seed': 43,"
+  ],
+  [
+   "'seed': 42,",
+   "'seed': 43,"
+  ],
+  [
+   "sub.to_csv('subXgb_Stack_Stack_No_ID_with_onehot.csv',index=False)",
+   "sub.to_csv('/work/seed_b/subXgb_Stack_Stack_No_ID_with_onehot.csv',index=False)"
+  ]
+ ]
+}

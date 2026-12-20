@@ -1,0 +1,35 @@
+{
+ "skip_cells": [
+  6
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt # For basic visualizations\nimport seaborn as sns # For more appealing visualizations\n",
+   "display = print  # a notebook builtin\n"
+  ],
+  [
+   "sns.set_style('whitegrid')\nplt.rcParams['figure.figsize'] = (12, 8)\n",
+   ""
+  ],
+  [
+   "train_df = pd.read_csv(data_path + 'training.zip')",
+   "train_df = pd.read_csv('/work/train_part.csv')\ntrain_df['Label'] = train_df['Label'].map({1: 's', 0: 'b'})"
+  ],
+  [
+   "test_df = pd.read_csv(data_path + 'test.zip')",
+   "test_df = pd.read_csv('/work/test_part.csv').drop(columns=['Weight'])"
+  ],
+  [
+   "study = optuna.create_study(direction='maximize')",
+   "study = optuna.create_study(direction='maximize', sampler=optuna.samplers.TPESampler(seed=42))"
+  ],
+  [
+   "plt.figure(figsize=(12, 10))\nsns.barplot(x='mean', \n            y=feature_importances.index, \n            data=feature_importances,\n            palette='viridis')\n\nplt.title('LightGBM Feature Importance (Averaged over 5 Folds)')\nplt.xlabel('Average Importance Score')\nplt.ylabel('Feature Name')\nplt.tight_layout()\nplt.show()",
+   ""
+  ],
+  [
+   "submission_df.to_csv('submission_final.csv', index=False)",
+   "submission_df.assign(Prediction=final_test_preds)[['EventId', 'Prediction']].to_csv('/work/out/prediction.csv', index=False)"
+  ]
+ ]
+}

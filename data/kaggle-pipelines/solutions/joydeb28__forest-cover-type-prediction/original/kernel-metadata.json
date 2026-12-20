@@ -1,0 +1,21 @@
+{
+  "id": "joydeb28/forest-cover-type-prediction",
+  "id_no": 1792250,
+  "title": "Forest Cover Type Prediction",
+  "code_file": "forest-cover-type-prediction.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "forest-cover-type-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:9784f028e349eb16c0db263ac6d6aa9f75b79e4429c20da5e73879a88e219e39",
+  "machine_shape": "None"
+}

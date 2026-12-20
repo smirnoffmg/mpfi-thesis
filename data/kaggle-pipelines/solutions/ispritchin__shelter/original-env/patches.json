@@ -1,0 +1,55 @@
+{
+ "skip_cells": [
+  7,
+  17,
+  19,
+  21,
+  22,
+  25,
+  28,
+  33,
+  34,
+  35,
+  36,
+  39,
+  63
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\nimport matplotlib\n",
+   ""
+  ],
+  [
+   "train_path='/kaggle/input/shelter-animal-outcomes/train.csv.gz'",
+   "train_path='/work/train_part.csv'"
+  ],
+  [
+   "test_path='/kaggle/input/shelter-animal-outcomes/test.csv.gz'",
+   "test_path='/work/test_part.csv'"
+  ],
+  [
+   "model = GradientBoostingClassifier().fit(",
+   "model = GradientBoostingClassifier(random_state=0).fit("
+  ],
+  [
+   "df[\"ID\"] = pd.read_csv(\"/kaggle/input/shelter-animal-outcomes/test.csv.gz\").ID",
+   "df[\"ID\"] = pd.read_csv(\"/work/test_part.csv\").AnimalID"
+  ],
+  [
+   "df.to_csv(\"submission.csv\", index=None)",
+   "df.to_csv(\"/work/out/submission.csv\", index=None)"
+  ],
+  [
+   "data_train = pd.read_csv(train_path, parse_dates=parse_dates, date_parser=date_parser)",
+   "data_train = pd.read_csv(train_path, parse_dates=parse_dates, date_format='%Y-%m-%d %H:%M:%S')  # pandas 3: date_parser removed"
+  ],
+  [
+   "data_test = pd.read_csv(test_path, parse_dates=parse_dates, date_parser=date_parser)",
+   "data_test = pd.read_csv(test_path, parse_dates=parse_dates, date_format='%Y-%m-%d %H:%M:%S')  # pandas 3: date_parser removed"
+  ],
+  [
+   "return data_train[common_column_names], y, data_test[common_column_names]",
+   "return data_train[sorted(common_column_names)], y, data_test[sorted(common_column_names)]  # pandas 2+: no set indexer; sorted fixes the hash order"
+  ]
+ ]
+}

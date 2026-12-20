@@ -1,0 +1,64 @@
+{
+ "replace": [
+  [
+   "    directory = '../input/'\n    trainfile = 'train_date.csv'\n    \n",
+   "    directory = '/work/'\n    trainfile = 'train_date.csv'\n    \n"
+  ],
+  [
+   "    directory = '../input/'\n    trainfile = 'train_date.csv'\n    testfile",
+   "    directory = '/work/'\n    trainfile = 'train_date.csv'\n    testfile"
+  ],
+  [
+   "    directory = '../input/'\n    trainfiles",
+   "    directory = '/work/'\n    trainfiles"
+  ],
+  [
+   "from sklearn.cross_validation import StratifiedKFold",
+   "from sklearn.model_selection import StratifiedKFold"
+  ],
+  [
+   "                 on=columnName,\n                 left_index=True)['Response']",
+   "                 on=columnName)['Response']"
+  ],
+  [
+   "blindtraindata.loc[:, col] = LeaveOneOut(",
+   "blindtraindata[col] = LeaveOneOut("
+  ],
+  [
+   "testdata.loc[:, col] = LeaveOneOut(",
+   "testdata[col] = LeaveOneOut("
+  ],
+  [
+   "                        feval=mcc_eval,",
+   "                        custom_metric=mcc_eval,"
+  ],
+  [
+   "clf.predict(dvisibletrain, ntree_limit=limit)",
+   "clf.predict(dvisibletrain, iteration_range=(0, limit))"
+  ],
+  [
+   "clf.predict(dtest, ntree_limit=limit)",
+   "clf.predict(dtest, iteration_range=(0, limit))"
+  ],
+  [
+   "to_csv('rawtrainxgbsubmission'+str(folds)+'.csv',",
+   "to_csv('/work/side/rawtrainxgbsubmission'+str(folds)+'.csv',"
+  ],
+  [
+   "to_csv('rawxgbsubmission'+str(folds)+'.csv',",
+   "to_csv('/work/out/rawxgbsubmission'+str(folds)+'.csv',"
+  ],
+  [
+   "to_csv('xgbsubmission'+str(folds)+'.csv',",
+   "to_csv('/work/side/xgbsubmission'+str(folds)+'.csv',"
+  ],
+  [
+   "        best_proba, best_mcc, y_pred = eval_mcc(train.Response,\n                                                predictions,",
+   "        best_proba, best_mcc, y_pred = eval_mcc(train.Response.values,\n                                                predictions,"
+  ],
+  [
+   "    best_proba, best_mcc, y_pred = eval_mcc(train.Response,\n                                            trainpredictions/folds,",
+   "    best_proba, best_mcc, y_pred = eval_mcc(train.Response.values,\n                                            trainpredictions/folds,"
+  ]
+ ]
+}

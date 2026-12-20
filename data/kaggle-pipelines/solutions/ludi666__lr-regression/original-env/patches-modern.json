@@ -1,0 +1,17 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "result.to_csv('lr_solution.csv',index=None)",
+   "result.to_csv('/work/out/lr_solution.csv',index=None)"
+  ]
+ ]
+}

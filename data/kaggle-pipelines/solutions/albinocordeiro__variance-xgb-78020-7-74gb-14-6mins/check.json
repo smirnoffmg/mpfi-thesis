@@ -1,0 +1,25 @@
+{
+ "competition": "springleaf-marketing-response",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "the competition's shared holdout, 20 % of rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.72998,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.72998,
+  "noise_original": 0.1236,
+  "noise_adapter_pairs": {
+   "0-1": 0.1236,
+   "0-2": 0.1228,
+   "1-2": 0.1194
+  },
+  "threshold": 0.1236,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: holdout probabilities differ by at most 1e-16 (adapter nthread 1, original default); both fit on the first 10000 rows of the training part (author's nrows) and encode them to the same 1143 columns; the adapter re-reads its rows through CSV as the author's read_csv does, because the column kinds come from the rows read (thirteen true/false columns without gaps in the first 10000 rows are bool and dropped by all three selectors, with gaps in the holdout they are text and hashed); the development split has no seed in the script and is seeded 0 (author's run) and 1 (noise run) together with the booster's seed (author's default 0), the adapter takes the model seed for both (decision 01.11 a); compatibility patches: sklearn.model_selection, date_format for date_parser, early stopping and logloss on the estimator; early stopping ends at iteration 38; base run 24 s, a repeat at seed 0 gives identical predictions"
+ }
+}

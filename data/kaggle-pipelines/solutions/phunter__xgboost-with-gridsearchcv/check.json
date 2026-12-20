@@ -1,0 +1,22 @@
+{
+ "competition": "homesite-quote-conversion",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 1337) and patches-noise.json (seed 1338); author input sample_submission.csv built by make_sample_submission.py",
+ "holdout": "shared holdout of the competition (20.10/2): 20000 of 100000 rows, stratified, seed 20261020",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.94971,
+  "dummy": 0.5,
+  "note": "FLAG own-stat: text columns are label encoded with codes fitted on training and holdout values together (lines 51-57), transferred as written; the three MSS columns are numeric and never pass through the encoder, so the step neither damps nor carries their perturbations. MSS columns SalesField8, SalesField5, Field7 all reach the booster unchanged (no drop, no encoding, no fill by a statistic, no operation that raises on a missing value); missing=-999 makes a gap filled by -999 (line 44) a missing value for xgboost. Seeds: the author typed seed 1337 on the booster; it takes the run's seed, and seed 1337 reproduces the author's run. The fold shuffle of StratifiedKFold (line 82) is unseeded: seeded by the run's seed in the adapter (01.11 a), left unseeded in the original (05.11 p), as it only reaches the printed CV score: the grid has one point and refit=True trains on every training row. GridSearchCV over a fixed XGBClassifier is a hyperparameter search, not AutoML (02.11 g): transferred inside fit. Hand-typed choices (04.11 j, k): the grid values (learning_rate 0.05, max_depth 6, min_child_weight 11, subsample 0.8, colsample_bytree 0.7, n_estimators 5 with the comment 'change it to 1000 for better results', missing -999) and the feature code are the author's, credited at line 7 to Shize's R code and its python re-implementation (mpearmain/xgboost-benchmark has the same date features and encoding); the fill value -999 is typed. Thread cap: GridSearchCV n_jobs 5 -> 1 in adapter and original, booster nthread 4; user/real 2.7 on full runs of both. library drift (05.11 s): xgboost 3 grows trees with tree_method hist where the 2015 xgboost used exact (unverified, not run); 'silent' is ignored by xgboost 3 (logging only). Predictions are probabilities (predict_proba[:, 1]); the adapter returns labels at the training share (20.10/5)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.94971,
+  "noise_original": 0.0459,
+  "noise_adapter": 0.0368,
+  "threshold": 0.0459,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match: the adapter's scores at seed 1337 (one extra fit of the adapter's own pipeline) equal the original's submission read with float_precision='round_trip', max difference 0.0; 0 of 20000 labels differ. Scores take 1359 distinct values (0.145-0.408); at the class-share cut (3726 positives) 123 rows tie at the boundary score 0.23576, 107 of them inside, so their labels are set by row order. Original noise seed 1337 vs 1338 (booster seed only; fold shuffle unseeded): max score difference 0.0875, AUC 0.94971 vs 0.95173; adapter AUC at seeds 0, 1, 2: 0.94995, 0.95208, 0.95218."
+ }
+}

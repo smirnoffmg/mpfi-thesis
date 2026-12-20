@@ -1,0 +1,21 @@
+{
+  "id": "kyuhwanjung2/shelteranimal-2022-abl",
+  "id_no": 29500144,
+  "title": "ShelterAnimal- 2022 - ABL",
+  "code_file": "shelteranimal-2022-abl.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "shelter-animal-outcomes"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:6e3c00286de15827ab4964435164078261e676b83f4308640d482b989f819597",
+  "machine_shape": "None"
+}

@@ -1,0 +1,27 @@
+{
+  "competition": "prudential-life-insurance-assessment",
+  "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author run, seed 0), patches-noise.json (noise run, seed 1); make_sample_submission.py builds the sample_submission.csv the script reads; patches.md",
+  "holdout": "the competition's shared holdout, 20 % of rows stratified by Response, seed 20261020 (20.10/2); 47504 training rows, 11877 held out",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "quadratic_kappa",
+    "adapter": 0.51527,
+    "estimate": "adapter ~15 s x 5 + original ~10 s x 2 = ~95 s, linear from 10000-row timings (adapter 10.4 s real with imports, original 2.1 s); measured full runs: adapter 6.6 s, original 5.3-5.8 s",
+    "note": "Seeds (01.11 a): the author's forest has no random_state; the adapter takes the run's model seed, the original random_state 0 (author run) and 1 (noise run). Python's hash(str(x)) for the object column Product_Info_2 (line 18) is salted per process, so the author's codes change run to run; adapter and both patches files use a fixed blake2b hash instead (01.11 a). Features are every column but the target, Id included, in the sorted order of Index.difference (line 26; 04.11 j, the author's column list). Gaps filled with the constant -1 row-wise, train and test apart; no statistic is fitted on the holdout. MSS columns BMI, Wt, Medical_History_15 all reach the model; none is dropped, encoded or filtered; probe on a 12500-row sample with each column replaced whole by its mean, by 0, by N(0, std) noise and with 10 % of rows set to None (screening candidate partial_missing): nothing raises, kappa 0.444-0.487 against 0.473 unperturbed. No predicted run gave a single class (smoke run 10000 rows and full runs use all 8 classes).",
+    "decision": "User decision 06.11 (aq): the fixed hash stays; the process salt is not a model seed."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.51527,
+    "noise_original": 0.0928,
+    "noise_adapter_pairs": {
+      "0-1": 0.0928,
+      "0-2": 0.096,
+      "1-2": 0.0913
+    },
+    "threshold": 0.096,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "Adapter seed 0 vs original seed_a: 0 of 11877 labels differ, kappa 0.51527 both; adapter seed 1 and original seed_b give the same kappa 0.51203, so adapter and original agree seed for seed. The author submits predict() labels; probabilities were not compared. Base run and repeat at seed 0 give identical predictions."
+  }
+}

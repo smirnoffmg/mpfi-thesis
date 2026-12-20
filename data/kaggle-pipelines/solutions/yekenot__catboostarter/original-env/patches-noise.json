@@ -1,0 +1,48 @@
+{
+ "replace": [
+  [
+   "import numpy as np\nimport pandas as pd\n",
+   "import os\nimport numpy as np\nimport pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv(\"../input/application_train.csv\")",
+   "pd.read_csv(\"/private/tmp/yekenot/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/application_test.csv\")",
+   "pd.read_csv(\"/private/tmp/yekenot/work/test_part.csv\")"
+  ],
+  [
+   "pd.read_csv('../input/POS_CASH_balance.csv')",
+   "pd.read_csv('/private/tmp/yekenot/work/POS_CASH_balance.csv')"
+  ],
+  [
+   "pd.read_csv('../input/credit_card_balance.csv')",
+   "pd.read_csv('/private/tmp/yekenot/work/credit_card_balance.csv')"
+  ],
+  [
+   "pd.read_csv('../input/bureau.csv')",
+   "pd.read_csv('/private/tmp/yekenot/work/bureau.csv')"
+  ],
+  [
+   "pd.read_csv('../input/previous_application.csv')",
+   "pd.read_csv('/private/tmp/yekenot/work/previous_application.csv')"
+  ],
+  [
+   "subm = pd.read_csv(\"../input/sample_submission.csv\")",
+   "subm = application_test[['SK_ID_CURR']].copy()"
+  ],
+  [
+   "plt.savefig('catboost_feature_importance.png')",
+   "plt.savefig(os.path.join(os.environ['OUT'], 'catboost_feature_importance.png'))"
+  ],
+  [
+   "subm.to_csv('submission.csv', index=False)",
+   "subm.to_csv(os.path.join(os.environ['OUT'], 'submission.csv'), index=False)"
+  ],
+  [
+   "random_seed=17,",
+   "random_seed=1,"
+  ]
+ ]
+}

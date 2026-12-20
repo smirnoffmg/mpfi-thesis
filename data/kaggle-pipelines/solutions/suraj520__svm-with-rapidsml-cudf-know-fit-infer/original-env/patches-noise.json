@@ -1,0 +1,86 @@
+{
+ "skip_cells": [
+  1,
+  4,
+  9,
+  10,
+  11,
+  12,
+  14,
+  18,
+  20,
+  22,
+  24,
+  42,
+  44,
+  45,
+  46,
+  52
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\nimport cudf\nimport cupy as cp\nfrom cuml import LinearSVC, SVC\nfrom cuml.preprocessing import StandardScaler\nfrom cuml.metrics import accuracy_score\n",
+   "import numpy as cp  # no GPU: CuPy arrays become numpy arrays\nfrom sklearn.svm import LinearSVC, SVC  # cuML (GPU) -> scikit-learn, same names and defaults\n"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/forest-cover-type-prediction/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/forest-cover-type-prediction/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "cudf.DataFrame.from_pandas(X_train)",
+   "X_train"
+  ],
+  [
+   "cudf.Series(y_train)",
+   "y_train"
+  ],
+  [
+   "cudf.DataFrame.from_pandas(X_val)",
+   "X_val"
+  ],
+  [
+   "cudf.Series(y_val)",
+   "y_val"
+  ],
+  [
+   "cudf.DataFrame.from_pandas(test_df.drop('Id', axis=1))",
+   "test_df.drop('Id', axis=1)"
+  ],
+  [
+   "X_train_cudf.to_pandas()",
+   "X_train_cudf"
+  ],
+  [
+   "X_val_cudf.to_pandas()",
+   "X_val_cudf"
+  ],
+  [
+   "test_features_cudf.to_pandas()",
+   "test_features_cudf"
+  ],
+  [
+   "y_val_cudf.to_arrow().to_numpy()",
+   "y_val_cudf.to_numpy()"
+  ],
+  [
+   "cp.asnumpy(val_predictions)",
+   "np.asarray(val_predictions)"
+  ],
+  [
+   "cp.asnumpy(test_predictions)",
+   "np.asarray(test_predictions)"
+  ],
+  [
+   "submission_df.to_csv('submission.csv', index=False)",
+   "submission_df.to_csv('/work/out/submission.csv', index=False)"
+  ],
+  [
+   "X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)",
+   "X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=43)"
+  ]
+ ]
+}

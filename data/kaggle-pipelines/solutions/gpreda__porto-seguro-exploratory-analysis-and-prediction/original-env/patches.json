@@ -1,0 +1,47 @@
+{
+ "skip_cells": [
+  24,
+  31,
+  34,
+  37,
+  39,
+  43,
+  45,
+  49,
+  51,
+  55,
+  57,
+  59,
+  61
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "train_encoded, test_encoded = target_encode(",
+   "np.random.seed(0)\ntrain_encoded, test_encoded = target_encode("
+  ],
+  [
+   "xgb_params['num_threads'] = 4",
+   "xgb_params['num_threads'] = 4\nxgb_params['nthread'] = 4"
+  ],
+  [
+   "submission.to_csv('stacked.csv', index=False)",
+   "import os\nos.makedirs('/work/seed_a', exist_ok=True)\nsubmission.to_csv('/work/seed_a/stacked.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "from sklearn.preprocessing import Imputer\n",
+   ""
+  ]
+ ]
+}

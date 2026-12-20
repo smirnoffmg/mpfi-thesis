@@ -1,0 +1,24 @@
+{
+  "id": "youhanlee/3250feats-532-feats-using-shap-lb-0-436",
+  "id_no": 1315722,
+  "title": "3250feats->532 feats using shap[LB: 0.436]",
+  "code_file": "3250feats-532-feats-using-shap-lb-0-436.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "exploratory data analysis",
+    "data visualization"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "costa-rican-household-poverty-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

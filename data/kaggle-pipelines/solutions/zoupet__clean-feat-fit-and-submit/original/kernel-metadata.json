@@ -1,0 +1,21 @@
+{
+  "id": "zoupet/clean-feat-fit-and-submit",
+  "id_no": 59989,
+  "title": "Clean, Feat, Fit and Submit",
+  "code_file": "clean-feat-fit-and-submit.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "shelter-animal-outcomes"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

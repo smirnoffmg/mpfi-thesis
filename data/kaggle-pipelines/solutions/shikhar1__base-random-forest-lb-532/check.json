@@ -1,0 +1,26 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run, random_state 0), patches-noise.json (noise run, random_state 1)",
+ "holdout": "the competition's shared holdout, 20 % of rows, seed 20261020 (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.58457,
+  "dummy": 0.73539,
+  "note": "the author prints only the training R2 (cell 53), so condition 3 is against the constant expm1(mean log1p price) of the training part. The author leaves the forest unseeded: the run's model seed is its random_state (01.11 a). Category codes of name, category_name and brand_name are built over the training and test rows together (cells 31-36), transferred as written: the encode step sees the training part and the holdout stacked; no holdout value is filled with holdout statistics. train_id is a model feature as the author's id (cells 26, 28, 51); in our holdout it comes from the same range as the training ids, on Kaggle test_id was a separate range. Hand-typed choices (04.11 j): min_samples_leaf 3 and 200 trees (cell 53), chosen outside the notebook (the title reports LB 0.532); a price of 0 is kept as a log target of 0 (cell 46). No training rows are dropped."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.58457,
+  "noise_original": 0.0292,
+  "noise_adapter_pairs": {
+   "0-1": 0.0292,
+   "0-2": 0.0296,
+   "1-2": 0.0297
+  },
+  "threshold": 0.0297,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match up to the last bit (largest relative difference 1.9e-15, from the original's four-thread prediction sum); the adapter predicts on one thread so that two runs of one seed are bitwise equal"
+ }
+}

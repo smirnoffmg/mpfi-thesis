@@ -1,0 +1,64 @@
+{
+ "skip_cells": [
+  24,
+  33,
+  35,
+  78,
+  85,
+  144
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   "import matplotlib\nmatplotlib.use('Agg')  # a script: figures are not shown\nimport matplotlib.pyplot as plt\n"
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.value_counts = lambda values, **kw: pd.Series(values).value_counts(**kw)  # removed in pandas 3\n"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/GiveMeSomeCredit/cs-training.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/GiveMeSomeCredit/cs-test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "submission =  pd.read_csv('/kaggle/input/GiveMeSomeCredit/sampleEntry.csv')",
+   "submission = pd.DataFrame({'Id': test_df['Unnamed: 0'], 'Probability': 0.0})"
+  ],
+  [
+   "train_df[train_df['SeriousDlqin2yrs']==0].sample(frac=0.06684)",
+   "train_df[train_df['SeriousDlqin2yrs']==0].sample(frac=0.06684, random_state=43)"
+  ],
+  [
+   "train_test_split(inputs, targets, test_size=0.25)",
+   "train_test_split(inputs, targets, test_size=0.25, random_state=43)"
+  ],
+  [
+   "    df.loc[df[Att]<LL,Att]=LL",
+   "    df[Att] = df[Att].astype(float)  # pandas 3 refuses a float in an int column; old pandas upcast it\n    df.loc[df[Att]<LL,Att]=LL"
+  ],
+  [
+   "from sklearn.ensemble import RandomForestClassifier\n",
+   "from sklearn.ensemble import RandomForestClassifier as _RandomForestClassifier\ndef RandomForestClassifier(**params):\n    params['n_jobs'] = 4  # thread cap: other runs share the cores\n    params['random_state'] = 43  # noise run\n    return _RandomForestClassifier(**params)\n"
+  ],
+  [
+   "submission.to_csv('submission.csv', index=None)",
+   "submission.to_csv('/work/out/submission.csv', index=None)"
+  ],
+  [
+   "submission.to_csv('submission1.csv', index=None)",
+   "submission['Label']=test_preds\nsubmission['Probability']=model.predict_proba(test_inputs)[:, 1]\nsubmission.to_csv('/work/out/submission1.csv', index=None)"
+  ],
+  [
+   "joblib.dump(financial_distress, 'financial_distress')",
+   "joblib.dump(financial_distress, '/work/out/financial_distress')"
+  ],
+  [
+   "joblib.load('financial_distress')",
+   "joblib.load('/work/out/financial_distress')"
+  ]
+ ]
+}

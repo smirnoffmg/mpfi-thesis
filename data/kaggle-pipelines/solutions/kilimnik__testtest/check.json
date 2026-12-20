@@ -1,0 +1,26 @@
+{
+ "competition": "prudential-life-insurance-assessment",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed) and patches-noise.json (seed 1)",
+ "holdout": "the competition's shared holdout (20.10/2), 11877 rows; training part 47504 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "quadratic_kappa",
+  "adapter": 0.64374,
+  "note": "Preprocessing fitted on training and test together (line 46): pd.factorize of Product_Info_2 and its letter and digit over the training part and the holdout appended (lines 54-56), transferred as written; no holdout row has a value of these columns unseen in the training part, fillna(-1) is a constant (line 65), not a holdout statistic. The xgboost settings (lines 14-26) are typed in by hand, the features credited to marcellonegro's xgb-offset0501 (line 48); the script shows no search. The start offsets (line 93) are typed in by hand and then moved by fmin_powell on the training part's own predictions (lines 94-99), with its target only (02.11 c).",
+  "review": "REVIEW: the dropped columns Medical_History_10, Medical_History_24, Medical_History_32 (line 35) are typed in by hand, presumably chosen on the full Kaggle train: they are its three columns with the most gaps (99.1 %, 93.5 %, 98.1 % missing in our training part); transferred as written."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.64374,
+  "noise_original": 0.1212,
+  "noise_adapter_pairs": {
+   "0-1": 0.1212,
+   "0-2": 0.1196,
+   "1-2": 0.1266
+  },
+  "threshold": 0.1266,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: the adapter at seed 0 gives the original's predictions on every holdout row; the adapter at seed 1 matches the noise run (seed 1) as well (kappa 0.64541 both)"
+ }
+}

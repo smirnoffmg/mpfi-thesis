@@ -1,0 +1,24 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "r2",
+  "adapter": 0.596621
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.596621,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: largest difference 1.4e-14 (CSV round trip); nothing random (unshuffled CV folds, cyclic descent, no seed in the notebook), so both noises are zero and a repeat is bitwise equal. normalize=True is gone from scikit-learn 1.2: adapter and original both scale once on the training part, where the author's ElasticNetCV scaled each fold; in scikit-learn 1.1.3 the unpatched notebook picks alpha 0.004326 instead of 0.003763, R2 0.59631, median relative difference 0.00122 to the patched run (diagnostic, not the E71 comparison)"
+ }
+}

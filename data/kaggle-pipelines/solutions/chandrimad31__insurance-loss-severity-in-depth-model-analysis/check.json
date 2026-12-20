@@ -1,0 +1,26 @@
+{
+  "competition": "allstate-claims-severity",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed) and patches-noise.json (noise run)",
+  "holdout": "the competition's shared holdout (20.10/2): 20000 of 100000 rows, training part 80000",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "mae",
+    "adapter": 2970.89962,
+    "review": "REVIEW: author bug in the submission — the forest is fitted on log(loss) (cells 55, 66) and its predictions go to the submission without exp (cells 124–126), so the holdout MAE in loss units is 2970.90 (mean loss 2978.5), while the author's own validation scores are MAEs in log units (CV 0.455–0.472 in our run of cells 68–94); the same tree with exp would give 1605.2 and the training median 1761.1. Closest rule: the brief's 'author bug that puts the holdout score far from the author's own validation score' is REVIEW even when the transfer is exact; transferred as written (log values returned and scored against loss). Agent review 25 (CES risk): with log-unit predictions the MAE is about mean(y) - mean(pred), so MSS/PPS on the metric will be near zero under any perturbation.",
+    "note": "Submitted model: model_1n_md, RandomForestRegressor(n_estimators=1, max_features=12, max_depth=20) named final in cell 123 and predicted in cell 124 (21.10/1). 04.11 (j), chosen on the full Kaggle train and typed in: the 30 feature columns of cells 66 and 124 (top 30 of the importance forest of cells 45–47; that forest is unseeded; on our training part it put cat38 in place of cat13 in the author's run and cat105 in place of cat44 in the noise run; the typed list is kept); the log target (cells 51–65, skew and QQ plots); one tree, max_features 12, max_depth 20 (CV and leaf-depth plots of cells 94–123). Seeds rule: the author fixes seed = 12345 on train_test_split(test_size 0.2) of cell 66 (kept fixed in the adapter, split_seed) and on the forest (the run's model seed); adapter and original agree seed for seed (adapter 12345 = original seed_a, adapter 1 = original noise run with random_state 1, both MAE 2970.86848). Unseeded steps that never reach the submission stay unseeded (05.11 p): np.random.permutation (cells 18, 22), the adversarial RandomForestClassifier (cell 20), the importance forest (cell 45). Test encoded on its own: cell 36 fits new LabelEncoders on the test (holdout) alone, cell 35 on the training part alone — transferred as written (known open question, as in the accepted rahulpawade's joint encoding); 11136 of 20000 holdout rows (55.7 %) carry at least one of the 30 columns with a code other than the training part's coding would give (cat101: 2026 rows, levels K and N absent and H unseen; cat111: 6321, B, D, W absent; cat114: 4442, B and S absent, G and X unseen; cat89, cat103, cat106: 1–3 rows). MSS columns (20.10/4, as in the accepted rahulpawade): cat80, cat79 and cat100 are all among the 30 features and are label-encoded on the holdout alone, so a new category or a gap shifts the codes of the later letters of that column (no error: LabelEncoder over a str column with NaN gives NaN a code, checked); on the unperturbed holdout their codes equal the training part's. No training filter."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 2970.89962,
+    "noise_original": 0.0426,
+    "noise_adapter_pairs": {
+      "0-1": 0.0402,
+      "0-2": 0.0413,
+      "1-2": 0.0402
+    },
+    "threshold": 0.0426,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "exact match: the original's submitted values equal the adapter's on 19355 of 20000 rows, the rest differ by at most 1.8e-15 (CSV round trip); the noise run (random_state 1) matches adapter seed 1 the same way (19168 equal, max 1.8e-15). Base run and repeat at seed 12345 identical."
+  }
+}

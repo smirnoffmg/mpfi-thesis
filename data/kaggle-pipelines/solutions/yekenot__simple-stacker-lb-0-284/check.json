@@ -1,0 +1,21 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.62993,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.62993,
+  "noise_original": 0.0079,
+  "noise_adapter": 0.0069,
+  "threshold": 0.0079,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match: no label at the class share differs between the adapter at seed 99 and stacked_1.csv, and both give AUC 0.62993; the original's noise run (LightGBM seed 1 in all three base models, patches-noise.json) and the adapter at seed 1 give the same AUC 0.63055. Two repeats of the adapter at seed 99 give identical predictions. The author's LightGBM seed 99 is the adapter's random_state; StratifiedKFold keeps the author's random_state 2016 with shuffle. The author's one-hot encoding of train and test apart gives 198 columns in the same order on both parts of the shared split. Both run with 2 threads (CES_N_JOBS=2, OMP_NUM_THREADS=2)"
+ }
+}

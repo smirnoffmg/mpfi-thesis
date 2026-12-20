@@ -1,0 +1,21 @@
+{
+  "id": "edwardelson/separate-classifier-for-cats-ad-dogs",
+  "id_no": 72555,
+  "title": "Loss Cat 0.5, Dog 0.9 | Split Classifier",
+  "code_file": "separate-classifier-for-cats-ad-dogs.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "shelter-animal-outcomes"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

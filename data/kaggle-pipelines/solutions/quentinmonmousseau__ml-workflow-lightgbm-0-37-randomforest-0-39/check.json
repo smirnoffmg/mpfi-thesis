@@ -1,0 +1,22 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run), patches-noise.json (noise run); build_inputs.py restores dropoff_datetime in the training part",
+ "holdout": "the competition's shared holdout, 20 % of the capped frame (20.10/2): 80000 training rows, 20000 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.40886,
+  "note": "The model submitted is lgb.train of cell 67 (1500 rounds, params of cell 63); RandomForest, GradientBoosting and LGBMRegressor are commented out (cells 53-55, 65, 66). Training filters (cells 21, 22, 25, 39, 42) keep 79862 of 80000 rows; two of them use the training target (trip_duration < 5900, speed = distance / log(trip_duration) < 30), transferred as written by 02.11 (c). The holdout is one-hot encoded on its own (cell 32, pd.get_dummies of test), as written; it has both values of both columns (store_and_fwd_flag N 19875 / Y 125, vendor_id 2 10696 / 1 9304), so its columns equal the training ones. Kernel metadata says enable_gpu, but the LightGBM params set no device: CPU as for the author.",
+  "review": "REVIEW: hand-typed thresholds and hyperparameters. The row filters trip_duration < 5900, pickup_longitude > -100, pickup_latitude < 50, distance < 200 and speed < 30 (cells 21, 25, 39, 42) are typed in after boxplots and scatter plots of the full Kaggle train (cells 17-19, 23-24, 38, 41), the first and last of them on the target; the LightGBM settings of cell 63 and num_boost_round 1500 of cell 67 are typed in next to a commented-out validation run with early stopping on a train_test_split of the full train (cell 63) and a commented-out RandomizedSearchCV (cell 61). Finished by the closest rule: transferred as written (02.11 c for the target filters)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.40886,
+  "noise_original": 0.0644,
+  "noise_adapter": 0.0637,
+  "threshold": 0.0644,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match up to the CSV round trip of the original's submission (max relative difference 2.2e-16). The author sets no seed; LightGBM's default feature_fraction_seed 2 is the author's seed, adapter seed 2 sets seed and feature_fraction_seed to 2; noise run of the original: seed and feature_fraction_seed 3. Adapter repeat at seed 2 gives identical predictions."
+ }
+}

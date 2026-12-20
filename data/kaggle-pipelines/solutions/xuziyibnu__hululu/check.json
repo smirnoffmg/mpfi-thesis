@@ -1,0 +1,25 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared fifth of the rows, stratified (20.10/2)",
+ "carried_over": "the last gradient boosting (cell 106) that writes submission.csv (cells 109-110)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.863715
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.863715,
+  "noise_original": 0.0036,
+  "noise_adapter_pairs": {
+   "0-1": 0.0036,
+   "0-2": 0.0039,
+   "1-2": 0.0038
+  },
+  "threshold": 0.0039,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; the author seeds the income forests (0) but not the boosting, so seed_a gives the boosting random_state 0 and seed_b sets all three seeds to 1; the notebook as is (boosting unseeded) gives ROC AUC 0.863713. Cell 18 feeds the target into the training-side income forest and cell 20 fits the test-side forest without it: a train/test skew kept as written, not leakage under 12.10/5, since no holdout label reaches training"
+ }
+}

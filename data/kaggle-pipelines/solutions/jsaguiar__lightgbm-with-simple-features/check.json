@@ -1,0 +1,21 @@
+{
+ "competition": "home-credit-default-risk",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author run), patches-noise.json (noise run), build_inputs.py (author input files from the parts)",
+ "holdout": "the competition's shared holdout: 20 % of rows, stratified, seed 20261020 (20.10/2); 80000 training rows, 20000 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.78724,
+  "note": "Submission: the mean of ten fold LGBMClassifier probabilities (lines 265-304), the only model of the script. 04.11 (k): the LightGBM hyperparameters are copied from the Tilii kernel tilii7/olivier-lightgbm-parameters-by-bayesian-opt (comment, line 246). 04.11 (j): 10 KFold folds, 10000 trees with early stopping after 200 rounds, the 'XNA' CODE_GENDER row filter (lines 52-53, the author's comment: 4 applications of the full Kaggle train) and the feature lists of the aggregations are the author's choices, typed in; 05.11 (n): the marker 365243 replaced by NaN in DAYS_EMPLOYED and five DAYS_ columns of previous_application equals the maximum of each of those columns (checked on our parts' tables; an EDA constant). The XNA filter drops 2 of our 80000 training rows and no holdout row. Seeds: KFold random_state 1001 is the author's and stays fixed; LightGBM has no seed in the author's code, so the library default seeds (feature_fraction_seed 2, bagging_seed 3, data_random_seed 1) are replaced by the run seed in the adapter, and the E71 author run keeps the defaults (05.11 m). Preprocessing fitted on train and test together, transferred as written: pd.factorize of CODE_GENDER, FLAG_OWN_CAR, FLAG_OWN_REALTY and one-hot of the application text columns over the training part and the holdout concatenated (lines 51-58); the side-table one-hot columns are built over the side rows of all clients of both parts; nothing is filled with holdout statistics. The side-table aggregates are per-client min/max/mean/sum/var/nunique/counts with no target, columns of the frame as in the accepted shivamb adapter of this competition; side tables are read for the frame's clients only. MSS columns (DAYS_BIRTH, DAYS_ID_PUBLISH, DAYS_EMPLOYED) all reach the model: none is dropped or encoded; DAYS_EMPLOYED gets 365243 -> NaN, DAYS_EMPLOYED_PERC = DAYS_EMPLOYED / DAYS_BIRTH (a zero DAYS_BIRTH gives an infinite ratio, not an error; not run); no operation on them raises on a missing value. 20.10/7 patches shared with the original (original-env/patches.md): strings as object, get_dummies dtype uint8, replace(..., inplace=True) on selected columns assigned back (a no-op under pandas 3 Copy-on-Write), early stopping callback, bare matrices to LightGBM."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.78708,
+  "noise_original": 0.0059,
+  "noise_adapter": 0.0058,
+  "threshold": 0.0059,
+  "divergence": 0.0054,
+  "rule": "20.10/6, 20.10/7",
+  "note": "Binary scores compared as labels at the training share 0.0809625 (1619 of 20000 positive; all 20000 original scores nonzero). Feature matrices of adapter and original are equal bit for bit (79998 x 789 training, 20000 x 789 holdout, NaN-aware). Base run and repeat at seed 0 give identical labels. compare.py was run with model seed 0: the author's run uses LightGBM's default seeds, which no integer random_state replays, so adapter seed and original do not agree seed for seed at the author's seed; the noise run of the original (random_state=1) and adapter seed 1 give identical labels (0 of 20000 differ, checked by hand from adapter_seed1.npz), both AUC 0.78698. Original adapter-env runs: 256 s and 269 s (user/real 4.7, author's nthread=4, no nested pools); adapter runs 243-304 s with CES_N_JOBS=4."
+ }
+}

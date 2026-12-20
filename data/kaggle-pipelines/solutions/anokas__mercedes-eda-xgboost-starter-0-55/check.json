@@ -1,0 +1,26 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed run) and patches-noise.json (noise run)",
+ "holdout": "the competition's shared holdout, 20 % of rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "r2",
+  "adapter": 0.59626,
+  "dummy": -0.00156,
+  "note": "hand-typed choices of the author, transferred as written (04.11 j): eta 0.02, max_depth 4, 1000 rounds, early stopping after 50 on R2, valid split 0.2 with random_state 4242 (cell 17, chosen in the notebook, no source named); the character-code sum for columns with more than two values on the training rows (cell 16) is per row, no statistic of the test rows; the single-valued columns are not dropped (cell 16, drop not assigned), kept; the column order of list(set(...)) in cell 16 changes with the process hash seed and changes predictions (6 of 842 holdout rows between PYTHONHASHSEED 1 and 2), seeded by 01.11 (a) with a permutation of the sorted names; xgboost's library default seed 0 replaced by the run seed, without effect (no subsampling)"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.59626,
+  "noise_original": 9.96e-05,
+  "noise_adapter_pairs": {
+   "0-1": 9.96e-05,
+   "0-2": 0.0,
+   "1-2": 9.97e-05
+  },
+  "threshold": 9.97e-05,
+  "divergence": 1.39e-08,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match up to the csv's printed digits (largest absolute difference 3.8e-6 s); compare.py prints threshold 0.0001 and divergence 0.0000, the values here are the same measures from its saved .npz and the two submissions; the seed noise comes from the column order (and early stopping at a different round), seeds 0 and 2 differ on 8 rows only"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "skip_cells": [
+  12,
+  14
+ ],
+ "replace": [
+  [
+   "train = pd.read_csv(data_path + 'train.csv', index_col='id')",
+   "train = pd.read_csv('/work/train_part.csv', index_col='id')"
+  ],
+  [
+   "test = pd.read_csv(data_path + 'test.csv', index_col='id')",
+   "test = pd.read_csv('/work/test_part.csv', index_col='id')"
+  ],
+  [
+   "submission = pd.read_csv(data_path + 'sample_submission.csv', index_col='id')",
+   "submission = pd.DataFrame(index=test.index)"
+  ],
+  [
+   "'random_state': 1991}",
+   "'random_state': 1991,\n                'num_threads': 4}"
+  ],
+  [
+   "                           early_stopping_rounds=300,\n                           verbose_eval=False)",
+   "                           callbacks=[lgb.early_stopping(300, verbose=False)])"
+  ],
+  [
+   "early_stopping_rounds=300, # 조기종료 조건\n                          verbose_eval=100)",
+   "callbacks=[lgb.early_stopping(300), lgb.log_evaluation(100)]) # 조기종료 조건"
+  ],
+  [
+   "# 하이퍼파라미터 범위\n                                 random_state=0)",
+   "# 하이퍼파라미터 범위\n                                 random_state=0)"
+  ],
+  [
+   "submission.to_csv('submission.csv')",
+   "submission.to_csv('/work/seed_a/submission.csv', float_format='%.17g')"
+  ]
+ ]
+}

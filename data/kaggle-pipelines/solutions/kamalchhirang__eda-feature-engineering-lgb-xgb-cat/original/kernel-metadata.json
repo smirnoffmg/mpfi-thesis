@@ -1,0 +1,30 @@
+{
+  "id": "kamalchhirang/eda-feature-engineering-lgb-xgb-cat",
+  "id_no": 2857293,
+  "title": "EDA, Feature Engineering, LGB+XGB+CAT",
+  "code_file": "eda-feature-engineering-lgb-xgb-cat.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "exploratory data analysis",
+    "beginner",
+    "data visualization",
+    "feature engineering",
+    "movies and tv shows"
+  ],
+  "dataset_sources": [
+    "kamalchhirang/tmdb-competition-additional-features",
+    "kamalchhirang/tmdb-box-office-prediction-more-training-data"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:762a148c383daa2b442c7d42ad6482aa8eb617d009a659c7c80d86b603f4e103",
+  "machine_shape": "None"
+}

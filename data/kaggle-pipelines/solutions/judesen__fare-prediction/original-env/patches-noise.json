@@ -1,0 +1,51 @@
+{
+ "skip_cells": [
+  9
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv', nrows=10_000_000)",
+   "pd.read_csv('/work/train_part.csv', nrows=10_000_000)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "dataset['week'] = dataset.pickup_datetime.dt.week",
+   "dataset['week'] = dataset.pickup_datetime.dt.isocalendar().week"
+  ],
+  [
+   "dataset['week_of_year'] = dataset.pickup_datetime.dt.weekofyear",
+   "dataset['week_of_year'] = dataset.pickup_datetime.dt.isocalendar().week"
+  ],
+  [
+   "train.drop(train.columns.difference(train_features_to_keep), 1, inplace=True)",
+   "train.drop(train.columns.difference(train_features_to_keep), axis=1, inplace=True)"
+  ],
+  [
+   "test.drop(test.columns.difference(test_features_to_keep), 1, inplace=True)",
+   "test.drop(test.columns.difference(test_features_to_keep), axis=1, inplace=True)"
+  ],
+  [
+   "rfr = RandomForestRegressor()",
+   "rfr = RandomForestRegressor(random_state=1)"
+  ],
+  [
+   "ntree_limit = model.best_ntree_limit",
+   "iteration_range=(0, model.best_iteration + 1)"
+  ],
+  [
+   "submission.to_csv('sub_fare.csv',index=False)",
+   "submission.to_csv('/work/out/sub_fare.csv',index=False)"
+  ],
+  [
+   "params={'objective':'reg:linear','eval_metric':'rmse'}",
+   "params={'objective':'reg:linear','eval_metric':'rmse','seed':1}"
+  ]
+ ]
+}

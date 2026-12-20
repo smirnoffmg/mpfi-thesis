@@ -1,0 +1,85 @@
+{
+ "skip_cells": [
+  7,
+  10,
+  15
+ ],
+ "replace": [
+  [
+   "get_ipython().magic('matplotlib inline')\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "from IPython.display import display\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv', index_col = id_col)",
+   "pd.read_csv('/work/train_part.csv', index_col = id_col)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', index_col = id_col)",
+   "pd.read_csv('/work/test_part.csv', index_col = id_col)"
+  ],
+  [
+   "    verbose_eval=50,\n    seed = 23,\n    early_stopping_rounds=75)",
+   "    seed = 24,\n    callbacks=[lgb.early_stopping(75), lgb.log_evaluation(50)])"
+  ],
+  [
+   "optimal_rounds = np.argmin(lgb_cv['rmse-mean'])\nbest_cv_score = min(lgb_cv['rmse-mean'])",
+   "optimal_rounds = np.argmin(lgb_cv['valid rmse-mean'])\nbest_cv_score = min(lgb_cv['valid rmse-mean'])"
+  ],
+  [
+   "    optimal_rounds,best_cv_score,lgb_cv['rmse-stdv'][optimal_rounds]))\n\nresults = results.append({\"Rounds\": optimal_rounds,\n                          \"Score\": best_cv_score,\n                          \"STDV\": lgb_cv['rmse-stdv'][optimal_rounds],\n                          \"LB\": None,\n                          \"Parameters\": lgbm_params}, ignore_index=True)",
+   "    optimal_rounds,best_cv_score,lgb_cv['valid rmse-stdv'][optimal_rounds]))\n\nresults = pd.concat([results, pd.DataFrame([{\"Rounds\": optimal_rounds,\n                          \"Score\": best_cv_score,\n                          \"STDV\": lgb_cv['valid rmse-stdv'][optimal_rounds],\n                          \"LB\": None,\n                          \"Parameters\": lgbm_params}])], ignore_index=True)"
+  ],
+  [
+   "        verbose_eval=200,\n        seed = 23,\n        early_stopping_rounds=75)",
+   "        seed = 24,\n        callbacks=[lgb.early_stopping(75), lgb.log_evaluation(200)])"
+  ],
+  [
+   "    optimal_rounds = np.argmin(lgb_cv['rmse-mean'])\n    best_cv_score = min(lgb_cv['rmse-mean'])",
+   "    optimal_rounds = np.argmin(lgb_cv['valid rmse-mean'])\n    best_cv_score = min(lgb_cv['valid rmse-mean'])"
+  ],
+  [
+   "        optimal_rounds,best_cv_score,lgb_cv['rmse-stdv'][optimal_rounds]))\n    print(\"###",
+   "        optimal_rounds,best_cv_score,lgb_cv['valid rmse-stdv'][optimal_rounds]))\n    print(\"###"
+  ],
+  [
+   "    results = results.append({\"Rounds\": optimal_rounds,\n                              \"Score\": best_cv_score,\n                              \"STDV\": lgb_cv['rmse-stdv'][optimal_rounds],\n                              \"LB\": None,\n                              \"Parameters\": lgbm_params}, ignore_index=True)",
+   "    results = pd.concat([results, pd.DataFrame([{\"Rounds\": optimal_rounds,\n                              \"Score\": best_cv_score,\n                              \"STDV\": lgb_cv['valid rmse-stdv'][optimal_rounds],\n                              \"LB\": None,\n                              \"Parameters\": lgbm_params}])], ignore_index=True)"
+  ],
+  [
+   "        num_boost_round = optimal_rounds + 1,\n        verbose_eval=200)",
+   "        num_boost_round = optimal_rounds + 1)"
+  ],
+  [
+   "best_features = all_feature_importance_df.loc[all_feature_importance_df.feature.isin(cols)]\nplt.figure(figsize=(8,10))\nsns.barplot(x=\"importance\", y=\"feature\", \n            data=best_features.sort_values(by=\"importance\", ascending=False))\nplt.title('LightGBM Features (avg over folds)')\nplt.tight_layout()\nplt.savefig('lgbm_importances.png')\n",
+   "best_features = all_feature_importance_df.loc[all_feature_importance_df.feature.isin(cols)]\n"
+  ],
+  [
+   "# Correlation Plot\nf, ax = plt.subplots(figsize=[8,6])\nsns.heatmap(sub_preds.corr(),\n            annot=True, fmt=\".2f\",cbar_kws={'label': 'Percentage %'},cmap=\"plasma\",ax=ax)\nax.set_title(\"Correlation Plot for Seed Diversified Models\")\nplt.show()",
+   ""
+  ],
+  [
+   "mean_sub.to_csv('mean_sub_ep{}",
+   "mean_sub.to_csv('/work/out/mean_sub_ep{}"
+  ],
+  [
+   "    'zero_as_missing':True\n",
+   "    'zero_as_missing':True,\n    'seed': 1\n"
+  ],
+  [
+   "all_seeds = [27,22,300,401]",
+   "all_seeds = [28,23,301,402]"
+  ]
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "skip_cells": [
+  3,
+  4,
+  5,
+  6,
+  8,
+  12,
+  16,
+  17,
+  21,
+  22,
+  26,
+  35,
+  39,
+  43,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  81,
+  85,
+  86,
+  87,
+  88,
+  90,
+  94,
+  97,
+  99
+ ],
+ "replace": [
+  [
+   "from matplotlib import pyplot as plt\n",
+   ""
+  ],
+  [
+   "from __future__ import unicode_literals\n",
+   ""
+  ],
+  [
+   "from imblearn.over_sampling import SMOTE\n",
+   ""
+  ],
+  [
+   "from imblearn.combine import SMOTEENN\n",
+   ""
+  ],
+  [
+   "import matplotlib.gridspec as gridspec\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import numpy as np\n",
+   "import sys\nimport numpy as np\n"
+  ],
+  [
+   "pd.read_csv('../input/tmdb-box-office-prediction/train.csv')",
+   "pd.read_csv(sys.argv[1] + '/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/tmdb-box-office-prediction/test.csv')",
+   "pd.read_csv(sys.argv[1] + '/test_part.csv')"
+  ],
+  [
+   "test_df[\"release_date\"].iloc[828] = test_df[\"release_date\"].mode()[0]",
+   "test_df.loc[test_df[\"release_date\"].isna(), \"release_date\"] = test_df[\"release_date\"].mode()[0]"
+  ],
+  [
+   "model = RandomForestRegressor()\nmodel.fit(X,Y)",
+   "model = RandomForestRegressor(random_state=1)\nmodel.fit(X,Y)"
+  ],
+  [
+   "Predictions.to_csv(\"submission.csv\",index=False)",
+   "Predictions.to_csv(sys.argv[2] + \"/submission.csv\",index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 432013), patches-noise.json (seed 1)",
+ "holdout": "the competition's shared holdout: 20 % of rows, stratified, seed 20261020 (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.76295,
+  "model": "0.7 ExtraTreesClassifier + 0.3 CatBoostClassifier, the last submission written (cells 26, 31-32; 21.10/1)",
+  "note": "Preprocessing fitted on the test part itself is transferred as written (open question to the user): the test is filled with its own column modes (cell 3) and label coded by its own encoder (cell 6). The unseeded ExtraTrees takes the model seed (01.11 a); both grid searches (cells 20, 22) only print and are not transferred; XGBoost (cell 21) is not in the last submission.",
+  "review": "REVIEW: the training rows are filtered by outlier thresholds typed in by hand on v50, v10, v14, v34, v114, v21 (cell 11, 'Removing outliers as seen from the pairplot' of cell 10), presumably read off plots of the full Kaggle train, which contains our holdout; transferred as written (473 of 80000 training rows removed), the closest rule being 02.11 c (a training-only row filter, no holdout label reaches the model)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.76295,
+  "noise_original": 0.0614,
+  "noise_adapter_pairs": {
+   "0-1": 0.049,
+   "0-2": 0.0707,
+   "1-2": 0.0785
+  },
+  "threshold": 0.0785,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; feature matrices of adapter and original (after cell 13) checked bitwise equal before the runs; base run and repeat at seed 432013 identical"
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "competition": "homesite-quote-conversion",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's run), patches-noise.json (noise run)",
+  "holdout": "the shared stratified fifth of the capped training table (20.10/2): 80000 training rows, 20000 holdout rows",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "roc_auc",
+    "adapter": 0.96396,
+    "dummy": 0.5,
+    "note": "FLAG zero-noise: threshold 0 — the seed has no effect (xgboost defaults: no row or column subsampling, deterministic hist), so this pipeline has no seed noise floor in CES; all three MSS columns (SalesField8, SalesField5, Field7, int64, no gaps) do reach the model unchanged. FLAG own-stat: cell 9 label-encodes the 27 text columns over the sorted union of training and holdout values, so a holdout value absent from training shifts the codes of training values (on our parts 3 columns, 4 holdout rows: PersonalField16 'XY', PersonalField17 'YP', PropertyField7 'B'); no MSS column is text, so the step neither damps nor carries an MSS perturbation. Library default seed replaced by the run seed (xgboost seed 0, 05.11 m). Hand-typed choices (04.11 j): 20 boosting rounds and the -1 gap fill (cells 8, 11), chosen by the author, source not stated. No MSS column is dropped, encoded on the holdout alone or used in a filter; none passes through an operation that raises on 0, None (becomes NaN, then -1) or noise. Original_Quote_Date (not an MSS column) is parsed by int(str(x)[:4]) etc. (cell 4), which would raise on a non-date string. The author submits probabilities, scored as ROC AUC; labels for churn at the training share 0.18632 (3726 of 20000)."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.96396,
+    "noise_original": 0.0,
+    "noise_adapter": 0.0,
+    "threshold": 0.0,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7",
+    "note": "exact match: adapter seed 0 probabilities (one extra fit of the adapter's pipeline) against the original's submission read with float_precision='round_trip', max difference 0.0 over 20000 rows; adapter seed 0 and the original at the library default seed 0 agree seed for seed. Threshold 0: seeds 0, 1, 2 of the adapter and seeds 0 and 1 of the original give identical scores (max difference 0.0), because nothing in the default xgboost booster is random. All 20000 holdout scores are nonzero (0.00046–0.99791, 14349 distinct, one score at the label boundary). Base run and repeat at seed 0 give identical predictions."
+  }
+}

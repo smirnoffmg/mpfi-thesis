@@ -1,0 +1,23 @@
+{
+  "id": "xiefei/06-santander-customer-satisfaction",
+  "id_no": 31609544,
+  "title": "06_Santander Customer Satisfaction",
+  "code_file": "06-santander-customer-satisfaction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-customer-satisfaction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:b6e76e491faf320ee0199256d68e26763370b8fd5a86b19b4780ea9b306d85cf",
+  "machine_shape": "None"
+}

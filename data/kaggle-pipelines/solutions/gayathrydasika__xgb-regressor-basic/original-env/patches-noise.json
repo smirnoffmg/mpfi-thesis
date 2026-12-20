@@ -1,0 +1,40 @@
+{
+ "replace": [
+  [
+   "check_output([\"ls\", \"../input\"])",
+   "check_output([\"ls\", \"/work/\"])"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "    if clean_df[f].dtype == 'object':",
+   "    if clean_df[f].dtype == 'object' or pd.api.types.is_string_dtype(clean_df[f]):"
+  ],
+  [
+   "model = xgb.XGBRegressor()",
+   "model = xgb.XGBRegressor(n_jobs=4, random_state=1)"
+  ],
+  [
+   "    if clean_test[f].dtype == 'object':",
+   "    if clean_test[f].dtype == 'object' or pd.api.types.is_string_dtype(clean_test[f]):"
+  ],
+  [
+   "model.predict(data=x_test)",
+   "model.predict(x_test)"
+  ],
+  [
+   "#final_df.to_csv(\"Output_1.csv\")",
+   "final_df.to_csv(\"/work/out/Output_1.csv\", index=False, float_format=\"%.17g\")"
+  ]
+ ]
+}

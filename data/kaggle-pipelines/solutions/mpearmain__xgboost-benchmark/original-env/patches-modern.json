@@ -1,0 +1,40 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "import numpy as np\n",
+   "import numpy as np\nimport sys\n"
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/private/tmp/claude-501/mpearmain/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/private/tmp/claude-501/mpearmain/work/test_part.csv')"
+  ],
+  [
+   "test = test.drop('QuoteNumber', axis=1)",
+   "quote_numbers = test.QuoteNumber.values\ntest = test.drop('QuoteNumber', axis=1)"
+  ],
+  [
+   "nthread=-1,",
+   "nthread=4,"
+  ],
+  [
+   "xgb_model = clf.fit(train, y, eval_metric=\"auc\")",
+   "xgb_model = clf.fit(train, y)"
+  ],
+  [
+   "sample = pd.read_csv('../input/sample_submission.csv')\nsample.QuoteConversion_Flag = preds\nsample.to_csv('xgb_benchmark.csv', index=False)",
+   "sample = pd.DataFrame({'QuoteNumber': quote_numbers, 'QuoteConversion_Flag': preds})\nsample.to_csv(sys.argv[1] + '/xgb_benchmark.csv', index=False)"
+  ]
+ ]
+}

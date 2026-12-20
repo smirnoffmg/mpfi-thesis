@@ -1,0 +1,21 @@
+{
+  "id": "rajvidoshi/loan-default-prediction-with-pca",
+  "id_no": 9471475,
+  "title": "Loan Default Prediction with PCA",
+  "code_file": "loan-default-prediction-with-pca.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "loan-default-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:e27704be0d7bf72d810cbce87059a0cf8386f9b2747af80385c0d8db33c9ebda",
+  "machine_shape": "None"
+}

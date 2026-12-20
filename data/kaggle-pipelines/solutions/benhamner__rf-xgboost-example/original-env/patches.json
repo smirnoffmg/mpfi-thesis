@@ -1,0 +1,20 @@
+{
+ "replace": [
+  [
+   "pd.read_csv(\"../input/training.csv\")",
+   "pd.read_csv(\"train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"test_part.csv\")"
+  ],
+  [
+   "features = list(train.columns[1:-5])",
+   "features = list(train.columns[1:-2])"
+  ],
+  [
+   "submission.to_csv(\"rf_xgboost_submission.csv\", index=False)",
+   "submission.to_csv(\"out/rf_xgboost_submission.csv\", index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "maheshdadhich/i-will-sell-everything-for-free-0-55",
+  "id_no": 446909,
+  "title": "I will sell everything for free (~0.55)",
+  "code_file": "i-will-sell-everything-for-free-0-55.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercari-price-suggestion-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

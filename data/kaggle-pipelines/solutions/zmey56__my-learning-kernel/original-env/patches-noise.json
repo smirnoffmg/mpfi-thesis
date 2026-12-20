@@ -1,0 +1,38 @@
+{
+ "skip_cells": [
+  3,
+  6,
+  7,
+  8,
+  10,
+  14,
+  15,
+  16,
+  17,
+  18,
+  21,
+  22
+ ],
+ "replace": [
+  [
+   "pd.read_csv('..//input/train.csv', header=0, sep=',')",
+   "pd.read_csv('/work/train_part.csv', header=0, sep=',')"
+  ],
+  [
+   "pd.read_csv('..//input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "result = rf_classifier.predict(bioresponce_test)",
+   "result = rf_classifier.predict(bioresponce_test)\npd.DataFrame({'proba': rf_classifier.predict_proba(bioresponce_test)[:, 1]}).to_csv('/work/out/proba.csv', index=False)"
+  ],
+  [
+   "df.to_csv('results_without_proba.csv', header=True)",
+   "df.to_csv('/work/out/results_without_proba.csv', header=True)"
+  ],
+  [
+   "max_depth = 10, random_state = 1)",
+   "max_depth = 10, random_state = 2)"
+  ]
+ ]
+}

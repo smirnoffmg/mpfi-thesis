@@ -1,0 +1,7 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data — cell 63 reads fastest_routes_train_part_1.csv, fastest_routes_train_part_2.csv and fastest_routes_test.csv from the non-competition dataset oscarleo/new-york-city-taxi-with-osrm (path ../input/new-york-city-taxi-with-osrm, also the source of train.csv/test.csv in cell 3; kernel-metadata dataset_sources is empty) and left-merges total_distance, total_travel_time and number_of_steps on id; cell 80 keeps these columns, so they are features of Train_Master/Test_master (cells 84-88) and of the final XGBoost model (cells 96, 102, 106), and the competition's train.csv has no OSRM route data"
+ }
+}

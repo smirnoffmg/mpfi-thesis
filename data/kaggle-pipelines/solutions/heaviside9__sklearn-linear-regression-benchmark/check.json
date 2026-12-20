@@ -1,0 +1,25 @@
+{
+ "competition": "prudential-life-insurance-assessment",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 11) and patches-noise.json (seed 12)",
+ "holdout": "the competition's shared holdout, a fifth of the rows stratified by Response (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "quadratic_kappa",
+  "adapter": 0.58777,
+  "note": "get_dummies of the categorical columns runs over training and test rows together (line 75), as in the accepted eikedehling and rahulpawade; gaps are filled with the training part's means, the holdout too (lines 78, 81), so no holdout statistic is used (every holdout row has at least one gap). Typed in by hand by the author (04.11 j): the categorical column list (lines 43-52; the continuous, discrete and binary lists of lines 54-62 are never used), PCA n_components=256 (line 127) and the calibrator's start (0, 1) (line 101); the script does not say where they were chosen. The author seeds numpy's global generator (line 15) and gives PCA no random_state; the adapter passes the run seed to PCA, but scikit-learn 1.9 fits it with the covariance_eigh solver, which draws no random numbers, so the seed changes nothing. The cross-validation and training kappa (lines 132-143) are printed only and not carried over."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.58777,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match. Threshold 0: the seed has no effect on either side, since PCA on 47504 x 895 rows uses the deterministic covariance_eigh solver and the rest (LinearRegression, fmin_powell calibration) has no random step; the original's two runs (seed 11, 12) write byte-identical submissions. This pipeline has no seed noise floor in CES."
+ }
+}

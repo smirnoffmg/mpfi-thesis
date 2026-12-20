@@ -1,0 +1,25 @@
+{
+ "competition": "allstate-claims-severity",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seeds) and patches-noise.json (model seeds 1); input file sample_submission.csv built by make_sample_submission.py",
+ "holdout": "the competition's shared holdout, 20 % of rows (20.10/2): 80000 training rows, 20000 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 1144.05248,
+  "note": "FLAG own-stat: pd.factorize(sort=True) codes and the OneHotEncoder are fitted on training and holdout rows together (l. 117-145), as in the accepted rahulpawade; 15 of 20000 holdout rows carry a category unseen in training (16 values in 7 columns). The step carries a perturbation into training: codes are sorted over both parts, so a new value in the holdout (a typo) shifts the codes of later-sorted values in training rows too; it damps nothing. Seeds rule: the author types seed 0 on all six seeded models (XGBoost seed l. 155 and 196, random_state of ExtraTrees, RandomForest, SGDRegressor, LinearSVR l. 157, 159, 173, 184), all take the run's model seed, so seed 0 is the author's run; the fold split's random_state 0 (default of the author's stacking(), l. 29) stays fixed; Ridge has no seed. 04.11 (j): the hyperparameters of the seven models (l. 155-197), 4 folds and the log target are hand-typed by the author, chosen outside the notebook (where is not stated), transferred as written. MSS columns cat80, cat79, cat100 all reach the model (factorize codes for the trees, one-hot for Ridge, SGD, LinearSVR); none is dropped, none is encoded on the holdout alone; no step raises on a missing value or unseen string. Probe on a 12500-row slice (probe.log): mean_imputation, zero_fill, gaussian_noise at doses 0.1 and 1.0 and the screening candidates partial_missing and category_typo (10 % of rows from default_rng(crc32('<name>(<column>)')); the pipeline has no row-dependent lookup) run on all three columns, e.g. 'zero_fill(cat80): ok mae 1215.120', 'partial_missing (screening only)(cat100): ok mae 1198.839'; mean_imputation and zero_fill give the same predictions on each column (a constant column factorizes to code 0 whatever the string). library drift (05.11 s), unverified: the author's scikit-learn 0.18 SGDRegressor ran 5 epochs (n_iter) without tol, today's runs up to max_iter 1000 with tol 1e-3; xgboost of 2016 grew trees with exact/approx, today's default is hist; whether the removed cross_validation.KFold drew the same shuffled folds is not checked. Full runs: adapter 34.2 s (user/real 3.0), original 38.7 s (user/real 2.9)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1144.05248,
+  "noise_original": 0.0358,
+  "noise_adapter_pairs": {
+   "0-1": 0.0358,
+   "0-2": 0.0362,
+   "1-2": 0.0355
+  },
+  "threshold": 0.0362,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: adapter seed 0 vs the original's author run, max abs difference 0.0, 0 of 20000 predictions differ (submission read with float_precision='round_trip', float32 losses written with %.17g); adapter seed 1 equals the original's noise run (seed 1 on all six models) to the last bit as well; adapter and original agree seed for seed. A repeat of the base run gave identical predictions. Before the full runs, exact on a 12500-row slice (2500 holdout rows, max abs difference 0.0)."
+ }
+}

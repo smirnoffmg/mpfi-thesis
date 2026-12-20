@@ -1,0 +1,99 @@
+{
+ "skip_cells": [
+  4,
+  6,
+  8,
+  10,
+  11,
+  14,
+  16,
+  18,
+  21,
+  23,
+  26,
+  28,
+  31,
+  33,
+  36,
+  38,
+  41,
+  43,
+  46,
+  48,
+  51,
+  53,
+  56,
+  57,
+  60,
+  64,
+  66,
+  67,
+  70,
+  74,
+  79,
+  81,
+  83,
+  88,
+  90,
+  94,
+  96,
+  98,
+  101,
+  102,
+  105,
+  109,
+  138,
+  139,
+  140,
+  141,
+  143,
+  144,
+  145,
+  147,
+  155,
+  156,
+  158
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "all_data.loc[:, 'v2a1'].fillna(0, inplace=True)",
+   "all_data['v2a1'] = all_data['v2a1'].fillna(0)"
+  ],
+  [
+   "all_data.loc[:, 'v18q1'].fillna(0, inplace=True)",
+   "all_data['v18q1'] = all_data['v18q1'].fillna(0)"
+  ],
+  [
+   "all_data.loc[:, 'meaneduc'].fillna(all_data['meaneduc'].mean(), inplace=True)",
+   "all_data['meaneduc'] = all_data['meaneduc'].fillna(all_data['meaneduc'].mean())"
+  ],
+  [
+   "all_data.loc[:, 'SQBmeaned'].fillna(all_data['SQBmeaned'].mean(), inplace=True)",
+   "all_data['SQBmeaned'] = all_data['SQBmeaned'].fillna(all_data['SQBmeaned'].mean())"
+  ],
+  [
+   "num_leaves=31)",
+   "num_leaves=31, random_state=0)"
+  ],
+  [
+   "submission_lgb_old.to_csv('submissionLGBold.csv', index=False)",
+   "submission_lgb_old.to_csv('out/submissionLGBold.csv', index=False)"
+  ]
+ ]
+}

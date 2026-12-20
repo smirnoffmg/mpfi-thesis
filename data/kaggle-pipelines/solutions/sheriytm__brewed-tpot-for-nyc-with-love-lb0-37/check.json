@@ -1,0 +1,8 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: model chosen by AutoML search (02.11 g; hypothesis.md, replacement reasons: transfer impossible). The submitted predictions come from TPOTRegressor(generations=3, population_size=9) built in cell 28, fitted in cell 31 (auto_classifier.fit(X_train, y_train)) and predicting the test set in cell 33 (cells counted from 0 in original/brewed-tpot-for-nyc-with-love-lb0-37.ipynb); the genetic search picks the pipeline inside every fit, so there is no fixed model to transfer. In addition, cell 23 reads the external dataset new-york-city-taxi-with-osrm (fastest_routes_train_part_1/2.csv, fastest_routes_test.csv), an external-data transfer obstacle by the same hypothesis.md reason.",
+  "note": "Screened at step 2 only; no adapter, environment or run was made."
+ }
+}

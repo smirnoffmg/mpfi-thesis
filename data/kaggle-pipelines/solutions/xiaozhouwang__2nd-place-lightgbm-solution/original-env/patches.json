@@ -1,0 +1,45 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "path = \"../input/\"",
+   "path = \"/private/tmp/claude-501/xiao/work/\""
+  ],
+  [
+   "path+'train.csv'",
+   "path+'train_part.csv'"
+  ],
+  [
+   "path+'test.csv'",
+   "path+'test_part.csv'"
+  ],
+  [
+   "for s in xrange(16):",
+   "for s in range(16):"
+  ],
+  [
+   "valid_sets=dvalid, feval=evalerror, verbose_eval=100,\n                            early_stopping_rounds=100)",
+   "valid_sets=dvalid, feval=evalerror,\n                            callbacks=[lgbm.early_stopping(100), lgbm.log_evaluation(100)])"
+  ],
+  [
+   "print score\n",
+   "print(score)\n"
+  ],
+  [
+   "print Gini(train_label, cv_train)\n",
+   "print(Gini(train_label, cv_train))\n"
+  ],
+  [
+   "print \"current score:\", Gini(train_label, final_cv_train / (s + 1.)), s+1\n",
+   "print(\"current score:\", Gini(train_label, final_cv_train / (s + 1.)), s+1)\n"
+  ],
+  [
+   "to_csv('../model/lgbm3_pred_avg.csv', index=False)",
+   "to_csv('out/lgbm3_pred_avg.csv', index=False)"
+  ],
+  [
+   "to_csv('../model/lgbm3_cv_avg.csv', index=False)",
+   "to_csv('cv/lgbm3_cv_avg.csv', index=False)"
+  ]
+ ]
+}

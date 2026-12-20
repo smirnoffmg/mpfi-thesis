@@ -1,0 +1,21 @@
+{
+  "id": "fycher/encontro-geam-ny-taxi-fare",
+  "id_no": 5553556,
+  "title": "Encontro GEAM - NY Taxi Fare",
+  "code_file": "encontro-geam-ny-taxi-fare.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:2c2e52dbf9fb8817a09ad85bd2cad0d0bafb2d3761e63841ff5032497512f4b2",
+  "machine_shape": "None"
+}

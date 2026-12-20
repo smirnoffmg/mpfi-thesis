@@ -1,0 +1,25 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json and patches-noise.json",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.3928,
+  "dummy": 0.2001
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.3928,
+  "noise_original": 0.0853,
+  "noise_adapter_pairs": {
+   "0-1": 0.0719,
+   "0-2": 0.0401,
+   "1-2": 0.0602
+  },
+  "threshold": 0.0853,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 314 (598 heads); adapter seed 315 also gives the noise run's predictions exactly (macro F1 0.41657); the author's seeds are the outer StratifiedKFold random_state 314 and LightGBM random_state 314 + fold, both moved by the model seed; carried over is the equal-weight soft vote vc_w0 of the ten outer-fold models (cell 38), the inner loop of the nested CV only prints estimates and is not run; LightGBM 4 leaves the training set out of early stopping, in both; a repeat of the adapter at seed 314 gives identical predictions (adapter at 1 LightGBM thread, original at n_jobs 4); about 16 s per adapter run"
+ }
+}

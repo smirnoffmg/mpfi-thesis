@@ -1,0 +1,25 @@
+{
+  "competition": "prudential-life-insurance-assessment",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's run) and patches-noise.json (seed 1); patches.md",
+  "holdout": "a fifth of the rows, stratified by Response (20.10/2); 47504 training rows, 11877 holdout rows",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "quadratic_kappa",
+    "adapter": 0.64032,
+    "note": "FLAG high-noise: seed threshold 0.1623 (adapter pair 1-2); raw xgboost scores on the holdout range -0.264 to 8.386 with 11869 distinct values of 11877, after the offsets 823 of 11877 rows lie within 0.05 of a rounding boundary (seed 0, one extra fit of the adapter's pipeline). FLAG own-stat: Product_Info_2 and its two characters are pd.factorize codes over training and holdout rows together (lines 51, 59-61), training rows first; every holdout value of Product_Info_2 also occurs in training (0 rows unseen), so the codes equal a training-only fit; no MSS column is touched, the step neither damps nor carries a perturbation. MSS columns BMI, Wt, Medical_History_15 all reach the model (BMI also through BMI_Age, line 63); none is dropped or encoded on the holdout alone, none sets a filter. Medical_History_15 is missing in 75.0 % of training and 75.5 % of holdout rows; fillna(-1000) plus DMatrix(missing=-1000) (lines 43, 69, 79-82) keep them as missing: mean_imputation and zero_fill replace every gap and remove the missing branch (both gave kappa 0.61278, churn 0.2642 at seed 0), gaussian_noise leaves gaps as gaps. Probe (adapter run at seed 0 on the whole perturbed frame): 0 of 21 protocol cells raise and none drops a column; of the ten candidates none raises on any MSS column (category_typo is not applicable to these numeric columns); monotone_scale gives churn 0 on all three (trees are scale-invariant, BMI_Age scales with BMI); Wt mean_imputation and zero_fill give the same run (a constant column); partial_missing_mnar on Medical_History_15 was probed with a > q90 threshold and hit no row; CES takes the 10 % largest by stable rank (5938 rows of frame.parquet), so this candidate is not probed (agent review 31). Seeds: the author sets none; xgboost's library default seed 0 is replaced by the run seed (05.11 m: the author's run of the original keeps the default; the noise run sets seed 1). fmin_powell is deterministic. 04.11 (j): xgboost settings (reg:linear, eta 0.05, min_child_weight 360, subsample 0.85, colsample_bytree 0.3, max_depth 7, 720 rounds), the missing indicator -1000, the starting offsets (0.1, -1, -2, -1, -0.8, 0.02, 0.8, 1) and the tuning order 6, 4, 5, 3 are typed in by the author (lines 14-26, 41-43, 97, 100), chosen outside the script. 05.11 (l): the Product_Info_2 character/number split is credited to marcellonegro/xgb-offset0501 (line 53), plain string slicing with no labels; the stored version of that kernel slices characters 1 and 2, this one 0 and 1. 02.11 (c): the offsets are tuned on the training part's own predictions and target only (lines 96-105). Author behaviour kept: apply_offsets loops j over 0-7, so predictions with integer part 8 get no offset and offset 0 applies to predictions below 1; score_offset mutates the offset matrix between tunings. 20.10/7: predictions use all 720 trees because xgboost 3 has no ntree_limit and no best_iteration without early stopping; the author's xgboost of 2016 likely predicted with 719 trees (unverified)."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.64032,
+    "noise_original": 0.1558,
+    "noise_adapter_pairs": {
+      "0-1": 0.1558,
+      "0-2": 0.1503,
+      "1-2": 0.1623
+    },
+    "threshold": 0.1623,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "0 of 11877 labels differ between adapter seed 0 and the original's author run, and 0 of 11877 between adapter seed 1 and the original's noise run (seed 1): adapter and original agree seed for seed; the submission is labels, the raw scores behind them were not compared. Repeat of the base run at seed 0: identical predictions. Measured times: adapter full run 9.5 s, original 8.6 s and 8.2 s; user/real 1.28 and 1.35-1.39, no nested pools."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ezietsman/simple-python-lightgbm-example",
+  "id_no": 379060,
+  "title": "Simple Python LightGBM example",
+  "code_file": "simple-python-lightgbm-example.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gradient boosting",
+    "categorical"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

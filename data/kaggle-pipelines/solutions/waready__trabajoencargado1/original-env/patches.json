@@ -1,0 +1,52 @@
+{
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   "from threadpoolctl import threadpool_limits\nthreadpool_limits(4)  # thread cap: KMeans and t-SNE use every core otherwise\n"
+  ],
+  [
+   "df_submission = pd.read_csv('/kaggle/input/shelter-animal-outcomes/sample_submission.csv.gz')\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/test.csv.gz')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/train.csv.gz')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "# Visualización\nplt.figure(figsize=(14, 7))\nplt.subplot(1, 2, 1)\nsns.scatterplot(x=X_pca[:, 0], y=X_pca[:, 1], hue=y, palette='viridis')\nplt.title('PCA Visualization')\n\nplt.subplot(1, 2, 2)\nsns.scatterplot(x=X_tsne[:, 0], y=X_tsne[:, 1], hue=y, palette='viridis')\nplt.title('T-SNE Visualization')\nplt.show()\n",
+   ""
+  ],
+  [
+   "#df_submission['OutcomeType'] = predictions\ndf_submission.to_csv('submission.csv', index=False)",
+   "df_submission = pd.DataFrame(clf.predict_proba(X_test_transformed), columns=clf.classes_)\ndf_submission.insert(0, 'OutcomeType', predictions)\ndf_submission.to_csv('/work/out/submission.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "X['SexuponOutcome'].fillna('Unknown', inplace=True)",
+   "X['SexuponOutcome'] = X['SexuponOutcome'].fillna('Unknown')"
+  ],
+  [
+   "X['AgeuponOutcome'].fillna('Unknown', inplace=True)",
+   "X['AgeuponOutcome'] = X['AgeuponOutcome'].fillna('Unknown')"
+  ],
+  [
+   "X_test_transformed['SexuponOutcome'].fillna('Unknown', inplace=True)",
+   "X_test_transformed['SexuponOutcome'] = X_test_transformed['SexuponOutcome'].fillna('Unknown')"
+  ],
+  [
+   "X_test_transformed['AgeuponOutcome'].fillna('Unknown', inplace=True)",
+   "X_test_transformed['AgeuponOutcome'] = X_test_transformed['AgeuponOutcome'].fillna('Unknown')"
+  ],
+  [
+   "spectral = SpectralClustering(n_clusters=5, random_state=42)\nX['SpectralCluster'] = spectral.fit_predict(X[['AnimalType', 'SexuponOutcome', 'AgeuponOutcome']])\n",
+   ""
+  ],
+  [
+   "X.drop(columns=['KMeansCluster', 'SpectralCluster'])",
+   "X.drop(columns=['KMeansCluster'])"
+  ]
+ ]
+}

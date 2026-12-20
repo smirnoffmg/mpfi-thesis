@@ -1,0 +1,21 @@
+{
+ "competition": "santander-value-prediction-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "a fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 1.39631,
+  "dummy": 1.70903
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1.39631,
+  "noise_original": 0.0287,
+  "noise_adapter": 0.0322,
+  "threshold": 0.0322,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match up to CSV rounding (max abs 1.9e-09, max rel 2.0e-16); adapter seed 1 gives the RMSLE of the original's noise run (patches-noise.json), 1.39824; adapter noise over seed pairs 0-1, 0-2, 1-2: 0.0287, 0.0322, 0.0305; adapter runs on 1 thread, the original on all cores, with the same predictions; two adapter runs at seed 0 identical"
+ }
+}

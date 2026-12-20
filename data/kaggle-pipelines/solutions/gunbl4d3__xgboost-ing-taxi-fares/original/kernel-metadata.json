@@ -1,0 +1,23 @@
+{
+  "id": "gunbl4d3/xgboost-ing-taxi-fares",
+  "id_no": 1362527,
+  "title": "XGBoost'ing Taxi Fares",
+  "code_file": "xgboost-ing-taxi-fares.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "science and technology"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:fe4ecaad44ca540fbdd5d560aa0e47856e161e4bbcff4539d28f0fc4c578243e",
+  "machine_shape": "None"
+}

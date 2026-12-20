@@ -1,0 +1,55 @@
+{
+ "skip_cells": [
+  24
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv',",
+   "pd.read_csv('/work/train_part.csv',"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "df['fare_amount'], test_size=0.25)",
+   "df['fare_amount'], test_size=0.25, random_state=1)"
+  ],
+  [
+   "              'colsample_bytree': colsample_bytree}",
+   "              'colsample_bytree': colsample_bytree,\n              'nthread': 4, 'seed': 1}"
+  ],
+  [
+   "                                             'colsample_bytree': (0.3, 0.9)})",
+   "                                             'colsample_bytree': (0.3, 0.9)},\n                     random_state=1,\n                     acquisition_function=acquisition.ExpectedImprovement(xi=0.0))"
+  ],
+  [
+   "model2 = xgb.train(params, dtrain, num_boost_round=250)",
+   "params['nthread'] = 4\nparams['seed'] = 1\nmodel2 = xgb.train(params, dtrain, num_boost_round=250)"
+  ],
+  [
+   "holdout.to_csv('submission.csv', index=False)",
+   "holdout.to_csv('/work/out/submission.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "from bayes_opt import BayesianOptimization\n",
+   "from bayes_opt import BayesianOptimization, acquisition\n"
+  ],
+  [
+   "xgb_bo.maximize(init_points=3, n_iter=5, acq='ei')",
+   "xgb_bo.maximize(init_points=3, n_iter=5)"
+  ],
+  [
+   "params = xgb_bo.res['max']['max_params']",
+   "params = dict(xgb_bo.max['params'])"
+  ],
+  [
+   "cv_result = xgb.cv(params, dtrain, num_boost_round=100, nfold=3)",
+   "cv_result = xgb.cv(params, dtrain, num_boost_round=100, nfold=3, seed=1)"
+  ]
+ ]
+}

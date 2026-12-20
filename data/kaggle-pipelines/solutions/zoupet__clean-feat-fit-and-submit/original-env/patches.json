@@ -1,0 +1,69 @@
+{
+ "skip_cells": [
+  4,
+  5,
+  6
+ ],
+ "replace": [
+  [
+   "train_=pd.read_csv('../input/train.csv',delimiter=',')",
+   "train_=pd.read_csv('../train_part.csv',delimiter=',')"
+  ],
+  [
+   "test_=pd.read_csv('../input/test.csv',delimiter=',')",
+   "test_=pd.read_csv('../test_part.csv',delimiter=',').drop(columns=['OutcomeSubtype']).rename(columns={'AnimalID': 'ID'})"
+  ],
+  [
+   "pd.options.mode.chained_assignment = None\n",
+   "pd.options.mode.chained_assignment = None\npd.DataFrame.ix = property(lambda self: self.loc)  # compatibility: .ix was removed in pandas 1.0\n"
+  ],
+  [
+   "tr['AgeuponOutcome_num'][i]=tr['AgeuponOutcome'][i].split()[0]",
+   "tr['AgeuponOutcome_num'][i]=int(tr['AgeuponOutcome'][i].split()[0])"
+  ],
+  [
+   "ts['AgeuponOutcome_num'][i]=ts['AgeuponOutcome'][i].split()[0]",
+   "ts['AgeuponOutcome_num'][i]=int(ts['AgeuponOutcome'][i].split()[0])"
+  ],
+  [
+   "tr['weekofyear'] = pd.DatetimeIndex(tr['DateTime']).weekofyear",
+   "tr['weekofyear'] = pd.DatetimeIndex(tr['DateTime']).isocalendar().week.to_numpy().astype('int64')"
+  ],
+  [
+   "ts['weekofyear'] = pd.DatetimeIndex(ts['DateTime']).weekofyear",
+   "ts['weekofyear'] = pd.DatetimeIndex(ts['DateTime']).isocalendar().week.to_numpy().astype('int64')"
+  ],
+  [
+   "train_2 = pd.get_dummies(train_2, columns=[",
+   "train_2 = pd.get_dummies(train_2, dtype=np.uint8, columns=["
+  ],
+  [
+   "test_2 = pd.get_dummies(test_2, columns=[",
+   "test_2 = pd.get_dummies(test_2, dtype=np.uint8, columns=["
+  ],
+  [
+   "from nltk.corpus.reader.wordnet import NOUN\n",
+   ""
+  ],
+  [
+   "from nltk.corpus import wordnet\n",
+   ""
+  ],
+  [
+   "from nltk.stem import WordNetLemmatizer\n",
+   ""
+  ],
+  [
+   "result = train_2.append(test_2, ignore_index=True)",
+   "result = pd.concat([train_2, test_2], ignore_index=True, sort=True)"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport xgboost as xgb",
+   "import xgboost as xgb"
+  ],
+  [
+   "submission.to_csv(\"sub.csv\",index=False)",
+   "submission['OutcomeType'] = np.array(['Return_to_owner', 'Euthanasia', 'Adoption', 'Transfer', 'Died'])[ypred_submit.to_numpy().argmax(axis=1)]\nsubmission.to_csv(\"sub.csv\",index=False)"
+  ]
+ ]
+}

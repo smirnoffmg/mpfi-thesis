@@ -1,0 +1,44 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split,cross_val_score",
+   "from sklearn.model_selection import train_test_split,cross_val_score"
+  ],
+  [
+   "import random\n",
+   "import random\nimport sys\n"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/private/tmp/claude-501/-Users-m-my-masters/44e6c54a-ebd4-41c6-b35c-defe39f36e66/scratchpad/rb/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/private/tmp/claude-501/-Users-m-my-masters/44e6c54a-ebd4-41c6-b35c-defe39f36e66/scratchpad/rb/work/test_part.csv')"
+  ],
+  [
+   "train_sample = np.random.choice(",
+   "np.random.seed(0)\ntrain_sample = np.random.choice("
+  ],
+  [
+   "train = train.ix[train_sample]",
+   "train = train.loc[train_sample]"
+  ],
+  [
+   "X = train.ix[:, 0:299]",
+   "X = train.iloc[:, 0:299]"
+  ],
+  [
+   "max_depth= 15, min_samples_leaf= 8)",
+   "max_depth= 15, min_samples_leaf= 8, random_state=0)"
+  ],
+  [
+   "sample = pd.read_csv('sample_submission.csv')\nsample.QuoteConversion_Flag = preds\nsample.to_csv('rf_ver10.csv', index=False)",
+   "pd.DataFrame({'QuoteConversion_Flag': preds}).to_csv(sys.argv[1] + '/rf_ver10.csv', index=False)"
+  ]
+ ]
+}

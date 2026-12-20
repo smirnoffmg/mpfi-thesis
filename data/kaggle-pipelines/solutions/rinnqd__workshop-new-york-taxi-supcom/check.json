@@ -1,0 +1,24 @@
+{
+  "competition": "new-york-city-taxi-fare-prediction",
+  "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seeds), patches-noise.json (noise run); patches.md",
+  "holdout": "the competition's shared holdout, 20 % of rows (20.10/2); RMSE on all 20000 rows",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "rmse",
+    "adapter": 6.11414,
+    "dummy": 10.00863,
+    "note": "Author bug repaired (05.11 t): cells 29, 33 and 34 call lgb_model, the name of the commented-out lgb.train block of cell 28; the only fitted model is model (LGBMRegressor), so lgb_model -> model in adapter and original; the notebook stores no outputs to check the repair against. Submitted model: LGBMRegressor of cell 28 on the second features list of cell 27 (29 coordinate features); date parts, distance categories and the 17 mean target encodings of cell 20 (computed over train+test, test with NaN target) do not reach the model and are not transferred; their distCat chained assignments are no-ops under pandas 3 Copy-on-Write (no effect on the submission). Hand-typed choices (04.11 j) made by the author on the full Kaggle train: training filter fare_amount in (0, 200) and passenger_count in [0, 8] (cell 3), the second features list (cell 27), the LightGBM params (cell 28: lr 0.1, 256 leaves, depth 10, min_child_samples 200, subsample 0.7, colsample 0.7, 1000 trees), the 6 % early-stopping split and 500 stopping rounds (cells 25, 28). External facts (05.11 q): the NYC bounding box longitude [-74.5, -72.8], latitude [40.5, 41.8] (cell 3; its corner is also the coordinate offset of cell 14), the coordinates of New York centre, JFK, EWR and LGA (cells 11-12), the haversine constants (Earth diameter 12742 km, 0.6213712 miles per km, cell 6). Our smaller part (05.11 v): nrows=2000000 (cell 1) took the first 2,000,000 rows of the Kaggle train by position; on our 80000-row training part it is a no-op. Training filter drops 1708 of 80000 rows (78292 left), not a third. The holdout, like the author's test, is not filtered: 402 of 20000 holdout rows lie outside the box. Seeds: the split seed 123 (cell 25) stays fixed; LightGBM's library default seeds (05.11 m) are kept in the author's run of the original and replaced by the run seed in the adapter (the noise run sets random_state=1). MSS columns: pickup_datetime does not reach the model (the author parses key, and no date part is a model feature); it enters only dropna(how='any') over all columns of the training rows (cell 3), so a perturbation that leaves a gap there drops the row. dropoff_longitude and dropoff_latitude reach the model and set the training box filter: a perturbed training value outside the box drops that row, and a perturbation that moves every training value outside it (a constant 0) leaves no training rows and the run fails; on the holdout they are not filtered and LightGBM takes gaps as missing. No operation on an MSS column raises on a missing value or an unseen string. Early stopping: author's run stopped at iteration 92, noise run at 167; prediction with the best iteration (LightGBM 4 default) in both. user/real: original full run 10.89/8.18 s, adapter base run 7.71/8.44 s, no nested pools.",
+    "review": "REVIEW: (agent review 27) cells 29, 33 and 34 predict with lgb_model, which only the commented-out lgb.train of cell 28 creates (num_boost_round 10000, early stopping 100), so the author's submission most likely came from that earlier lgb.train in the kernel's hidden state, not from the visible LGBMRegressor (1000 trees, stopping 500) the agent renamed into lgb_model under 05.11 (t); the notebook stores no outputs to check either. Keep the visible model (A), uncomment the lgb.train the name points to (B), or exclude as a repair that has to be invented (C, as jeru666)? CES risk: zero_fill of dropoff_longitude/latitude empties the training part through the bounding-box filter, so those runs always fail.",
+    "decision": "User decision 06.11 (ah): the visible model is transferred."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 5.80794,
+    "noise_original": 0.0185,
+    "noise_adapter": 0.0204,
+    "threshold": 0.0204,
+    "divergence": 0.019,
+    "rule": "20.10/6, 20.10/7",
+    "note": "Regression, median relative difference. The author's run keeps LightGBM's library default seeds, which no integer model seed replays: adapter seed 0 vs original seed_a differ by max 7.6157 dollars (divergence 0.0190, within the threshold 0.0204). Adapter seed 1 vs the original noise run (random_state=1): 0 of 20000 predictions differ, max difference 0.0 (submission read with float_precision='round_trip'), RMSE 5.91626 both. Base run and repeat at seed 0: identical predictions. Adapter RMSE at seeds 0/1/2: 6.11414/5.91626/5.88214; original seed_a/seed_b: 5.80794/5.91626."
+  }
+}

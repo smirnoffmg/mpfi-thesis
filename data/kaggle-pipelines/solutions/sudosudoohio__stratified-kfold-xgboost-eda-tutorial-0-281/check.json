@@ -1,0 +1,21 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.63248,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.63248,
+  "noise_original": 0.0112,
+  "noise_adapter": 0.0114,
+  "threshold": 0.0114,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match: holdout probabilities equal to those of StratifiedKFold.csv (max abs difference 9.7e-17), no label at the class share differs; the original's noise run (xgboost seed 1, patches-noise.json) and the adapter at seed 1 give the same AUC 0.63277. Two repeats of the adapter at seed 0 give identical predictions. The author sets no seed; the adapter's random_state 0 is xgboost's default seed 0. StratifiedKFold random_state 42 without shuffle had no effect and is dropped. Both run with 2 threads (CES_N_JOBS=2, OMP_NUM_THREADS=2)"
+ }
+}

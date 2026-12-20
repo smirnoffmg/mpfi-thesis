@@ -1,0 +1,20 @@
+{
+ "replace": [
+  [
+   "from pyforest import *\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/mercedes-benz-greener-manufacturing/train.csv.zip\")",
+   "pd.read_csv(\"../train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/mercedes-benz-greener-manufacturing/test.csv.zip\")",
+   "pd.read_csv(\"../test_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/mercedes-benz-greener-manufacturing/sample_submission.csv.zip\")",
+   "pd.read_csv(\"../test_part.csv\", usecols=[\"ID\"])"
+  ]
+ ]
+}

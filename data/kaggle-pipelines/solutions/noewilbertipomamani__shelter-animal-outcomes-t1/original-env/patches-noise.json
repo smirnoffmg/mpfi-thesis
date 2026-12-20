@@ -1,0 +1,49 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   "from threadpoolctl import threadpool_limits\nthreadpool_limits(4)  # cap for the shared machine\n"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/sample_submission.csv.gz')",
+   "pd.read_csv('/work/sample_submission.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/test.csv.gz')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/train.csv.gz')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "plt.figure(figsize=(12, 6))\n\nplt.subplot(1, 2, 1)\nplt.scatter(X_pca[:, 0], X_pca[:, 1], c=X_train['kmeans'], cmap='viridis', s=50)\nplt.title('K-Means Clustering')\n",
+   ""
+  ],
+  [
+   "plt.show()\n",
+   ""
+  ],
+  [
+   "df_submission.to_csv('mysubmission.csv', index=False)",
+   "df_submission.to_csv('/work/rf_seed_b_mysubmission.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "df_submission.to_csv('mysubmission_gbc.csv', index=False)",
+   "import os\nos.makedirs('/work/seed_b', exist_ok=True)\ndf_submission.to_csv('/work/seed_b/mysubmission_gbc.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "gbc = GradientBoostingClassifier(n_estimators=100, random_state=42)",
+   "gbc = GradientBoostingClassifier(n_estimators=100, random_state=43)"
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "df_submission.iloc[:, 1:] = y_test_predic_proba",
+   "df_submission = df_submission.astype({c: float for c in df_submission.columns[1:]})  # pandas 3 refuses floats in the integer columns\ndf_submission.iloc[:, 1:] = y_test_predic_proba"
+  ]
+ ]
+}

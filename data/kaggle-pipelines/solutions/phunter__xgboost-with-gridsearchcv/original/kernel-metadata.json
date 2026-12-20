@@ -1,0 +1,21 @@
+{
+  "id": "phunter/xgboost-with-gridsearchcv",
+  "id_no": 34580,
+  "title": "xgboost with GridSearchCV",
+  "code_file": "xgboost-with-gridsearchcv.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "homesite-quote-conversion"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

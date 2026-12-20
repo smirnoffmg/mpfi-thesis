@@ -1,0 +1,30 @@
+{
+  "id": "priyanka13/nyc-using-xgboost-0-41",
+  "id_no": 335935,
+  "title": "NYC Using XGBoost-0.41",
+  "code_file": "nyc-using-xgboost-0-41.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "xgboost",
+    "numpy",
+    "pandas",
+    "sklearn"
+  ],
+  "dataset_sources": [
+    "cabaki/knycmetars2016",
+    "pceccon/nyc2016holidays",
+    "mathijs/weather-data-in-new-york-city-2016"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0d5b99d21353f1e9209a6e84733afacc2e503e58d484f71082610ecf8cf29926",
+  "machine_shape": "None"
+}

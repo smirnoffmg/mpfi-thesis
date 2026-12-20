@@ -1,0 +1,25 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2), 600 of 3000",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 2.66876,
+  "dummy": 3.71333
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.66876,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10, 01.11 (a), 02.11 (e)",
+  "note": "match up to float printing (max relative difference 4.4e-16 against the submission CSV); LinearRegression is deterministic, so both noises are zero and the adapter at seeds 0, 1, 2 and its repeat give identical predictions; REVIEW: the author types in by hand the runtimes of the six films without one (cell 17) by row position of Kaggle's train/test; here and in the original they are set by film id (2303 in the training part, 1336 in the holdout), the minimal patch of 02.11 (e) without which LinearRegression refuses the gaps; whether hand-typed external facts are allowed is not covered by the decisions; compatibility patches: chained inplace fillna and squared=False; dummy is the training mean of revenue"
+ }
+}

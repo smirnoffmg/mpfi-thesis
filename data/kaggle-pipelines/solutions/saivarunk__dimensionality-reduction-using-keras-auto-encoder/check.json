@@ -1,0 +1,8 @@
+{
+ "competition": "santander-value-prediction-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (02.11 d); the notebook only fits an unsupervised Keras autoencoder (cells 15 and 18, model.fit(X_train, X_train)) and writes the 200 encoded features to train_encoded.csv/test_encoded.csv (cells 22-27); no predictor of target is ever fitted and no prediction of target is made (the LightGBM model is in a separate kernel, cell 28); the only fitted step is also a neural network without an sklearn-compatible step (hypothesis.md, exclusion reasons)",
+  "note": "no adapter, no runs; the enable_gpu flag in kernel-metadata.json was not considered because the exclusion holds on the code alone"
+ }
+}

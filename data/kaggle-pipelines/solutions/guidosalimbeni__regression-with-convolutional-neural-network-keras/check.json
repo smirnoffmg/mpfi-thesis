@@ -1,0 +1,7 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only model is a Keras Sequential CNN on the features reshaped to a 28x13 image (Conv2D 64 3x3 relu, MaxPooling2D 2x2, Flatten, Dense 512 relu + dropout 0.1, Dense 256, Dense 128, linear output; mean_squared_error, adam, batch 150, 100 epochs, cells 45-50); sklearn and category_encoders supply only CountEncoder, MinMaxScaler and train_test_split, there is no sklearn/xgboost/lightgbm/catboost model in the notebook"
+ }
+}

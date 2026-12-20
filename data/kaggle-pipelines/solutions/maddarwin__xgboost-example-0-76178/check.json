@@ -1,0 +1,25 @@
+{
+ "competition": "springleaf-marketing-response",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "the competition's shared holdout, 20 % of rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.74707,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.74707,
+  "noise_original": 0.129,
+  "noise_adapter_pairs": {
+   "0-1": 0.129,
+   "0-2": 0.1334,
+   "1-2": 0.143
+  },
+  "threshold": 0.143,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: holdout probabilities differ by at most 1.1e-16 (adapter nthread 1, original default); the author's script cannot run as written (xgboost.train with the module imported as xgb, NameError) and is Python 2, patched as xgb.train, // and range; the 40000-row draw has no seed in the script and is seeded 0 (author's run) and 1 (noise run), the adapter takes the model seed; the draw is the only random step, so both noises come from it"
+ }
+}

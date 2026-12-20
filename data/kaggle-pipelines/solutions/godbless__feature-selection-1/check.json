@@ -1,0 +1,25 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "shared holdout of the competition (20.10/2), stratified a fifth of the rows; ROC AUC",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.84232,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.84232,
+  "noise_original": 0.0121,
+  "noise_adapter_pairs": {
+   "0-1": 0.0139,
+   "0-2": 0.0118,
+   "1-2": 0.0053
+  },
+  "threshold": 0.0139,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match on labels; the author seeds the forest (1729) and xgboost (4242) apart, so the adapter adds the model seed to each and seed 0 is the author's run. A first comparison with one seed for both (adapter 4242 against the author's 1729/4242) gave 0.0175 at threshold 0.0139 — a seed mismatch, not a transfer error: the original with both seeds at 4242 matched the adapter at 4242 to 1e-16. Noise run of the original: forest 1739, xgboost 4252 (patches-noise.json). Kept as written: test normalized by its own column norms before PCA, forest fitted on row-normalized data while selection cuts raw columns. The script prints no metric of its own; repeat with the same seed identical"
+ }
+}

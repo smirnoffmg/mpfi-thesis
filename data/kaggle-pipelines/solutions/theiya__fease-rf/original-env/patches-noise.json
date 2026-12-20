@@ -1,0 +1,37 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "train_sample = np.random.choice",
+   "np.random.seed(43)\ntrain_sample = np.random.choice"
+  ],
+  [
+   "params = {\"objective\": \"binary:logistic\"}",
+   "params = {\"objective\": \"binary:logistic\", \"nthread\": 4, \"seed\": 43}"
+  ],
+  [
+   "submission.to_csv('homesite.csv', index=False)",
+   "submission.to_csv('/work/out/homesite.csv', index=False)"
+  ],
+  [
+   "from pandas import Series,DataFrame\nimport pandas as pd\n",
+   "from pandas import Series,DataFrame\nimport pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "from sklearn.cross_validation import",
+   "from sklearn.model_selection import"
+  ],
+  [
+   "train = train.ix[train_sample]",
+   "train = train.loc[train_sample]"
+  ]
+ ]
+}

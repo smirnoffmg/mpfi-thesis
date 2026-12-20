@@ -1,0 +1,24 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2); the author's train/test concatenation (cells 0, 1, 19) is computed on the training part plus the holdout's features, as in the notebook",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.882606
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.882606,
+  "noise_original": 0.0218,
+  "noise_adapter_pairs": {
+   "0-1": 0.0218,
+   "0-2": 0.0218,
+   "1-2": 0.0202
+  },
+  "threshold": 0.0218,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed (CatBoost default 0) and at seed 1 (accuracy 0.87864 both); feature matrices of adapter and original equal bit for bit (11973 x 62 training rows after the outlier drop, 3024 x 62 holdout); two adapter runs at seed 0 give identical predictions; about 10 min per run with 4 threads"
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ashishpatel26/preprocessing-lightgbm-xgboost",
+  "id_no": 1208792,
+  "title": "Preprocessing+LightGBM+XGboost",
+  "code_file": "preprocessing-lightgbm-xgboost.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "xgboost",
+    "gradient boosting",
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-value-prediction-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:0d45942ef07f876f60dcac4ce82814354f7869e6cfb920caf8fc121ca930d281",
+  "machine_shape": "NvidiaTeslaT4"
+}

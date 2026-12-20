@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "import os\n",
+   "import os\nimport sys\n"
+  ],
+  [
+   "import matplotlib.pylab as plt\n",
+   ""
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "    'seed':0 #seed",
+   "    'nthread': 4,\n    'seed':0 #seed"
+  ],
+  [
+   ".to_csv(\"take6_xgboost.csv\", index=False)",
+   ".to_csv(sys.argv[1] + \"/take6_xgboost.csv\", index=False)"
+  ]
+ ]
+}

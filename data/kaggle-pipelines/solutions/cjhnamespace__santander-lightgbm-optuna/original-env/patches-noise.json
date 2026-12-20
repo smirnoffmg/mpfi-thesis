@@ -1,0 +1,56 @@
+{
+ "skip_cells": [
+  35,
+  39
+ ],
+ "replace": [
+  [
+   "import matplotlib.pylab as plt\nimport matplotlib\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "path='/kaggle/input/santander-customer-satisfaction/'",
+   "path='/work/'"
+  ],
+  [
+   "train=pd.read_csv(path+'train.csv')\ntest=pd.read_csv(path+'test.csv')\nsubmission=pd.read_csv(path+'sample_submission.csv')",
+   "train=pd.read_csv(path+'train_part.csv')\ntest=pd.read_csv(path+'test_part.csv')\nsubmission=test[['ID']].copy()"
+  ],
+  [
+   "# --- cell 21\ntrain=pd.read_csv(path+'train.csv')\ntest=pd.read_csv(path+'test.csv')",
+   "# --- cell 21\ntrain=pd.read_csv(path+'train_part.csv')\ntest=pd.read_csv(path+'test_part.csv')"
+  ],
+  [
+   "X['var3'].replace(-999999, 2, inplace=True)",
+   "X['var3'] = X['var3'].replace(-999999, 2)"
+  ],
+  [
+   "from lightgbm import LGBMClassifier\n",
+   "from lightgbm import LGBMClassifier, early_stopping\n"
+  ],
+  [
+   "model=LGBMClassifier(**params)",
+   "model=LGBMClassifier(**params, n_jobs=4)"
+  ],
+  [
+   "eval_metric='auc', verbose=False, early_stopping_rounds=25)",
+   "eval_metric='auc', callbacks=[early_stopping(25, verbose=False)])"
+  ],
+  [
+   "lgbm_best=LGBMClassifier(**trial_params)",
+   "lgbm_best=LGBMClassifier(**trial_params, n_jobs=4)"
+  ],
+  [
+   "submission.to_csv('submission.csv', index=False)",
+   "submission.to_csv('/work/out/submission.csv', index=False)"
+  ],
+  [
+   "test_size=0.2, random_state=42)",
+   "test_size=0.2, random_state=43)"
+  ],
+  [
+   "TPESampler(seed=10)",
+   "TPESampler(seed=11)"
+  ]
+ ]
+}

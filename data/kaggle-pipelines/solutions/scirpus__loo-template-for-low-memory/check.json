@@ -1,0 +1,27 @@
+{
+  "competition": "bosch-production-line-performance",
+  "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author's seed 0), original-env/patches-noise.json (seed 1); input files built by original-env/build_inputs.py; patches.md",
+  "holdout": "the competition's shared holdout, 20 % of the 100000-row frame stratified (20.10/2): 80000 training rows, 20000 holdout rows",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "roc_auc",
+    "adapter": 0.64329,
+    "note": "FLAG ces-inert: none of the MSS columns (L1_S24_F1316, L1_S25_F2877, L1_S24_F1255) is read by the author (usecols lists, l. 106-121), so all three are dropped and none reaches the model; besides, the model is fitted only on the odd training rows by position (l. 161), the even rows only give target means. FLAG own-stat: categorical and date values unseen on the visible rows, and gaps, take the mean of the encoded column over the rows being encoded (l. 88), so the holdout is filled with its own statistic: 57.4 % of holdout rows for the date columns (0.00704 holdout vs 0.00662 blind training rows), 88.6-99.98 % for the categorical columns (e.g. L1_S24_F1510 0.00908 vs 0.00914); since no MSS column reaches the model this neither damps nor carries an MSS perturbation. Target encoding from the visible half of the training part (LeaveOneOut, useLOO=False) uses training labels only: transferred under 02.11 (c). 04.11 (j), typed by the author, chosen on the full Kaggle train or by hand, not stated in the script: the 7 categorical, 5 date and 10 numeric columns (all 10 numeric are also among the 30 FEAT of the accepted dainq1594__kernel1e8a711495), eta 0.021, max_depth 7, colsample_bytree 0.82, min_child_weight 3, base_score 0.005 (near the full-train class share; ours 0.00599), 50 rounds, early stopping 20, threshold 0.08. Seeds rule: the author typed seed = fold number 0 (folds = 1); the run's model seed replaces it. The last file, xgbsubmission1.csv (intact, so 05.11 (x) does not apply), holds labels at probability > 0.08; for ROC AUC the probabilities behind them (rawxgbsubmission1.csv) are scored by the rule on hard labels to a probability metric and labelled at the class share. Label counts at the author's 0.08: original smoke run (10000 training rows, seed 0) 0 of 20000, full original seed 0 0 of 20000, full original seed 1 36 of 20000 - a single class at seed 0, but the submitted probabilities differ by row (2797 distinct, 0.0032-0.0642), so not constant (01.11 b, 02.11 i). Adapter labels at the class share: 120 of 20000 on every full run; timing slices 2 of 500 (2500-row frame, probabilities constant there, AUC 0.5) and 14 of 2500. 05.11 (v): the 50000-row chunked reads cover our 80000/20000-row files in 2/1 chunks, a no-op on the result. Library drift (05.11 s): xgboost's default tree method was exact/approx in 2016 and is hist now - unverified, not run.",
+    "review": "REVIEW (agent review 28): at the author's seed the submitted labels (probability > 0.08) are constant, 0 of 20000 positive, and at seed 1 they are 36 of 20000; (b) excludes a constant submission, while the hard-labels rule scores the probabilities behind the labels (2797 distinct). Options: keep (probabilities scored), or exclude by (b).",
+    "decision": "User decision 06.11 (ak): probabilities are scored."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.64329,
+    "noise_original": 0.0008,
+    "noise_adapter_pairs": {
+      "0-1": 0.0008,
+      "0-2": 0.001,
+      "1-2": 0.0015
+    },
+    "threshold": 0.0015,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "exact: adapter probabilities at seed 0 and 1 (one extra fit each through the adapter's own classes) equal the original's proba.csv of seed_a and seed_b read with float_precision='round_trip', max abs difference 0.0 on all 20000 rows (best_iteration+1 = 31 and 45); AUC 0.64329 / 0.64837 both. Scores are all nonzero; at the class share 120 rows are labelled, the boundary score is held by one row in both runs. The adapter is deterministic: base run and repeat at seed 0 give identical predictions."
+  }
+}

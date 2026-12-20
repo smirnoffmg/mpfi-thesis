@@ -1,0 +1,68 @@
+{
+ "skip_cells": [
+  24,
+  25,
+  27,
+  37,
+  40,
+  63
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv(\"C:/Users/jonda/OneDrive/Documents/Springboard/Santander_Capstone/sample_submission.csv\")\nsample_submission.target = preds\nsample_submission.to_csv('simple_rfr_all_default.csv', index=False)",
+   "pd.read_csv('/work/sample_submission.csv')\nsample_submission.target = preds\nsample_submission.to_csv('/work/out/other/simple_rfr_all_default.csv', index=False)"
+  ],
+  [
+   "pd.read_csv(\"C:/Users/jonda/OneDrive/Documents/Springboard/Santander_Capstone/sample_submission.csv\")\nsample_submission.target = preds\nsample_submission.to_csv('simple_rfr_searchCV_all_features.csv', index=False)",
+   "pd.read_csv('/work/sample_submission.csv')\nsample_submission.target = preds\nsample_submission.to_csv('/work/out/other/simple_rfr_searchCV_all_features.csv', index=False)"
+  ],
+  [
+   "clf = RandomForestRegressor()\n",
+   "clf = RandomForestRegressor(n_jobs=4)\n"
+  ],
+  [
+   "base_model = RandomForestRegressor(n_estimators = 10, random_state = 42)",
+   "base_model = RandomForestRegressor(n_estimators = 10, random_state = 42, n_jobs=4)"
+  ],
+  [
+   "kf = model_selection.KFold(n_splits=10, shuffle=True)",
+   "kf = model_selection.KFold(n_splits=10, shuffle=True, random_state=0)"
+  ],
+  [
+   "    model = RandomForestRegressor(bootstrap=True, criterion='mse', max_depth=30,\n           max_features='sqrt', max_leaf_nodes=None,\n           min_impurity_decrease=0.0, min_impurity_split=None,\n           min_samples_leaf=2, min_samples_split=5,\n           min_weight_fraction_leaf=0.0, n_estimators=200, n_jobs=1,\n           oob_score=False, random_state=None, verbose=0, warm_start=False)",
+   "    model = RandomForestRegressor(bootstrap=True, criterion='squared_error', max_depth=30,\n           max_features='sqrt', max_leaf_nodes=None,\n           min_impurity_decrease=0.0,\n           min_samples_leaf=2, min_samples_split=5,\n           min_weight_fraction_leaf=0.0, n_estimators=200, n_jobs=1,\n           oob_score=False, random_state=0, verbose=0, warm_start=False)"
+  ],
+  [
+   "out_df.to_csv(\"RF_\" + str(rmsle_RF_mean) + \"_.csv\", index=False)",
+   "out_df.to_csv(\"/work/out/RF_\" + str(rmsle_RF_mean) + \"_.csv\", index=False)"
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "best_random = RandomForestRegressor(bootstrap=True, criterion='mse', max_depth=30,\n           max_features='sqrt', max_leaf_nodes=None,\n           min_impurity_decrease=0.0, min_impurity_split=None,",
+   "best_random = RandomForestRegressor(bootstrap=True, criterion='squared_error', max_depth=30,\n           max_features='sqrt', max_leaf_nodes=None,\n           min_impurity_decrease=0.0,"
+  ],
+  [
+   "clf = RandomForestRegressor(bootstrap=True, criterion='mse', max_depth=30,\n           max_features='sqrt', max_leaf_nodes=None,\n           min_impurity_decrease=0.0, min_impurity_split=None,",
+   "clf = RandomForestRegressor(bootstrap=True, criterion='squared_error', max_depth=30,\n           max_features='sqrt', max_leaf_nodes=None,\n           min_impurity_decrease=0.0,"
+  ]
+ ]
+}

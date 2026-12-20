@@ -1,0 +1,21 @@
+{
+  "id": "misfyre/encoding-feature-comb-modkzs-1108-72665",
+  "id_no": 117180,
+  "title": "Encoding + Feature Comb (modkzs) (1108.72665)",
+  "code_file": "encoding-feature-comb-modkzs-1108-72665.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "allstate-claims-severity"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

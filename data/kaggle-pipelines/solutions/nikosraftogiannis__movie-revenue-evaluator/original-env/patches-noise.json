@@ -1,0 +1,49 @@
+{
+ "skip_cells": [
+  9,
+  11,
+  12,
+  13,
+  14,
+  17,
+  18,
+  20,
+  49,
+  53,
+  55
+ ],
+ "replace": [
+  [
+   "import numpy as np\nimport pandas as pd\n",
+   "import numpy as np\nimport pandas as pd\nSEED = 1  # 01.11 (a): the author seeds nothing\n"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/tmdb-box-office-prediction/train.csv')",
+   "pd.read_csv('../train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/tmdb-box-office-prediction/test.csv')",
+   "pd.read_csv('../test_part.csv')"
+  ],
+  [
+   "train_test_split(self.X, self.y, test_size=0.10)",
+   "train_test_split(self.X, self.y, test_size=0.10, random_state=SEED)"
+  ],
+  [
+   "RandomForestRegressor(n_estimators=100)",
+   "RandomForestRegressor(n_estimators=100, random_state=num_models * SEED + i)"
+  ],
+  [
+   "GridSearchCV(RandomForestRegressor(), ",
+   "GridSearchCV(RandomForestRegressor(random_state=SEED), "
+  ],
+  [
+   "model_importances = plot_feature_importance(X_train.columns, best_forest_model.feature_importances_)",
+   ""
+  ],
+  [
+   "X, y = X_train.append(X_valid), y_train.append(y_valid)",
+   "X, y = pd.concat([X_train, X_valid]), pd.concat([y_train, y_valid])"
+  ]
+ ]
+}

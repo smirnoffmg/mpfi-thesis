@@ -1,0 +1,21 @@
+{
+  "id": "rakhlin/abcde",
+  "id_no": 20560,
+  "title": "Get to the top 5 with 75 lines of code",
+  "code_file": "abcde.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "flavours-of-physics"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

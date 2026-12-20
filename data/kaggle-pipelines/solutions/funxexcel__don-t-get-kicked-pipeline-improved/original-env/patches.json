@@ -1,0 +1,32 @@
+{
+ "replace": [
+  [
+   "pd.read_csv(\"../input/DontGetKicked/training.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/DontGetKicked/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "RandomForestClassifier(n_estimators = 100)",
+   "RandomForestClassifier(n_estimators = 100, random_state = 0)"
+  ],
+  [
+   "n_jobs = -1, n_iter = 5, scoring = 'f1')",
+   "n_jobs = 4, n_iter = 5, scoring = 'f1', random_state = 0)"
+  ],
+  [
+   "AllSub.to_csv('DGK_RF_Pipe_BetterPipe1.csv', index = False)",
+   "AllSub['proba'] = test_pred\nAllSub.to_csv('/work/seed_a/DGK_RF_Pipe_BetterPipe1.csv', index = False)"
+  ],
+  [
+   "max_features = ['auto', 'sqrt']",
+   "max_features = ['sqrt', 'sqrt']"
+  ],
+  [
+   "dtype=np.float)",
+   "dtype=float)"
+  ]
+ ]
+}

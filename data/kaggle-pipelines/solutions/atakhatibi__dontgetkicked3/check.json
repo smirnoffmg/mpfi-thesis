@@ -1,0 +1,7 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (02.11 d). The notebook (original/dontgetkicked3.ipynb) never predicts new rows: cells 5-6 fit PCA(n_components=2) on the training features and cells 8-9 fit LinearDiscriminantAnalysis only as a transform (fit/fit_transform on x_train); cells 7 and 10 write the transformed training features to csv, and there is no test set, no predict/predict_proba and no submission. Its only input (cell 1) is Carvana_train_FE.csv, the output of another kernel (kernel_sources: atakhatibi/dontgetkicked), already scaled with z-scores on the full Kaggle train, which would also be external data / an artefact derived outside the notebook (hypothesis.md exclusion reasons; 02.11 f)."
+ }
+}

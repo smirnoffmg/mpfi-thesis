@@ -1,0 +1,21 @@
+{
+  "id": "xuziyibnu/hululu",
+  "id_no": 18373407,
+  "title": "\u5c0f\u732a\u5c0f\u732a\u8f6f\u4e4e\u4e4e \u9047\u5230\u56f0\u96behululu",
+  "code_file": "hululu.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "GiveMeSomeCredit"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:046f8514e4f3f41fef443911ead054414479ea948e2c0fb074114d43daedd794",
+  "machine_shape": "Gpu"
+}

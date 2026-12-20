@@ -1,0 +1,53 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/train.csv',",
+   "pd.read_csv('/work/train_part.csv',"
+  ],
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/test.csv',",
+   "pd.read_csv('/work/test_part.csv',"
+  ],
+  [
+   "random_state=17, n_jobs=4,\n                          multi_class='multinomial')",
+   "random_state=17, n_jobs=4)"
+  ],
+  [
+   "lgb_clf = LGBMClassifier(random_state=17)",
+   "lgb_clf = LGBMClassifier(random_state=17, n_jobs=1)"
+  ],
+  [
+   "accuracy_score(y_valid, logit_val_pred)",
+   "print('logit', accuracy_score(y_valid, logit_val_pred))"
+  ],
+  [
+   "accuracy_score(y_valid, forest_val_pred)",
+   "print('forest', accuracy_score(y_valid, forest_val_pred))"
+  ],
+  [
+   "accuracy_score(y_valid, lgb_clf.predict(X_valid))",
+   "print('lgb', accuracy_score(y_valid, lgb_clf.predict(X_valid)))"
+  ],
+  [
+   "grid_searcher.best_params_, grid_searcher.best_score_",
+   "print(grid_searcher.best_params_, grid_searcher.best_score_)"
+  ],
+  [
+   "accuracy_score(y_valid, grid_searcher.predict(X_valid))",
+   "print('grid1', accuracy_score(y_valid, grid_searcher.predict(X_valid)))"
+  ],
+  [
+   "'lgb_forest_cover_type.csv'",
+   "'/work/out/lgb_forest_cover_type.csv'"
+  ],
+  [
+   "learning_rate=0.2, max_depth=-1,",
+   "learning_rate=0.2, max_depth=-1, data_random_seed=2, feature_fraction_seed=3, bagging_seed=4, drop_seed=5, objective_seed=6, extra_seed=7,"
+  ]
+ ]
+}

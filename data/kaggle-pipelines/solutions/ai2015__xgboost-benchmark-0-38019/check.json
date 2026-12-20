@@ -1,0 +1,22 @@
+{
+  "competition": "liberty-mutual-group-property-inspection-prediction",
+  "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author's seed, xgboost default 0), original-env/patches-noise.json (seed 1); patches.md",
+  "holdout": "the competition's shared holdout, a fifth of the rows, not stratified (regression, 20.10/2)",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "normalized_gini",
+    "adapter": 0.00162,
+    "dummy": 0.00542,
+    "note": "FLAG ces-fails (conditional, screening only): whether a column is encoded is decided by its value in training row 1 (line 50); partial_missing (share 0.1) that hits T1_V11 in that row leaves T1_V11 unencoded and astype(float) (line 61) raises; CES draws a candidate's rows once per (type, column) by crc32 (ces_runner/execute.py:76-80), so this fails in every run or in none, depending on whether that draw hits the cell; not computed (agent reviews 28-29). FLAG author-bug: the submission adds np.argsort of each booster's holdout scores (lines 89, 105, 112), i.e. for position j the index of the j-th smallest score, not row j's rank (the rank code is commented out at lines 90-92, 107-108); transferred as written (05.11 r). Holdout normalized Gini 0.00162 against the author's own printed 'gini score on training set' 0.11900 and 0.10645 (original seed_a run) and below a constant model (0.00542, ties in row order); the intended rank sum of the same seed-0 boosters would score 0.14470 (one extra adapter fit, not transferred). FLAG high-noise: threshold 0.4039 (median relative difference); submitted values 177-20267 at seed 0, 7512 distinct of 10200, at most 6 rows share a value; regression, no label boundary; the argsort output turns any change of the boosters' ranking into new values for unrelated rows. FLAG own-stat: the LabelEncoder is fitted on the training part and the holdout together (lines 51-54), it only numbers the union of categories and carries a perturbed category into both parts undamped; the argsort is taken over the whole holdout, so each holdout row's value depends on every other holdout row's score, which amplifies a perturbation rather than damping it. Derived from devinanzelmo/xgboost-benchmark-0-38019 with rank:pairwise, max_depth 70, argsort and the training-set Gini print added; copies.csv records not_copy. Hand-typed choices (04.11 j/k): eta 0.01, min_child_weight 5, subsample 0.8, scale_pos_weight 1, offset 5000 stopping rows, 2000 rounds, early stopping 5 and the two-direction scheme copied from devinanzelmo/xgboost-benchmark-0-38019 (itself based on abhishek/caterpillar-tube-pricing/beating-the-benchmark-v1-0, lines 5-6); rank:pairwise and max_depth 70 typed by the author, where chosen is not stated. The 5000 stopping rows are the first rows by position: 12.3 % of our 40799 training rows against 9.8 % of Kaggle's 50999. Seeds rule: the author sets no seed; xgboost's library default seed 0 is replaced by the run seed (subsample 0.8 uses it). library drift (05.11 s): xgboost 3 stops rank:pairwise on ndcg@32 and builds pairs by topk; the 2015 default metric and pair sampling differed (unverified); ndcg_exp_gain=False is the 20.10/7 patch the error asked for. MSS columns: T1_V2 and T1_V1 (integer) and T1_V11 (string) all reach the model; T1_V11 is encoded on training and holdout together; whether a column is encoded is decided by its value in training row 1 (line 50, 'B' for T1_V11): a partial_missing None in exactly that cell would leave T1_V11 unencoded and astype(float) (line 61) would raise; a check with zero_fill, partial_missing (None), category_typo and noise on 4000 random training rows of each MSS column ran without error (sklearn's LabelEncoder accepts None)."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.00162,
+    "noise_original": 0.396,
+    "noise_adapter": 0.4039,
+    "threshold": 0.4039,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7",
+    "note": "exact match: adapter seed 0 vs original seed_a and adapter seed 1 vs original seed_b, max abs difference 0 on all 10200 integer values (submission read with float_precision='round_trip'); adapter seed and original seed agree seed for seed. Both noises come from the argsort output, which reshuffles values whenever the boosters' order changes."
+  }
+}

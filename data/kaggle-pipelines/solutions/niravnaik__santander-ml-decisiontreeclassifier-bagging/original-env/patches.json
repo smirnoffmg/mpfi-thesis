@@ -1,0 +1,57 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "pd.read_csv('../input/santander-customer-satisfaction/train.csv',index_col=0)",
+   "pd.read_csv('/work/train_part.csv',index_col=0)"
+  ],
+  [
+   "pd.read_csv('../input/santander-customer-satisfaction/test.csv',index_col=0)",
+   "pd.read_csv('/work/test_part.csv',index_col=0)"
+  ],
+  [
+   "submit=pd.read_csv('../input/santander-customer-satisfaction/sample_submission.csv',index_col=0)\n\nsubmit['TARGET']=y_pred_prob1",
+   "submit=pd.DataFrame(index=xtest.index)\n\nsubmit['TARGET']=y_pred_prob1"
+  ],
+  [
+   "submit=pd.read_csv('../input/santander-customer-satisfaction/sample_submission.csv',index_col=0)\n\nsubmit['TARGET']=y_pred_prob2",
+   "submit=pd.DataFrame(index=xtest.index)\n\nsubmit['TARGET']=y_pred_prob2"
+  ],
+  [
+   "submit=pd.read_csv('../input/santander-customer-satisfaction/sample_submission.csv',index_col=0)\n\nsubmit['TARGET']=y_pred_prob4",
+   "submit=pd.DataFrame(index=xtest.index)\n\nsubmit['TARGET']=y_pred_prob4"
+  ],
+  [
+   "submit.to_csv('./santander_result_dtr_1.csv')",
+   "submit.to_csv('/work/other/santander_result_dtr_1.csv')"
+  ],
+  [
+   "submit.to_csv('./santander_result_dtr_2.csv')",
+   "submit.to_csv('/work/other/santander_result_dtr_2.csv')"
+  ],
+  [
+   "submit.to_csv('./santander_result_dtr_4.csv')",
+   "submit.to_csv('/work/out/santander_result_dtr_4.csv')"
+  ],
+  [
+   "cross_val_score(dtc,xtrain,ytrain,scoring='roc_auc',cv=kfold,verbose=1)",
+   "cross_val_score(dtc,xtrain,ytrain,scoring='roc_auc',cv=kfold,verbose=1,n_jobs=4)"
+  ],
+  [
+   "GridSearchCV(dtc, param_grid=params,scoring='roc_auc',cv=kfold,verbose=1)",
+   "GridSearchCV(dtc, param_grid=params,scoring='roc_auc',cv=kfold,verbose=1,n_jobs=4)"
+  ],
+  [
+   "GridSearchCV(bag4, param_grid=params,scoring='roc_auc',cv=kfold,verbose=3)",
+   "GridSearchCV(bag4, param_grid=params,scoring='roc_auc',cv=kfold,verbose=3,n_jobs=4)"
+  ],
+  [
+   "bag4=BaggingClassifier(base_estimator=dtc,random_state=2022)",
+   "bag4=BaggingClassifier(estimator=dtc,random_state=2022)"
+  ],
+  [
+   "params={'base_estimator__max_depth': [None,3,5],\n        'base_estimator__min_samples_leaf': np.arange(1,6),\n        'base_estimator__min_samples_split': np.arange(2,7),",
+   "params={'estimator__max_depth': [None,3,5],\n        'estimator__min_samples_leaf': np.arange(1,6),\n        'estimator__min_samples_split': np.arange(2,7),"
+  ]
+ ]
+}

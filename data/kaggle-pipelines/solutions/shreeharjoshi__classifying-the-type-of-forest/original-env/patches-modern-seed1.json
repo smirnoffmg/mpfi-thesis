@@ -1,0 +1,30 @@
+{
+ "skip_cells": [
+  13,
+  14,
+  15,
+  16
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/train.csv',",
+   "pd.read_csv('train_part.csv',"
+  ],
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/test.csv',",
+   "pd.read_csv('test_part.csv',"
+  ],
+  [
+   "AdaBoostClassifier(base_estimator= first_forest, n_estimators= 400,learning_rate=1)",
+   "AdaBoostClassifier(estimator= first_forest, n_estimators= 400,learning_rate=1, random_state=1)"
+  ],
+  [
+   "write_to_submission_file(y_predict,'final answer.csv')",
+   "write_to_submission_file(boostmodel.predict(test), 'out/submission.csv', init_index=0)"
+  ]
+ ]
+}

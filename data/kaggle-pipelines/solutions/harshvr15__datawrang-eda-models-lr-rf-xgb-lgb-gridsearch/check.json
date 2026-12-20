@@ -1,0 +1,7 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data — cell 2 left-merges TrainAdditionalFeatures.csv / TestAdditionalFeatures.csv from the non-competition dataset kamalchhirang/tmdb-competition-additional-features (kernel-metadata dataset_sources) on imdb_id, adding rating, totalVotes and popularity2, which the competition's train.csv does not have; popularity2 is dropped in cell 66, but rating and totalVotes are mean-imputed in cell 28 and stay features of X (cell 75), so all four submissions (LinearRegression cell 84, RandomForestRegressor cell 90, XGBRegressor cell 97, LGBMRegressor cell 102) are fitted on external data"
+ }
+}

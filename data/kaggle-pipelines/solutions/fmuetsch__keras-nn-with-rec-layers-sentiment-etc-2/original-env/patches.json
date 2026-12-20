@@ -1,0 +1,16 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.tsv', sep='\\t')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.tsv', sep='\\t')",
+   "pd.read_csv('test_part.csv').rename(columns={'train_id': 'test_id'})"
+  ],
+  [
+   "to_csv(\"submission_ridge.csv\", index=False)",
+   "to_csv(\"out/submission_ridge.csv\", index=False)"
+  ]
+ ]
+}

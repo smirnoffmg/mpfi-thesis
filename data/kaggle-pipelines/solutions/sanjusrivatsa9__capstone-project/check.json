@@ -1,0 +1,26 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's run, trees seed 0) and patches-noise.json (noise run, trees seed 1)",
+ "holdout": "the competition's shared holdout (20.10/2), 3024 rows; training part 12096 rows",
+ "carried_over": "the raw-column extra trees of cells 64-66 (et_best_model_2_predictions.csv), the last submission; the author names extra trees with 200 trees and one sample per leaf as his choice (cell 58) and both submissions are that model, on scaled (cells 60-63) and raw columns (21.10/1)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.895172,
+  "note": "Hand-typed choices (04.11 j): the extra-trees settings n_estimators 200, criterion entropy, max_depth None, min_samples_leaf 1 (cell 64) were picked from the author's grid searches on his 80 % of the full Kaggle train (cells 53-58); the grids of cells 35-53. The nine sums, differences and the Euclidean distance to hydrology (cell 22) are plain arithmetic on columns (05.11 l); the author names no source kernel, the same nine formulas are in the accepted nehabhandari1__forest-prediction-final (cells 50-51), which adds an outlier filter and a search, so this is not a copy (02.11 h). Seeds: the author seeds nothing; the submitted trees get the run's model seed (01.11 a); the split of cell 27, the searches of cells 35-53 and the scaled trees of cell 60 stay unseeded in the original (05.11 p, their results reach no transferred submission; the XGBoost search uses the library default seed 0). MSS: all three columns reach the model raw and through the cell-22 features (Elevation in 2, Horizontal_Distance_To_Roadways in 4, Horizontal_Distance_To_Fire_Points in 4); nothing is fitted on the holdout, the features are computed row by row. Probe of the adapter at seed 0 (base accuracy 0.89517), whole column: mean_imputation and zero_fill do not raise and give the same accuracy and churn for each column (Elevation 0.86508 / churn 0.0655, Roadways 0.87103 / 0.0549, Fire_Points 0.87070 / 0.0536; a constant column carries nothing and the derived columns only shift), gaussian_noise at dose 1.0 does not raise (0.84954, 0.85086, 0.85780); partial_missing (screening only) does not fail: ExtraTreesClassifier of scikit-learn 1.9.1 takes NaN (0.88360, 0.88426, 0.88294; 10 % of rows drawn from crc32 of the candidate name, failure does not depend on the rows); category_typo does not apply, the three columns are int64."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.895172,
+  "noise_original": 0.0159,
+  "noise_adapter_pairs": {
+   "0-1": 0.0159,
+   "0-2": 0.0188,
+   "1-2": 0.0179
+  },
+  "threshold": 0.0188,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "The submission is labels from predict(); the original writes no scores. Adapter seed 0 vs original seed 0: 0 of 3024 labels differ, accuracy 0.89517 both; adapter seed 1 vs the original's noise run (trees seed 1): 0 of 3024 labels differ, accuracy 0.89418 both. The notebook was saved without outputs, so there is no author's printed score; our run of the original prints validation accuracy 0.8967 for the raw-column extra-trees search (cell 55). Full original runs 508 s each with every search kept (user/real 3.9 at n_jobs=4); adapter 3 s."
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout (20.10/2), 20000 of 100000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.55859,
+  "dummy": 0.73539
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.55859,
+  "noise_original": 0.0766,
+  "noise_adapter": 0.079,
+  "threshold": 0.079,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "match to float rounding: median relative difference 0.0, max 2.0e-16 (both on one LightGBM thread); the only seed is the early-stopping split (author 123, noise run 0), adapter at seed 0 gives the original's seed-0 RMSLE 0.55747; a repeat of the adapter at seed 123 gives identical predictions. Despite the title the script is one LightGBM, no network"
+ }
+}

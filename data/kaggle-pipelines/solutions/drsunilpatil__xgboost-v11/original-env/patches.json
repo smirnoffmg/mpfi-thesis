@@ -1,0 +1,104 @@
+{
+ "replace": [
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "from sklearn.cross_validation import StratifiedKFold",
+   "from sklearn.model_selection import StratifiedKFold"
+  ],
+  [
+   "datadir = '../input'",
+   "datadir = '/work/data'"
+  ],
+  [
+   "os.path.join(datadir,'gender_age_train.csv')",
+   "'/work/train_part.csv'"
+  ],
+  [
+   "os.path.join(datadir,'gender_age_test.csv')",
+   "'/work/test_part.csv'"
+  ],
+  [
+   "os.path.join(datadir,'phone_brand_device_model.csv')",
+   "os.path.join(datadir,'phone_brand_device_model.csv.zip')"
+  ],
+  [
+   "os.path.join(datadir,'events.csv')",
+   "os.path.join(datadir,'events.csv.zip')"
+  ],
+  [
+   "os.path.join(datadir,'app_events.csv')",
+   "os.path.join(datadir,'app_events.csv.zip')"
+  ],
+  [
+   "os.path.join(datadir,'app_labels.csv')",
+   "os.path.join(datadir,'app_labels.csv.zip')"
+  ],
+  [
+   "os.path.join(datadir,'label_categories.csv')",
+   "os.path.join(datadir,'label_categories.csv.zip')"
+  ],
+  [
+   ".clip_lower(73.0)",
+   ".clip(lower=73.0)"
+  ],
+  [
+   ".clip_upper(135.0)",
+   ".clip(upper=135.0)"
+  ],
+  [
+   ".clip_lower(15.0)",
+   ".clip(lower=15.0)"
+  ],
+  [
+   ".clip_upper(60.0)",
+   ".clip(upper=60.0)"
+  ],
+  [
+   "replace(73.0, np.NaN)",
+   "replace(73.0, np.nan)"
+  ],
+  [
+   "replace(135.0, np.NaN)",
+   "replace(135.0, np.nan)"
+  ],
+  [
+   "replace(15.0, np.NaN)",
+   "replace(15.0, np.nan)"
+  ],
+  [
+   "replace(60.0, np.NaN)",
+   "replace(60.0, np.nan)"
+  ],
+  [
+   "events.ix[events.dow > 4,'wkend'] = 1",
+   "events.loc[events.dow > 4,'wkend'] = 1"
+  ],
+  [
+   "(gatrain.trainrow, gatrain.model)))",
+   "(gatrain.trainrow, gatrain.model)), shape=(gatrain.shape[0], len(modelencoder.classes_)))"
+  ],
+  [
+   "(gatest.testrow, gatest.model)))",
+   "(gatest.testrow, gatest.model)), shape=(gatest.shape[0], len(modelencoder.classes_)))"
+  ],
+  [
+   "params['alpha'] = 2",
+   "params['alpha'] = 2\nparams['nthread'] = 4"
+  ],
+  [
+   "list(StratifiedKFold(y, n_folds=10, shuffle=True, random_state=4242))[0]",
+   "list(StratifiedKFold(n_splits=10, shuffle=True, random_state=4242).split(np.zeros(len(y)), y))[0]"
+  ],
+  [
+   "pred.to_csv('sparse_xgb_v11.csv', index=True)",
+   "pred.assign(pred_group=pred.idxmax(axis=1)).to_csv('/work/out/sparse_xgb_v11.csv', index=True, float_format='%.17g')"
+  ]
+ ]
+}

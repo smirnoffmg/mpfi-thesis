@@ -1,0 +1,24 @@
+{
+ "competition": "allstate-claims-severity",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "the competition's shared holdout, 20 % of rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 1250.250824
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1250.250824,
+  "noise_original": 0.0389,
+  "noise_adapter_pairs": {
+   "0-1": 0.038,
+   "0-2": 0.0383,
+   "1-2": 0.0398
+  },
+  "threshold": 0.0398,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: at the author's seed 50 the adapter's losses equal the original's up to CSV printing (max relative difference 2.2e-16); the forest predicts on one thread, since threaded prediction adds trees in any order"
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md, replacement reasons). The only submission the notebook writes (cell 8, 0-based, of original/0-285-lb-average-of-3xgboost-lightgbm-nn.ipynb: a.to_csv('submission.csv')) is the mean of five prediction files read from the author's Kaggle dataset ../input/results (5folds(v. 1).csv, 5folds(v. 2).csv, 4folds.csv, LightGBM.csv, NN.csv); no model fitted in the notebook produces it, so by 21.10/1 the submitted model is that average of external predictions, which cannot be refitted on our training part. The fragments shown after it do not give a transferable model either: the XGBoost body (cell 12) reads kinetic features from the external dataset ../input/kinetic-features (1k-4k.csv, 1kt-4kt.csv, precomputed by the kernel alexandrudaia/kinetic-and-transforms on the full Kaggle train and test, which contain our holdout: 02.11 (f)), and the author says its parameters were changed 'because of forgotten values' (cell 1); the LightGBM is not in the notebook (cell 14 only links the1owl/forza-baseline-lightgbm-example); the NN (cell 16) is a Keras network without an sklearn-compatible step and uses an undefined SEED."
+ }
+}

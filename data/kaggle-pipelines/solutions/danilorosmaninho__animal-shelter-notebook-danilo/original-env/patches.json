@@ -1,0 +1,99 @@
+{
+ "skip_cells": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  8,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  18,
+  19,
+  20,
+  22,
+  23,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  42,
+  43,
+  44,
+  45
+ ],
+ "replace": [
+  [
+   "import matplotlib\nimport matplotlib.pyplot as plt\nfrom matplotlib.pyplot import figure\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import shap\n",
+   ""
+  ],
+  [
+   "import pandas as pd \n",
+   "import pandas as pd \npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/train.csv.gz', infer_datetime_format=True, ",
+   "pd.read_csv('/work/train_part.csv', "
+  ],
+  [
+   "test = pd.read_csv('/kaggle/input/shelter-animal-outcomes/test.csv.gz', infer_datetime_format=True, parse_dates = [2])",
+   "test = pd.read_csv('/work/test_part.csv', parse_dates = [2]).rename(columns={'AnimalID': 'ID'})"
+  ],
+  [
+   "xgb.XGBClassifier(eval_metric='mlogloss', random_state=42)",
+   "xgb.XGBClassifier(eval_metric='mlogloss', random_state=42, n_jobs=4)"
+  ],
+  [
+   "subsample=0.54, eval_metric='mlogloss', random_state=42)",
+   "subsample=0.54, eval_metric='mlogloss', random_state=42, n_jobs=4)"
+  ],
+  [
+   "submission.to_csv('submission.csv', index=False)",
+   "submission.to_csv('/work/out/submission.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "train['SexuponOutcome'].fillna('Unknown', inplace=True)",
+   "train['SexuponOutcome'] = train['SexuponOutcome'].fillna('Unknown')  # pandas 3 CoW: inplace on a column does nothing"
+  ],
+  [
+   "train['IsIntact'].fillna(0, inplace=True)",
+   "train['IsIntact'] = train['IsIntact'].fillna(0)  # pandas 3 CoW"
+  ],
+  [
+   "train['HasName'].fillna(0, inplace=True)",
+   "train['HasName'] = train['HasName'].fillna(0)  # pandas 3 CoW"
+  ],
+  [
+   "test['SexuponOutcome'].fillna('Unknown', inplace=True)",
+   "test['SexuponOutcome'] = test['SexuponOutcome'].fillna('Unknown')  # pandas 3 CoW: inplace on a column does nothing"
+  ],
+  [
+   "test['IsIntact'].fillna(0, inplace=True)",
+   "test['IsIntact'] = test['IsIntact'].fillna(0)  # pandas 3 CoW"
+  ],
+  [
+   "test['HasName'].fillna(0, inplace=True)",
+   "test['HasName'] = test['HasName'].fillna(0)  # pandas 3 CoW"
+  ],
+  [
+   "gb.fit(X_train, y_train)",
+   "gb.fit(X_train, preprocessing.LabelEncoder().fit_transform(y_train))  # xgboost 1.6+: labels 0..4, in the sorted order the old label encoder used"
+  ]
+ ]
+}

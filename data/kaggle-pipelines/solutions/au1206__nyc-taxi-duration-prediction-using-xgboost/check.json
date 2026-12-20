@@ -1,0 +1,7 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md, replacement reasons). The submitted xgb.train model (cells 55, 58 of original/nyc-taxi-duration-prediction-using-xgboost.ipynb) is fit on the feature space merged in cell 48, which includes OSRM fastest-route features (total_distance, total_travel_time, number_of_steps, right/left turn counts) read from the external dataset new-york-city-taxi-with-osrm (cells 17-24, files fastest_routes_train_part_1/2.csv and fastest_routes_test.csv) and weather features (Temp., Precip, snow, Visibility) read from the external dataset cabaki/knycmetars2016 (cells 32-37, KNYC_Metars.csv); the author's train and test themselves are read from the OSRM dataset's copies (cell 4), and cell 11 reads the external NYC_2016Holidays.csv (pceccon/nyc2016holidays), although cell 11 then sets holidays = [datetime], so that file never reaches the features. None of these files is part of the competition data."
+ }
+}

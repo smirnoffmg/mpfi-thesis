@@ -1,0 +1,25 @@
+{
+ "competition": "liberty-mutual-group-property-inspection-prediction",
+ "original_env": "adapter env, no compatibility patches needed (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "the competition's shared fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "normalized_gini",
+  "adapter": -0.04066,
+  "dummy": 0.00542
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": -0.04066,
+  "noise_original": 0.5,
+  "noise_adapter_pairs": {
+   "0-1": 0.5,
+   "0-2": 0.5,
+   "1-2": 0.5
+  },
+  "threshold": 0.5,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "compared by hand: compare.py prints nan for every noise and the divergence, because the submitted score is a forest class probability (k/25) that is 0 on 512-550 holdout rows, and its median relative difference divides by the original's score. Same measure on the rows where the denominator is non-zero: original noise (seed 0 vs 1) 0.5, adapter pairs 0.5 each, divergence 0.0; the adapter at seed 0 equals the original's author run (random_state=0, 01.11 (a)) exactly, max abs difference 0.0, and the adapter at seed 1 equals the noise run exactly. Share of rows with a different score: original noise 0.8251, adapter pairs 0.8251/0.8230/0.8241, divergence 0.0. The submission is RandomForestClassifier.predict_proba[:, 1], P(Hazard == 2), as line 49 writes it; the RF+XGBoost average test_probs is computed but never submitted. Gini -0.04066 is below the training-part mean (0.00542) but the model is not constant (12 distinct scores; 01.11 (i)). A repeat with the same seed gives identical predictions"
+ }
+}

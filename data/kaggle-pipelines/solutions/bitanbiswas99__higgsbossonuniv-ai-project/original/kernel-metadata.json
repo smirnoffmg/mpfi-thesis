@@ -1,0 +1,30 @@
+{
+  "id": "bitanbiswas99/higgsbossonuniv-ai-project",
+  "id_no": 16062831,
+  "title": "HiggsBossonUniv.AI Project",
+  "code_file": "higgsbossonuniv-ai-project.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "matplotlib",
+    "pandas",
+    "seaborn",
+    "xgboost",
+    "numpy",
+    "tensorflow"
+  ],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "higgs-boson"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:da8df81cfa243148eed7af89d88ab85a88419749938682aa3d380cf04de90034",
+  "machine_shape": "None"
+}

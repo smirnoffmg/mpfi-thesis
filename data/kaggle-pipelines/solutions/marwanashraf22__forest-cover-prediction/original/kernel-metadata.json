@@ -1,0 +1,21 @@
+{
+  "id": "marwanashraf22/forest-cover-prediction",
+  "id_no": 38203425,
+  "title": "Forest cover prediction ",
+  "code_file": "forest-cover-prediction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "forest-cover-type-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:00e9a495675c190349657c16541130575bd6435a395fa103b1f19fb21729cb78",
+  "machine_shape": "None"
+}

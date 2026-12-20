@@ -1,0 +1,28 @@
+{
+  "id": "stephaniestallworth/nyc-taxi-eda-regression-fivethirtyeight-viz",
+  "id_no": 359735,
+  "title": "NYC Taxi EDA & Regression [FiveThirtyEight Viz]",
+  "code_file": "nyc-taxi-eda-regression-fivethirtyeight-viz.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "exploratory data analysis",
+    "data visualization",
+    "decision tree",
+    "linear regression",
+    "random forest",
+    "automobiles and vehicles"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "option12/simple-scikitlearn-for-allstate",
+  "id_no": 104006,
+  "title": "simple scikitlearn for Allstate.  ",
+  "code_file": "simple-scikitlearn-for-allstate.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "allstate-claims-severity"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

@@ -1,0 +1,46 @@
+{
+ "skip_cells": [
+  1,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv', nrows = NROWS, index_col = \"key\")",
+   "pd.read_csv('/work/train_part.csv', nrows = NROWS, index_col = \"key\")"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', index_col = \"key\")",
+   "pd.read_csv('/work/test_part.csv', index_col = \"key\")"
+  ],
+  [
+   "    'metric': 'rmse'\n",
+   "    'metric': 'rmse',\n    'num_threads': 4\n"
+  ],
+  [
+   "lgsub.to_csv(\"lgsub.csv\",index=True,header=True)",
+   "lgsub.to_csv(\"/work/out/lgsub.csv\",index=True,header=True,float_format='%.17g')"
+  ],
+  [
+   "df['week'] = df.pickup_datetime.dt.week\n",
+   "df['week'] = df.pickup_datetime.dt.isocalendar().week\n"
+  ],
+  [
+   "df['week_of_year'] = df.pickup_datetime.dt.weekofyear\n",
+   "df['week_of_year'] = df.pickup_datetime.dt.isocalendar().week\n"
+  ],
+  [
+   "        early_stopping_rounds=125,\n        verbose_eval=500\n",
+   "        callbacks=[lgb.early_stopping(125), lgb.log_evaluation(500)]\n"
+  ]
+ ]
+}

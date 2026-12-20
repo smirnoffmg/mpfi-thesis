@@ -1,0 +1,24 @@
+{
+  "id": "alexandermelde/code-template-for-simple-regression-prediction",
+  "id_no": 3356486,
+  "title": "Code Template for Simple Regression (Prediction)",
+  "code_file": "code-template-for-simple-regression-prediction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "beginner",
+    "linear regression"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:2d7668563c0156cd53247c766217fb4926c43fcb11c1828dd60a9abc8a430fa2",
+  "machine_shape": "None"
+}

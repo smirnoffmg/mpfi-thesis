@@ -1,0 +1,24 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json; noise run patches-noise.json",
+ "holdout": "the competition's shared fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "r2",
+  "adapter": 0.578233
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.578233,
+  "noise_original": 0.004045,
+  "noise_adapter_pairs": {
+   "0-1": 0.004045,
+   "0-2": 0.004363,
+   "1-2": 0.0043
+  },
+  "threshold": 0.004363,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: largest difference 1.4e-14 (CSV round trip) at seed 0 against the author's default seed 0, and the same at seed 1 against the noise run; the original at thread_count -1, the adapter at 1 thread give the same trees"
+ }
+}

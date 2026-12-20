@@ -1,0 +1,90 @@
+{
+ "skip_cells": [
+  5,
+  18,
+  31,
+  34,
+  36,
+  40,
+  42,
+  44,
+  50,
+  51,
+  52,
+  53,
+  54,
+  56,
+  57,
+  58,
+  61,
+  63,
+  66,
+  69,
+  71,
+  73,
+  75,
+  77,
+  79,
+  81,
+  83,
+  87,
+  95,
+  96,
+  99,
+  101,
+  102,
+  105,
+  106,
+  109,
+  110,
+  113,
+  114,
+  117,
+  118,
+  121,
+  173,
+  176
+ ],
+ "replace": [
+  [
+   "pd.read_csv(\"/kaggle/input/forest-cover-type-prediction/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/forest-cover-type-prediction/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "submission.to_csv('Forest Covetype.csv', index=False)",
+   "submission.to_csv('/work/out/Forest Covetype.csv', index=False)"
+  ],
+  [
+   "import seaborn as sns                  # Visualization using seaborn\nimport matplotlib.pyplot as plt        # Visualization using matplotlib\nimport plotly.express as px\nimport plotly.graph_objs as go\nfrom plotly.subplots import make_subplots\n\n# style\nimport plotly.io as pio\npio.templates.default = \"plotly_dark\"\nplt.style.use(\"fivethirtyeight\")       # Set Graphs Background style using matplotlib\nsns.set_style(\"darkgrid\")              # Set Graphs Background style using seaborn\n",
+   ""
+  ],
+  [
+   "\nplt.scatter(y_test, y_pred_DTR)\nplt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], 'k--', lw=2)\n\nplt.xlabel(\"Predicted\")\nplt.ylabel(\"True\")\n\nplt.title(\"Decision Tree Regressor\")\n\nplt.show()",
+   ""
+  ],
+  [
+   "plt.plot(l,accuracy)\nplt.title('knn_accuracy plot')\nplt.xlabel('neighbors')\nplt.ylabel('accuracy')\nplt.grid()\n",
+   ""
+  ],
+  [
+   "fig, ax = plt.subplots(figsize=(10,7))\nrects = ax.bar(x, rmses, width)\nax.set_ylabel('RMSE')\nax.set_xlabel('Models')\n\nax.set_title('RMSE with Different Algorithms')\n\nax.set_xticks(x)\nax.set_xticklabels(names, rotation=45)\n\nfig.tight_layout()",
+   ""
+  ],
+  [
+   "cover.iloc[:,1:11] = cover_new[:,0:10]",
+   "cover = cover.astype({c: float for c in cover.columns[1:11]})  # pandas 3 refuses floats in int columns; old pandas upcast\ncover.iloc[:,1:11] = cover_new[:,0:10]"
+  ],
+  [
+   "X = cover.drop(columns='Cover_Type',axis=1)",
+   "X = cover.drop(columns='Cover_Type')  # pandas 2+ refuses axis next to columns"
+  ],
+  [
+   "reg_xgb = xgboost.XGBClassifier(max_depth=7)",
+   "class _LabelEncodedXGB(xgboost.XGBClassifier):\n    # xgboost 1.6+ takes classes 0..K-1 only; the author's xgboost label-encoded y inside fit and decoded in predict\n    def fit(self, X, y, **kw):\n        from sklearn.preprocessing import LabelEncoder\n        self._le = LabelEncoder().fit(y)\n        return super().fit(X, self._le.transform(y), **kw)\n    def predict(self, X, **kw):\n        return self._le.inverse_transform(super().predict(X, **kw))\nreg_xgb = _LabelEncodedXGB(max_depth=7, n_jobs=4)"
+  ]
+ ]
+}

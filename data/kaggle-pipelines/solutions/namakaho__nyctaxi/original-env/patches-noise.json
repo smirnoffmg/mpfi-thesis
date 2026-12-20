@@ -1,0 +1,64 @@
+{
+ "skip_cells": [
+  16,
+  17,
+  22,
+  25,
+  27,
+  29,
+  30,
+  33,
+  40,
+  48
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\nimport plotly\n",
+   ""
+  ],
+  [
+   "import plotly.offline as offline\nimport plotly.graph_objs as go\noffline.init_notebook_mode()\n",
+   ""
+  ],
+  [
+   "train_data = pd.read_csv('../input/train.csv', nrows=5000000)",
+   "train_data = pd.read_csv('/work/train_part.csv', nrows=5000000)"
+  ],
+  [
+   "train_data5k = pd.read_csv('../input/train.csv', nrows=5000)",
+   "train_data5k = pd.read_csv('/work/train_part.csv', nrows=5000)"
+  ],
+  [
+   "test_data = pd.read_csv('../input/test.csv')",
+   "test_data = pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "taxi_data = pd.read_csv('../input/test.csv')",
+   "taxi_data = pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "output.to_csv('taxi_prediction.csv', index=False)",
+   "output.to_csv('/work/seed_b/taxi_prediction.csv', index=False)"
+  ],
+  [
+   "train_set = lgbm.Dataset(x_train, y_train, silent=False)",
+   "train_set = lgbm.Dataset(x_train, y_train)"
+  ],
+  [
+   "valid_set = lgbm.Dataset(x_test, y_test, silent=False)",
+   "valid_set = lgbm.Dataset(x_test, y_test)"
+  ],
+  [
+   "num_boost_round=500,early_stopping_rounds=500,verbose_eval=500, valid_sets=valid_set)",
+   "num_boost_round=500, valid_sets=valid_set, callbacks=[lgbm.early_stopping(500), lgbm.log_evaluation(500)])"
+  ],
+  [
+   "test_data = test_data.ix[:,",
+   "test_data = test_data.loc[:,"
+  ],
+  [
+   "        'seed':0,",
+   "        'seed':1,"
+  ]
+ ]
+}

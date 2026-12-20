@@ -1,0 +1,25 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2), 600 of 3000",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 2.181897,
+  "dummy": 3.025085
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.1819,
+  "noise_original": 0.0523,
+  "noise_adapter_pairs": {
+   "0-1": 0.0548,
+   "0-2": 0.0518,
+   "1-2": 0.0519
+  },
+  "threshold": 0.0548,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match (max relative difference 2.1e-16, CSV round trip); repeat at seed 10 identical; dummy is the training part's mean of log1p(revenue); the original needed no compatibility patches beyond dropped plot imports; author's seed 10, noise run random_state 11"
+ }
+}

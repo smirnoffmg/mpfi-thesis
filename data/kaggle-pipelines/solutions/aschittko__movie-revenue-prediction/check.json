@@ -1,0 +1,25 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2), 600 of 3000",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 2.77599,
+  "dummy": 3.71333
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.80905,
+  "noise_original": 0.0929,
+  "noise_adapter_pairs": {
+   "0-1": 0.0777,
+   "0-2": 0.0811,
+   "1-2": 0.0866
+  },
+  "threshold": 0.0929,
+  "divergence": 0.0873,
+  "rule": "20.10/6, 20.10/7, 20.10/10, 21.10/1",
+  "note": "last of twelve submissions carried over by 21.10/1 (gb_rf_models[9]: GradientBoostingRegressor with init RandomForestRegressor(max_depth=10)); the author seeds nothing, so seed_a and seed_b are two runs of the same unseeded script and the adapter is compared at seed 0; divergence and noise are of one size because both are seed noise: a diagnostic run of the same script found X_train (2399x6), y_train and X_submit (600x6) bit-identical to the adapter's, and the boosting refitted there with random_state 0 matched the adapter at seed 0 exactly (max abs difference 0.0); repeat of the adapter at seed 0 identical; one compatibility patch: per-person rating starts as 0.0, since pandas 3 refuses to add a float to the int column (pandas before 1.5 truncated, 1.5-2.x upcast; the author's version is unknown); dummy is the training mean of revenue"
+ }
+}

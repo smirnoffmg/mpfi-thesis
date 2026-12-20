@@ -1,0 +1,24 @@
+{
+  "id": "jiegeng94/simple-tmdb-prediction-with-gradient-boosting",
+  "id_no": 2912002,
+  "title": "Simple TMDB prediction with Gradient Boosting",
+  "code_file": "simple-tmdb-prediction-with-gradient-boosting.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "beginner",
+    "xgboost"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:a28e33befa6304c725a45803a34a240b8222b402d1922c2f435c0c6e6a7b41da",
+  "machine_shape": "NvidiaTeslaT4"
+}

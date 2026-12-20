@@ -1,0 +1,27 @@
+{
+  "id": "cerolacia/customer-satisfaction",
+  "id_no": 13923283,
+  "title": "Customer Satisfaction",
+  "code_file": "customer-satisfaction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu",
+    "exploratory data analysis",
+    "model comparison",
+    "pca",
+    "binary classification"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-customer-satisfaction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:2cc4c643f0c893676265672dc23cda91bd7d694f4465a88f8382b257af6b650f",
+  "machine_shape": "Gpu"
+}

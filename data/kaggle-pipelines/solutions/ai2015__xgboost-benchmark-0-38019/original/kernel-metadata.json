@@ -1,0 +1,21 @@
+{
+  "id": "ai2015/xgboost-benchmark-0-38019",
+  "id_no": 7642,
+  "title": "Xgboost benchmark 0.380638(improvement)",
+  "code_file": "xgboost-benchmark-0-38019.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "liberty-mutual-group-property-inspection-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

@@ -1,0 +1,8 @@
+{
+ "competition": "home-credit-default-risk",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step (hypothesis.md, exclusion reasons). The notebook's only prediction is the stacker output tst_blend (cell 27, 0-based .ipynb index), five parallel test columns from estimators = ['cat','lgb','xgb','ridge','f10_dnn'] (cell 25); 'f10_dnn' is a Keras Sequential network (cell 6: keras Dense/PReLU/BatchNormalization/Dropout, input_dim=718 hard-coded), dispatched in oof_regression_stacker (cell 2). The notebook is 'Part 1. Staging' of a blender (cell 0): no blender combines the five columns and no submission is written (cell 28 is all commented out), so 21.10/1 (choice among several written submissions) does not apply and there is no single non-network model to transfer; the planned blend has the Keras network as one of its inputs.",
+  "note": "Not run: excluded on reading. Also seen: debug=True trains every estimator on a 1000-row sample (cells 2, 27); MinMaxScaler and the mean fill are fitted on train+test together (cell 15, the author notes the leak himself) - preprocessing over train and test features, not a reason under 12.10/5."
+ }
+}

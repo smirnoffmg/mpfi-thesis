@@ -1,0 +1,22 @@
+{
+ "competition": "loan-default-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seed 17), patches-noise.json (seed 18)",
+ "holdout": "the competition's shared holdout (20.10/2), regression, not stratified; MAE of the submitted 0/1 labels against loss",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 0.7801,
+  "dummy": 0.7696,
+  "note": "the author prints no score; the dummy is the training median (0) on the same holdout. Condition 3 is replaced by E71 (20.10/6)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.7801,
+  "noise_original": 0.0207,
+  "noise_adapter": 0.0139,
+  "threshold": 0.0207,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match. Compared by hand as the share of holdout rows whose 0/1 label differs: the target is regression (loss, MAE), so compare.py takes the median relative difference, which is 0/0 = nan on 0/1 predictions (it printed nan for every pair). The adapter runs at seeds 0, 1, 2, 17 are compare.py's own (saved), adapter noise pairs 0-1 0.01295, 0-2 0.01385, 1-2 0.01300."
+ }
+}

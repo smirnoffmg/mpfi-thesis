@@ -1,0 +1,32 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/sample_submission.csv')",
+   "pd.read_csv('/work/test_part.csv', usecols=['ID'])"
+  ],
+  [
+   "allow_writing_files=False)",
+   "allow_writing_files=False,\n                                 thread_count=4)"
+  ],
+  [
+   "train.ix[trn_idx]",
+   "train.loc[trn_idx]"
+  ],
+  [
+   "train.ix[val_idx]",
+   "train.loc[val_idx]"
+  ],
+  [
+   "subm.to_csv('submission.csv', index=False)",
+   "subm.to_csv('/work/out/submission.csv', index=False, float_format='%.17g')"
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "nvhbk16k53/associated-model-rnn-ridge",
+  "id_no": 529816,
+  "title": "Associated Model RNN + Ridge",
+  "code_file": "associated-model-rnn-ridge.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "deep learning",
+    "rnn",
+    "ensembling"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercari-price-suggestion-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0f4089a83e4f38898dc3a50aa6c756cbefaf8a25ec5811917257a60099c5af16",
+  "machine_shape": "None"
+}

@@ -1,0 +1,25 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "the competition's shared holdout, 20 % stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.80072,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.80072,
+  "noise_original": 0.0164,
+  "noise_adapter_pairs": {
+   "0-1": 0.0164,
+   "0-2": 0.0107,
+   "1-2": 0.0064
+  },
+  "threshold": 0.0164,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10, 01.11 a",
+  "note": "exact match; the author seeds neither the random search nor XGBoost (library default 0): the original's search was seeded 0 for the author run and 1 (with XGBoost 1) for the noise run. The author's printed AUC on his 30 % of the training part: 0.802"
+ }
+}

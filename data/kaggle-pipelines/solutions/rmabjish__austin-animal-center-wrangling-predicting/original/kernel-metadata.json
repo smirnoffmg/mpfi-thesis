@@ -1,0 +1,23 @@
+{
+  "id": "rmabjish/austin-animal-center-wrangling-predicting",
+  "id_no": 7069996,
+  "title": "Austin Animal Center - Wrangling & Predicting",
+  "code_file": "austin-animal-center-wrangling-predicting.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "animals"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "shelter-animal-outcomes"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:8250d2bd6f978ec5b11da50735a041cf4dbfef847d2b33f3855c8cabe7e6ef0d",
+  "machine_shape": "None"
+}

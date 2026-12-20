@@ -1,0 +1,25 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2); the author's 80/20 split (cell 37, random_state 100) is made inside the training part and the neighbours are fitted on its 80 %, as in the notebook; the scaler is refitted on the holdout's own rows, as the author refits it on test.csv (cell 54)",
+ "carried_over": "KNeighborsClassifier(n_neighbors=6), the last fitted knn (cell 48) that predicts the submission (cell 55), although the markdown of cell 49 says K = 1",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.753307
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.753307,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; no randomness (KNN, the author's fixed split), the two original runs give byte-identical submissions and the model seed changes nothing; two adapter runs at seed 0 give identical predictions, 0.1 s per run; for reference the original with split random_state 101 gives accuracy 0.75496 and differs from 100 on 0.0976 of the labels"
+ }
+}

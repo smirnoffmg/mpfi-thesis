@@ -1,0 +1,7 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md, replacement reasons). The notebook does not use the competition data: cells 11 and 15 of original/naive-multiclass-classification-approach-h2oauto.ipynb (0-based cell index) read 'Animal State Prediction - dataset/train.csv' and '/Users/apple/Documents/Animal_State_Prediction_dataset/train.csv', a different dataset (the 'Animal Welfare Center' problem of cells 0-1) whose columns animal_id_outcome, intake_condition, intake_type, intake_number, outcome_number, age_upon_intake_(days), intake_datetime, sex_upon_intake, count and the nine outcome_type labels (Rto-Adopt, Disposal, Missing, Relocate, ... in cell 68) do not exist in the competition's train.csv (AnimalID, Name, DateTime, OutcomeType, OutcomeSubtype, AnimalType, SexuponOutcome, AgeuponOutcome, Breed, Color; five outcome classes); every feature of the submitted models (VotingClassifier, cells 163-176; H2OAutoML, cells 178-185) is built from those columns, and kernel-metadata.json lists no dataset source. The last submission is moreover an H2O AutoML search (cell 179), which 02.11 (g) would exclude on its own."
+ }
+}

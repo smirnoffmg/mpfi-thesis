@@ -1,0 +1,21 @@
+{
+  "id": "vermillionz/hyperopt-lgbmclassifier-86-roc-auc-simple-eda",
+  "id_no": 10186136,
+  "title": "Hyperopt + LGBMClassifier 86% ROC_AUC,Simple EDA",
+  "code_file": "hyperopt-lgbmclassifier-86-roc-auc-simple-eda.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "GiveMeSomeCredit"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:f114e0b8e7fd2de3381e79ac7c5ab705efa926257902e2b4d03f788bf3b6b049",
+  "machine_shape": "None"
+}

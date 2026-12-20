@@ -1,0 +1,25 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author seed) and patches-noise.json (seed 1); build_inputs.py rebuilds dropoff_datetime for train_author.csv",
+ "holdout": "the competition's shared holdout, 20 % of rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.41563,
+  "note": "speed filter distance/trip_duration < 30 uses the training target (02.11 (c)); thresholds 200 km and 30, the feature list and the booster settings typed in by the author on the full Kaggle train (04.11 (j), cells 17, 19, 21); neither filter drops a row of the shared training part; the author's split and early-stopping seeds (random_state 1, cell 21) kept; xgboost's default seed 0 replaced by the run seed; store_and_fwd_flag dummies made on train and test apart (cell 7) are row-wise, so the holdout is not encoded with its own statistics"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.41563,
+  "noise_original": 0.0351,
+  "noise_adapter_pairs": {
+   "0-1": 0.0351,
+   "0-2": 0.0351,
+   "1-2": 0.0347
+  },
+  "threshold": 0.0351,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: the adapter's float32 predictions equal the original's submission read as float32 bitwise; repeat at seed 0 identical"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.34825
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.34825,
+  "noise_original": 0.1254,
+  "noise_adapter": 0.1254,
+  "threshold": 0.1254,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match; REVIEW: the bin edges of cell 14 are quartiles the author read off describe() of the full Kaggle train and test (cell 13) and typed in; label-free, kept as written in both runs"
+ }
+}

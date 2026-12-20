@@ -1,0 +1,52 @@
+{
+ "skip_cells": [
+  4,
+  5,
+  6,
+  7,
+  11,
+  12
+ ],
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "early_stopping_rounds= 80,\n                 verbose_eval= 10",
+   "callbacks=[lightgbm.early_stopping(80), lightgbm.log_evaluation(10)]\n"
+  ],
+  [
+   "model_name='lightgbm'\nRMSLE=np.sqrt(mean_squared_error(y_val,lgbm.predict(X_val)))\nModel_Summary=Model_Summary.append({'Model_Name':model_name,'RMSLE':RMSLE},ignore_index=True)",
+   "model_name='lightgbm'\nRMSLE=np.sqrt(mean_squared_error(y_val,lgbm.predict(X_val)))\nModel_Summary=pd.concat([Model_Summary,pd.DataFrame([{'Model_Name':model_name,'RMSLE':RMSLE}])],ignore_index=True)\nprint(Model_Summary)"
+  ],
+  [
+   "model_name='CatBoostRegressor'\nRMSLE=np.sqrt(mean_squared_error(y_val,cb_model.predict(X_val)))\nModel_Summary=Model_Summary.append({'Model_Name':model_name,'RMSLE':RMSLE},ignore_index=True)",
+   "model_name='CatBoostRegressor'\nRMSLE=np.sqrt(mean_squared_error(y_val,cb_model.predict(X_val)))\nModel_Summary=pd.concat([Model_Summary,pd.DataFrame([{'Model_Name':model_name,'RMSLE':RMSLE}])],ignore_index=True)\nprint(Model_Summary)"
+  ],
+  [
+   "model_name='RandomForestRegressor'\nRMSLE=np.sqrt(mean_squared_error(y_val,rf_model.predict(X_val)))\nModel_Summary=Model_Summary.append({'Model_Name':model_name,'RMSLE':RMSLE},ignore_index=True)",
+   "model_name='RandomForestRegressor'\nRMSLE=np.sqrt(mean_squared_error(y_val,rf_model.predict(X_val)))\nModel_Summary=pd.concat([Model_Summary,pd.DataFrame([{'Model_Name':model_name,'RMSLE':RMSLE}])],ignore_index=True)\nprint(Model_Summary)"
+  ],
+  [
+   "model_name='xgboost'\nRMSLE=np.sqrt(mean_squared_error(y_val,xgb_model.predict(X_val)))\nModel_Summary=Model_Summary.append({'Model_Name':model_name,'RMSLE':RMSLE},ignore_index=True)",
+   "model_name='xgboost'\nRMSLE=np.sqrt(mean_squared_error(y_val,xgb_model.predict(X_val)))\nModel_Summary=pd.concat([Model_Summary,pd.DataFrame([{'Model_Name':model_name,'RMSLE':RMSLE}])],ignore_index=True)\nprint(Model_Summary)"
+  ],
+  [
+   "RandomForestRegressor(n_estimators=100)",
+   "RandomForestRegressor(n_estimators=100, random_state=0)"
+  ],
+  [
+   "pd.read_csv('../input/sample_submission.csv')",
+   "pd.read_csv('/work/test_part.csv', usecols=['ID']).assign(target=0.0)"
+  ],
+  [
+   "sub.to_csv('sub1.csv',index=False)",
+   "sub.to_csv('/work/out/sub1.csv',index=False)"
+  ]
+ ]
+}

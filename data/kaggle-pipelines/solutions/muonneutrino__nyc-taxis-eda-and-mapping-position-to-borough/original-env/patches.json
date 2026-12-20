@@ -1,0 +1,47 @@
+{
+ "skip_cells": [
+  3,
+  5,
+  15,
+  17,
+  19,
+  20,
+  21,
+  22,
+  38
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/nyc-taxi-trip-duration/train.csv',index_col=0)",
+   "pd.read_csv('/work/train_part.csv',index_col=0)"
+  ],
+  [
+   "pd.read_csv('../input/nyc-taxi-trip-duration/test.csv',index_col=0)",
+   "pd.read_csv('/work/test_part.csv',index_col=0)"
+  ],
+  [
+   "pd.read_csv('../input/new-york-city-census-data/census_block_loc.csv')",
+   "pd.read_csv('/work/census/census_block_loc.csv')"
+  ],
+  [
+   "pd.read_csv('../input/new-york-city-census-data/nyc_census_tracts.csv',index_col=0)",
+   "pd.read_csv('/work/census/nyc_census_tracts.csv',index_col=0)"
+  ],
+  [
+   "tree_model = DecisionTreeRegressor()\nkf = KFold(n_splits = nsplits,random_state=999)",
+   "tree_model = DecisionTreeRegressor()\nkf = KFold(n_splits = nsplits)"
+  ],
+  [
+   "lin_model = LinearRegression()\nkf = KFold(n_splits = nsplits,random_state=999)",
+   "lin_model = LinearRegression()\nkf = KFold(n_splits = nsplits)"
+  ],
+  [
+   "X_out.to_csv('LinearModel.csv')",
+   "X_out.to_csv('/work/out/LinearModel.csv')"
+  ]
+ ]
+}

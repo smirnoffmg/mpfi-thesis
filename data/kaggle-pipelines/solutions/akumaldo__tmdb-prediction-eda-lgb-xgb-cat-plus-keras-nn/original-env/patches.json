@@ -1,0 +1,122 @@
+{
+ "skip_cells": [
+  9,
+  11,
+  99,
+  104,
+  106,
+  107,
+  108,
+  111,
+  116,
+  120,
+  122,
+  123,
+  124,
+  125,
+  128,
+  129,
+  134,
+  137,
+  138,
+  158,
+  162,
+  166,
+  171,
+  172,
+  173,
+  174,
+  175,
+  176
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "import os\n\nfrom collections",
+   "import os\nOUT = sys.argv[1]\n\nfrom collections"
+  ],
+  [
+   "print(os.listdir(\"../input\"))",
+   ""
+  ],
+  [
+   "pd.set_option('display.max_rows', 500)",
+   "pd.set_option('display.max_rows', 500)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/private/tmp/akumaldo/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/private/tmp/akumaldo/work/test_part.csv\")"
+  ],
+  [
+   "sns.kdeplot(data['revenue_log'])\nplt.title('Distribution of revenues in log scale')",
+   ""
+  ],
+  [
+   "fig, ax = plt.subplots(figsize = (8, 10))\n",
+   ""
+  ],
+  [
+   "\nplt.subplot(2,1,1)\nplt.scatter(x = data['budget'], y=data['revenue']);plt.ylabel('Revenue'); plt.xlabel('budget')\nplt.title('distribution of revenue X budget')\nplt.subplot(2,1,2)\nplt.scatter(x = data['budget_log'], y=data['revenue']);plt.ylabel('Revenue');plt.xlabel('budget')\nplt.title('distribution of revenue X budget(log scale)')\nplt.tight_layout()",
+   ""
+  ],
+  [
+   "import eli5\n",
+   ""
+  ],
+  [
+   "                    verbose=1000, early_stopping_rounds=200)",
+   "                    callbacks=[lgb.early_stopping(200), lgb.log_evaluation(1000)])"
+  ],
+  [
+   "y_pred_valid = model.predict(xgb.DMatrix(X_valid), ntree_limit=model.best_ntree_limit)",
+   "y_pred_valid = model.predict(xgb.DMatrix(X_valid), iteration_range=(0, model.best_iteration + 1))"
+  ],
+  [
+   "y_pred = model.predict(xgb.DMatrix(X_test.values), ntree_limit=model.best_ntree_limit)",
+   "y_pred = model.predict(xgb.DMatrix(X_test.values), iteration_range=(0, model.best_iteration + 1))"
+  ],
+  [
+   "            plt.figure(figsize=(16, 12));\n            sns.barplot(x=\"importance\", y=\"feature\", data=best_features.sort_values(by=\"importance\", ascending=False));\n            plt.title('LGB Features (avg over folds)');\n",
+   ""
+  ],
+  [
+   "train_dummies = pd.get_dummies(train)",
+   "train_dummies = pd.get_dummies(train, dtype=np.uint8)"
+  ],
+  [
+   "test_dummies = pd.get_dummies(test)",
+   "test_dummies = pd.get_dummies(test, dtype=np.uint8)"
+  ],
+  [
+   "sub = pd.read_csv('../input/sample_submission.csv')",
+   "sub = pd.read_csv('/private/tmp/akumaldo/work/test_part.csv', usecols=['id'])"
+  ],
+  [
+   "sub.to_csv(\"lgb_model.csv\", index=False)",
+   ""
+  ],
+  [
+   "'objective': 'reg:linear',",
+   "'objective': 'reg:squarederror',"
+  ],
+  [
+   "sub.to_csv(\"XGB_model.csv\", index=False)",
+   ""
+  ],
+  [
+   "sub.to_csv(\"cat_model.csv\", index=False)",
+   ""
+  ],
+  [
+   "sub.to_csv(\"combined.csv\", index=False)",
+   "sub.to_csv(OUT + \"/combined.csv\", index=False)"
+  ]
+ ]
+}

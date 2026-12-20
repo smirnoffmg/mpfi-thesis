@@ -1,0 +1,28 @@
+{
+  "id": "suneelpatel/movie-s-box-office-revenue-prediction",
+  "id_no": 4989138,
+  "title": "Movie's_box_office_revenue_prediction",
+  "code_file": "movie-s-box-office-revenue-prediction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "data cleaning",
+    "beginner",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:2c2e52dbf9fb8817a09ad85bd2cad0d0bafb2d3761e63841ff5032497512f4b2",
+  "machine_shape": "None"
+}

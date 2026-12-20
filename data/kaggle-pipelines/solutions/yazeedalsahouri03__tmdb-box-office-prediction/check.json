@@ -1,0 +1,25 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2), 600 of 3000",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 2.73941,
+  "dummy": 3.71333
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.73941,
+  "noise_original": 0.109,
+  "noise_adapter_pairs": {
+   "0-1": 0.109,
+   "0-2": 0.0997,
+   "1-2": 0.1072
+  },
+  "threshold": 0.109,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match (max abs difference 0.0 after the CSV round trip); repeat at seed 0 identical; the author's forest is unseeded, seeded per 01.11 (a): author's run random_state 0, noise run 1; cell 27's hard-coded test row 828 fails on the 600-row holdout and is replaced in both by a mode fill of release_date gaps (02.11 (e), a no-op on the holdout); RMSLE is the competition's metric, the author prints none for the submitted model; dummy is DummyRegressor (mean) on the same split"
+ }
+}

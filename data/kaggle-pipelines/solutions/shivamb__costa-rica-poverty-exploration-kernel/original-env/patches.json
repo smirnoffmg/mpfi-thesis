@@ -1,0 +1,81 @@
+{
+ "skip_cells": [
+  3,
+  4,
+  5,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24,
+  26,
+  28,
+  30,
+  32,
+  34,
+  36,
+  38,
+  40,
+  42,
+  44
+ ],
+ "replace": [
+  [
+   "from plotly.offline import init_notebook_mode, iplot\n",
+   ""
+  ],
+  [
+   "import plotly.graph_objs as go\n",
+   ""
+  ],
+  [
+   "import plotly.plotly as py\n",
+   ""
+  ],
+  [
+   "from plotly import tools\n",
+   ""
+  ],
+  [
+   "import plotly.figure_factory as ff\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "init_notebook_mode(connected=True)",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "early_stopping_rounds=2000, verbose_eval=100)",
+   "callbacks=[lgb.early_stopping(2000), lgb.log_evaluation(100)])"
+  ],
+  [
+   "subs.to_csv('submission.csv', index=False)",
+   "subs.to_csv('/work/out/submission.csv', index=False)"
+  ],
+  [
+   "'lambda_l2': 1.0, 'verbose': -1, 'num_threads': -1 }",
+   "'lambda_l2': 1.0, 'verbose': -1, 'num_threads': 4 }"
+  ]
+ ]
+}

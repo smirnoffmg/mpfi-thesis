@@ -1,0 +1,23 @@
+{
+  "competition": "homesite-quote-conversion",
+  "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author run, np.random.seed 42, xgboost default seed), patches-noise.json (noise run, np.random.seed 43, xgboost seed 43)",
+  "holdout": "shared stratified 20 % of the training frame (20.10/2): 80000 training rows, 20000 holdout rows",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "roc_auc",
+    "adapter": 0.95452,
+    "dummy": 0.5,
+    "note": "The kernel is titled fease_RF but submits xgb.train with default parameters, 20 rounds (cell 0, lines 258-262); the forest classes are imported only (21.10/1). Unseeded bootstrap of 130000 training rows with replacement (line 209) seeded with the model seed (01.11 a). The 130000 was chosen by the author for the full Kaggle train of 260753 rows, where the draw holds 102553 distinct rows (39 %); on our 80000-row training part it holds 64221 distinct rows (80 %, seed 42), so the step turns from a subsample into an oversample of the same size (transferred as written). Column list `names` (lines 7-193, 185 columns, comment 'columns choice--gmm') was chosen by the author outside the notebook and typed in by hand: 04.11 (j). Text columns label encoded on the sampled training rows and the test (holdout) together (lines 244-250): transferred as written, as in eikedehling and rahulpawade. Gaps filled with the constant -1, in each part apart. Seeds: xgboost runs on its library default seed 0 in the author run; the library default seed is replaced by the run seed in the adapter. MSS columns: SalesField5 is dropped by the author (not in `names`); SalesField8 and Field7 reach the model as numeric columns, with no operation that raises on a missing value. Original_Quote_Date (not an MSS column) is parsed by pd.to_datetime and int(str(x)[:4]), which raises on a missing date.",
+    "review": "REVIEW: (agent review 25) the author's 130000-row sample with replacement was a subsample of the full Kaggle train (39 % distinct rows) and becomes a bootstrap on our 80000-row training part (80 % distinct rows): the step changes its meaning because our part is smaller, the aakashveera case of batch 24 extended. Transfer as written?"
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.95452,
+    "noise_original": 0.0283,
+    "noise_adapter": 0.0297,
+    "threshold": 0.0297,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7",
+    "note": "exact match at seed 42 (labels at the class share, 20000 of 20000 rows); the adapter passes seed 42 to xgboost while the author run keeps xgboost's default seed 0, and the predictions still agree exactly: with subsample and colsample at 1 the xgboost seed has no effect, the seed noise comes from the bootstrap alone. Repeat at seed 42 identical. Adapter 9.8 s per run, original 5.1 s."
+  }
+}

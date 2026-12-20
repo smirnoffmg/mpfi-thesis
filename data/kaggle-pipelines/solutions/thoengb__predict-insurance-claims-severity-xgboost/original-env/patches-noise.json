@@ -1,0 +1,43 @@
+{
+ "skip_cells": [
+  12
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "    # run and time CV\n    %time \n",
+   "    # run and time CV\n"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/allstate-claims-severity/train.csv', index_col='id')",
+   "pd.read_csv('/work/train_part.csv', index_col='id')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/allstate-claims-severity/test.csv', index_col='id')",
+   "pd.read_csv('/work/test_part.csv', index_col='id')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/allstate-claims-severity/sample_submission.csv', index_col='id')",
+   "pd.read_csv('/work/test_part.csv', index_col='id', usecols=['id'])"
+  ],
+  [
+   "    'objective':'reg:squarederror',\n}",
+   "    'objective':'reg:squarederror',\n    'nthread': 4,\n    'seed': 1,\n}"
+  ],
+  [
+   "submission.to_csv('Result.csv')",
+   "submission.to_csv('/work/out/Result.csv')"
+  ],
+  [
+   "non_scalar=list(X.select_dtypes(np.object))",
+   "non_scalar=list(X.select_dtypes(object))"
+  ],
+  [
+   "non_scalar=list(test.select_dtypes(np.object))",
+   "non_scalar=list(test.select_dtypes(object))"
+  ]
+ ]
+}

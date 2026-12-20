@@ -1,0 +1,84 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\nimport os\nimport lightgbm as lgb\n"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/bureau_balance.csv')",
+   "pd.read_csv('/private/tmp/tilii7-olivier/work/bureau_balance.csv')"
+  ],
+  [
+   "pd.read_csv('../input/bureau.csv')",
+   "pd.read_csv('/private/tmp/tilii7-olivier/work/bureau.csv')"
+  ],
+  [
+   "pd.read_csv('../input/previous_application.csv')",
+   "pd.read_csv('/private/tmp/tilii7-olivier/work/previous_application.csv')"
+  ],
+  [
+   "pd.read_csv('../input/POS_CASH_balance.csv')",
+   "pd.read_csv('/private/tmp/tilii7-olivier/work/POS_CASH_balance.csv')"
+  ],
+  [
+   "pd.read_csv('../input/credit_card_balance.csv')",
+   "pd.read_csv('/private/tmp/tilii7-olivier/work/credit_card_balance.csv')"
+  ],
+  [
+   "pd.read_csv('../input/installments_payments.csv')",
+   "pd.read_csv('/private/tmp/tilii7-olivier/work/installments_payments.csv')"
+  ],
+  [
+   "pd.read_csv('../input/application_train.csv')",
+   "pd.read_csv('/private/tmp/tilii7-olivier/work/application_train.csv')"
+  ],
+  [
+   "pd.read_csv('../input/application_test.csv')",
+   "pd.read_csv('/private/tmp/tilii7-olivier/work/application_test.csv')"
+  ],
+  [
+   " = buro_full.groupby('SK_ID_CURR').mean()",
+   " = buro_full.groupby('SK_ID_CURR').mean(numeric_only=True)"
+  ],
+  [
+   " = prev.groupby('SK_ID_CURR').mean()",
+   " = prev.groupby('SK_ID_CURR').mean(numeric_only=True)"
+  ],
+  [
+   " = pos.groupby('SK_ID_CURR').mean()",
+   " = pos.groupby('SK_ID_CURR').mean(numeric_only=True)"
+  ],
+  [
+   " = cc_bal.groupby('SK_ID_CURR').mean()",
+   " = cc_bal.groupby('SK_ID_CURR').mean(numeric_only=True)"
+  ],
+  [
+   "        val_x, val_y = data_[feats].iloc[val_idx], y_.iloc[val_idx]\n",
+   "        val_x, val_y = data_[feats].iloc[val_idx], y_.iloc[val_idx]\n        trn_x, val_x = trn_x.to_numpy(dtype=float), val_x.to_numpy(dtype=float)\n"
+  ],
+  [
+   "            verbose=100,\n            early_stopping_rounds=100  #30\n        )",
+   "            callbacks=[lgb.early_stopping(100), lgb.log_evaluation(100)]\n        )"
+  ],
+  [
+   "clf.predict_proba(test_[feats],",
+   "clf.predict_proba(test_[feats].to_numpy(dtype=float),"
+  ],
+  [
+   "    test_preds.to_csv(sub_file, index=False)",
+   "    test_preds.to_csv(os.environ['OUT'] + '/submission.csv', index=False)"
+  ],
+  [
+   "    df_oof_preds.to_csv(oof_file, index=False)",
+   "    df_oof_preds.to_csv(os.environ['OUT'] + '/oof.txt', index=False)"
+  ],
+  [
+   "    folds_idx = [(trn_idx, val_idx)\n                 for trn_idx, val_idx in folds.split(data, y)]\n    display_importances(feature_importance_df_=importances)\n    display_roc_curve(y_=y, oof_preds_=oof_preds, folds_idx_=folds_idx)\n    display_precision_recall(y_=y, oof_preds_=oof_preds, folds_idx_=folds_idx)",
+   ""
+  ]
+ ]
+}

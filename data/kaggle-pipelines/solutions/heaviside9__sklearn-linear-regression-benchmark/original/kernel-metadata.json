@@ -1,0 +1,21 @@
+{
+  "id": "heaviside9/sklearn-linear-regression-benchmark",
+  "id_no": 33821,
+  "title": "sklearn linear regression benchmark",
+  "code_file": "sklearn-linear-regression-benchmark.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "prudential-life-insurance-assessment"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

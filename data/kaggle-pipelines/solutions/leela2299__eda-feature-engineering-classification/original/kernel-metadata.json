@@ -1,0 +1,26 @@
+{
+  "id": "leela2299/eda-feature-engineering-classification",
+  "id_no": 9276773,
+  "title": "EDA,feature engineering, classification",
+  "code_file": "eda-feature-engineering-classification.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "exploratory data analysis",
+    "feature engineering",
+    "classification",
+    "beginner"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "forest-cover-type-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:28e7c979dc2715314d8953eb8eb7ca9fadf650e8ac05cb1a33830a5333cb4c11",
+  "machine_shape": "None"
+}

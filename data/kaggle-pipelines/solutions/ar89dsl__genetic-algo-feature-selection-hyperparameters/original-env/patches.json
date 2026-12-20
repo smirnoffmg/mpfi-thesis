@@ -1,0 +1,79 @@
+{
+ "skip_cells": [
+  8,
+  40,
+  42,
+  44,
+  46
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nfrom matplotlib.ticker import MaxNLocator\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/santander-customer-satisfaction/train.csv\", index_col=\"ID\")",
+   "pd.read_csv(\"/work/train_part.csv\", index_col=\"ID\")"
+  ],
+  [
+   "pd.read_csv(\"../input/santander-customer-satisfaction/test.csv\", index_col=\"ID\")",
+   "pd.read_csv(\"/work/test_part.csv\", index_col=\"ID\")"
+  ],
+  [
+   "display(df_train['var3'].value_counts(normalize=True)[0:3])\n",
+   ""
+  ],
+  [
+   "# Run Optimisation - Optimise for AUC\ndf_xgb_AUC = f_model_optimisation(",
+   "# Run Optimisation - Optimise for AUC\nnp.random.seed(0)\ndf_xgb_AUC = f_model_optimisation("
+  ],
+  [
+   "model=XGBClassifier(objective=\"binary:logistic\", scale_pos_weight = 25),",
+   "model=XGBClassifier(objective=\"binary:logistic\", scale_pos_weight = 25, n_jobs=4),"
+  ],
+  [
+   "model_xg = XGBClassifier(scale_pos_weight = 25)",
+   "model_xg = XGBClassifier(scale_pos_weight = 25, n_jobs=4)"
+  ],
+  [
+   "submission = pd.read_csv('../input/santander-customer-satisfaction/sample_submission.csv', encoding='latin-1')\nsubmission.loc[:, 'TARGET'] = y_pred\nsubmission.to_csv('submission.csv', index=False)",
+   "submission = pd.DataFrame({'ID': pd.read_csv('/work/test_part.csv', usecols=['ID']).ID, 'TARGET': y_pred})\nsubmission.to_csv('/work/out/submission.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "from sklearn.utils.testing import ignore_warnings",
+   "from sklearn.utils._testing import ignore_warnings"
+  ],
+  [
+   "fts_num = df_train.drop(axis=1,columns=['TARGET'])",
+   "fts_num = df_train.drop(columns=['TARGET'])"
+  ],
+  [
+   "df_train.drop(axis=1,columns=fts_num).reset_index().drop(axis=1,columns=['ID'])",
+   "df_train.drop(columns=fts_num).reset_index().drop(columns=['ID'])"
+  ],
+  [
+   "df_validation.drop(axis=1,columns=fts_num).reset_index().drop(axis=1,columns=['ID'])",
+   "df_validation.drop(columns=fts_num).reset_index().drop(columns=['ID'])"
+  ],
+  [
+   "df_test.drop(axis=1,columns=fts_num).reset_index().drop(axis=1,columns=['ID'])",
+   "df_test.drop(columns=fts_num).reset_index().drop(columns=['ID'])"
+  ],
+  [
+   "cross_point = np.int(rnd.randint(low=0, high=len(features_name), size=1))",
+   "cross_point = int(rnd.randint(low=0, high=len(features_name), size=1)[0])"
+  ],
+  [
+   "eval_metric='roc_auc',\n                                   kfold=False,\n                                   model=ElasticNet(),",
+   "eval_metric=metrics.make_scorer(metrics.roc_auc_score),\n                                   kfold=False,\n                                   model=ElasticNet(),"
+  ],
+  [
+   "df_pop = df_pop.append(df_temp,ignore_index=True)",
+   "df_pop = pd.concat([df_pop, df_temp],ignore_index=True)"
+  ],
+  [
+   "df_output = df_output.append(df_pop_cur,ignore_index=True)",
+   "df_output = pd.concat([df_output, df_pop_cur],ignore_index=True)"
+  ]
+ ]
+}

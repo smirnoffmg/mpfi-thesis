@@ -1,0 +1,20 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv', index_col=0)",
+   "pd.read_csv('/work/train_part.csv', index_col=0)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', index_col=0)",
+   "pd.read_csv('/work/test_part.csv', index_col=0)"
+  ],
+  [
+   "params[\"max_depth\"] = 5\n",
+   "params[\"max_depth\"] = 5\nparams[\"nthread\"] = 4\n"
+  ],
+  [
+   "preds.to_csv('xgboost_benchmark.csv')",
+   "preds.to_csv('/work/seed_a/xgboost_benchmark.csv', float_format='%.17g')"
+  ]
+ ]
+}

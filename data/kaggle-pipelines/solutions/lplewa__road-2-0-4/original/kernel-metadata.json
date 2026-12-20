@@ -1,0 +1,21 @@
+{
+  "id": "lplewa/road-2-0-4",
+  "id_no": 110027,
+  "title": "Road-2-0.4+",
+  "code_file": "road-2-0-4.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bosch-production-line-performance"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

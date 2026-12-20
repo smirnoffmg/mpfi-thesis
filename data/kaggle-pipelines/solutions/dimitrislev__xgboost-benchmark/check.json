@@ -1,0 +1,22 @@
+{
+ "competition": "homesite-quote-conversion",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seeds) and patches-noise.json (seeds + 1)",
+ "holdout": "shared stratified 20 % of the 100000-row frame (20.10/2): 80000 training rows, 20000 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.96506,
+  "dummy": 0.5,
+  "note": "FLAG own-stat: the LabelEncoder of every text column is fitted on training and holdout values together (lines 38-44), transferred as written as in the accepted eikedehling and rahulpawade; the three MSS columns are numeric and never encoded, so a CES perturbation of them does not reach the encoder; a new category in the holdout would shift the codes of training rows too. Seeds: the author fixes seed k*100+22 for k = 0, 1, 2 (line 58); the adapter uses the offset mapping k*100+22+s, so seed 0 is the author's run (measured: max score difference 0 against the original) and seed 1 is the noise run (0 of 20000 labels differ from the original's seed_b). 04.11 (j): the hyperparameters (500 trees, max_depth 6, learning rate 0.015, subsample 0.85, colsample_bytree 0.65) are typed by the author, choice not shown in the script. MSS columns SalesField8, SalesField5, Field7 (int64, no gaps) go to the model as they are; the only step on them is fillna(-1), which turns a partial_missing gap into -1; no step is keyed on an exact value, nothing raises on them. Probes with the exact CES semantics, run with 10 trees per booster (raising does not depend on the tree count): 0 of 21 protocol cells raise and 0 drop a column; of the candidates, partial_missing, partial_missing_mnar, sentinel, outliers, unit_error, slice_offset, precision_loss, column_swap and monotone_scale raise on none of the three columns, category_typo is not applicable to numeric columns. Year and Month are cut from the text of Original_Quote_Date (not an MSS column), no clock dependence. Predictions are the averaged probabilities the author submits; labels at the class share (20.10/5): 3726 of 20000 positive, 19990 distinct scores, all nonzero. Not a copy (copies.csv: not_copy)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.96506,
+  "noise_original": 0.0041,
+  "noise_adapter": 0.0045,
+  "threshold": 0.0045,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact: adapter seed 0 probabilities against the original's submission read with float_precision='round_trip', max abs difference 0.0 over 20000 rows; adapter noise 0-1 0.0041, 0-2 0.0041, 1-2 0.0045; base run and repeat identical (labels and AUC)."
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "path1 = '../input/train.csv'",
+   "path1 = '/work/train_part.csv'"
+  ],
+  [
+   "path2 = '../input/test.csv'",
+   "path2 = '/work/test_part.csv'"
+  ],
+  [
+   "data.Hillshade_3pm.loc[data.Hillshade_3pm==0]=np.around(rfg.predict(X_test))",
+   "data.loc[data.Hillshade_3pm==0, 'Hillshade_3pm']=np.around(rfg.predict(X_test))"
+  ],
+  [
+   "rfg = RandomForestRegressor()",
+   "rfg = RandomForestRegressor(random_state=1)"
+  ],
+  [
+   "clf = ExtraTreesClassifier(max_features=0.3, n_estimators=500)",
+   "clf = ExtraTreesClassifier(max_features=0.3, n_estimators=500, random_state=1)"
+  ],
+  [
+   "submission.to_csv(\"submission.csv\", index=False)",
+   "submission.to_csv(\"/work/out/submission.csv\", index=False)"
+  ]
+ ]
+}

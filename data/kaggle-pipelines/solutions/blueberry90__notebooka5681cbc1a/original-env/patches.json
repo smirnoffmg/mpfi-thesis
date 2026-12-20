@@ -1,0 +1,46 @@
+{
+ "skip_cells": [
+  10,
+  19,
+  66,
+  67,
+  73,
+  74,
+  76,
+  78
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('D:/Cursos Data Science/Kaggle/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv(\"D:/Cursos Data Science/Kaggle/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "test_2 = test.sample(n=38000)",
+   "test_2 = test"
+  ],
+  [
+   "X_test_real = test_2",
+   "X_test_real = test_2[variables_elegidas]"
+  ],
+  [
+   "y_pred = model.predict(X_test_real)",
+   "proba = model.predict_proba(X_test_real)[:, 1]\ny_pred = model.predict(X_test_real)"
+  ],
+  [
+   "resultados.to_csv('D:/Cursos Data Science/Kaggle/resultado_data_test.csv')",
+   "resultados[['predictions']].assign(proba=proba).to_csv('/work/out/resultado_data_test.csv', index=False)"
+  ],
+  [
+   "no_sub_muestra = no.sample(n=38000)",
+   "no_sub_muestra = no.sample(n=38000, random_state=0)"
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "ievgenvp/lgbm-custom-randomizedsearchcv-lb-283",
+  "id_no": 411443,
+  "title": "LGBM custom RandomizedSearchCV (LB .283)",
+  "code_file": "lgbm-custom-randomizedsearchcv-lb-283.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gradient boosting",
+    "ensembling"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

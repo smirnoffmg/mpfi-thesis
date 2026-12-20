@@ -1,0 +1,77 @@
+{
+ "skip_cells": [
+  4,
+  6,
+  10,
+  16,
+  18,
+  20,
+  22,
+  24,
+  27,
+  29,
+  31,
+  33,
+  35,
+  37,
+  39,
+  41,
+  45,
+  49,
+  51
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import matplotlib.mlab as mlab\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import matplotlib\nmatplotlib.style.use('fivethirtyeight')\nplt.rcParams['figure.figsize'] = (8.5, 5)\nplt.rcParams[\"patch.force_edgecolor\"] = True\n",
+   ""
+  ],
+  [
+   "sns.mpl.rc(\"figure\", figsize=(8.5,5))\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/private/tmp/claude-501/-Users-m-my-masters/44e6c54a-ebd4-41c6-b35c-defe39f36e66/scratchpad/steph/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/private/tmp/claude-501/-Users-m-my-masters/44e6c54a-ebd4-41c6-b35c-defe39f36e66/scratchpad/steph/work/test_part.csv')"
+  ],
+  [
+   "train_data['dropoff_datetime'] = pd.to_datetime(train_data.dropoff_datetime) # Drop-offs\n",
+   ""
+  ],
+  [
+   "train_data['dropoff_date'] = train_data['dropoff_datetime'].dt.date # Extract date\ntrain_data['dropoff_time'] = train_data['dropoff_datetime'].dt.time # Extract time\n",
+   ""
+  ],
+  [
+   "train_data.drop(['dropoff_datetime'], axis = 1, inplace = True)\n",
+   ""
+  ],
+  [
+   "train_data.drop(['pickup_date','pickup_time','dropoff_date', 'dropoff_time','id'],",
+   "train_data.drop(['pickup_date','pickup_time','id'],"
+  ],
+  [
+   "rforest = RandomForestRegressor(n_estimators = 20, n_jobs = -1)",
+   "rforest = RandomForestRegressor(n_estimators = 20, n_jobs = -1, random_state = 0)"
+  ],
+  [
+   "submission.to_csv('mytaxisubmission.csv',index = False)",
+   "import os\nsubmission.to_csv(os.environ['E71_OUT'] + '/mytaxisubmission.csv',index = False)"
+  ]
+ ]
+}

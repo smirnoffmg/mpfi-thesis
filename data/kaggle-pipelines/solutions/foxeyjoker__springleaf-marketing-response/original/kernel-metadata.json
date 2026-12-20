@@ -1,0 +1,21 @@
+{
+  "id": "foxeyjoker/springleaf-marketing-response",
+  "id_no": 18574954,
+  "title": "Springleaf Marketing Response",
+  "code_file": "springleaf-marketing-response.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "springleaf-marketing-response"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:a6241bd0d98e81ea21f4cfba26ef48fc159646b112fc4986113d5ab219c6c26f",
+  "machine_shape": "None"
+}

@@ -1,0 +1,67 @@
+{
+ "skip_cells": [
+  5,
+  7,
+  8,
+  10,
+  15,
+  17,
+  47,
+  53,
+  55,
+  59,
+  61,
+  62,
+  65,
+  67,
+  68,
+  69,
+  71,
+  72,
+  74,
+  75,
+  77
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\nfrom scipy import stats\nplt.style.use('bmh')\nsns.set_style({'axes.grid':False}) \n\n# Advanced visualization modules(datashader)\nimport datashader as ds\nimport datashader.transfer_functions as tf\nfrom datashader.colors import viridis, inferno\n\n# Folium visualization for geographical map\nimport folium as flm\nfrom folium.plugins import HeatMap",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv', nrows = 5_000_000, dtype = dtypes)",
+   "pd.read_csv('/work/train_part.csv', nrows = 5_000_000, dtype = dtypes)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', dtype = dtypes)",
+   "pd.read_csv('/work/test_part.csv', dtype = dtypes)"
+  ],
+  [
+   "train['pickup_datetime'] = pd.to_datetime(train['pickup_datetime'], infer_datetime_format=True)",
+   "train['pickup_datetime'] = pd.to_datetime(train['pickup_datetime'])"
+  ],
+  [
+   "test['pickup_datetime'] = pd.to_datetime(test['pickup_datetime'], infer_datetime_format=True)",
+   "test['pickup_datetime'] = pd.to_datetime(test['pickup_datetime'])"
+  ],
+  [
+   "display(train.passenger_count.describe())",
+   "print(train.passenger_count.describe())"
+  ],
+  [
+   "merged.iloc[0:4892576, :]",
+   "merged.iloc[0:len(train), :]"
+  ],
+  [
+   "merged.iloc[4892576:, :]",
+   "merged.iloc[len(train):, :]"
+  ],
+  [
+   "y_pred = linear_reg.predict(X_test)",
+   "y_pred = linear_reg.predict(X_test.fillna(0))"
+  ],
+  [
+   "submission.to_csv('sub_with_linear_reg', index = False)",
+   "submission.to_csv('/work/out/sub_with_linear_reg.csv', index = False)"
+  ]
+ ]
+}

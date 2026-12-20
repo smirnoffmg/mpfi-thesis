@@ -1,0 +1,56 @@
+{
+ "replace": [
+  [
+   "from sklearn.cross_validation import StratifiedKFold\n",
+   ""
+  ],
+  [
+   "def get_date_features():\n    directory = '../input/'",
+   "def get_date_features():\n    directory = '/work/'"
+  ],
+  [
+   "def get_mindate():\n    directory = '../input/'",
+   "def get_mindate():\n    directory = '/work/'"
+  ],
+  [
+   "def GrabData():\n    directory = '../input/'",
+   "def GrabData():\n    directory = '/work/'"
+  ],
+  [
+   "                 on=columnName,\n                 left_index=True)['Response']",
+   "                 on=columnName)['Response']"
+  ],
+  [
+   "blindtraindata.loc[:, col] = LeaveOneOut(",
+   "blindtraindata[col] = LeaveOneOut("
+  ],
+  [
+   "testdata.loc[:, col] = LeaveOneOut(",
+   "testdata[col] = LeaveOneOut("
+  ],
+  [
+   "feval=mcc_eval,",
+   "custom_metric=mcc_eval,"
+  ],
+  [
+   "clf.predict(dvisibletrain, ntree_limit=limit)",
+   "clf.predict(dvisibletrain, iteration_range=(0, limit))"
+  ],
+  [
+   "clf.predict(dtest, ntree_limit=limit)",
+   "clf.predict(dtest, iteration_range=(0, limit))"
+  ],
+  [
+   "eval_mcc(train.Response,\n                                                predictions,",
+   "eval_mcc(train.Response.values,\n                                                predictions,"
+  ],
+  [
+   "eval_mcc(train.Response,\n                                            trainpredictions/folds,",
+   "eval_mcc(train.Response.values,\n                                            trainpredictions/folds,"
+  ],
+  [
+   "submission[['Id', 'Response']].to_csv('rawxgbsubmission'",
+   "submission[['Id', 'Response']].to_csv('/work/out/rawxgbsubmission'"
+  ]
+ ]
+}

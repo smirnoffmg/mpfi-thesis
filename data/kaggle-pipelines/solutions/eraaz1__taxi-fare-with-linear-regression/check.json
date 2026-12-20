@@ -1,0 +1,25 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json and patches-noise.json",
+ "holdout": "the shared fifth of the rows (20.10/2); the author's row filters apply to the training part only",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmse",
+  "adapter": 691.40891,
+  "dummy": 10.00863
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 691.40891,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "deterministic LinearRegression; largest absolute difference to the original 1.8e-12 (CSV round trip). RMSE is far above the mean predictor because the holdout keeps rides with coordinates far outside New York, which the author filtered from training only and on which the linear model in cartesian x/y extrapolates; the author's Kaggle test had no such rows. Split at the hard-coded row 4892576 replaced by len(train), and the one holdout row without dropoff coordinates filled with 0 (02.11/e), in both"
+ }
+}

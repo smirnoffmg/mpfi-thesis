@@ -1,0 +1,21 @@
+{
+  "id": "iamprateek/submission-to-mercari-price-suggestion-challenge",
+  "id_no": 458698,
+  "title": "Submission to Mercari Price Suggestion Challenge",
+  "code_file": "submission-to-mercari-price-suggestion-challenge.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercari-price-suggestion-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0f4089a83e4f38898dc3a50aa6c756cbefaf8a25ec5811917257a60099c5af16",
+  "machine_shape": "None"
+}

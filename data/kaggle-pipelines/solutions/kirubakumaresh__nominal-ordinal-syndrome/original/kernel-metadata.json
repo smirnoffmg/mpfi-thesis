@@ -1,0 +1,21 @@
+{
+  "id": "kirubakumaresh/nominal-ordinal-syndrome",
+  "id_no": 8597,
+  "title": "nominal_ordinal_syndrome",
+  "code_file": "nominal-ordinal-syndrome.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "liberty-mutual-group-property-inspection-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "makhloufsabir/higgs-boson-classification-physics-rnn",
+  "id_no": 10784932,
+  "title": "Higgs Boson Classification - Physics - RNN",
+  "code_file": "higgs-boson-classification-physics-rnn.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "dnn",
+    "rnn",
+    "physics",
+    "astronomy"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "higgs-boson"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0d5b99d21353f1e9209a6e84733afacc2e503e58d484f71082610ecf8cf29926",
+  "machine_shape": "None"
+}

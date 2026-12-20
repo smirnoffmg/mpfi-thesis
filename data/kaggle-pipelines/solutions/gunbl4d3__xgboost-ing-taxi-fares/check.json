@@ -1,0 +1,23 @@
+{
+  "competition": "new-york-city-taxi-fare-prediction",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed run) and patches-noise.json (noise run)",
+  "holdout": "the shared 20 % of the 100 000-row frame (20.10/2), 20 000 rows, all predicted",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "rmse",
+    "adapter": 5.766,
+    "dummy": 10.00863,
+    "note": "Training filter of cells 6 and 11 (missing values; fare_amount > 0, coordinates within the author's bounds, passenger_count 1-9) drops 1941 of 80000 training rows; the holdout is not filtered, as the author predicts every test row (457 of 20000 holdout rows lie outside the bounds). Choices made on the full Kaggle train and typed in (04.11 j): the bounds of cell 11 (from describe() and scatter plots, cells 9-10), the airport coordinates of cell 13, the hyperparameters of cell 18 (commented 'Result of tuning with CV'). xgboost's library default seed (0) is replaced by the run seed; the author's 1 % early-stopping split (random_state 0) stays fixed. Nothing is fitted on train and test together.",
+    "review": "REVIEW (added by the batch 21 review): the airport coordinates JFK/EWR/LGA (cell 13, adapter.py l.72-74) are hand-typed external facts, which 04.11 (j) leaves open (same question as danpavlov, batch 18); they were transferred as written."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 5.766,
+    "noise_original": 0.0499,
+    "noise_adapter": 0.0499,
+    "threshold": 0.0499,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7",
+    "note": "exact match; the adapter at seed 1 also reproduces the original's noise run (rmse 5.51393)"
+  }
+}

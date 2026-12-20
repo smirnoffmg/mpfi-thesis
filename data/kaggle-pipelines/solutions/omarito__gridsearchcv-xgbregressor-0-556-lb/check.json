@@ -1,0 +1,25 @@
+{
+  "competition": "mercedes-benz-greener-manufacturing",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed), patches-noise.json (noise run)",
+  "holdout": "shared 20 % of the training table (20.10/2), 842 rows",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "r2",
+    "adapter": 0.58853,
+    "note": "FLAG own-stat: datacleaner.autoclean (l. 28-30) label-encodes the text columns X0-X8 and fills gaps over the training part and the holdout together, as the author concatenates train and test (transferred as written, as in the accepted eikedehling); it carries a perturbation into training: zero_fill replaces the whole of X0 with '__ces_missing__', so X0 becomes a single code; a new string in a share of rows (the screening candidate category_typo, swapcase plus '~') enters the sorted vocabulary and shifts the codes of untouched rows (corrected in agent review 28: the agent's probe put the value into 50 rows only); the holdout has no gaps, so no holdout row is filled by its own statistics. MSS columns X0, X127, X314: none dropped; X0 encoded on train+holdout together; perturbations checked on autoclean, none raises: None in X0 becomes a label of its own and NaN in X127/X314 stays NaN for XGBoost, because autoclean's fillna(inplace=True) on a selected column does nothing under pandas 3 Copy-on-Write (20.10/7, the same in adapter and original; the competition's features have no gaps). Seeds rule: train_test_split (l. 36) is unseeded and takes the run's seed (01.11 a); XGBoost's library default seed 0 replaced by the run seed. 04.11 (j): the parameter grid (l. 39-40) is typed by the author, where it was chosen is not stated; ID stays a feature as in the author's X (l. 33). library drift (05.11 s), unverified: GridSearchCV had 3 folds in 2017 (5 today), XGBRegressor learning rate 0.1 (0.3 today); kept today's in both. The R2 the original prints on its own 25 % split: 0.62653 (seed 0), holdout R2 0.58853."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.58853,
+    "noise_original": 0.009,
+    "noise_adapter_pairs": {
+      "0-1": 0.009,
+      "0-2": 0.0084,
+      "1-2": 0.0095
+    },
+    "threshold": 0.0095,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "exact match: adapter seed 0 vs original seed_a, max abs difference of predictions 0.0 on 842 rows (npz vs submission read with float_precision='round_trip'); adapter seed 1 equals the noise run (split seed 1, XGBoost random_state 1) the same way, max difference 0.0, R2 0.59581 both; a repeat of seed 0 gives identical predictions. The seed moves the 75/25 split and XGBoost's subsampling."
+  }
+}

@@ -1,0 +1,8 @@
+{
+ "competition": "springleaf-marketing-response",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model — the script reads train.csv, drops columns with gaps or non-numeric dtype, balances the classes by taking the first rows of each, draws an unseeded 10 % row sample, fits VarianceThreshold(0.16) and StandardScaler, and only constructs SVC(C=1, kernel='rbf', probability=False) (svm-csv.py line 171); clf.fit(X, y) is commented out (line 172), as are clf.predict(X_test) (line 187) and the whole submission block (lines 190-195), so the SVC is never fitted and nothing is predicted; un-commenting the fit would mean inventing the author's model (decision 02.11 d)",
+  "rule": "hypothesis.md E70 exclusion reasons (transfer impossible); user decision 02.11 (d): no model"
+ }
+}

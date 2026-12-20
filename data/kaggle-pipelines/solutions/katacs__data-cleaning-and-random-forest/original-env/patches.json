@@ -1,0 +1,37 @@
+{
+ "skip_cells": [
+  78,
+  79,
+  81
+ ],
+ "replace": [
+  [
+   "print(os.listdir(\"../input\"))",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "data.query('Target == 4').sample(frac=.75)",
+   "data.query('Target == 4').sample(frac=.75, random_state=0)"
+  ],
+  [
+   "train_test_split(X, y, test_size=0.2)",
+   "train_test_split(X, y, test_size=0.2, random_state=0)"
+  ],
+  [
+   "clf = RandomForestClassifier()",
+   "clf = RandomForestClassifier(random_state=0)"
+  ],
+  [
+   "submit.to_csv('submit.csv', index=False)",
+   "submit.to_csv('/work/out/submit.csv', index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "danijelk/beat-the-benchmark",
+  "id_no": 317908,
+  "title": "Beat the benchmark!",
+  "code_file": "beat-the-benchmark.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "cabaki/knycmetars2016"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

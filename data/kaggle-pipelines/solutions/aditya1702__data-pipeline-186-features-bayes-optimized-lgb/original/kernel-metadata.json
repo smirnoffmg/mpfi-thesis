@@ -1,0 +1,21 @@
+{
+  "id": "aditya1702/data-pipeline-186-features-bayes-optimized-lgb",
+  "id_no": 1348067,
+  "title": "Data Pipeline + 186 Features + Bayes Optimized LGB",
+  "code_file": "data-pipeline-186-features-bayes-optimized-lgb.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "costa-rican-household-poverty-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:03cf26e189a824d5e27687a4d79435740820912a4a684c268157c0a30426ae21",
+  "machine_shape": "None"
+}

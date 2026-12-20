@@ -1,0 +1,25 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "shared 20 % of the 100 000-row check-data frame (20.10/2), 20 000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmse",
+  "adapter": 5.484895,
+  "dummy": 10.008634
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 5.48489,
+  "noise_original": 0.0312,
+  "noise_adapter_pairs": {
+   "0-1": 0.0312,
+   "0-2": 0.0325,
+   "1-2": 0.0334
+  },
+  "threshold": 0.0334,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: float32 predictions equal bitwise on all 20 000 rows (CSV text round trip differs by at most 3.8e-6); dask_xgboost replaced by xgboost.dask on one threaded worker, the frame is one partition, so the numpy restatement of random_split gives the author's rows; 10 boosting rounds in both (num_boost_round sits in params and is not read); the unseeded 4 % dd.sample of cell 9 is dropped in both as an input-size control (REVIEW); cleaning of cells 9 and 17 exercised on the training part (80 000 -> 77 010 rows), the model is fitted on the 53 993 rows of the 70 % split; the model seed drives xgboost's seed and the split's random_state; the adapter is deterministic (repeat at seed 0 identical)"
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "skip_cells": [
+  8,
+  9,
+  10
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "from mlxtend.classifier import StackingClassifier\nimport missingno as msno\n",
+   ""
+  ],
+  [
+   "import shap\nshap.initjs()\nimport lime\nfrom lime import lime_tabular\n",
+   ""
+  ],
+  [
+   "warnings.simplefilter('ignore')\nimport os",
+   "warnings.simplefilter('ignore')\nimport os\n# 20.10/7: scikit-learn 1.9 refuses liblinear on more than two classes (older versions fitted it\n# one-vs-rest), xgboost 2+ dropped use_label_encoder=True and wants labels 0..7.\nimport xgboost as xgb\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.multiclass import OneVsRestClassifier\nfrom sklearn.preprocessing import LabelEncoder\nclass LiblinearOvR(LogisticRegression):\n    def fit(self, X, y, sample_weight=None):\n        if self.solver != \"liblinear\" or len(np.unique(y)) < 3:\n            self.ovr_ = None\n            return super().fit(X, y, sample_weight)\n        self.ovr_ = OneVsRestClassifier(LogisticRegression(**self.get_params())).fit(X, y)\n        self.classes_ = self.ovr_.classes_\n        return self\n    def decision_function(self, X):\n        return super().decision_function(X) if self.ovr_ is None else self.ovr_.decision_function(X)\n    def predict_proba(self, X):\n        return super().predict_proba(X) if self.ovr_ is None else self.ovr_.predict_proba(X)\n    def predict(self, X):\n        return super().predict(X) if self.ovr_ is None else self.ovr_.predict(X)\nclass LabelEncodedXGB(xgb.XGBClassifier):\n    def fit(self, X, y, **kwargs):\n        self.label_encoder_ = LabelEncoder().fit(y)\n        super().fit(X, self.label_encoder_.transform(y), **kwargs)\n        return self\n    def predict(self, X, **kwargs):\n        return self.label_encoder_.inverse_transform(super().predict(X, **kwargs))"
+  ],
+  [
+   "pd.read_csv('../input/prudential-life-insurance-assessment/train.csv.zip', index_col='Id')",
+   "pd.read_csv('/private/tmp/kb_nb/work/train_part.csv', index_col='Id')"
+  ],
+  [
+   "sns.countplot(x= insurance_df['Modified_Response']);",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/prudential-life-insurance-assessment/test.csv.zip', index_col='Id')",
+   "pd.read_csv('/private/tmp/kb_nb/work/test_part.csv', index_col='Id')"
+  ],
+  [
+   "whole_df.dropna(thresh=whole_df.shape[0]*0.4,how='all',axis=1)",
+   "whole_df.dropna(thresh=whole_df.shape[0]*0.4,axis=1)"
+  ],
+  [
+   "GridSearchCV(LogisticRegression(random_state=0, max_iter = 1000, solver='sag')",
+   "GridSearchCV(LiblinearOvR(random_state=0, max_iter = 1000, solver='sag')"
+  ],
+  [
+   "GridSearchCV(xgb.XGBClassifier(random_state=42,",
+   "GridSearchCV(LabelEncodedXGB(random_state=42,"
+  ],
+  [
+   "pd.read_csv('../input/prudential-life-insurance-assessment/sample_submission.csv.zip', index_col='Id')",
+   "pd.read_csv('/private/tmp/kb_nb/work/test_part.csv', index_col='Id')[[]].assign(Response=0)"
+  ],
+  [
+   "submission['Response'][:] = Y_PRED",
+   "submission['Response'] = Y_PRED"
+  ],
+  [
+   "submission.to_csv('submission.csv')",
+   "submission.to_csv(OUT + '/submission.csv')"
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\nimport sys\nOUT = sys.argv[1]\n"
+  ],
+  [
+   "test_size = 0.25, random_state=1)",
+   "test_size = 0.25, random_state=2)"
+  ],
+  [
+   "LiblinearOvR(random_state=0,",
+   "LiblinearOvR(random_state=1,"
+  ],
+  [
+   "DecisionTreeClassifier(random_state=42)",
+   "DecisionTreeClassifier(random_state=43)"
+  ],
+  [
+   "LabelEncodedXGB(random_state=42,",
+   "LabelEncodedXGB(random_state=43,"
+  ],
+  [
+   "random_state = 6,",
+   "random_state = 7,"
+  ]
+ ]
+}

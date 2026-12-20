@@ -1,0 +1,33 @@
+{
+ "skip_cells": [
+  53,
+  54,
+  55
+ ],
+ "replace": [
+  [
+   "pd.read_csv('/kaggle/input/loan-default-prediction/train_v2.csv.zip')",
+   "pd.read_csv('/private/tmp/claude-501/ldpn/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/loan-default-prediction/test_v2.csv.zip')",
+   "pd.read_csv('/private/tmp/claude-501/ldpn/work/test_part.csv')"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/loan-default-prediction/sampleSubmission.csv\")",
+   "pd.DataFrame({'id': test_data.id, 'loss': 0})"
+  ],
+  [
+   "Submission_LDP=Submission_LDP.to_csv(index=False)",
+   "Submission_LDP.to_csv('/private/tmp/claude-501/ldpn/work/seed_b/submission.csv', index=False)"
+  ],
+  [
+   ".astype(np.bool)",
+   ".astype(bool)"
+  ],
+  [
+   "LogisticRegressionCV(random_state=0)",
+   "LogisticRegressionCV(random_state=1)"
+  ]
+ ]
+}

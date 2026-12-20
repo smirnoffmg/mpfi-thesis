@@ -1,0 +1,7 @@
+{
+ "competition": "santander-value-prediction-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "REVIEW: base run fails on our training part, in a pipeline the author broke. Cell 22 takes as validation the training rows whose out-of-fold adversarial probability of being a test row is above 0.9; on Kaggle's test (49342 rows against 4459) many rows passed, but with the shared holdout (892 against 3567, 20.10/2) the adversarial forest is at chance (fold AUC 0.47-0.58) and the validation set is empty (Validation shape (0, 1112)), so run_lgb's early-stopping fit (cell 24) raises 'Input data must be 2 dimensional and non empty' (LightGBM 4.7.0, original run in the adapter env with compatibility patches only, author seeds, unseeded forest and LightGBM at 0). The notebook as published fails anyway: cell 32 comments out run_lgb and then passes y_pred_test_lbg to the blend (NameError, reproduced after the XGBoost part completed). The validation fits are discarded by the refit on all rows, so an adapter could skip them, but the original cannot run on our split without a logic change; question for review: does a failure of a step whose output is discarded, plus the author's own NameError, count as 'base run fails'"
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "aiswaryaramachandran/eda-baseline-model-0-40-rmse",
+  "id_no": 1425760,
+  "title": "EDA + Baseline Model(0.40 RMSE)",
+  "code_file": "eda-baseline-model-0-40-rmse.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "travel"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:03cf26e189a824d5e27687a4d79435740820912a4a684c268157c0a30426ae21",
+  "machine_shape": "None"
+}

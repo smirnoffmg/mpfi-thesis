@@ -1,0 +1,28 @@
+{
+  "competition": "mercedes-benz-greener-manufacturing",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 42) and patches-noise.json (seed 43); patches.md",
+  "holdout": "the competition's shared holdout (20.10/2), 842 rows; training part 3367 rows",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "r2",
+    "adapter": 0.12572,
+    "dummy": -0.00156,
+    "review": "REVIEW: under Keras 3 and scikeras the author's R² metric r2_keras (l. 101-104) gets y_true of shape (batch,) and y_pred of shape (batch, 1), so y_true - y_pred broadcasts to batch x batch and val_r2_keras (about -50 in the logs) is not an R²; it still drives EarlyStopping and ModelCheckpoint (l. 192-196, 244-256), which pick the submitted model. Finished by 05.11 (s): a change inside the libraries the author calls (Keras no longer expands a 1-D target to the output's rank before the metric; that Keras 2 did is unverified), kept unpatched and identical in adapter and original. The closest alternative is the 20.10/7 rule for author code whose meaning a library silently changed (pandas CoW fillna), which would reshape y_true inside r2_keras; that would change which epoch is checkpointed and the score (holdout R² 0.126 now, against the author's own 4-fold CV mean 0.494 of last-epoch weights in the same run).",
+    "note": "FLAG ces-fails: partial_missing (screening only) on X127 or X314 puts NaN into the numeric matrix and scikeras's input check raises 'Input X contains NaN' (probe: 10 % of X127 set to None, run raised ValueError); the protocol perturbations do not raise (X0 zero_fill or mean_imputation leave one category and one dummy, numeric noise makes X float). FLAG own-stat: the one-hot of X0-X8 is fitted on training and holdout rows together (l. 51-81), as in the accepted eikedehling; it fixes the dummy set and with it the network's width (input_dims, l. 151: 563 features here, 4 of them dummies of categories seen only in the holdout: X2 af/am/ar, X5 h, 4 of 842 holdout rows, all-zero columns in training); it neither damps nor carries perturbed values, but a perturbation of X0 changes the number of dummies and so the size of every layer (zero_fill on X0: 47 levels become 1). MSS columns: X0 reaches the model as dummies, X127 and X314 (binary) as they are; none is dropped or used as a filter. library drift (05.11 s): see review; also the nb_epoch=300 that scikeras refuses was ignored by the Keras 2 wrapper (unverified). Seeds rule: KFold random_state 42 (l. 178) and train_test_split random_state 42 (l. 263) are the author's and stay fixed; the author's np.random.seed(42) (l. 38) does not seed Keras 3, so weights, dropout and shuffling are seeded under 01.11 (a): keras.utils.set_random_seed(model seed) right before the final fit, with TensorFlow op determinism; in the original 42 (author run) and 43 (noise), set at the top and again before the final fit. 04.11 (j): the architecture (layer widths input_dims, input_dims, input_dims//2, input_dims//4, BatchNorm, dropout 0.4, relu then tanh), adam, MSE, batch_size 30, 500 epochs, patience 20, validation share 0.2 and n_splits 4 are typed by the author in the script, where chosen not said. Transferred: the last submission keras-baseline.csv (21.10/1); the 4-fold CV only prints scores and writes earlier per-fold submissions, kept in the original, not in the adapter. Holdout R² 0.126 at seed 42 (predictions 81.6-99.8, 765 distinct, training mean of y 100.8); the author's CV in the same run prints mean R² 0.494, its own final validation R² 0.105.",
+    "decision": "library drift (05.11 s): r2_keras under Keras 3 is not R2 but selects the checkpoint; no patch (user decision 06.11 al)."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.12572,
+    "noise_original": 0.0121,
+    "noise_adapter_pairs": {
+      "0-1": 0.0115,
+      "0-2": 0.0004,
+      "1-2": 0.011
+    },
+    "threshold": 0.0121,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "exact match: adapter seed 42 and the original's author run (Keras seed 42) agree to the last bit, max |difference| 0 over 842 rows (npz scores against the submission read with float_precision='round_trip'); repeat of the adapter at seed 42 identical. Original noise run (seed 43) R² 0.13600; adapter seeds 0, 1, 2: 0.13652, 0.11495, 0.13862. Times: adapter 16 s per run, original 81 s and 65 s."
+  }
+}

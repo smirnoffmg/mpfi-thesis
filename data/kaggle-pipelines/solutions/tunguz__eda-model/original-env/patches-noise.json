@@ -1,0 +1,45 @@
+{
+ "skip_cells": [
+  3,
+  17,
+  20
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "'num_threads': 6,",
+   "'num_threads': 4,\n    'seed': 1,"
+  ],
+  [
+   "'seed': 44}",
+   "'seed': 1,\n        'nthread': 4}"
+  ],
+  [
+   "pd.read_csv(\"../input/sample_submission.csv\")",
+   "pd.read_csv('/work/test_part.csv', usecols=['Id'])"
+  ],
+  [
+   "sample_submission.to_csv('simple_lgbm_xgb_1.csv', index=False)",
+   "sample_submission.to_csv('/work/out/simple_lgbm_xgb_1.csv', index=False)"
+  ],
+  [
+   ",\n        verbose_eval=True)",
+   ")  # LightGBM 4: verbose_eval removed; without valid_sets it logged nothing"
+  ]
+ ]
+}

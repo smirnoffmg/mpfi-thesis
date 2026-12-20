@@ -1,0 +1,25 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern-seed0.json and patches-modern-seed1.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2); the author's 70/30 split (cell 11, random_state 101) is made inside the training part and the boosted forest is fitted on its 70 %, as in the notebook",
+ "carried_over": "AdaBoostClassifier over RandomForestClassifier(100 trees) of cell 22, the notebook's only submission (cell 25); the submission writes predictions on the author's validation rows, so the holdout is predicted by that model",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.85119
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.85119,
+  "noise_original": 0.0417,
+  "noise_adapter_pairs": {
+   "0-1": 0.0417,
+   "0-2": 0.042,
+   "1-2": 0.0456
+  },
+  "threshold": 0.0456,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "the author seeds no AdaBoost, and AdaBoost overrides the forest's random_state 17 with its own draws; by the decision of 01.11 (a) seed_a is the original with AdaBoost random_state=0 and matches the adapter's seed 0 exactly (accuracy 0.85119 both), seed_b is random_state=1 (accuracy 0.84755, the same as the adapter's seed 1); the first forest makes no training error, so AdaBoost stops after one round of 400; patches beyond input/output: base_estimator -> estimator, matplotlib import removed, logistic-regression cells 13-16 skipped (multi_class removed in scikit-learn 1.9, predictions unused); two adapter runs at seed 0 give identical predictions, 0.3 s per run with 4 threads"
+ }
+}

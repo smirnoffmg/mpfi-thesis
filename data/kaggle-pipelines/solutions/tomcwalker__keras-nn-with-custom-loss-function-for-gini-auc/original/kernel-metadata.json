@@ -1,0 +1,23 @@
+{
+  "id": "tomcwalker/keras-nn-with-custom-loss-function-for-gini-auc",
+  "id_no": 437820,
+  "title": "Keras NN with custom loss  function for Gini/AUC",
+  "code_file": "keras-nn-with-custom-loss-function-for-gini-auc.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "neural networks"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

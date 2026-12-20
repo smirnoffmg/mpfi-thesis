@@ -1,0 +1,7 @@
+{
+ "competition": "springleaf-marketing-response",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (decision 02.11 d). The notebook only fits LGBMClassifier per StratifiedGroupKFold fold inside ChronicModelTrainer.train (cell 3, called in cell 4) and prints out-of-fold AUC; the predictor class (cell 6) and every test-read, predict_proba and submission step (cells 7, 9-14) are commented out, so the fitted models never predict new rows. The author's own note in cell 5 says submitting is still to be tried."
+ }
+}

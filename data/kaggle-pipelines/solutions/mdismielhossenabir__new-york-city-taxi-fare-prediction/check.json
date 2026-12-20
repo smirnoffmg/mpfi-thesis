@@ -1,0 +1,25 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "original_env": "adapter env, no compatibility patches needed (20.10/7); patches.json (author's seed), patches-noise.json (random_state=1)",
+ "holdout": "the competition's shared holdout (20.10/2), 20000 of 100000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmse",
+  "adapter": 5.34254,
+  "note": "XGBRegressor with library defaults on the 80 % of the author's train_test_split(test_size=0.2, random_state=42) of the training part (cells 9-10; split choice typed by the author, kept, 04.11 j); the remaining 20 % is only scored by the author. xgboost's default seed (0) replaced by the run seed. MSS columns: pickup_datetime is dropped by the author (cell 8 on train, select_dtypes(exclude=object) on test in cell 12); dropoff_longitude and dropoff_latitude are filled with the training medians on the training rows only (cell 6; our training part has no gaps, so it changes nothing) and not filled on the test rows: 1 of 20000 holdout rows has both missing and goes to xgboost as missing. No training filter."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 5.34254,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match, compared by hand from the saved .npz: the original's fares read back as float32 equal the adapter's float32 predictions bitwise on all 20000 rows; compare.py printed divergence 0.0000 against threshold 0.0000 and 'not_equivalent' because the raw CSV read differs from float32 printing by median 1.18e-8 (max 5.9e-8). Threshold 0: xgboost defaults without subsampling or column sampling, so the seed changes nothing (original seed 0 vs 1 and adapter seeds 0, 1, 2 give bitwise equal predictions); this pipeline has no seed noise floor in CES."
+ }
+}

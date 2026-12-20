@@ -1,0 +1,25 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "shared 20 % of the 100 000-row check-data frame (20.10/2), 20 000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmse",
+  "adapter": 5.82555,
+  "dummy": 10.008634
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 5.82555,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10; 02.11 (e)",
+  "note": "exact match: adapter predictions at seed 123 equal the original's submission bitwise as float32 on all 20 000 holdout rows; compare.py printed divergence 0.0000 against threshold 0.0000 and 'not_equivalent', because the original's float32 fares pass through CSV text and read back as float64 (median relative difference 1.1e-8, max absolute 3.8e-6), and with zero seed noise any such difference exceeds the threshold, so the verdict is taken by hand at float32. xgboost with no subsampling: the seed changes nothing in either (original seed 123 vs 1 identical, adapter seeds 0, 1, 2, 123 identical). Cell 35 skipped in the original and not transferred (02.11 (e)): the unpatched notebook fails at cell 43 with 'Length of values (19603) does not match length of index (20000)'. Cleaning exercised on the training part: 80 000 -> 76 414 rows."
+ }
+}

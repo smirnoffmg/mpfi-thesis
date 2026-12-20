@@ -1,0 +1,7 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only models are two Keras Sequential MLPs on the MinMax(-1,1)-scaled numeric columns and one-hot categoricals after dropping 21 columns (get_data, cell 9): Dense 300/200/200 relu with lecun_normal init and l2 0.1, BatchNormalization and Dropout 0.2 after each, Dense 1 sigmoid (create_model, cell 7); the first is trained with the author's Theano-only soft-AUC loss (soft_AUC_theano, cell 3), the second with binary_crossentropy, both Adam lr 0.0001, batch 4096, 5 epochs, validation_split 0.15 with EarlyStopping (train_model, cell 7), and each writes a submission (main, cell 11); sklearn supplies only MinMaxScaler and roc_auc_score, there is no sklearn/xgboost/lightgbm/catboost model in the notebook; the notebook also requires the Theano backend (%env KERAS_BACKEND=theano, theano.tensor in the loss) and the Keras 2.0 API (keras.layers.normalization, Adam(lr=...), Callback.validation_data); same reason as the Keras networks excluded earlier (talkingdata in draws.csv, isaienkov__1d-convolutional-neural-network-starter in this competition)"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2), 600 of 3000",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 2.82748,
+  "dummy": 3.71333
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.82748,
+  "noise_original": 0.0793,
+  "noise_adapter_pairs": {
+   "0-1": 0.0964,
+   "0-2": 0.1049,
+   "1-2": 0.0793
+  },
+  "threshold": 0.1049,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match (max abs difference 0.0 after the CSV round trip); the model is the one submission, RandomForestRegressor(random_state=1) on log_budget, popularity and runtime, fitted on raw revenue of training rows with budget >= 100000 (cell 18, a filter on a feature of the training part); runtime gaps filled with each part's own mean as written (one gap in the training part, one in the holdout); author's seed 1, noise run random_state 2, which the adapter at seed 2 also matches exactly; repeat of the adapter at seed 1 identical; one compatibility patch: np.NaN alias for numpy 2; pandas 3 copy-on-write drops the chained assignments of cells 30-108, which fill only columns the model never sees; RMSLE is the competition's metric, the author prints only in-sample MAE and R2; dummy is the training part's mean of revenue (3.88103 with the mean of the kept rows)"
+ }
+}

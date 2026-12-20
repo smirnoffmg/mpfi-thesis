@@ -1,0 +1,24 @@
+{
+ "competition": "allstate-claims-severity",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 0), patches-noise.json (seed 1), make_inputs.py",
+ "holdout": "the competition's shared holdout, 20 % of rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 1136.170743
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1136.170743,
+  "noise_original": 0.032,
+  "noise_adapter_pairs": {
+   "0-1": 0.032,
+   "0-2": 0.0328,
+   "1-2": 0.0317
+  },
+  "threshold": 0.0328,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: adapter seeds 0 and 1 equal the original's seed_a and seed_b up to CSV printing (max relative difference 1.3e-16); repeat at seed 0 identical"
+ }
+}

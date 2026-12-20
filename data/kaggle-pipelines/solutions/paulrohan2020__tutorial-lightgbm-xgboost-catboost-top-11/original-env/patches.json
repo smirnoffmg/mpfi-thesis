@@ -1,0 +1,62 @@
+{
+ "skip_cells": [
+  2,
+  4,
+  5,
+  7,
+  8,
+  11,
+  17,
+  19,
+  20,
+  21,
+  23,
+  24,
+  26,
+  36,
+  45,
+  48
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "from IPython.display import display # Allows the use of display() for DataFrames\n",
+   ""
+  ],
+  [
+   "train_df = pd.read_csv('../input/santander-value-prediction-challenge/train.csv')",
+   "train_df = pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "test_df = pd.read_csv('../input/santander-value-prediction-challenge/test.csv')\n",
+   "test_df = pd.read_csv('/work/test_part.csv')\n"
+  ],
+  [
+   "                      early_stopping_rounds=100,\n                      verbose_eval=150,\n                      evals_result=evals_result_lgbm )",
+   "                      callbacks=[lgb.early_stopping(100), lgb.log_evaluation(150),\n                                 lgb.record_evaluation(evals_result_lgbm)])"
+  ],
+  [
+   "'tree_method':'gpu_hist'",
+   "'tree_method':'hist'"
+  ],
+  [
+   "xgb.train(params, training_data, 50, watchlist, maximize=False,",
+   "xgb.train(params, training_data, 50, evals=watchlist, maximize=False,"
+  ],
+  [
+   "ntree_limit=model_xgb.best_ntree_limit",
+   "iteration_range=(0, model_xgb.best_iteration + 1)"
+  ],
+  [
+   "submission_final = pd.read_csv('../input/santander-value-prediction-challenge/sample_submission.csv')",
+   "submission_final = pd.read_csv('/work/test_part.csv', usecols=['ID'])"
+  ],
+  [
+   "submission_final.to_csv('submission_combined_lgb_xgb_catboost.csv', index=False)",
+   "submission_final.to_csv('/work/out/submission_combined_lgb_xgb_catboost.csv', index=False)"
+  ]
+ ]
+}

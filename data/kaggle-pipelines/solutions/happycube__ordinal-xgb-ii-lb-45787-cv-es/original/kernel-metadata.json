@@ -1,0 +1,21 @@
+{
+  "id": "happycube/ordinal-xgb-ii-lb-45787-cv-es",
+  "id_no": 53752,
+  "title": "Ordinal XGB II+ (LB .45787, CV + ES)",
+  "code_file": "ordinal-xgb-ii-lb-45787-cv-es.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bnp-paribas-cardif-claims-management"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

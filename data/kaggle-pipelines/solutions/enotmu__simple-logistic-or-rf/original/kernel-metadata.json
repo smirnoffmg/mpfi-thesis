@@ -1,0 +1,21 @@
+{
+  "id": "enotmu/simple-logistic-or-rf",
+  "id_no": 64932,
+  "title": "Simple Logistic or RF",
+  "code_file": "simple-logistic-or-rf.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "shelter-animal-outcomes"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

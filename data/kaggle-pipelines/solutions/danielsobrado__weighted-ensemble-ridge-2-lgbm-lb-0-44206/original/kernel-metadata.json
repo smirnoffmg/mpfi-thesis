@@ -1,0 +1,21 @@
+{
+  "id": "danielsobrado/weighted-ensemble-ridge-2-lgbm-lb-0-44206",
+  "id_no": 468192,
+  "title": "Weighted Ensemble: Ridge & 2 LGBM (LB 0.44206) ",
+  "code_file": "weighted-ensemble-ridge-2-lgbm-lb-0-44206.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercari-price-suggestion-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:6adcbcaabe100df2169727f2feed195038c39a93d117097e7553e90e34acef93",
+  "machine_shape": "None"
+}

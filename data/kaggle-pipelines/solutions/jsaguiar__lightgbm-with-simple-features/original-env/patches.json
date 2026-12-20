@@ -1,0 +1,104 @@
+{
+ "replace": [
+  [
+   "'../input/application_train.csv'",
+   "'/work/application_train.csv'"
+  ],
+  [
+   "'../input/application_test.csv'",
+   "'/work/application_test.csv'"
+  ],
+  [
+   "'../input/bureau.csv'",
+   "'/work/bureau.csv'"
+  ],
+  [
+   "'../input/bureau_balance.csv'",
+   "'/work/bureau_balance.csv'"
+  ],
+  [
+   "'../input/previous_application.csv'",
+   "'/work/previous_application.csv'"
+  ],
+  [
+   "'../input/POS_CASH_balance.csv'",
+   "'/work/POS_CASH_balance.csv'"
+  ],
+  [
+   "'../input/installments_payments.csv'",
+   "'/work/installments_payments.csv'"
+  ],
+  [
+   "'../input/credit_card_balance.csv'",
+   "'/work/credit_card_balance.csv'"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "    display_importances(feature_importance_df)\n",
+   ""
+  ],
+  [
+   "submission_file_name = \"submission_kernel02.csv\"",
+   "submission_file_name = \"/work/out/submission_kernel02.csv\""
+  ],
+  [
+   "df = df.append(test_df).reset_index()",
+   "df = pd.concat([df, test_df]).reset_index()"
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "from lightgbm import LGBMClassifier\n",
+   "from lightgbm import LGBMClassifier, early_stopping, log_evaluation\n"
+  ],
+  [
+   "eval_metric= 'auc', verbose= 200, early_stopping_rounds= 200)",
+   "eval_metric= 'auc', callbacks=[early_stopping(200), log_evaluation(200)])"
+  ],
+  [
+   "df['DAYS_EMPLOYED'].replace(365243, np.nan, inplace= True)",
+   "df['DAYS_EMPLOYED'] = df['DAYS_EMPLOYED'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_FIRST_DRAWING'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_FIRST_DRAWING'] = prev['DAYS_FIRST_DRAWING'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_FIRST_DUE'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_FIRST_DUE'] = prev['DAYS_FIRST_DUE'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_LAST_DUE_1ST_VERSION'] = prev['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_LAST_DUE'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_LAST_DUE'] = prev['DAYS_LAST_DUE'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_TERMINATION'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_TERMINATION'] = prev['DAYS_TERMINATION'].replace(365243, np.nan)"
+  ],
+  [
+   "df = pd.get_dummies(df, columns= categorical_columns, dummy_na= nan_as_category)",
+   "df = pd.get_dummies(df, columns= categorical_columns, dummy_na= nan_as_category, dtype= np.uint8)"
+  ],
+  [
+   "        clf.fit(train_x, train_y, eval_set=[(train_x, train_y), (valid_x, valid_y)], ",
+   "        train_x_np = train_x.to_numpy(dtype=float)  # LightGBM 4 refuses JSON characters in feature names\n        clf.fit(train_x_np, train_y, eval_set=[(train_x_np, train_y), (valid_x.to_numpy(dtype=float), valid_y)], "
+  ],
+  [
+   "clf.predict_proba(valid_x, num_iteration",
+   "clf.predict_proba(valid_x.to_numpy(dtype=float), num_iteration"
+  ],
+  [
+   "clf.predict_proba(test_df[feats], num_iteration",
+   "clf.predict_proba(test_df[feats].to_numpy(dtype=float), num_iteration"
+  ]
+ ]
+}

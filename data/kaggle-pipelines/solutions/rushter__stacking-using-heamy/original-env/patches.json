@@ -1,0 +1,48 @@
+{
+ "replace": [
+  [
+   "DATA_DIR = \"../input\"",
+   "DATA_DIR = \"..\""
+  ],
+  [
+   "pd.read_csv(\"{0}/train.csv\".format(DATA_DIR))",
+   "pd.read_csv(\"{0}/train_part.csv\".format(DATA_DIR))"
+  ],
+  [
+   "pd.read_csv(\"{0}/test.csv\".format(DATA_DIR))",
+   "pd.read_csv(\"{0}/test_part.csv\".format(DATA_DIR))"
+  ],
+  [
+   "from heamy.dataset import Dataset\n",
+   "import inspect\ninspect.getargspec = inspect.getfullargspec  # removed in Python 3.11; heamy reads .args only\nfrom heamy.dataset import Dataset\n"
+  ],
+  [
+   "y_train = train[TARGET].ravel()",
+   "y_train = train[TARGET].to_numpy().ravel()"
+  ],
+  [
+   "'seed': 1111,",
+   "'seed': 1111,"
+  ],
+  [
+   "'seed': 3333,",
+   "'seed': 3333,"
+  ],
+  [
+   "             'n_jobs': -1}\nrf_params",
+   "             'n_jobs': -1, 'random_state': 0}\nrf_params"
+  ],
+  [
+   "             'n_jobs': -1}\n\nds =",
+   "             'n_jobs': -1, 'random_state': 0}\n\nds ="
+  ],
+  [
+   "'max_features': 3}",
+   "'max_features': 3, 'random_state': 0}"
+  ],
+  [
+   "pipeline.stack(k=4, seed=111,",
+   "pipeline.stack(k=4, seed=111,"
+  ]
+ ]
+}

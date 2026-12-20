@@ -1,0 +1,21 @@
+{
+  "id": "billptw/give-me-some-credit-fp",
+  "id_no": 22396869,
+  "title": "Give Me Some Credit - FP",
+  "code_file": "give-me-some-credit-fp.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "GiveMeSomeCredit"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:6e3c00286de15827ab4964435164078261e676b83f4308640d482b989f819597",
+  "machine_shape": "None"
+}

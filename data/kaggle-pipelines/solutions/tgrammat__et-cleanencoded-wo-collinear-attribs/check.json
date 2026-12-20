@@ -1,0 +1,24 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.76227
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.76227,
+  "noise_original": 0.0288,
+  "noise_adapter_pairs": {
+   "0-1": 0.0292,
+   "0-2": 0.0305,
+   "1-2": 0.0288
+  },
+  "threshold": 0.0305,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 1 (original random_state 1 vs 2 for its noise); the adapter at seeds 1 and 2 reproduces the original's roc_auc 0.76227 and 0.76244. Both drop the same 12 collinear floats (the train and holdout correlation patterns at 0.97 agree). Two adapter runs at seed 0 give identical predictions (roc_auc 0.76294); about 72 s per adapter run with 4 threads, 3.6 GB peak; the original about 4.3 min single-threaded (author's n_jobs), 3.2 GB. The collinearity check is computed on training and holdout rows apart, as the author's train/test pair does; it uses no target. REVIEW: the author drops a hand-typed list of 43 float and 9 text columns 'with no decisive influence on the target' (l. 169-178), chosen outside the script, presumably on the full Kaggle train that contains our holdout; it is a column selection, not a feature or formula, so 02.11 (f) was not applied and the list is transferred as written"
+ }
+}

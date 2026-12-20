@@ -1,0 +1,21 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author's seeds, 2017), original-env/patches-noise.json (model seeds 2018, fold seeds unchanged); original-env/build_train.py rebuilds the training-only dropoff_datetime the script parses but never uses",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2): 80000 training rows, 20000 held out",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.40243,
+  "note": "Seeds: the author fixes 2017 on every model (CatBoost, xgboost and LightGBM of the first level, xgboost of the second; lines 17, 33, 51, 268-269, 304) and on the folds (KFold random_state 2017, line 243; xgb.cv seed 2017, line 306); the run's model seed replaces the models' 2017, the fold seeds stay 2017. Preprocessing fitted on training part and holdout together: the PCA of all pickup and dropoff coordinates (lines 161-165) is fitted over both parts, as in the accepted eikedehling and rahulpawade; no holdout value is filled with holdout statistics (pickup_dt of the holdout counts from the earliest training pickup, line 115). MSS columns: pickup_longitude, dropoff_latitude and pickup_latitude all reach the model, raw and through the distances, bearing, centre, direction flags and the PCA; since the PCA is fitted over the holdout too, disturbing them on the holdout moves the PCA axes for every row; PCA.fit raises on a missing value in them; none is dropped, none sets a filter. No training filter. 04.11 (j): the hyperparameters of the four boosters, 400/300/500 rounds, early stopping after 10 (xgboost) and 25 (xgb.cv), five folds and the cols_to_drop list (lines 197-199) were chosen by the author outside the script and typed in; the title's .378 LB and .375 CV are the author's scores. 04.11 (k)/05.11 (l): line 1 credits Nick Sarris (ngs5st) as author; the feature formulas (haversine, dummy Manhattan, bearing, centre, date parts) are plain arithmetic on the columns, the PCA is fitted inside the script, nothing comes from outside it. Author slips kept as written: exp instead of exp - 1 of a log(y + 1) target (line 317), xgb.cv length minus one rounds (line 309), the north-south tie test compares pickup_latitude with dropoff_longitude (line 182). Compatibility (20.10/7): LightGBM 4 refuses early_stopping_round without a validation set, which the author never passes (line 44); dropped in adapter and original."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.40243,
+  "noise_original": 0.0216,
+  "noise_adapter": 0.0224,
+  "threshold": 0.0224,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match: the adapter at seed 2017 and the original with the author's seeds give the same float32 predictions on all 20000 holdout rows (compare.py divergence 0.0000); adapter seed and original seed agree seed for seed, since every model seed of the author is 2017 and the fold seeds are fixed in both. Noise run of the original: model seeds 2018, rmsle 0.40303."
+ }
+}

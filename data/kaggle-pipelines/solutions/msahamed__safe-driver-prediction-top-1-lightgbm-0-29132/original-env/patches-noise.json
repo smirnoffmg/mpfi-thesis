@@ -1,0 +1,42 @@
+{
+ "skip_cells": [
+  1,
+  10,
+  17,
+  35
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv', na_values=-1)",
+   "pd.read_csv('/work/train_part.csv', na_values=-1)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', na_values=-1)",
+   "pd.read_csv('/work/test_part.csv', na_values=-1)"
+  ],
+  [
+   "lgb_params['random_state'] = random_state",
+   "lgb_params['random_state'] = 7\nlgb_params['n_jobs'] = 4"
+  ],
+  [
+   "lgb_params2['random_state'] = random_state",
+   "lgb_params2['random_state'] = 7\nlgb_params2['n_jobs'] = 4"
+  ],
+  [
+   "sub.to_csv('lightgbm_submit_ensemble_features.csv'",
+   "sub.to_csv('/work/out/lightgbm_submit_ensemble_features.csv'"
+  ],
+  [
+   "df_train[feature].fillna(df_train[feature].mode()[0],inplace=True)",
+   "df_train[feature] = df_train[feature].fillna(df_train[feature].mode()[0])"
+  ],
+  [
+   "df_test[feature].fillna(df_test[feature].mode()[0],inplace=True)",
+   "df_test[feature] = df_test[feature].fillna(df_test[feature].mode()[0])"
+  ]
+ ]
+}

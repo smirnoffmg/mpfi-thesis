@@ -1,0 +1,26 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's run) and patches-noise.json (noise run)",
+ "holdout": "the competition's shared holdout (20.10/2): 20000 of 100000 rows, stratified, seed 20261020",
+ "carried_over": "the best of five grid-searched models by accuracy (cell 41), refitted on all undersampled rows; its 1 - predict_proba[:, 0] is the submission (cells 46, 50)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.862886,
+  "note": "Seeds: the author seeds nothing; the class-0 sample (cell 16), the 70/30 train_test_split (cell 41), the random forest and the decision tree take the run's model seed (01.11 a); XGBoost's library default seed 0 is replaced by the run seed; GridSearchCV and cross_val_predict use unshuffled 5-fold splits. The submitted model is picked inside fit by accuracy among five, so its class depends on the seed and on the perturbations (XGBoost at seed 0 in the original and the adapter, RandomForest in the original's noise run with all seeds 1). Training filter: the undersampling keeps 4988 of 74631 class-0 rows and all 5369 class-1 rows, 10357 of 80000 training rows (87 % dropped); its frac 0.06684 is hand-typed and equals the class-1 share of the full Kaggle train, 10026/150000 (05.11 n), where it gives 9356 class-0 rows against 10026 class-1, on our part 4988 against 5369. Hand-typed choices (04.11 j): the grids of LogisticRegression, RandomForest and XGBoost, test_size 0.30, cv 5, the 2-std clip. The 2-std clip, the median imputer and the min-max scaler are fitted on the undersampled training rows only; the holdout is not clipped. MSS columns: all three reach the model; a perturbation of training rows moves the clip limits; mean_imputation and zero_fill make a column constant (std 0, nothing clipped, scaled to 0), nothing raises. 30 of 60 logistic-regression fits (penalty l1 under lbfgs) fail and score nan, as in the author's scikit-learn (unverified)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.86289,
+  "noise_original": 0.0255,
+  "noise_adapter_pairs": {
+   "0-1": 0.0255,
+   "0-2": 0.0212,
+   "1-2": 0.0188
+  },
+  "threshold": 0.0255,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: with every unseeded step seeded 0 and XGBoost on its default seed the original's submitted probabilities equal the adapter's at seed 0 to the last bit (max abs difference 0 over 20000 rows, read with float_precision='round_trip'; one extra fit of the adapter's pipeline); all 20000 scores are nonzero (16061 distinct). Seed for seed: the noise run (all seeds 1, picks RandomForest) and adapter seed 1 both give ROC AUC 0.86061, 0 of 20000 labels differ (scores not compared)."
+ }
+}

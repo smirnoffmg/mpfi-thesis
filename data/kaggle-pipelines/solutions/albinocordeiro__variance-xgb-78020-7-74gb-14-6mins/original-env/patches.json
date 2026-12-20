@@ -1,0 +1,49 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "import gc\n",
+   "import gc\nimport os\n"
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "date_parser=lambda t: pd.to_datetime(t, format='%d%b%y:%H:%M:%S'))",
+   "date_format='%d%b%y:%H:%M:%S')"
+  ],
+  [
+   "def get_train_X_df(train_csv_path='../input/train.csv'",
+   "def get_train_X_df(train_csv_path='train_part.csv'"
+  ],
+  [
+   "def get_train_y_values(train_csv_path='../input/train.csv'",
+   "def get_train_y_values(train_csv_path='train_part.csv'"
+  ],
+  [
+   "def get_test_X_df(test_csv_path='../input/test.csv'",
+   "def get_test_X_df(test_csv_path='test_part.csv'"
+  ],
+  [
+   "def get_test_id_df(test_csv_path='../input/test.csv'",
+   "def get_test_id_df(test_csv_path='test_part.csv'"
+  ],
+  [
+   "train_test_split(X, y, test_size=dev_set_size_rate)",
+   "train_test_split(X, y, test_size=dev_set_size_rate, random_state=int(os.environ['E71_SEED']))"
+  ],
+  [
+   "                            # missing=-9.22337204e+18\n",
+   "                            # missing=-9.22337204e+18\n                            random_state=int(os.environ['E71_SEED']),\n                            eval_metric='logloss', early_stopping_rounds=1,\n"
+  ],
+  [
+   "            eval_set=[(X_dev, y_dev)], eval_metric='logloss', early_stopping_rounds=1,\n",
+   "            eval_set=[(X_dev, y_dev)],\n"
+  ],
+  [
+   "    prediction_df.to_csv('submission_xgb_a",
+   "    prediction_df.to_csv(os.environ['E71_OUT'] + '/submission_xgb_a"
+  ]
+ ]
+}

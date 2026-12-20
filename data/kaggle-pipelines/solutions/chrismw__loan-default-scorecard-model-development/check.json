@@ -1,0 +1,7 @@
+{
+ "competition": "loan-default-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data — the notebook reads no file of loan-default-prediction: every input is a home-credit-default-risk table (cell 7 application_train.csv, cell 25 previous_application.csv, cells 32/38/45 POS_CASH_balance, credit_card_balance, installments_payments; kernel-metadata competition_sources lists home-credit-default-risk first), and the scorecard is built on Home Credit columns (TARGET, NAME_CONTRACT_TYPE, EXT_SOURCE_1-3, DAYS_BIRTH, ORGANIZATION_TYPE, ...; cells 12-55) that the loan-default-prediction frame (anonymous f1-f778, target loss) does not have, so the pipeline cannot run on this competition's training part. Also noted, not the reason: the weighted statsmodels GLM on WoE bins (cell 55) is fitted and scored on the same undersampled training rows with no held-out prediction, and cells 58-61 fail (woe_cal called with three arguments, df is the installments table)"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "shared 20 % of the 100 000-row check-data frame (20.10/2), 20 000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmse",
+  "adapter": 5.305711,
+  "dummy": 10.008634,
+  "status": "excluded",
+  "reason": "02.11 (d): transfer impossible, no model (fit and predict are commented out)"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 5.30575,
+  "noise_original": 0.0187,
+  "noise_adapter_pairs": {
+   "0-1": 0.0187,
+   "0-2": 0.0142,
+   "1-2": 0.0206
+  },
+  "threshold": 0.0206,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10, 21.10/1",
+  "note": "REVIEW: the published notebook fits nothing — the call of LGBMmodel (cell 28) and the prediction (cell 29) are commented out; the function, params and the author's results in comments (best iteration RMSE 3.25, final 2.88 in cell 30 and the title) name this LightGBM as the model, so it is carried over (closest rule 21.10/1) and the original's output patch un-comments both lines as written, which is more than an input/output change. Holdout feature matrices of adapter and original are bitwise equal (35 columns, same order and dtypes); cleaning of cells 15-16 exercised on the training part (80 000 -> 78 014 rows), the model is fitted on the 66 311 rows of the author's 85 % split (random_state 111), best iteration 460 at seed 0 (283 at seed 1). With CES_N_JOBS 1 the adapter matches the original (author's nthread 4) to 7.1e-15 on 19 999 rows; the one other row (82195, no dropoff coordinates, so NaN distances) differs by 0.1225: with CES_N_JOBS 4 the adapter matches all 20 000 rows to 7.1e-15 (CSV round trip), so the difference is the thread count, not the transfer. pandas 3 refuses the author's date format '%Y%m%d %H:%M:%S' on dashed dates; both use '%Y-%m-%d %H:%M:%S'. The LightGBM params dict is the same as in javohirtoshqorgonov/taxi-fare-prediction (features differ). The adapter is deterministic (repeat at seed 0 identical)."
+ }
+}

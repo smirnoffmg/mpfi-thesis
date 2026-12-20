@@ -1,0 +1,7 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data — the notebook writes three LightGBM submissions (cells 23, 27, 35); the last one, transferred under 21.10/1, is cell 35, whose features include total_distance, total_travel_time and number_of_steps left-merged on id in cell 31 from fastest_routes_train_part_1/2.csv and fastest_routes_test.csv of the non-competition dataset oscarleo/new-york-city-taxi-with-osrm (kernel-metadata dataset_sources is empty); the competition's train.csv has no OSRM route data"
+ }
+}

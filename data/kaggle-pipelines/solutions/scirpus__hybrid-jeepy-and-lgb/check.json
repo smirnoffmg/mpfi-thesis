@@ -1,0 +1,27 @@
+{
+ "competition": "home-credit-default-risk",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "the competition's shared fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.78863,
+  "dummy": 0.5,
+  "status": "excluded",
+  "reason": "02.11 (f): the genetic-programming formulas were evolved on the full Kaggle train, which contains the holdout, leakage"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.78855,
+  "noise_original": 0.0083,
+  "noise_adapter_pairs": {
+   "0-1": 0.0077,
+   "0-2": 0.0081,
+   "1-2": 0.0073
+  },
+  "threshold": 0.0083,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "REVIEW: the author sets no LightGBM seed, so no adapter model_seed reproduces his run; compared at seed 1 on both sides (original with random_state=1, patches-noise.json, as seed_a): labels identical on all 20000 holdout rows, the same AUC 0.78855. Against the unseeded original (LightGBM default seeds, AUC 0.78879) compare.py with adapter seed 0 gives divergence 0.0086 at threshold 0.0083, not_equivalent: two different seeds, not a transfer error. REVIEW: the 512 genetic-program formulas (cell 2) were evolved by the author outside the notebook on the whole Kaggle train, which contains the shared holdout; kept as written. Side tables read whole, as the author did (two one-hot columns the formulas need are absent among the frame's clients). Base run 170 s at 1 thread, a repeat with seed 0 gives identical predictions; the original ran at LightGBM's default threads."
+ }
+}

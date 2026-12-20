@@ -1,0 +1,55 @@
+{
+ "skip_cells": [
+  2,
+  3,
+  5,
+  10,
+  11,
+  12,
+  14,
+  16,
+  18,
+  20,
+  21,
+  22,
+  23
+ ],
+ "replace": [
+  [
+   "pd.read_csv('../input/higgs-boson/training.zip')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "data.drop(columns=['EventId','Weight'])",
+   "data.drop(columns=['EventId'])"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport pylab as pl\n",
+   ""
+  ],
+  [
+   "rf_classifier = RandomForestClassifier()",
+   "rf_classifier = RandomForestClassifier(random_state=0)"
+  ],
+  [
+   "lgbm_classifier = LGBMClassifier()",
+   "lgbm_classifier = LGBMClassifier(random_state=0)"
+  ],
+  [
+   "# Define class labels\nclass_labels = np.unique(y_test)\n\n# Plot confusion matrix\nplt.imshow(conf_matrix, interpolation='nearest', cmap=plt.cm.Blues)\nplt.title('Confusion Matrix')\nplt.colorbar()\nplt.xticks(tick_marks, class_labels)\nplt.yticks(tick_marks, class_labels)\nplt.ylabel('True Label')\nplt.xlabel('Predicted Label')\nplt.show()\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/higgs-boson/test.zip')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "with open(\"voting_classifier.pkl\", \"rb\") as file:\n    loaded_model = pickle.load(file)\n    \n# Make predictions using the loaded model\npredictions = loaded_model.predict(data_test)",
+   "predictions = voting_classifier.predict_proba(data_test)[:, 1]"
+  ],
+  [
+   "output_df.to_csv(\"submission.csv\", index=False)",
+   "output_df.to_csv(\"/work/out/submission.csv\", index=False)"
+  ]
+ ]
+}

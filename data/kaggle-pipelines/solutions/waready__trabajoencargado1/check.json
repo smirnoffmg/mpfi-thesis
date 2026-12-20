@@ -1,0 +1,24 @@
+{
+  "competition": "shelter-animal-outcomes",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed run), patches-noise.json (noise run)",
+  "holdout": "shared stratified fifth of the training table (20.10/2): 21383 training rows, 5346 holdout rows",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "mlogloss",
+    "adapter": 1.86965,
+    "dummy": 1.24314,
+    "review": "REVIEW: SpectralClustering (original lines 73-74) skipped in the E71 runs of the original for memory, not for an error: its dense n x n affinity peaked at 3.87 GB on a 10000-row slice (0.49 GB without it) and scales to about 16 GB at our 21383 rows, the Mac's whole RAM. Closest rules: the plot-only exception (a step that feeds nothing into the submission may be skipped) versus 'remove no computation that no error requires'; the exception covers only plot/display cells, and this is a dead computation (its column is dropped at line 96 before the split, own random_state 42, no global RNG). Evidence that it changes nothing: on the 10000-row slice the original's submission with and without it is byte-identical (cmp); the adapter never had it. Options: accept the skip as is, or rerun the original with it on a machine with more memory.",
+    "note": "FLAG author-bug: log loss 1.86965 on the holdout is worse than the prior DummyClassifier (1.24314): the author submits predict() labels of a full-depth forest (02.11 d: the line that would put them into the submission, line 130, is commented out, the predictions at line 127 are computed - a model), and a label to a probability metric is scored as the forest's probabilities (rule on hard labels to a probability metric), many of which are 0 for the true class; accuracy 0.60195 on the holdout (Adoption share of the frame 0.403); the notebook kept no outputs, the author's own validation accuracy printed by our original run on its 80/20 split of our training part is 0.59691. FLAG ces-inert (partial): of the MSS columns DateTime is dropped at line 95 before the model and Name is never selected (line 25); only SexuponOutcome reaches the model. SexuponOutcome: missing filled with 'Unknown' (lines 31, 110), LabelEncoder fitted on the training part, holdout transformed with it (line 114), which raises on a value unseen in training; the protocol perturbations replace the whole column in training and holdout alike (mode, '__ces_missing__', values redrawn from the column), so none raises (read from the code, not run); partial_missing (screening only) is filled with 'Unknown'; category_typo (screening only) raises only if a holdout typo value is absent from the training typos, unlikely with about 2100 training rows hit across 5 values (not run). Seeds rule: train_test_split random_state 42 (line 96) stays fixed, the forest's random_state 0 (line 99) is the run seed; KMeans, SpectralClustering, t-SNE random_state 42 do not reach the model. The forest is fitted on 80 % of the training part (author's split, line 96); scaler and encoders on the whole training part, as the author fits them on all of X before the split. Holdout dummies by pd.get_dummies on the holdout alone, aligned to the training columns (lines 115-121): equivalent to a training-fitted one-hot with unknown categories ignored, no holdout statistic. 20.10/7: pandas 3 Copy-on-Write makes the four fillna(inplace=True) on selected columns no-ops; the fill is assigned back in adapter and original (patches.md). SpectralClustering skipped in the original runs: see review.",
+    "decision": "User decision 06.11 (ad): skipping SpectralClustering is allowed after the byte-identical check on the slice."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 1.86965,
+    "noise_original": 0.058,
+    "noise_adapter": 0.058,
+    "threshold": 0.058,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7",
+    "note": "compare.py has no mlogloss comparison, compared by hand from its saved .npz files (adapter seeds 0, 1, 2 stored by compare.py run, no re-run) and the two original submissions, with compare.py's measure: share of differing predicted classes on all 5346 holdout rows. Original noise (seed 0 vs 1) 0.0580; adapter 0-1 0.0580, 0-2 0.0578, 1-2 0.0574; threshold 0.0580; divergence adapter seed 0 vs original seed 0: 0.0000, 0 of 5346 labels differ. Exact: one extra adapter fit at seed 0 gives probabilities with max abs difference 0.0 from the original's (read with float_precision='round_trip'); mlogloss 1.8696530772 both. Adapter and original agree seed for seed: seed 1 gives mlogloss 1.8341059292 in both. Base run and repeat at seed 0 identical (metric, ids, predictions)."
+  }
+}

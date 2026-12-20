@@ -1,0 +1,21 @@
+{
+  "id": "thawatt/sparse-nn-10-fold-cv",
+  "id_no": 93512,
+  "title": "Sparse NN (10-fold CV)",
+  "code_file": "sparse-nn-10-fold-cv.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "talkingdata-mobile-user-demographics"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

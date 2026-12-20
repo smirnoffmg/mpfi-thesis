@@ -1,0 +1,25 @@
+{
+ "competition": "allstate-claims-severity",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 0) and patches-noise.json (seed 1); sample_submission.csv built by make_sample_submission.py",
+ "holdout": "the competition's shared holdout (20.10/2): 20000 of 100000 rows, seed 20261020",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 1133.19119,
+  "note": "FLAG own-stat: Box-Cox lambdas (l. 51-53) and StandardScaler (l. 68-70) are fitted on training and holdout rows together (skew judged on training rows only, l. 45; on our part cont1 and cont4-cont13 exceed 0.25, cont14 stays just under at 0.249); they touch only the cont columns, which are not MSS columns, so the joint fit neither damps nor carries an MSS perturbation into training. MSS columns cat80, cat79, cat100 are coded value by value by encode (l. 14-22), no fitted statistic; encode raises on a missing value (len of a float, TypeError) and the author exits on a value longer than two letters (l. 17-19, exit(0)): the adapter raises ValueError there instead so a CES worker fails rather than exits with status 0 (never reached on our data); CES's own perturbations of these columns all raise in encode (agent review 27): zero_fill writes '__ces_missing__' (longer than two letters), partial_missing writes None (len of None) and category_typo appends '~' to a two-letter value (mpfi ces.py:47, 404-413, 523-537), so every perturbed MSS run fails; FLAG ces-fails. Predictions are exp(.) - 200 in loss units, scored by MAE on the same scale. Hand-typed (04.11 j): hyperparameters l. 77-87, best_nrounds 350 (l. 109, the comment credits the commented-out xgb.cv and Faron, 04.11 k: Faron's kernel), shift 200, fair constant 2, skew threshold 0.25 credited to Tilli (l. 44, 04.11 k), kfolds 1. Seeds rule: the author typed xgboost seed 0 (l. 78); it takes the run's model seed, so adapter seed 0 is the author's run. Early stopping watches MAE on the training rows themselves (l. 144); it never fired (all 350 rounds ran). The accepted misfyre/encoding-feature-comb-modkzs-1108-72665 shares encode, Box-Cox and the fair objective but adds pair features and a 10-fold average: not a step-by-step copy."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1133.19119,
+  "noise_original": 0.039,
+  "noise_adapter_pairs": {
+   "0-1": 0.039,
+   "0-2": 0.0401,
+   "1-2": 0.0405
+  },
+  "threshold": 0.0405,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact: the saved adapter scores equal the original's submission read with float_precision='round_trip', max difference 0 on 20000 rows at seed 0 vs seed_a and at seed 1 vs seed_b (seed for seed, the noise run's MAE 1132.43179 on both sides)"
+ }
+}

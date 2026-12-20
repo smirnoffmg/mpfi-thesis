@@ -1,0 +1,7 @@
+{
+ "competition": "flavours-of-physics",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step (hypothesis.md, E70 exclusion reasons; 05.11 aa). The only submission (original/rf-xgboost-keras-flatline.py lines 167-169) is a blend 0.35 RF + 0.30 xgboost + 0.10 Keras + 0.15 + 0.10 hep_ml UGradientBoosting; the Keras part is a bare keras Sequential MLP (lines 98-120, Dropout/Dense/PReLU, fit at line 120, predict at line 126) with no sklearn-compatible wrapper, and 05.11 (aa) forbids dropping a part of a blend, so the submission cannot be transferred."
+ }
+}

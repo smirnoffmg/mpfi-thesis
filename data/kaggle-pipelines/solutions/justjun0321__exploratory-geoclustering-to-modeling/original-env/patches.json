@@ -1,0 +1,51 @@
+{
+ "skip_cells": [
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  67
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt # for visualization\nimport seaborn as sns # for statistical visualization\nplt.style.use('ggplot') # Set style for plotting",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv', nrows = 5000000)",
+   "pd.read_csv('train_part.csv', nrows = 5000000)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "model = KMeans(n_clusters = 5)",
+   "model = KMeans(n_clusters = 5, random_state = 21)"
+  ],
+  [
+   "model2 = KMeans(n_clusters = 8)",
+   "model2 = KMeans(n_clusters = 8, random_state = 21)"
+  ],
+  [
+   "model.predict(test[['pickup_longitude','pickup_latitude']])",
+   "model.predict(test[['pickup_longitude','pickup_latitude']].fillna(0))"
+  ],
+  [
+   "model2.predict(test[['dropoff_longitude','dropoff_latitude']])",
+   "model2.predict(test[['dropoff_longitude','dropoff_latitude']].fillna(0))"
+  ],
+  [
+   "submission = pd.read_csv('../input/sample_submission.csv')",
+   "submission = pd.read_csv('test_part.csv', usecols=['key'])"
+  ],
+  [
+   "submission.to_csv('submission.csv',index=False)",
+   "submission.to_csv('out/submission.csv',index=False)"
+  ]
+ ]
+}

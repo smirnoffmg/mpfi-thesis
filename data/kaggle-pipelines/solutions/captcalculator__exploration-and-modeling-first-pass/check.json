@@ -1,0 +1,22 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env with a thread cap and no compatibility patches (20.10/7): patches.json (author's run), patches-noise.json (noise run), patches.md",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.36223,
+  "author_validation": "best GridSearchCV score (3-fold macro F1 over every person of the training part, cell 39) 0.31228; holdout macro F1 on heads 0.36223",
+  "note": "FLAG ces-inert (partial): SQBmeaned and SQBdependency do not reach the model: cell 29 drops every SQB* column; probe: the feature matrices of training part and holdout are unchanged under all 7 protocol cells of each (mean_imputation, zero_fill, gaussian_noise 0.01-1.0) and under every candidate except column_swap of SQBdependency, whose partner wraps to meaneduc. meaneduc reaches the model (gaps -> -1 in cell 28) and changes the features under every protocol cell and candidate. FLAG zero-noise: the seed threshold is 0: the grid picks colsample_bytree 1 (learning_rate 0.1, max_depth 4, 500 trees) in the original at both seeds, and that model uses no random step (feature fraction 1, LightGBM's bagging off by default), so the seeds only touch the colsample_bytree 0.5 candidates of the cross-validation, which do not win; adapter seeds 0, 1, 2 give identical predictions. A perturbation that moves the grid to a colsample 0.5 model would make the seed matter. Probes (feature step + one LightGBM fit with the selected parameters on the full frame perturbed as a whole, training and holdout together): 0 of 21 protocol cells raise and none drops a column; the ten screening candidates do not raise either (category_typo is not applicable on these numeric columns). No step is keyed on an exact value of an MSS column. Seeds rule: the author leaves LightGBM unseeded, so the offset mapping is used from the start (data_random_seed 1+s, feature_fraction_seed 2+s, bagging_seed 3+s, drop_seed 4+s, objective_seed 5+s, extra_seed 6+s); seed 0 is the author's run. StratifiedKFold(n_splits=3) is unshuffled. 04.11 (j): the hyperparameter grid (cell 37), class_weight='balanced', 3 folds and the macro F1 scoring (cells 34-38), the drop of SQB* and agesq (cell 29) and fill value -1 (cell 28), all typed by the author after EDA on the full Kaggle train. 05.11 (q): rez_esc 99 -> 5 in the test table only (cell 22, a value the author saw in the Kaggle test set; it hits 0 rows of our holdout and our training part has none); edjefe/edjefa/dependency 'yes'/'no' relabel 'as per discussion thread' (cell 23; the author maps both 'yes' and 'no' to 1, an author bug kept as written); v2a1 = 0 where tipovivi1 == 1 (cell 24, from the dataset documentation: the household owns its home). Household sums of escolari, rez_esc, age and estadocivil1 (cell 25) are computed per part; households are whole in one part (20.10/9), so a row's sum uses only its own household. The model is fitted and predicts on every person, as the author does; macro F1 and predictions are on heads of household. Not transferred: GradientBoostingClassifier for the importance plot (cells 31-32) and the logistic regression grid (cells 35-36), whose submission write is commented out (cell 42); both stay in the E71 original. Predicted label counts on heads (adapter seed 0): 26, 88, 76, 408 for classes 1-4; no run gave a single class."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.36223,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "0 of 598 head labels differ between adapter seed 0 and the original's author run; macro F1 equal to 5 digits (0.36223); the original writes labels only, so the LightGBM probabilities behind them were not compared. The original's two runs agree on all 1961 holdout rows; on a 2000-row training slice the adapter and the original agreed on all 1961 holdout rows too. Threshold 0: see FLAG zero-noise in e70.note (the seed has no effect on the selected model). Base run and repeat at seed 0 identical. Run times on the full part (7596 training rows): adapter 80 s (user/real 1.9), original 94 s and 89 s (user/real 1.8)."
+ }
+}

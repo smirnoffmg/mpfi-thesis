@@ -1,0 +1,38 @@
+{
+ "skip_cells": [
+  3,
+  5,
+  7,
+  8,
+  14,
+  21,
+  22,
+  29
+ ],
+ "replace": [
+  [
+   "pd.read_csv('../input/loan-default-prediction/train_v2.csv.zip',index_col='id')",
+   "pd.read_csv('/private/tmp/ma12492002-loan/work/train_part.csv',index_col='id')"
+  ],
+  [
+   "pd.read_csv('../input/loan-default-prediction/test_v2.csv.zip',index_col='id')",
+   "pd.read_csv('/private/tmp/ma12492002-loan/work/test_part.csv',index_col='id')"
+  ],
+  [
+   "submission = pd.read_csv('../input/loan-default-prediction/sampleSubmission.csv')",
+   "submission = pd.DataFrame({'id': test.index, 'loss': 0})"
+  ],
+  [
+   "RandomForestClassifier(n_estimators = 10, criterion = 'entropy')",
+   "RandomForestClassifier(n_estimators = 10, criterion = 'entropy', random_state=1)"
+  ],
+  [
+   "eli5.show_weights(perm, feature_names = X_valid_trans.columns.tolist())",
+   ""
+  ],
+  [
+   "submission.to_csv('submission.csv', index=False, header=True)",
+   "submission.to_csv('/private/tmp/ma12492002-loan/work/seed_b/submission.csv', index=False, header=True)"
+  ]
+ ]
+}

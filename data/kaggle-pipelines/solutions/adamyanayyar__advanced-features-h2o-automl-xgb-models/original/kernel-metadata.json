@@ -1,0 +1,35 @@
+{
+  "id": "adamyanayyar/advanced-features-h2o-automl-xgb-models",
+  "id_no": 15935410,
+  "title": "Advanced Features, H2o AutoML, XGB Models",
+  "code_file": "advanced-features-h2o-automl-xgb-models.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "random forest",
+    "xgboost",
+    "feature engineering",
+    "automl",
+    "linear regression",
+    "plotly",
+    "movies and tv shows",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "dataset_sources": [
+    "kamalchhirang/tmdb-competition-additional-features"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:da8df81cfa243148eed7af89d88ab85a88419749938682aa3d380cf04de90034",
+  "machine_shape": "None"
+}

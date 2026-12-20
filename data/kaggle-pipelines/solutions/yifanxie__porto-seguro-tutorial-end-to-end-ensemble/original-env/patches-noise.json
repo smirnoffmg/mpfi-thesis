@@ -1,0 +1,77 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "print(check_output([\"ls\", \"../input\"]).decode(\"utf8\"))",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "sample_submission=pd.read_csv('../input/sample_submission.csv')",
+   "sample_submission=pd.DataFrame({'id': test['id']})"
+  ],
+  [
+   "filename='stacking_demonstration.csv.gz'\nsubmission.to_csv(filename,compression='gzip', index=False)",
+   "submission.to_csv('/work/out/stacking_demonstration.csv', index=False)"
+  ],
+  [
+   "freq.columns=[[col,col_freq]]",
+   "freq.columns=[col,col_freq]"
+  ],
+  [
+   "bst.predict(d_val_kf, ntree_limit=bst.best_ntree_limit)",
+   "bst.predict(d_val_kf, iteration_range=(0, bst.best_iteration + 1))"
+  ],
+  [
+   "                        early_stopping_rounds=30,\n                        verbose_eval=verbose_eval)",
+   "                        callbacks=[lgb.early_stopping(30)])"
+  ],
+  [
+   "kf=StratifiedKFold(n_splits=5, shuffle=True, random_state=2017)",
+   "kf=StratifiedKFold(n_splits=5, shuffle=True, random_state=2018)"
+  ],
+  [
+   "rf=RandomForestClassifier(n_estimators=200, n_jobs=6, min_samples_split=5, max_depth=7,\n                          criterion='gini', random_state=0)",
+   "rf=RandomForestClassifier(n_estimators=200, n_jobs=6, min_samples_split=5, max_depth=7,\n                          criterion='gini', random_state=1)"
+  ],
+  [
+   "et=RandomForestClassifier(n_estimators=100, n_jobs=6, min_samples_split=5, max_depth=5,\n                          criterion='gini', random_state=0)",
+   "et=RandomForestClassifier(n_estimators=100, n_jobs=6, min_samples_split=5, max_depth=5,\n                          criterion='gini', random_state=1)"
+  ],
+  [
+   "rf_lv2=RandomForestClassifier(n_estimators=200, n_jobs=6, min_samples_split=5, max_depth=7,\n                          criterion='gini', random_state=0)",
+   "rf_lv2=RandomForestClassifier(n_estimators=200, n_jobs=6, min_samples_split=5, max_depth=7,\n                          criterion='gini', random_state=1)"
+  ],
+  [
+   "logit=LogisticRegression(random_state=0, C=0.5)",
+   "logit=LogisticRegression(random_state=1, C=0.5)"
+  ],
+  [
+   "logit_lv2=LogisticRegression(random_state=0, C=0.5)",
+   "logit_lv2=LogisticRegression(random_state=1, C=0.5)"
+  ],
+  [
+   "logit_lv3=LogisticRegression(random_state=0, C=0.5)",
+   "logit_lv3=LogisticRegression(random_state=1, C=0.5)"
+  ],
+  [
+   "    'silent': 1\n}\n\noutcomes=cross_validate_xgb",
+   "    'silent': 1\n}\nxgb_params['seed'] = 1\n\noutcomes=cross_validate_xgb"
+  ],
+  [
+   "    'silent': 1\n}\n\n\n\nxgb_lv3_outcomes",
+   "    'silent': 1\n}\nxgb_lv3_params['seed'] = 1\n\n\n\nxgb_lv3_outcomes"
+  ],
+  [
+   "    'verbose': 1\n}\n",
+   "    'verbose': 1\n}\nlgb_params.update(data_random_seed=2, feature_fraction_seed=3, bagging_seed=4,\n                  drop_seed=5, objective_seed=6, extra_seed=7)\n"
+  ]
+ ]
+}

@@ -1,0 +1,26 @@
+{
+  "competition": "tmdb-box-office-prediction",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json, patches-noise.json",
+  "holdout": "the competition's shared holdout, 20 % of rows (20.10/2)",
+  "carried_over": "the final random forest of cell 108 on the columns kept by importance (cell 90) less the author's hand list to_drop (cell 104), the notebook's only submission",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "rmsle",
+    "adapter": 2.07424,
+    "review": "REVIEW: to_drop = ['release_Month', 'release_Elapsed'] (cell 104) is a column list the author typed in by hand after comparing out-of-bag scores (cells 99–104) on the first 2400 rows of the full Kaggle train, which contains most of our holdout, and cell 103's markdown names release_Week/release_Year instead; it was carried over as the code writes it (21.10/1 and closest rule), and with the unseeded forests seeded per 01.11(a) and fastai 0.7.0 helpers inlined from its source, the adapter matches the original exactly (median relative difference 0)."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 2.07424,
+    "noise_original": 0.1184,
+    "noise_adapter_pairs": {
+      "0-1": 0.1184,
+      "0-2": 0.1242,
+      "1-2": 0.1149
+    },
+    "threshold": 0.1242,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "the author seeds neither forest; with both seeded 0 the original matches the adapter's seed 0 (median relative difference 0, largest 7e-15 from the order threads add the trees' predictions); fastai 0.7 helpers inlined from its 0.7.0 source"
+  }
+}

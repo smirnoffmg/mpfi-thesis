@@ -1,0 +1,53 @@
+{
+ "skip_cells": [
+  10,
+  12,
+  16,
+  18,
+  21,
+  25,
+  78
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "plt.style.use('seaborn-whitegrid')\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\", nrows = 5_000_000)",
+   "pd.read_csv(\"/work/train_part.csv\", nrows = 5_000_000)"
+  ],
+  [
+   "test = pd.read_csv(\"../input/test.csv\")\nprint(",
+   "test = pd.read_csv(\"/work/test_part.csv\")\nprint("
+  ],
+  [
+   "test = pd.read_csv(\"../input/test.csv\")\nholdout",
+   "test = pd.read_csv(\"/work/test_part.csv\")\nholdout"
+  ],
+  [
+   "holdout.to_csv('xgb_4m_utc_with_cleaning.csv', index=False)",
+   "holdout.to_csv('/work/out/xgb_4m_utc_with_cleaning.csv', index=False)"
+  ],
+  [
+   "    'silent': 0\n}",
+   "    'silent': 0,\n    'nthread': 4,\n    'seed': 1\n}"
+  ],
+  [
+   "train.drop(columns= ['key','pickup_datetime'], axis= 1)",
+   "train.drop(columns= ['key','pickup_datetime'])"
+  ],
+  [
+   "test.drop(columns= ['key','pickup_datetime'], axis= 1)",
+   "test.drop(columns= ['key','pickup_datetime'])"
+  ],
+  [
+   "ntree_limit = model.best_ntree_limit",
+   "iteration_range = (0, model.best_iteration + 1)"
+  ]
+ ]
+}

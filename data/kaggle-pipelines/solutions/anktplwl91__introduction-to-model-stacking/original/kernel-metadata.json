@@ -1,0 +1,25 @@
+{
+  "id": "anktplwl91/introduction-to-model-stacking",
+  "id_no": 1401096,
+  "title": "Introduction to Model Stacking",
+  "code_file": "introduction-to-model-stacking.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "data visualization",
+    "classification",
+    "ensembling"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "costa-rican-household-poverty-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:03cf26e189a824d5e27687a4d79435740820912a4a684c268157c0a30426ae21",
+  "machine_shape": "None"
+}

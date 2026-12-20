@@ -1,0 +1,25 @@
+{
+ "competition": "prudential-life-insurance-assessment",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "a fifth of the rows, stratified by Response (20.10/2)",
+ "carried_over": "the notebook's only model: RandomForestClassifier(5000 trees, min_samples_leaf 100, random_state 1) on the author's per-table mean fill and label coding (F_check.csv, the only submission)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "quadratic_kappa",
+  "adapter": 0.41384
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.41384,
+  "noise_original": 0.0109,
+  "noise_adapter_pairs": {
+   "0-1": 0.0096,
+   "0-2": 0.0109,
+   "1-2": 0.0109
+  },
+  "threshold": 0.0109,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 1; the original's noise run (random_state 2) gives kappa 0.41497, as the adapter at seed 2. The author fills gaps with each table's own means and refits the LabelEncoder on the test table (cells 3-4); the adapter's prepare step does the same on the rows it is given (precedent: per-table dummies of shoichisawada/svm-randomforest-and-dnn). dropna(axis=1) removes Employment_Info_1 in both parts of the shared split. Compatibility patch: chained fillna(inplace=True) rewritten as assignment (pandas 3 copy-on-write). Two adapter runs at seed 1 give identical predictions; one run takes about 37 s at 4 jobs."
+ }
+}

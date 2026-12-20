@@ -1,0 +1,27 @@
+{
+  "id": "maheshdadhich/strength-of-visualization-python-visuals-tutorial",
+  "id_no": 324741,
+  "title": "Strength of visualization-python visuals tutorial",
+  "code_file": "strength-of-visualization-python-visuals-tutorial.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "xgboost",
+    "data visualization"
+  ],
+  "dataset_sources": [
+    "",
+    "mathijs/weather-data-in-new-york-city-2016"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

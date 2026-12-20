@@ -1,0 +1,21 @@
+{
+  "id": "yyll008/gru-25-12-12-with-keras-512-64-relu-sgdr-lb0-432",
+  "id_no": 483502,
+  "title": "GRU(25-12-12)_with_Keras(512-64,relu)_SGDR_LB0.432",
+  "code_file": "gru-25-12-12-with-keras-512-64-relu-sgdr-lb0-432.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercari-price-suggestion-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7fb13acf60709efe2c3908932ffe31590e2a938f80f9f7d9f5ba0f4ad5888a85",
+  "machine_shape": "None"
+}

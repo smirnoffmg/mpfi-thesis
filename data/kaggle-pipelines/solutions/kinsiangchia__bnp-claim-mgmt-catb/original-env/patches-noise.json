@@ -1,0 +1,35 @@
+{
+ "skip_cells": [
+  43
+ ],
+ "replace": [
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv(\"../input/bnp-paribas-cardif-claims-management/train.csv.zip\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/bnp-paribas-cardif-claims-management/test.csv.zip\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/bnp-paribas-cardif-claims-management/sample_submission.csv.zip\")",
+   "pd.read_csv(\"/work/test_part.csv\", usecols=[\"ID\"])"
+  ],
+  [
+   "\"border_count\": 128\n}",
+   "\"border_count\": 128,\n    \"thread_count\": 4,\n}"
+  ],
+  [
+   "submission.to_csv('submission.csv', index=False)",
+   "submission.to_csv('/work/out/submission.csv', index=False)"
+  ],
+  [
+   "\"random_seed\": 432013,",
+   "\"random_seed\": 1,"
+  ]
+ ]
+}

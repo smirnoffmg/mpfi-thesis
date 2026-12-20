@@ -1,0 +1,21 @@
+{
+  "id": "josefslavicek/simplified-version-of-my-solution",
+  "id_no": 20227,
+  "title": "Simplified version of 3rd place solution",
+  "code_file": "simplified-version-of-my-solution.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "flavours-of-physics"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

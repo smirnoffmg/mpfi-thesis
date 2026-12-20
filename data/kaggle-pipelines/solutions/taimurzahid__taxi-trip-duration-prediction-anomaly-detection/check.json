@@ -1,0 +1,26 @@
+{
+  "competition": "nyc-taxi-trip-duration",
+  "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seeds), patches-noise.json (noise run); build_inputs.py writes train_part_author.csv (dropoff_datetime back by id) and sample_submission.zip; patches.md",
+  "holdout": "shared 20 % of the capped training table (20.10/2), 20000 rows; 80000 training rows",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "rmsle",
+    "adapter": 0.53497,
+    "dummy": 0.88493,
+    "note": "FLAG ces-fails: partial_missing (None -> NaN) in any MSS column (pickup_longitude, dropoff_latitude, pickup_latitude) makes geopy's geodesic raise ValueError 'Point coordinates must be finite' (cells 12-13), in adapter and original alike. zero_fill (0) runs (a 0 latitude gives a distance of about 2800 miles) and noise runs while latitudes stay within +-90. The MSS columns reach the model through distance (cells 12-13), which also sets the IsolationForest training filter (cell 23), and through the pickup and dropoff KMeans clusters (cells 45-48). The filter uses the training target (02.11 c) and drops 799 of 80000 training rows (1 %). Hand-typed by the author on the full Kaggle data (04.11 j): contamination 0.01, 5 clusters, the three test columns cell 65 sets to 0 (those cell 64 found missing from Kaggle's test), the 25-column list of cell 72. 05.11 (v): on our part KMeans numbers the clusters otherwise, and cell 65 zeroes dropoff_cluster_4, which holds 4854 of 20000 holdout rows (24.3 %); which cluster cell 65 zeroes depends on the run's KMeans seed and on perturbations that move the centres (zero_fill makes a whole MSS column 0), so part of the threshold and of the churn is this relabelling, not the model's sensitivity (agent review 28); the outlier cluster (centre -77.44, 36.03) is number 3 for pickup and dropoff and has no holdout rows. Repair 02.11 (e), the same in adapter and original: both matrices reindexed to the author's list of cell 72, a missing column filled with 0 (our parts lack passenger counts 7-9 and the holdout lacks clusters). Seeds rule: the author fixed random_state 42 on IsolationForest and both KMeans (estimators, they take the run's seed in the adapter); xgboost's library default seed 0 replaced by the run seed, which changes nothing without subsampling. library drift (05.11 s): KMeans n_init 'auto' (one initialisation) since scikit-learn 1.4 against 10 before, xgboost's default tree_method hist since 2.0; today's behaviour in both, the author's versions unverified. Not transferred: plots, the date columns (cell 29 copies train's dates into test; nothing reaches the model) and the two Prophet forecasts (cells 35-41, which feed nothing into the submission; the original keeps them). RMSLE with negative predictions clipped to 0, as tools/compare.py scores them (3 of 20000 adapter predictions are negative). The author prints no metric; dummy is the training mean."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.53497,
+    "noise_original": 0.0854,
+    "noise_adapter_pairs": {
+      "0-1": 0.0553,
+      "0-2": 0.0436,
+      "1-2": 0.0521
+    },
+    "threshold": 0.0854,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "exact match: adapter seed 42 (IsolationForest, both KMeans and xgboost at 42) against the original with the author's seeds (42, 42, 42, xgboost default 0): 0 of 20000 predictions differ, max absolute difference 0.0 (submission read with float_precision='round_trip' against the saved float32 predictions as float64); the xgboost seed has no effect without subsampling, so seed 42 replays the author's seed set exactly. Noise run of the original: 43 on IsolationForest, both KMeans and xgboost. Adapter repeat at seed 42 identical. Run times: adapter 11.2 s, original 11.4 s per full run, user/real 1.0."
+  }
+}

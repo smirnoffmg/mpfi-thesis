@@ -1,0 +1,21 @@
+{
+  "id": "gravix/gradient-in-a-box",
+  "id_no": 2860103,
+  "title": "gradient_in_a_box",
+  "code_file": "gradient-in-a-box.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:1608d7a1ab13555cef49e4327d64aab32e4f9fcf47a708dea2bc21a0c084c446",
+  "machine_shape": "None"
+}

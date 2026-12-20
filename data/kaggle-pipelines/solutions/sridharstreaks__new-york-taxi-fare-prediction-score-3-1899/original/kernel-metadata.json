@@ -1,0 +1,27 @@
+{
+  "id": "sridharstreaks/new-york-taxi-fare-prediction-score-3-1899",
+  "id_no": 38724904,
+  "title": "New York Taxi Fare Prediction Score:3.1899",
+  "code_file": "new-york-taxi-fare-prediction-score-3-1899.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "exploratory data analysis",
+    "transportation",
+    "travel",
+    "data analytics",
+    "regression"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:742db2fa8ef5c949b958c90b108f6fb92c4af1d8997e5c694799bfdeeb4c0fe5",
+  "machine_shape": "None"
+}

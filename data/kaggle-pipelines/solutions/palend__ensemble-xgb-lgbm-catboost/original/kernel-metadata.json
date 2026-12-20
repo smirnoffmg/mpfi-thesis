@@ -1,0 +1,23 @@
+{
+  "id": "palend/ensemble-xgb-lgbm-catboost",
+  "id_no": 2904852,
+  "title": "Ensemble(XGB+LGBM+CATBOOST)",
+  "code_file": "ensemble-xgb-lgbm-catboost.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "deep learning"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:1608d7a1ab13555cef49e4327d64aab32e4f9fcf47a708dea2bc21a0c084c446",
+  "machine_shape": "None"
+}

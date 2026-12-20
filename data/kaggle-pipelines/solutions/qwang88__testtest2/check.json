@@ -1,0 +1,25 @@
+{
+ "competition": "prudential-life-insurance-assessment",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "a fifth of the rows, stratified by Response (20.10/2)",
+ "carried_over": "the script's only model: xgb.train regression on the class number, 700 rounds, 699 trees at prediction, clipped (xgb_offset_submission.csv); classes by the script's eval_wrapper rounding to 1..8",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "quadratic_kappa",
+  "adapter": 0.5985
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.5985,
+  "noise_original": 0.1236,
+  "noise_adapter_pairs": {
+   "0-1": 0.1236,
+   "0-2": 0.1256,
+   "1-2": 0.1281
+  },
+  "threshold": 0.1281,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's default xgboost seed 0: no label differs, largest difference of the raw regression output 4.7e-07 (CSV round trip); the original's noise run (seed 1) gives kappa 0.59910, as the adapter at seed 1. Adapter and original at 4 threads; two adapter runs at seed 0 give identical predictions. The author's learning_rates schedule is dropped in both: his xgboost (0.47, last run 29.01.2016) ignored it without early stopping (patches.md). The submission is the continuous regression output; it is compared as classes by the script's own eval_wrapper rule (Class column added at the output). The script is yangnanhai/testtest from the frame with the offset step removed."
+ }
+}

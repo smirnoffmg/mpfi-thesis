@@ -1,0 +1,52 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "from sklearn.grid_search import GridSearchCV",
+   "from sklearn.model_selection import GridSearchCV"
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "df_all[str(df_data_types.index[i])].ravel()",
+   "df_all[str(df_data_types.index[i])].to_numpy().ravel()"
+  ],
+  [
+   "    if str(df_data_types[i])=='object':",
+   "    if str(df_data_types.iloc[i])=='object':"
+  ],
+  [
+   "objective='reg:linear')",
+   "objective='reg:linear', early_stopping_rounds=20, eval_metric=\"logloss\")"
+  ],
+  [
+   "model.fit(X_fit, y_fit.values, early_stopping_rounds=20, eval_metric=\"logloss\", eval_set=[(X_eval, y_eval)], verbose=0)",
+   "model.fit(X_fit, y_fit.values, eval_set=[(X_eval, y_eval)], verbose=0)"
+  ],
+  [
+   "best_score = (log_loss(y_train.values, model.predict(train)))*-1",
+   "best_score = (log_loss(y_train.values, np.clip(model.predict(train), 1e-15, 1 - 1e-15)))*-1"
+  ],
+  [
+   "id_results.to_csv(\"results_analysis.csv\", index=False)",
+   "id_results.to_csv(\"/work/out/results_analysis.csv\", index=False)"
+  ],
+  [
+   "ds.to_csv('submission.csv',index=False)",
+   "ds.to_csv('/work/out/submission.csv',index=False)"
+  ]
+ ]
+}

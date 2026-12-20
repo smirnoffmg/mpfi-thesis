@@ -1,0 +1,131 @@
+{
+ "skip_cells": [
+  7,
+  9,
+  11,
+  12,
+  14,
+  16,
+  20,
+  31,
+  37
+ ],
+ "replace": [
+  [
+   "from plotly.offline import init_notebook_mode, iplot\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import plotly.graph_objs as go\n",
+   ""
+  ],
+  [
+   "init_notebook_mode(connected=True)\n",
+   ""
+  ],
+  [
+   "path = \"../input/\"",
+   "path = \"./\""
+  ],
+  [
+   "pd.read_csv(path+'train.csv')",
+   "pd.read_csv(path+'train_part.csv')"
+  ],
+  [
+   "pd.read_csv(path+\"test.csv\")",
+   "pd.read_csv(path+\"test_part.csv\")"
+  ],
+  [
+   "sub.to_csv('submission.csv', index=False)",
+   "sub.to_csv('out/submission.csv', index=False)"
+  ],
+  [
+   "obj_pca = model = PCA(n_components = components)",
+   "obj_pca = model = PCA(n_components = components, random_state=1)"
+  ],
+  [
+   "obj_svd = TruncatedSVD(n_components = components)",
+   "obj_svd = TruncatedSVD(n_components = components, random_state=1)"
+  ],
+  [
+   "obj_ica = FastICA(n_components = 30)",
+   "obj_ica = FastICA(n_components = 30, random_state=1)"
+  ],
+  [
+   "GaussianRandomProjection(n_components = 30, eps=0.1)",
+   "GaussianRandomProjection(n_components = 30, eps=0.1, random_state=1)"
+  ],
+  [
+   "SparseRandomProjection(n_components = 30, eps=0.1)",
+   "SparseRandomProjection(n_components = 30, eps=0.1, random_state=1)"
+  ],
+  [
+   "model1 = lgb.train(params, train_X, 1000, val_X, verbose_eval=100, early_stopping_rounds=100)",
+   "model1 = lgb.train(params, train_X, 1000, val_X, callbacks=[lgb.early_stopping(100), lgb.log_evaluation(100)])"
+  ],
+  [
+   "model2 = lgb.train(params, train_X, 3000, val_X, verbose_eval=100, early_stopping_rounds=100)",
+   "model2 = lgb.train(params, train_X, 3000, val_X, callbacks=[lgb.early_stopping(100), lgb.log_evaluation(100)])"
+  ],
+  [
+   "model3 = lgb.train(params, train_X, 3000, val_X, verbose_eval=100, early_stopping_rounds=100)",
+   "model3 = lgb.train(params, train_X, 3000, val_X, callbacks=[lgb.early_stopping(100), lgb.log_evaluation(100)])"
+  ],
+  [
+   "plot_3_components(X_pca, 'PCA - First Three Component')\n",
+   ""
+  ],
+  [
+   "plot_2_components(X_pca, 'PCA - First Two Components')",
+   ""
+  ],
+  [
+   "plot_3_components(X_svd, 'Truncated SVD - First three components')\n",
+   ""
+  ],
+  [
+   "plot_2_components(X_svd, 'Truncated SVD - First two components')",
+   ""
+  ],
+  [
+   "plot_3_components(X_ica, 'ICA - First three components')\n",
+   ""
+  ],
+  [
+   "plot_2_components(X_ica, 'ICA - First two components')",
+   ""
+  ],
+  [
+   "plot_3_components(X_fa, 'Factor Analysis - First three components')\n",
+   ""
+  ],
+  [
+   "plot_3_components(X_grp, 'Gaussian Random Projection - First three components')\n",
+   ""
+  ],
+  [
+   "plot_2_components(X_grp, 'Gaussian Random Projection - First two components')",
+   ""
+  ],
+  [
+   "plot_3_components(X_srp, 'Sparse Random Projection - First three components')\n",
+   ""
+  ],
+  [
+   "plot_2_components(X_srp, 'Sparse Random Projection - First two components')",
+   ""
+  ],
+  [
+   "'seed':2018}",
+   "'seed':2019}"
+  ],
+  [
+   "RandomForestRegressor(n_jobs=-1, random_state=2018)",
+   "RandomForestRegressor(n_jobs=-1, random_state=2019)"
+  ]
+ ]
+}

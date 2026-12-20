@@ -1,0 +1,24 @@
+{
+  "id": "ishaan45/simple-but-out-of-the-box-approach",
+  "id_no": 1179759,
+  "title": "Simple but out of the box approach!",
+  "code_file": "simple-but-out-of-the-box-approach.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "exploratory data analysis",
+    "beginner"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-value-prediction-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:93d8dca0dec26d400c75e69c7177f4fae209d6d1971286b5bd7a75511d23c67e",
+  "machine_shape": "None"
+}

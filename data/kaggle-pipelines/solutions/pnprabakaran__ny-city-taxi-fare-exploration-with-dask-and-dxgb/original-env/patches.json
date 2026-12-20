@@ -1,0 +1,66 @@
+{
+ "skip_cells": [
+  3,
+  5,
+  11,
+  12,
+  14,
+  19,
+  21,
+  23,
+  26,
+  28,
+  30,
+  33,
+  37,
+  38,
+  41,
+  42,
+  44,
+  45,
+  56,
+  57,
+  60,
+  61,
+  65,
+  66
+ ],
+ "replace": [
+  [
+   "import seaborn as sns, matplotlib.pyplot as plt      # visualizations\n",
+   ""
+  ],
+  [
+   "import folium                                        # map visualizations\n",
+   ""
+  ],
+  [
+   "from folium.plugins import HeatMap                  # map visualizations - heatmap \n",
+   ""
+  ],
+  [
+   "print(os.listdir(\"../input\"))",
+   ""
+  ],
+  [
+   "\"../input/train.csv\"",
+   "\"../train_part.csv\""
+  ],
+  [
+   "\"../input/test.csv\"",
+   "\"../test_part.csv\""
+  ],
+  [
+   "client = Client()",
+   "client = Client(processes=False, n_workers=1, threads_per_worker=1)"
+  ],
+  [
+   "        df = df.sample(frac=0.04)                                    # percentage of rows to load.  loading 2 million rows\n",
+   ""
+  ],
+  [
+   "import dask_xgboost as dxgb\n",
+   "# dask_xgboost is gone (its rabit API left xgboost 1.x); xgboost.dask has the same train/predict.\nimport xgboost.dask as _xgb_dask\nclass dxgb:\n    @staticmethod\n    def train(client, params, data, labels, **kwargs):\n        return _xgb_dask.train(client, params, _xgb_dask.DaskDMatrix(client, data, labels), **kwargs)['booster']\n    @staticmethod\n    def predict(client, model, data):\n        return _xgb_dask.predict(client, model, data)\n"
+  ]
+ ]
+}

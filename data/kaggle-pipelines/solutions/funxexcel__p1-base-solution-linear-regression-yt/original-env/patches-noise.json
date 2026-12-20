@@ -1,0 +1,31 @@
+{
+ "skip_cells": [
+  9
+ ],
+ "replace": [
+  [
+   "import pandas as pd \n",
+   "import pandas as pd \npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/mercedes-benz-greener-manufacturing/train.csv.zip')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/mercedes-benz-greener-manufacturing/test.csv.zip')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "unknown_value= np.NaN)",
+   "unknown_value= np.nan)"
+  ],
+  [
+   "sel = SelectKBest(mutual_info_regression, k = 30)",
+   "sel = SelectKBest(lambda X, y: mutual_info_regression(X, y, random_state=1), k = 30)"
+  ],
+  [
+   "submission.to_csv('Submission_LR_F30.csv', index = False)",
+   "submission.to_csv('/work/out/Submission_LR_F30.csv', index = False)"
+  ]
+ ]
+}

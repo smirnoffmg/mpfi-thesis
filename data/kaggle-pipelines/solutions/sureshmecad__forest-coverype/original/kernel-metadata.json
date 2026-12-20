@@ -1,0 +1,21 @@
+{
+  "id": "sureshmecad/forest-coverype",
+  "id_no": 10555571,
+  "title": "Forest Coverype",
+  "code_file": "forest-coverype.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "forest-cover-type-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:cab011406a9fc39585f08905de1680fa76829a370bee3a1c8b4e4416e31677bb",
+  "machine_shape": "None"
+}

@@ -1,0 +1,21 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env, no compatibility patches needed (20.10/7); patches.json (author's seed 1), patches-noise.json (seed 2)",
+ "holdout": "shared holdout of the competition, 20 % of rows, seed 20261020 (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 2.81011,
+  "dummy": 3.71333
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.81011,
+  "noise_original": 0.0971,
+  "noise_adapter": 0.0971,
+  "threshold": 0.0971,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match"
+ }
+}

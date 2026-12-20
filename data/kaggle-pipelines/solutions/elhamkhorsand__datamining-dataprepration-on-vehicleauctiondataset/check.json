@@ -1,0 +1,8 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model — the notebook is a data-preparation exercise and never predicts IsBadBuy: drops columns and sets RefId as index (cell 22), splits 80/20 with random_state=1 (cell 24, X_test/y_test never used again), nulls out-of-range values (cell 26), replaces Color 'NOT AVAIL' and groups Make/Color classes under 1% as OTHER (cells 42-44), screens features by CV, mode share and distinct share (cells 46-50), chi-square/Fisher tests and drops PRIMEUNIT/AUCGUART (cells 56-66), drops IsolationForest outliers (unsupervised, contamination 0.01, random_state 42, cells 73-75), drops rows with 4+ missing prices (cell 83), imputes by median and mode and writes DontGetKicked_CleanedvTwo.csv (cells 93-97), ChiMerge bins, one-hot and min-max scaling (cells 107-115), Yeo-Johnson/Box-Cox, one-hot and z-scaling (cells 119-129), RFECV with DecisionTreeRegressor as feature selection only (cell 133), PCA and LDA as feature extraction saved to CSV (cells 140-171); there is no classifier, no prediction on held-out rows and no submission, so building a pipeline would mean inventing the author's model",
+  "rule": "hypothesis.md E70 exclusion reasons (transfer impossible); no vault decision names the no-model case explicitly"
+ }
+}

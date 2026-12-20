@@ -1,0 +1,24 @@
+{
+  "id": "aharless/xgboost-cv-lb-284",
+  "id_no": 402295,
+  "title": "XGBoost CV (LB .284)",
+  "code_file": "xgboost-cv-lb-284.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gradient boosting",
+    "xgboost"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

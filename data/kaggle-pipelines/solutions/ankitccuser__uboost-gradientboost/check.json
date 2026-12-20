@@ -1,0 +1,22 @@
+{
+ "competition": "flavours-of-physics",
+ "original_env": "adapter env, no compatibility patches needed (20.10/7); original-env/patches.json (author seed 3), original-env/patches-noise.json (seed 4)",
+ "holdout": "a fifth of the rows, stratified by signal, seed 20261020 (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.93814,
+  "dummy": 0.5,
+  "note": "FLAG ces-fails: partial_missing on any MSS column (IPSig, IP, dira) raises ValueError 'Input X contains NaN.' in scikit-learn GradientBoostingClassifier.fit (hep_ml UGradientBoostingClassifier fits on NaN); zero_fill, category_typo (not applicable, numeric) and noise do not raise. All three MSS columns are among the author's 34 features and reach both boosters unchanged; nothing is encoded or filled on the holdout. Seeds rule: the author typed random_state=3 on both boosters, replaced by the run seed (author seed 3); the training shuffle at line 14 is unseeded global numpy (01.11 a), seeded with the model seed in the adapter and with 3/4 in the original. 04.11 (j): the feature list (lines 19-28, SPDhits dropped for Kaggle's agreement check, line 18), the hyperparameters (UGB 100 trees, lr 0.245, subsample 0.7; GB 120 trees, lr 0.256, subsample 0.7, max_features 34) and the 0.5/0.5 blend are typed by hand, chosen by the author outside the script (title gives public LB 0.9811170); transferred as written. Training-only columns mass, production, min_ANNmuon are absent from the frame (12.10/12). The script prints no validation score."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.93814,
+  "noise_original": 0.0218,
+  "noise_adapter": 0.024,
+  "threshold": 0.024,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match: adapter scores at seed 3 (one extra fit through adapter.scores) equal the original's submission read with float_precision='round_trip' on all 13511 rows, max difference 0.0; adapter seed and original seed agree seed for seed. Adapter seed noise by pairs 0-1 0.0228, 0-2 0.0240, 1-2 0.0232. Repeat at seed 3 identical. Scores are distinct on all 13511 rows (range 0.0015-0.9952)."
+ }
+}

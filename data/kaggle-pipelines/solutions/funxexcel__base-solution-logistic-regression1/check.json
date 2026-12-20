@@ -1,0 +1,25 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 42), patches-noise.json (seed 43)",
+ "holdout": "the competition's shared holdout, 20 % of rows stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.78878,
+  "note": "median imputation and standard scaling fitted on the training rows only (the scaler on the raw columns before imputation, as in cell 25), then LogisticRegression(max_iter 5000, class_weight 'balanced'); the three MSS columns reach the model through the imputer and scaler, none is dropped, filled on the holdout alone or cast strictly. Hand-typed choices (04.11 j): max_iter 5000 and class_weight 'balanced' (cell 32), the outlier rule n 3 (cell 29; its drop is commented out in cell 30). Seeds rule: StratifiedKFold(random_state 1) of the printed CV score is fixed by the author and not transferred (printed only). The author's printed CV ROC AUC 0.7904 (cell 37) is close to the adapter's holdout 0.78878. Our cs-test format lacks the empty target column; the original gets it back by an input patch (02.11 e)"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.78878,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; threshold 0 because the lbfgs solver of LogisticRegression draws no random numbers, so random_state (the only seeded step) has no effect: the original's seed 42 and 43 submissions are identical bit for bit and the adapter gives the same labels at every seed; this pipeline has no seed noise floor in CES. All 20000 holdout rows have a nonzero score (19923 distinct values)"
+ }
+}

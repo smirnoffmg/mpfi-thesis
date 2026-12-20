@@ -1,0 +1,21 @@
+{
+  "id": "autoptr/learning-pandas-follow-by-experts-i",
+  "id_no": 82175,
+  "title": "learning pandas follow by experts I",
+  "code_file": "learning-pandas-follow-by-experts-i.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "talkingdata-mobile-user-demographics"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

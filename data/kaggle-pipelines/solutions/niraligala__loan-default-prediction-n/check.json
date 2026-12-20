@@ -1,0 +1,25 @@
+{
+ "competition": "loan-default-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json and patches-noise.json",
+ "holdout": "shared holdout of the competition, regression, not stratified (20.10/2); the author's 0/1 class is the submitted loss",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 0.76915,
+  "dummy": 0.7696
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.76915,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 0 (max absolute difference 0, both select the same 198 columns and predict 13 positives of 20000). compared by hand: the predictions are 0/1 classes in a regression competition, and compare.py's median relative difference is nan on zeros (its run printed nan for every noise, the threshold and the divergence); share of differing labels instead, adapter seeds 0, 1, 2 and the author's 0, original LogisticRegressionCV random_state 0 and 1. All noises are zero: lbfgs does not use random_state and the author's split seed 42 is kept fixed; a repeat at seed 0 gives identical predictions. The original's prediction path imputes and standardizes the test table on its own statistics (cells 44-45); the adapter keeps that. Dummy is the median (0) regressor on the same holdout: the unbalanced logistic model predicts default for 0.07 % of rows, so its MAE is only just below the dummy's"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "competition": "home-credit-default-risk",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; LightGBM seed from LGB_SEED (0 author run, 1 noise run)",
+ "holdout": "the competition's shared fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.76309,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.76309,
+  "noise_original": 0.0103,
+  "noise_adapter_pairs": {
+   "0-1": 0.0103,
+   "0-2": 0.0096,
+   "1-2": 0.0103
+  },
+  "threshold": 0.0103,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: probabilities differ by at most 1e-16 on all 20000 holdout rows, the same AUC at seed 0 (0.76309), and adapter seed 1 gives the noise run's AUC 0.76279; best iterations 188, 161, 269, 205, 118 on both sides. The author gives LightGBM no seed: seeded 0 (author run) and 1 (noise run) on both sides (01.11a). The author's iloc column slices (cells 78, 80, 82, 86) shift by one in the test file, which has no TARGET, and label codes are fitted on each part apart (cell 86): both kept on both sides. Base run 10.7 s at CES_N_JOBS=4, a repeat with seed 0 gives identical predictions; original at LightGBM's default threads."
+ }
+}

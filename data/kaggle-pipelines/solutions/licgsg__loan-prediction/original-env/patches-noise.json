@@ -1,0 +1,52 @@
+{
+ "skip_cells": [
+  1,
+  3,
+  8,
+  10,
+  11,
+  12,
+  13,
+  14,
+  16,
+  17
+ ],
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv(\"../input/loan-default-prediction/train_v2.csv.zip\")",
+   "pd.read_csv(\"/private/tmp/claude-501/ldp-licgsg/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/loan-default-prediction/test_v2.csv.zip\")",
+   "pd.read_csv(\"/private/tmp/claude-501/ldp-licgsg/work/test_part.csv\")"
+  ],
+  [
+   "import matplotlib.pyplot as plt\ndef get_train_score",
+   "def get_train_score"
+  ],
+  [
+   ".sample(n = 15000)",
+   ".sample(n = 15000, random_state=1)"
+  ],
+  [
+   ".sample(n = 5000)",
+   ".sample(n = 5000, random_state=1)"
+  ],
+  [
+   "clf_tree = tree.DecisionTreeClassifier(max_depth=10,",
+   "clf_tree = tree.DecisionTreeClassifier(random_state=1, max_depth=10,"
+  ],
+  [
+   ", learning_rate=0.1, algorithm='SAMME').fit(X, y)",
+   ", learning_rate=0.1).fit(X, y)"
+  ],
+  [
+   "submit_csv(prediction,\"combined.csv\")",
+   "submit_csv(prediction,\"/private/tmp/claude-501/ldp-licgsg/work/seed_b/combined.csv\")"
+  ]
+ ]
+}

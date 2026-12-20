@@ -1,0 +1,22 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed run), patches-noise.json (noise run)",
+ "holdout": "the competition's shared holdout, 20 % stratified (20.10/2); 80000 training rows, 20000 held out",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "normalized_gini",
+  "adapter": 0.23396,
+  "review": "REVIEW: LightGBM version behaviour (closest rule 20.10/7 and the brief's best-iteration rule: keep today's behaviour, REVIEW when the author likely got the other). In LightGBM 2.0.10 (source of basic.py, callback.py, engine.py read on GitHub; the kernel's version is not recorded, not run) (1) early stopping stayed on under boosting_type 'dart', so dart folds of the search were predicted at best_iteration, while LightGBM 4 turns it off and predicts with all 10 trees; (2) the one Dataset of the five final models (line 227) kept the bins of the first parameter set, while LightGBM 4 raises 'Cannot change max_bin after constructed Dataset handle' and, with free_raw_data=False, rebins each set with its own max_bin. Both adapter and original keep LightGBM 4 behaviour; question: is that the transfer, or should the author's 2017 behaviour be imitated?",
+  "note": "Model: the author's own random search over a fixed LightGBM grid (7 draws, 5-fold StratifiedKFold without shuffle, 10 rounds, early stopping 5) runs inside fit, then a weighted blend of the top-5 sets refitted on all training rows; a hyperparameter search over a fixed model, not AutoML (02.11 g). Seeds rule: np.random.seed(17) (line 25) seeds nothing that is drawn; Python's random.choice of the search (lines 140-150) is unseeded and takes the run's model seed (01.11 a); LightGBM's library default seeds (lgb.train without seed) are replaced by the run seed; the folds have no randomness. Train+test together: pd.get_dummies of the 13 cat_f columns runs over training and holdout rows concatenated (lines 84-89), as written; the fills are constants (-1, 0), not statistics. 04.11 (j), chosen by the author on the full Kaggle train and typed in: the lists zero_list and minus_one (lines 45-49, from inspecting which columns already have a 0 category), cat_f/bin_f/ord_f/cont_f (lines 64-79), the search grid (lines 140-152), n_iterations 7, top_n 5, blend weights 0.4/0.4/0.1/0.05/0.05 (line 222), 10 boosting rounds and early stopping 5. MSS columns (ps_car_11_cat, ps_calc_02, ps_car_12): none dropped; ps_car_11_cat is one-hot encoded over training and holdout rows together (a new value gets its own dummy column, NaN gets none); ps_car_12 is in zero_list (listed twice, line 45): -1 -> NaN -> 0 on both parts; ps_calc_02 reaches the model as is; any -1 a perturbation writes into these columns becomes NaN (lines 34, 38); no operation on them raises on a missing value or an unseen value. Author's printed CV gini of the best set on our training part 0.21882 (original seed run), holdout 0.24925. No run gave a single class (adapter timing 2000 rows: 12 positive labels of 400; 10000 rows: 70 of 2000; full run: 734 of 20000)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.24925,
+  "noise_original": 0.0363,
+  "noise_adapter": 0.0392,
+  "threshold": 0.0392,
+  "divergence": 0.0283,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "Adapter seed 17 vs original with random.seed(17): the search draws the same parameter sets, but the adapter gives LightGBM seed 17 where the original keeps LightGBM's default seeds (05.11 m), so seed for seed they do not agree. Exact-match check with every author seed set as in the original (adapter with random.Random(17) and LightGBM's default seeds): holdout probabilities equal the original's to the last bit (max abs difference 0.0, CSV read with float_precision='round_trip'). Repeat run of the adapter at seed 17: predictions identical."
+ }
+}

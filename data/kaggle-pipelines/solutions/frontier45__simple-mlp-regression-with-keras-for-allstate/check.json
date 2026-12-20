@@ -1,0 +1,7 @@
+{
+ "competition": "allstate-claims-severity",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only model is a Keras Sequential MLP on DictVectorizer one-hot cat* columns stacked with the cont* columns (Dense 256 + tanh + dropout 0.5, Dense 128 + relu + dropout 0.5, Dense 64 + relu + dropout 0.5, Dense 1; nadam, MAE loss; batch 256, up to 200 epochs, EarlyStopping patience 10 on a 10% validation_split, cells 12-17), and its predictions are the submission (cell 20); sklearn supplies only DictVectorizer (cell 3), there is no sklearn/xgboost/lightgbm/catboost model in the notebook; same reason as the Keras MLPs excluded in talkingdata (draws.csv)"
+ }
+}

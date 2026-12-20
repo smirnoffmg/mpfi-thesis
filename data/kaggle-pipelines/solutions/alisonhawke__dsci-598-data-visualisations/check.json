@@ -1,0 +1,24 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern-seed0.json and patches-modern-seed1.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2); the author fits the forest on every row of train.csv (cell 42), here on every row of the training part",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.859788
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.859788,
+  "noise_original": 0.0099,
+  "noise_adapter_pairs": {
+   "0-1": 0.0099,
+   "0-2": 0.0109,
+   "1-2": 0.0106
+  },
+  "threshold": 0.0109,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "the author seeds no forest; by the decision of 01.11 (a) seed_a is the original with random_state=0 and matches the adapter's seed 0 exactly (accuracy 0.85979 both), seed_b is random_state=1 (accuracy 0.85913, the same as the adapter's seed 1); only patch beyond input/output is the removed matplotlib/seaborn/plotly import; two adapter runs at seed 0 give identical predictions, about 4 s per run with 4 threads"
+ }
+}

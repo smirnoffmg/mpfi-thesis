@@ -1,0 +1,21 @@
+{
+  "id": "meghanar/bosch-production-line-simple-logistic-regression",
+  "id_no": 3413435,
+  "title": "Bosch Production line, Simple logistic regression",
+  "code_file": "bosch-production-line-simple-logistic-regression.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bosch-production-line-performance"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:622646c825af5c8fe68e668bfa31eecdf3b690074143c430faa6435d807f9b51",
+  "machine_shape": "None"
+}

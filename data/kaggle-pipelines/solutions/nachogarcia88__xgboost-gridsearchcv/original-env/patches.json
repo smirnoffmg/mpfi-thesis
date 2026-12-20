@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "print(os.listdir(\"../input\"))",
+   "print(os.listdir(\".\"))"
+  ],
+  [
+   "pd.read_csv('../input/training.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/check_agreement.csv')",
+   "pd.read_csv('check_agreement.csv.zip')"
+  ],
+  [
+   "pd.read_csv('../input/check_correlation.csv')",
+   "pd.read_csv('check_correlation.csv.zip')"
+  ],
+  [
+   "result.to_csv('submission_nacho.csv', index=False, sep=',')",
+   "result.to_csv('out/submission_nacho.csv', index=False, sep=',')"
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "madhurisivalenka/cleansing-eda-modelling-lgbm-xgboost-starters",
+  "id_no": 1371512,
+  "title": "Cleansing+EDA+Modelling(LGBM + XGBoost starters)  ",
+  "code_file": "cleansing-eda-modelling-lgbm-xgboost-starters.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "exploratory data analysis",
+    "data cleaning",
+    "travel"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:c040265adfd4453b077b079b1fae642577165d4037163e0e106dc740db5f5938",
+  "machine_shape": "None"
+}

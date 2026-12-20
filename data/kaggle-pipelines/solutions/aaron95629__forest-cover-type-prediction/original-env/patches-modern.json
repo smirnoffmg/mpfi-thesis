@@ -1,0 +1,46 @@
+{
+ "skip_cells": [
+  2,
+  3,
+  6,
+  7,
+  9,
+  10,
+  12,
+  13,
+  14,
+  16,
+  17,
+  22
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "from mlxtend.regressor import StackingCVRegressor\n",
+   ""
+  ],
+  [
+   "from lightgbm import LGBMRegressor\nfrom xgboost import XGBRegressor\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/forest-cover-type-prediction/train.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/forest-cover-type-prediction/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/forest-cover-type-prediction/sampleSubmission.csv')",
+   "pd.read_csv('test_part.csv', usecols = ['Id'])"
+  ],
+  [
+   "submit.to_csv('Submission.csv', index = False)",
+   "submit.to_csv('out/Submission.csv', index = False)"
+  ]
+ ]
+}

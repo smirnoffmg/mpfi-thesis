@@ -1,0 +1,25 @@
+{
+  "id": "pluchme/0-285-lb-average-of-3xgboost-lightgbm-nn",
+  "id_no": 429971,
+  "title": "0.285(LB) - Average of 3XGBoost, LightGBM, NN",
+  "code_file": "0-285-lb-average-of-3xgboost-lightgbm-nn.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "pluchme/kinetic-features",
+    "pluchme/result",
+    "pluchme/results"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

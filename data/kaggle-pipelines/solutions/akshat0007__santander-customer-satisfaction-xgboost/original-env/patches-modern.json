@@ -1,0 +1,31 @@
+{
+ "skip_cells": [
+  3
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "plt.style.use(\"seaborn-dark\")\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/santander-customer-satisfaction/train.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/santander-customer-satisfaction/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/santander-customer-satisfaction/sample_submission.csv')",
+   "pd.read_csv('test_part.csv', usecols=['ID']).assign(TARGET=0)"
+  ],
+  [
+   "submit.to_csv('submission1.csv' , index=False,header=1)",
+   "submit.to_csv('labels/submission1.csv' , index=False,header=1)\nsubmit.assign(TARGET=model.predict_proba(test_submit)[:, 1]).to_csv('out/scores.csv', index=False)"
+  ]
+ ]
+}

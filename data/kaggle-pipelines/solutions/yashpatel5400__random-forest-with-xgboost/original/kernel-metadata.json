@@ -1,0 +1,21 @@
+{
+  "id": "yashpatel5400/random-forest-with-xgboost",
+  "id_no": 15593,
+  "title": "Random Forest with XGBoost",
+  "code_file": "random-forest-with-xgboost.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "liberty-mutual-group-property-inspection-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

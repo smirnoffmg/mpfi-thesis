@@ -1,0 +1,61 @@
+{
+ "skip_cells": [
+  5,
+  9,
+  11,
+  17,
+  19,
+  29,
+  41
+ ],
+ "replace": [
+  [
+   "import pandas_profiling as pdp\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/nyc-taxi-trip-duration/train.zip', compression='zip',",
+   "pd.read_csv('/private/tmp/salvarezgonz-e71/work/train_part.csv',"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/nyc-taxi-trip-duration/test.zip', compression='zip',",
+   "pd.read_csv('/private/tmp/salvarezgonz-e71/work/test_part.csv',"
+  ],
+  [
+   "train.drop([\"pickup_datetime\", \"dropoff_datetime\"], axis=1, inplace=True)",
+   "train.drop([\"pickup_datetime\"], axis=1, inplace=True)"
+  ],
+  [
+   "fig, axs = plt.subplots(1, 3, figsize=(20,4))\naxs[0].hist(train.trip_duration, edgecolor='black')\naxs[1].hist(trip_duration_fil1.trip_duration, edgecolor='black')\naxs[2].hist(trip_duration_fil2.trip_duration, edgecolor='black')\n\nsns.despine(left=True, bottom=True, ax=axs[0])\nsns.despine(left=True, bottom=True, ax=axs[1])\nsns.despine(left=True, bottom=True, ax=axs[2])\n\naxs[0].set_title('Original trip duration train data')\naxs[1].set_title('Log2 to trip duration')\naxs[2].set_title('Without outliers trip duration')\n\nplt.show()",
+   ""
+  ],
+  [
+   "fig, axes = plt.subplots(1, 2, figsize=(15, 5))\ntrain.distance.plot.hist(ax=axes[0], title='Original train distance')\ntrain_f.distance.plot.hist(ax=axes[1], title='Distance without outliers train')\nplt.tight_layout()\nplt.show()",
+   ""
+  ],
+  [
+   "submit_data = pd.read_csv('../input/nyc-taxi-trip-duration/sample_submission.zip', compression='zip')",
+   "submit_data = pd.DataFrame({'id': raw_data_test['id']})"
+  ],
+  [
+   "submit_data.to_csv('submission.csv', index=False)",
+   "submit_data.to_csv(OUT + '/submission.csv', index=False)"
+  ],
+  [
+   "import os\n",
+   "import os\nOUT = os.environ['E71_OUT']\n"
+  ],
+  [
+   "train[\"store_and_fwd_flag\"].replace({'N':0, 'Y':1}, inplace=True)",
+   "train[\"store_and_fwd_flag\"] = train[\"store_and_fwd_flag\"].replace({'N':0, 'Y':1}).infer_objects()"
+  ],
+  [
+   "test[\"store_and_fwd_flag\"].replace({'N':0, 'Y':1}, inplace=True)",
+   "test[\"store_and_fwd_flag\"] = test[\"store_and_fwd_flag\"].replace({'N':0, 'Y':1}).infer_objects()"
+  ]
+ ]
+}

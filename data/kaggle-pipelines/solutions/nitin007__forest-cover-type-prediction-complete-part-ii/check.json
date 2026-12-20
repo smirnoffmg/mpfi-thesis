@@ -1,0 +1,50 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's run) and patches-noise.json (noise run)",
+ "holdout": "the competition's shared holdout, 20 % of rows stratified by class (20.10/2)",
+ "carried_over": "the XGBoost of cells 21–23, the notebook's only submission (cell 24); the random-forest search and fits (cells 9–15) feed nothing into it",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.84094,
+  "note": "04.11 (j): Soil_Type7, Soil_Type15, Soil_Type8, Soil_Type25 dropped by hand (cell 3, chosen in Part I on the full Kaggle train; Soil_Type7 and Soil_Type15 are constant on it, 05.11 (n)); the XGBoost hyperparameters of cell 21 typed in from the author's randomized search on the full Kaggle train (cell 21: 'Best parameters selected using code in above cell'; that search is commented out in cell 20). Seeds rule: the early-stopping split seed 123 (cell 21) stays fixed; the booster has no random_state, so the library default seed (0) is replaced by the run seed. The three MSS columns (Elevation, Horizontal_Distance_To_Roadways, Horizontal_Distance_To_Fire_Points) reach the model as plain numbers; none is dropped, filled on the holdout or used in a filter, and no operation on them raises on a missing value. Compatibility (20.10/7, in adapter and original alike): classes encoded 0-6 for today's xgboost, early stopping on the estimator. Predict uses today's best iteration after early stopping (05.11 (s): current versions only); the earlier draft's imitation of xgboost 0.72's all-trees predict (ntree_limit=0), raised as REVIEW in agent review 25, is removed from adapter and both patches files; the author's 2018 kernel probably predicted with all 209 trees instead of the best 109 (unverified, old xgboost not run). Predicted labels cover all seven classes (seed 0: 431/384/432/433/455/441/448)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.84094,
+  "noise_original": 0.0605,
+  "noise_adapter_pairs": {
+   "0-1": 0.0605,
+   "0-2": 0.0595,
+   "1-2": 0.0622
+  },
+  "threshold": 0.0622,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed (0 of 3024 rows differ): the author's run keeps xgboost's default seed (05.11 m), which equals the adapter's seed 0; the noise run (random_state=1, accuracy 0.84226) matches the adapter's seed 1 exactly as well (0 differing rows). Repeat of the base run gives identical predictions. Both sides predict at the best iteration (author run: best 108 of 208 rounds; noise run: best 80 of 180)."
+ },
+ "before_review": {
+  "why": "batch 25 verdict; redone in batch 26 under 05.11 (s)",
+  "e70": {
+   "conditions_1_3": "pass",
+   "metric": "accuracy",
+   "adapter": 0.83829,
+   "note": "04.11 (j): Soil_Type7, Soil_Type15, Soil_Type8, Soil_Type25 dropped by hand (cell 3, chosen in Part I on the full Kaggle train; Soil_Type7 and Soil_Type15 are constant on it, 05.11 (n)); the XGBoost hyperparameters of cell 21 typed in from the author's randomized search on the full Kaggle train (cell 21: 'Best parameters selected using code in above cell'; that search is commented out in cell 20). Seeds rule: the early-stopping split seed 123 (cell 21) stays fixed; the booster has no random_state, so the library default seed (0) is replaced by the run seed. The three MSS columns (Elevation, Horizontal_Distance_To_Roadways, Horizontal_Distance_To_Fire_Points) reach the model as plain numbers; none is dropped, filled on the holdout or used in a filter, and no operation on them raises on a missing value. Compatibility (20.10/7, in adapter and original alike): classes encoded 0–6 for today's xgboost, early stopping on the estimator, and predict with every fitted round as xgboost 0.72 did (ntree_limit=0, 'use all trees'; today's predict stops at the best iteration) — the author's xgboost version is not recorded, so this is an unverified assumption, see original-env/patches.md. Predicted labels cover all seven classes (seed 0: 429/390/432/433/452/441/447).",
+   "review": "REVIEW: (agent review 25) the agent patched both adapter and original to predict with every fitted round, as xgboost 0.72 did (ntree_limit=0), instead of today's best iteration (209 trees instead of 108; about 0.9 pp on the smoke run); 20.10/7 says CES is measured on the adapter in current versions, and the author's xgboost version is not recorded. Keep the old-version imitation (A) or drop it and re-run E71 (B)?"
+  },
+  "e71": {
+   "status": "equivalent",
+   "original": 0.83829,
+   "noise_original": 0.0549,
+   "noise_adapter_pairs": {
+    "0-1": 0.0549,
+    "0-2": 0.0572,
+    "1-2": 0.0628
+   },
+   "threshold": 0.0628,
+   "divergence": 0.0,
+   "rule": "20.10/6, 20.10/7, 20.10/10",
+   "note": "exact match at the author's seed: the author's run keeps xgboost's default seed (05.11 m), which equals the adapter's seed 0; the noise run (random_state=1) also matches the adapter's seed 1 exactly (accuracy 0.84094, 0 differing rows). Repeat of the base run gives identical predictions."
+  }
+ }
+}

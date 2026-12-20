@@ -1,0 +1,21 @@
+{
+  "id": "adamwong/rf-xgboost-example-0-982253",
+  "id_no": 10805,
+  "title": "RF + XGBoost Example (0.983XXX)",
+  "code_file": "rf-xgboost-example-0-982253.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "flavours-of-physics"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

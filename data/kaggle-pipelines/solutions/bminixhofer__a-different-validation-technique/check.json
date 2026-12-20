@@ -1,0 +1,25 @@
+{
+ "competition": "santander-value-prediction-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 100), patches-noise.json (seed 101)",
+ "holdout": "a fifth of the rows, seed 20261020, not stratified (regression; 20.10/2): 3567 training rows, 892 held out",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 1.34217,
+  "note": "LightGBM hyperparameters are typed by hand; the author says they are the adversarial model's and 'barely tuned on this input' (cell 23), the notebook shows no search. The adversarial validation (cells 9-16) fits a train-vs-test classifier on row statistics of the training part and the holdout together, but its scores only weight a printed RMSLE and are saved to weights.npy; nothing of it reaches the regressor, so it is not carried over. No preprocessing of the model is fitted on the holdout, no training rows are dropped; the fold split sorts the training part's target (02.11 c)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1.34217,
+  "noise_original": 0.0459,
+  "noise_adapter_pairs": {
+   "0-1": 0.0428,
+   "0-2": 0.0493,
+   "1-2": 0.0444
+  },
+  "threshold": 0.0493,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: largest relative difference 2.2e-16 (CSV printing of the original's submission), 91% of rows bitwise equal; both run with OMP_NUM_THREADS=4"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "skip_cells": [
+  2
+ ],
+ "replace": [
+  [
+   "import pandas as pd\nimport numpy as np\nfrom lightgbm import LGBMClassifier\n\nbase_path",
+   "import os\nimport pandas as pd\nimport numpy as np\nfrom lightgbm import LGBMClassifier\n\nbase_path"
+  ],
+  [
+   "pd.read_csv(base_path + 'train.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv(base_path + 'test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "submission.to_csv('submission_top300.csv', index=False)",
+   "submission.to_csv(os.path.join(os.environ['E71_OUT'], 'submission_top300.csv'), index=False)"
+  ],
+  [
+   "model = LGBMClassifier(n_estimators=500, learning_rate=0.05, random_state=42)",
+   "model = LGBMClassifier(n_estimators=500, learning_rate=0.05, random_state=43)"
+  ],
+  [
+   "model_full = LGBMClassifier(n_estimators=500, learning_rate=0.05, random_state=42)",
+   "model_full = LGBMClassifier(n_estimators=500, learning_rate=0.05, random_state=43)"
+  ],
+  [
+   "model_selected = LGBMClassifier(n_estimators=500, learning_rate=0.05, random_state=42)",
+   "model_selected = LGBMClassifier(n_estimators=500, learning_rate=0.05, random_state=43)"
+  ]
+ ]
+}

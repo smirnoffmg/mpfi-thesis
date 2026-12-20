@@ -1,0 +1,41 @@
+{
+ "skip_cells": [
+  19,
+  20,
+  23
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/sample_submission.csv.gz'",
+   "pd.read_csv('/work/sample_submission.csv.gz'"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/test.csv.gz'",
+   "pd.read_csv('/work/test.csv.gz'"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/train.csv.gz'",
+   "pd.read_csv('/work/train.csv.gz'"
+  ],
+  [
+   "train_test_split(dtrain, y, test_size = 0.3)",
+   "train_test_split(dtrain, y, test_size = 0.3, random_state=43)"
+  ],
+  [
+   "dtc_train = DecisionTreeClassifier()",
+   "dtc_train = DecisionTreeClassifier(random_state=43)"
+  ],
+  [
+   "predictions = dtc_train.predict(dtest)\n",
+   "predictions = dtc_train.predict(dtest)\nlabels = predictions\n"
+  ],
+  [
+   "predictions.to_csv('submission.csv', index = False )",
+   "predictions['OutcomeType'] = labels\npredictions.to_csv('/work/seed_b/submission.csv', index = False )"
+  ]
+ ]
+}

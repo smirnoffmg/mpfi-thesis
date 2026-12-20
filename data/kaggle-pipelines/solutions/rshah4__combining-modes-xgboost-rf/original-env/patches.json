@@ -1,0 +1,24 @@
+{
+ "replace": [
+  [
+   "pd.read_csv(\"../input/train.csv\", index_col=0)",
+   "pd.read_csv(\"/work/train_part.csv\", index_col=0)"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\", index_col=0 )",
+   "pd.read_csv(\"/work/test_part.csv\", index_col=0 )"
+  ],
+  [
+   "from sklearn.grid_search import GridSearchCV",
+   "from sklearn.model_selection import GridSearchCV"
+  ],
+  [
+   "preds.to_csv('xgboostandRF_benchmark.csv')",
+   "preds.to_csv('/work/out/xgboostandRF_benchmark.csv')"
+  ],
+  [
+   "GridSearchCV(RandomForestRegressor(), param_grid)",
+   "GridSearchCV(RandomForestRegressor(random_state=0), param_grid)"
+  ]
+ ]
+}

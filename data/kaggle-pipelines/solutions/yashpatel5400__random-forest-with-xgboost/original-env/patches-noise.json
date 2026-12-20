@@ -1,0 +1,20 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv', index_col='Id')",
+   "pd.read_csv('/work/train_part.csv', index_col='Id')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', index_col='Id')",
+   "pd.read_csv('/work/test_part.csv', index_col='Id')"
+  ],
+  [
+   "clf = RandomForestClassifier(n_estimators=25)",
+   "clf = RandomForestClassifier(n_estimators=25, random_state=1)"
+  ],
+  [
+   "result.to_csv('result.csv', index=False, sep=',')",
+   "result.to_csv('/work/seed_b/result.csv', index=False, sep=',')"
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "competition": "flavours-of-physics",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "shared holdout of the competition (20.10/2), stratified a fifth of the rows; ROC AUC",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.950732
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.95073,
+  "noise_original": 0.0453,
+  "noise_adapter_pairs": {
+   "0-1": 0.0453,
+   "0-2": 0.0465,
+   "1-2": 0.045
+  },
+  "threshold": 0.0465,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match, 0 of 13511 labels differ at the author's seed 1337 with folds seeded 0 (adapter seed 0); both pick min_child_weight 11 with the same mean truncated AUC 0.98947; the noise run (seed 1338, folds 1) has the adapter's seed-1 ROC AUC, 0.94321, and picks min_child_weight 3; a repeat of the adapter at seed 0 gives identical predictions. min_ANNmuon, a training-only column, is joined back by id only to stratify the author's folds (train_eval) and is no feature; roc_auc_truncated, the search's score, is the organisers' evaluation.py from yandexdataschool/flavours-of-physics-start"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.77628,
+  "status": "excluded",
+  "reason": "02.11 (h): copy of yuhaichina/extratreesclassifier-score-0-45911, the earliest frame solution with the same structure"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.77724,
+  "noise_original": 0.0277,
+  "noise_adapter_pairs": {
+   "0-1": 0.0273,
+   "0-2": 0.0277,
+   "1-2": 0.0283
+  },
+  "threshold": 0.0283,
+  "divergence": 0.0269,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "the author sets no random_state, so the original's two runs are unseeded and the adapter is compared at seed 0; with random_state 0 and 1 added (patches-modern-seeded.json) the original matches the adapter's seeds 0 and 1 exactly (roc_auc 0.77628 and 0.77745, divergence 0); two adapter runs at seed 0 give identical predictions; about 2 min per run with 4 threads, 3.1 GB peak"
+ }
+}

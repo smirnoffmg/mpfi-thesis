@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv', index_col=0)",
+   "pd.read_csv('/work/train_part.csv', index_col=0)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', index_col=0)",
+   "pd.read_csv('/work/test_part.csv', index_col=0)"
+  ],
+  [
+   "preds.to_csv('xgboost_benchmark_kk.csv')",
+   "preds.to_csv('/work/out/xgboost_benchmark_kk.csv')"
+  ],
+  [
+   "watchlist, early_stopping_rounds=120)\n\tpreds1 = model.predict(xgtest,ntree_limit=model.best_iteration)",
+   "evals=watchlist, early_stopping_rounds=120)\n\tpreds1 = model.predict(xgtest,iteration_range=(0, model.best_iteration))"
+  ],
+  [
+   "watchlist, early_stopping_rounds=120)\n\tpreds2 = model.predict(xgtest,ntree_limit=model.best_iteration)",
+   "evals=watchlist, early_stopping_rounds=120)\n\tpreds2 = model.predict(xgtest,iteration_range=(0, model.best_iteration))"
+  ],
+  [
+   "\tparams[\"max_depth\"] = 9\n",
+   "\tparams[\"max_depth\"] = 9\n\tparams[\"seed\"] = 1\n"
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "tilii7/cross-validation-weighted-linear-blending-errors",
+  "id_no": 488294,
+  "title": "Cross-validation, weighted linear blending, errors",
+  "code_file": "cross-validation-weighted-linear-blending-errors.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercari-price-suggestion-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:6adcbcaabe100df2169727f2feed195038c39a93d117097e7553e90e34acef93",
+  "machine_shape": "None"
+}

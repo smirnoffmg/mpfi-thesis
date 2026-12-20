@@ -1,0 +1,7 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data — cell 3 reads fastest_routes_train_part_1/2.csv and fastest_routes_test.csv from the non-competition dataset oscarleo/new-york-city-taxi-with-osrm, the daily Central Park weather of mathijs/weather-data-in-new-york-city-2016 and the hourly weather of meinertsen/new-york-city-taxi-trip-hourly-weather-data (kernel-metadata dataset_sources); add_features (cell 5) left-merges the daily weather on date, the hourly weather on (date, hour) and total_distance, total_travel_time, number_of_steps on id, and cell 7 keeps all of them as features of the LightGBM model trained in cell 10; the competition's train.csv has neither OSRM route data nor weather; same reason as danijelk/beat-the-benchmark and sudalairajkumar/race-to-the-top-nycttd"
+ }
+}

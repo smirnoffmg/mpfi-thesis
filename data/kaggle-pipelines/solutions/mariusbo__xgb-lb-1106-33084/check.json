@@ -1,0 +1,24 @@
+{
+ "competition": "allstate-claims-severity",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 1123.449108
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1123.44911,
+  "noise_original": 0.0232,
+  "noise_adapter_pairs": {
+   "0-1": 0.0232,
+   "0-2": 0.021,
+   "1-2": 0.0212
+  },
+  "threshold": 0.0232,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: at the author's seed 0 the adapter's predictions equal the original's as float32 (max abs difference 8.6e-4 from CSV printing, median relative 1.2e-8), MAE 1123.44911 both; two adapter runs at seed 0 give identical predictions; training and holdout feature matrices (725 columns) checked bitwise equal to the author's code on the whole shared split. Box-Cox, the min-max transforms of Ali's script, the coding and the scaler are fitted on training and holdout features together, and Vladimir's filter sets to missing the category values found in only one of the two parts, as the author does with train and test (no holdout label reaches training, as in misfyre); the noise run moves the xgboost seed 0 -> 1 (folds are unshuffled). One compatibility patch beyond misfyre's: the positional convert_dtype of Series.apply dropped. The kernel shares its pair coding and fold-averaged fair-loss xgboost with misfyre/encoding-feature-comb-modkzs-1108-72665 (both from modkzs), fair constant 0.7 instead of 2. Constant (training median) MAE 1761.10"
+ }
+}

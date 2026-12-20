@@ -1,0 +1,21 @@
+{
+  "id": "misfyre/stacking-model-378-lb-375-cv",
+  "id_no": 316988,
+  "title": "Stacking Model (.378 LB, .375 CV)",
+  "code_file": "stacking-model-378-lb-375-cv.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

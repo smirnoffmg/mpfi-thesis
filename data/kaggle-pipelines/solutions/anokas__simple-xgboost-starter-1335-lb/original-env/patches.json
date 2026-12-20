@@ -1,0 +1,24 @@
+{
+ "replace": [
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "params['silent'] = 1\n",
+   "params['silent'] = 1\nparams['nthread'] = 4\n"
+  ],
+  [
+   "sub.to_csv('testsub.csv', index=False)",
+   "sub.to_csv('/work/out/testsub.csv', index=False, float_format='%.17g')"
+  ]
+ ]
+}

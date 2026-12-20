@@ -1,0 +1,23 @@
+{
+ "competition": "talkingdata-mobile-user-demographics",
+ "original_env": "adapter env with compatibility patches (20.10/7)",
+ "holdout": "the competition's shared holdout (20.10/2) in place of the author's 90/10 train_test_split (random_state 10), which the adapter keeps only as the fit set of the feature selection",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 2.43059,
+  "dummy": 2.42791,
+  "status": "excluded",
+  "reason": "constant model (user decision 01.11): every feature weight is zero in xgboost 3.4.1 gblinear, every device gets M23-26, so no perturbation can change a prediction"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.43059,
+  "divergence": 0.0,
+  "note": "compared by hand: compare.py has no comparison for mlogloss (it exits), its disagreement/subset functions used on argmax labels; largest probability difference 2.9e-9. Degenerate in xgboost 3.4.1: gblinear's alpha 3 is scaled by the number of rows, every feature weight is zero in adapter and original alike (as for anokas/sparse-xgboost-starter-2-26857 in E70), both predict M23-26 for every device, mlogloss above the prior-only dummy; the noises are zero because the predictions are constant",
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "rule": "20.10/6, 20.10/7"
+ }
+}

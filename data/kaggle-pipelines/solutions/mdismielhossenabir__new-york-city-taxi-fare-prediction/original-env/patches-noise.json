@@ -1,0 +1,23 @@
+{
+ "skip_cells": [
+  3
+ ],
+ "replace": [
+  [
+   "pd.read_csv('/kaggle/input/new-york-city-taxi-fare-prediction/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/new-york-city-taxi-fare-prediction/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "submission.to_csv('sub.csv', index=False)",
+   "submission.to_csv('/work/out/sub.csv', index=False)"
+  ],
+  [
+   "model = XGBRegressor()",
+   "model = XGBRegressor(n_jobs=4, random_state=1)"
+  ]
+ ]
+}

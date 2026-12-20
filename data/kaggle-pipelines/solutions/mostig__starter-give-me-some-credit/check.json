@@ -1,0 +1,25 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared fifth of the rows, stratified (20.10/2)",
+ "carried_over": "the LightGBM with the settings typed in by hand in cell 114 that writes submit.csv (cells 118-119), the notebook's only submission; the forest and default LightGBM of cells 98 and 100 and the tuning loops of cells 102-113 feed no submission",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.862525
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.86212,
+  "noise_original": 0.0028,
+  "noise_adapter_pairs": {
+   "0-1": 0.0044,
+   "0-2": 0.0049,
+   "1-2": 0.005
+  },
+  "threshold": 0.005,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match (adapter at seed 2021 and the original give the same ROC AUC 0.86212, no label differs); seed_a is the author's seeds 2021 of the income forest and the split, with the unseeded LightGBM given random_state 2021 (decision 01.11 a), seed_b the forest and the LightGBM at 2022, the split kept at 2021. Both run with OMP_NUM_THREADS=1 / CES_N_JOBS=1; a repeat of the adapter at seed 0 gives identical predictions. The income forest of each table is fitted on that table's own rows without the target (training part and holdout apart, as the author's train and test); the row filters of cells 84-87 read features only. The notebook keeps no outputs; on our training part its own 10 % validation prints ROC AUC 0.86531"
+ }
+}

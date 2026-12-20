@@ -1,0 +1,25 @@
+{
+ "competition": "bosch-production-line-performance",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seed), patches-noise.json (noise run); inputs built by make_inputs.py",
+ "holdout": "the competition's shared holdout (20.10/2): 20000 of the 100000-row frame, stratified; training part 80000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.6222,
+  "note": "Submission: the author submits labels of the last fold's booster at the out-of-fold MCC threshold (cells 7, 9); the threshold is not carried over and the adapter returns ROC AUC and labels at the class share (20.10/5), as the accepted dainq1594/kernel1e8a711495 of this competition does. MSS: none of L1_S24_F1316, L1_S25_F2877, L1_S24_F1255 is among the features the author's importance cut selects on the base run (66 of 2124 at seed 0, 63 at seed 1); the selection is refitted in every run, so a perturbed MSS column can enter it; no MSS column is dropped by name, encoded or filled on the holdout, and every operation on them is float arithmetic. Seeds: xgboost's default seed 0 of both XGBClassifier replaced by the run seed; the 5 % row sample of cell 2 is unseeded (01.11 a): model seed in the adapter, 0 and 1 in the two original runs; StratifiedKFold without shuffling has no seed. 04.11 (j): the importance cut 0.005 (cell 4, read off the author's histogram on the full Kaggle train), base_score=0.005 (cells 3, 6, typed by the author; our training share 0.0060), max_depth=5 (cell 6), the 5 % sample and the 100000-row chunks (cell 2). 05.11 (n): n_date_features = 1156 equals the number of date columns of train_date. 04.11 (k): the recipe (sample, select by importance, refit on all rows) follows lewis' R kernel cartographic/bish-bash-xgboost, named in cell 0; no column list is copied. 05.11 (v): on Kaggle's full train (many 100000-row chunks, row count not measured here) cell 2 samples 5 % of each chunk; on our 80000 rows it is one chunk, a 4000-row sample, the same 5 % without replacement. Single-class runs: the original smoke run (10000 training rows, 2500 holdout) submitted 0 positive of 2500 labels (its out-of-fold MCC was 0 everywhere); the full runs submitted 267 and 142 positive of 20000 (seed 0, seed 1), so the submission is not constant (01.11 b). An adapter timing slice of 8000 training rows crashed in xgboost ('Data must has at least 1 column'): its 400-row sample selected no feature; the 32000-row slice gave 46 of 8000 positive labels and the full part runs. library drift (05.11 s), unverified: xgboost of 2016 had other XGBClassifier defaults (depth 3, learning rate 0.1) and importance by split count, and old sklearn.cross_validation.StratifiedKFold may have assigned folds differently; both adapter and original run today's versions."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.6222,
+  "noise_original": 0.009,
+  "noise_adapter_pairs": {
+   "0-1": 0.009,
+   "0-2": 0.0085,
+   "1-2": 0.0093
+  },
+  "threshold": 0.0093,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "0 of 20000 labels differ; adapter seed and original agree seed for seed: seed 0 vs the author run max score difference 2.9e-8, seed 1 vs the noise run 2.4e-8 (adapter float32 probabilities against proba.csv read with float_precision='round_trip'; the original writes float32 scores as text), ROC AUC 0.62220 and 0.64579 on both sides; the selected feature counts (66, 63) and leading indices printed by the original equal the adapter's. All 20000 holdout scores are nonzero. user/real: adapter full run 0.90, original 1.24 and 1.28."
+ }
+}

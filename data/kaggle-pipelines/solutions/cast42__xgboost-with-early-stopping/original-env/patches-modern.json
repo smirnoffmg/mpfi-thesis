@@ -1,0 +1,48 @@
+{
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport matplotlib\nmatplotlib.use(\"Agg\") #Needed to save figures\n",
+   ""
+  ],
+  [
+   "from sklearn import cross_validation",
+   "from sklearn import model_selection as cross_validation"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\", index_col=0)",
+   "pd.read_csv(\"/work/train_part.csv\", index_col=0)"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\", index_col=0)",
+   "pd.read_csv(\"/work/test_part.csv\", index_col=0)"
+  ],
+  [
+   "                learning_rate=0.1, \n                nthread=4,\n                subsample=1.0,\n                colsample_bytree=0.5,\n                min_child_weight = 3,",
+   "                learning_rate=0.1, \n                n_jobs=1,\n                subsample=1.0,\n                colsample_bytree=0.5,\n                min_child_weight = 3,"
+  ],
+  [
+   "                seed=1301)",
+   "                random_state=1301,\n                early_stopping_rounds=50, eval_metric=\"auc\")"
+  ],
+  [
+   "clf.fit(X_train, y_train, early_stopping_rounds=50, eval_metric=\"auc\",",
+   "clf.fit(X_train, y_train,"
+  ],
+  [
+   "predict_proba(X_sel, ntree_limit=clf.best_iteration)",
+   "predict_proba(X_sel, iteration_range=(0, clf.best_iteration))"
+  ],
+  [
+   "predict_proba(sel_test, ntree_limit=clf.best_iteration)",
+   "predict_proba(sel_test, iteration_range=(0, clf.best_iteration))"
+  ],
+  [
+   "submission.to_csv(\"submission.csv\", index=False)",
+   "submission.to_csv(\"/work/out/submission.csv\", index=False)"
+  ],
+  [
+   "mapFeat = dict(zip([\"f\"+str(i) for i in range(len(features))],features))\nts = pd.Series(clf.booster().get_fscore())\n#ts.index = ts.reset_index()['index'].map(mapFeat)\nts.sort_values()[-15:].plot(kind=\"barh\", title=(\"features importance\"))\n\nfeatp = ts.sort_values()[-15:].plot(kind='barh', x='feature', y='fscore', legend=False, figsize=(6, 10))\nplt.title('XGBoost Feature Importance')\nfig_featp = featp.get_figure()\nfig_featp.savefig('feature_importance_xgb.png', bbox_inches='tight', pad_inches=1)\n",
+   ""
+  ]
+ ]
+}

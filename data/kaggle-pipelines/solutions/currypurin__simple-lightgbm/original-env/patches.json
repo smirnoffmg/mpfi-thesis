@@ -1,0 +1,42 @@
+{
+ "skip_cells": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  8,
+  12,
+  14
+ ],
+ "replace": [
+  [
+   "print(os.listdir(\"../input\"))",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/application_train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/application_test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "                         metric='auc',\n",
+   "                         metric='auc',\n                         random_state=int(os.environ['LGB_SEED']),\n"
+  ],
+  [
+   "        early_stopping_rounds=50,\n        verbose=5)",
+   "        callbacks=[lgb.early_stopping(50), lgb.log_evaluation(5)])"
+  ],
+  [
+   "pd.read_csv('../input/sample_submission.csv')",
+   "pd.read_csv('/work/test_part.csv', usecols=['SK_ID_CURR'])"
+  ],
+  [
+   "sample_submit.to_csv('simple_light_gbm.csv', index=False)",
+   "sample_submit.to_csv(os.path.join(os.environ['OUT'], 'simple_light_gbm.csv'), index=False)"
+  ]
+ ]
+}

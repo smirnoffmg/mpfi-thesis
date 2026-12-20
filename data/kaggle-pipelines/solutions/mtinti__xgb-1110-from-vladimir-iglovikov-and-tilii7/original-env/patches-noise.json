@@ -1,0 +1,48 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('input/train.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('input/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "open('temp_scores.txt','w')",
+   "open('other/temp_scores.txt','w')"
+  ],
+  [
+   "submission.to_csv('sub_v_5_long2.csv', index=False)",
+   "submission.to_csv('out/sub_v_5_long2.csv', index=False)"
+  ],
+  [
+   "from sklearn.cross_validation import KFold",
+   "from sklearn.model_selection import KFold"
+  ],
+  [
+   "kf = KFold(X.shape[0], n_folds=n_folds)",
+   "kf = KFold(n_splits=n_folds).split(X)"
+  ],
+  [
+   "X = train.drop(['loss', 'id'], 1)",
+   "X = train.drop(['loss', 'id'], axis=1)"
+  ],
+  [
+   "X_test = test.drop(['loss', 'id'], 1)",
+   "X_test = test.drop(['loss', 'id'], axis=1)"
+  ],
+  [
+   "obj=logregobj, feval=evalerror,",
+   "obj=logregobj, custom_metric=evalerror,"
+  ],
+  [
+   "print cv_score",
+   "print(cv_score)"
+  ],
+  [
+   "RANDOM_STATE = 2016",
+   "RANDOM_STATE = 2017"
+  ]
+ ]
+}

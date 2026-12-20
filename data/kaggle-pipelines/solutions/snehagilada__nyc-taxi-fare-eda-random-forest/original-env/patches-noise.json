@@ -1,0 +1,137 @@
+{
+ "skip_cells": [
+  7,
+  8,
+  10,
+  11,
+  16,
+  17,
+  18,
+  21,
+  23,
+  25,
+  27,
+  28,
+  30,
+  32,
+  33,
+  36,
+  37,
+  39,
+  41,
+  42,
+  49,
+  51,
+  54,
+  55,
+  56,
+  58,
+  63,
+  68,
+  70,
+  72,
+  74,
+  76,
+  78,
+  80,
+  90,
+  94,
+  96,
+  100,
+  102,
+  104,
+  106,
+  112,
+  113,
+  116,
+  119,
+  120,
+  121,
+  122,
+  123,
+  124,
+  125,
+  137,
+  142,
+  144,
+  146,
+  149,
+  150,
+  151,
+  152,
+  153,
+  154,
+  161,
+  162,
+  163,
+  164,
+  171,
+  172,
+  173,
+  175,
+  177,
+  179,
+  182,
+  188,
+  189,
+  190
+ ],
+ "replace": [
+  [
+   "import matplotlib\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport plotly.express as px\n",
+   ""
+  ],
+  [
+   "frac = 0.01",
+   "frac = 0.01\nrandom.seed(43)"
+  ],
+  [
+   "pd.read_csv('train.csv',",
+   "pd.read_csv('train_part.csv',"
+  ],
+  [
+   "pd.read_csv('test.csv',",
+   "pd.read_csv('test_part.csv',"
+  ],
+  [
+   "KMeans(n_clusters=15, random_state=42, n_init=10)",
+   "KMeans(n_clusters=15, random_state=43, n_init=10)"
+  ],
+  [
+   ".astype(float)\n  x3",
+   ".astype(float).fillna(0)\n  x3"
+  ],
+  [
+   "'latitude'}).astype(float)\n  x['pick",
+   "'latitude'}).astype(float).fillna(0)\n  x['pick"
+  ],
+  [
+   "train_test_split(train_df, test_size=0.2, random_state=42)",
+   "train_test_split(train_df, test_size=0.2, random_state=43)"
+  ],
+  [
+   "lr2_train_x.loc[:,numeric_cols] = scaler",
+   "lr2_train_x[numeric_cols] = scaler"
+  ],
+  [
+   "lr2_val_x.loc[:,numeric_cols] = scaler",
+   "lr2_val_x[numeric_cols] = scaler"
+  ],
+  [
+   "OneHotEncoder(sparse=False,",
+   "OneHotEncoder(sparse_output=False,"
+  ],
+  [
+   "  submission_df = pd.read_csv('sample_submission.csv')",
+   "  submission_df = pd.read_csv('test_part.csv', usecols=['key'])"
+  ],
+  [
+   "submission_df.to_csv(filename, index=None)",
+   "submission_df.to_csv('out/' + filename, index=None)"
+  ],
+  [
+   "rf2_model = RandomForestRegressor(random_state=42,",
+   "rf2_model = RandomForestRegressor(random_state=43,"
+  ]
+ ]
+}

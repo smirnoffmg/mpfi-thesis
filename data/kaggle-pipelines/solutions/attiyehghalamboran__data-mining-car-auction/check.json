@@ -1,0 +1,7 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (02.11 d; hypothesis.md exclusion 'transfer impossible'): original/data-mining-car-auction.ipynb never fits a predictor of IsBadBuy and writes no submission. The only fitted estimator is IsolationForest(contamination=0.01, random_state=42) in cell 40, used to drop training outlier rows (cell 43); cells 69 and 83 fit PowerTransformer and StandardScaler only; the RFECV/DecisionTreeRegressor feature selection in cell 77 and the encoding in cell 74 are commented out; the LDA step announced in cells 79-84 is never written (cell 85, the last of 86 cells, is empty). The notebook ends with preprocessed training features and no prediction of new rows, so there is no model to transfer."
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run, split seed 0) and patches-noise.json (noise run, split seed 1)",
+ "holdout": "the shared 20 % holdout of the training table (20.10/2), 600 of 3000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 2.67979,
+  "note": "Model choice: the notebook writes two submissions, LinearRegression (cells 13-20, submission.csv) and a LogisticRegression fitted on revenue as class labels (cells 23-29, submission1.csv); the kernel title 'Box-Office Prediction-Using Linear Regression' names the linear regression, so it is carried over as the model the author named (21.10/1), as the accepted skooch/xgboost carried over the model its title names. The author's train_test_split (cell 12) is unseeded: seeded with the run's model seed (01.11 a); the LinearRegression is fitted on its 65 % (1560 of 2400 training rows), the other 35 % feed only the printed MAE/MSE. Hand-typed choices (04.11 j): the feature list budget, popularity, runtime (cells 11, 17) and test_size 0.35 (cell 12), typed in the notebook without a recorded search (cell 9's correlation heatmap of the full Kaggle train is the only EDA before them). Preprocessing fitted on the test with its own statistics, transferred as written: the test is filled with its own column means (cell 8); in our holdout 1 of 600 rows is affected (runtime), holdout mean 108.170 vs training 107.778; the training part is filled with its own means (cell 5). RMSLE is computed on predictions clipped at zero, as compare.py does; no holdout prediction is negative at seed 0."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.67979,
+  "noise_original": 0.0942,
+  "noise_adapter": 0.1221,
+  "threshold": 0.1221,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match: largest absolute difference 6e-08 (relative 2e-16, the CSV round trip of the original's submission); original at split seed 0 vs 1 and adapter seeds 0/1/2 differ only through which 65 % of the training rows the author's split keeps"
+ }
+}

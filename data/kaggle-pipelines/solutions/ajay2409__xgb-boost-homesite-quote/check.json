@@ -1,0 +1,31 @@
+{
+  "competition": "homesite-quote-conversion",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author seed run), patches-noise.json (noise run)",
+  "holdout": "shared stratified 20 % of the 100 000-row frame (20.10/2): 80 000 training rows, 20 000 holdout rows",
+  "e70": {
+    "status": "excluded",
+    "reason": "02.11 (h): copy of mpearmain/xgboost-benchmark, the earliest frame solution with the same structure (agent review 24: same date features, fillna(-1), LabelEncoder on train+test, XGBClassifier; only hyperparameters, the n_estimator typo and paths differ; not in copies.csv because the Kaggle template cell lowered code similarity). The agent's E71 equivalent verdict is kept in check.json before_review."
+  },
+  "before_review": {
+    "e70": {
+      "conditions_1_3": "pass",
+      "metric": "roc_auc",
+      "adapter": 0.96356,
+      "note": "Seeds: the author sets no xgboost seed (library default seed 0), replaced by the run seed; no other random step. Label encoders of the text columns are fitted on training and test values together (cell 12), transferred as written; gaps are filled with the constant -1 (cell 11), not with statistics. MSS columns SalesField8, SalesField5, Field7 are numeric and used as they are: none dropped, encoded or filled on the holdout alone, none sets a filter. 04.11 (k): the whole notebook, hyperparameters included (max_depth 9, learning_rate 0.026, subsample 0.8, colsample_bytree 0.75), follows the Kaggle script abhishek/xgboost-benchmark-1; that script writes n_estimators=600, the author writes n_estimator=100, a parameter xgboost ignores with a warning, so the model has the default 100 trees (in xgboost 3.4.1, run; the same default of the author's 2020 xgboost is unverified). The author submits predict_proba, kept for the metric."
+    },
+    "e71": {
+      "status": "equivalent",
+      "original": 0.96356,
+      "noise_original": 0.0099,
+      "noise_adapter_pairs": {
+        "0-1": 0.0099,
+        "0-2": 0.0096,
+        "1-2": 0.0092
+      },
+      "threshold": 0.0099,
+      "divergence": 0.0,
+      "rule": "20.10/6, 20.10/7, 20.10/10",
+      "note": "exact match of labels at the class share; base run and repeat at seed 0 give identical predictions; original and adapter each about 5 s per full run on 4 threads"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('../train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('../test_part.csv')"
+  ],
+  [
+   "if train[c].dtype == 'object':",
+   "if train[c].dtype == 'object' or pd.api.types.is_string_dtype(train[c]):"
+  ],
+  [
+   "'base_score': y_mean, # base prediction = mean(target)",
+   "'base_score': y_mean, # base prediction = mean(target)\n    'seed': 1,"
+  ],
+  [
+   "TruncatedSVD(n_components=n_comp, random_state=420)",
+   "TruncatedSVD(n_components=n_comp, random_state=421)"
+  ],
+  [
+   "PCA(n_components=n_comp, random_state=420)",
+   "PCA(n_components=n_comp, random_state=421)"
+  ],
+  [
+   "FastICA(n_components=n_comp, random_state=420)",
+   "FastICA(n_components=n_comp, random_state=421)"
+  ],
+  [
+   "GaussianRandomProjection(n_components=n_comp, eps=0.1, random_state=420)",
+   "GaussianRandomProjection(n_components=n_comp, eps=0.1, random_state=421)"
+  ],
+  [
+   "SparseRandomProjection(n_components=n_comp, dense_output=True, random_state=420)",
+   "SparseRandomProjection(n_components=n_comp, dense_output=True, random_state=421)"
+  ]
+ ]
+}

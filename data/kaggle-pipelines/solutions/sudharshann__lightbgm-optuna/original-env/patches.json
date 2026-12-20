@@ -1,0 +1,57 @@
+{
+ "skip_cells": [
+  1,
+  5,
+  7,
+  8,
+  9,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\nimport os\n",
+   "import os\n"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n\nfrom sklearn.model_selection",
+   "from sklearn.model_selection"
+  ],
+  [
+   "import optuna\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/higgs-boson/training.zip')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/higgs-boson/test.zip')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "train_df.drop(['EventId', 'Weight','Label'], axis=1)",
+   "train_df.drop(['EventId','Label'], axis=1)"
+  ],
+  [
+   "model = LGBMClassifier(objective=\"binary\", **lgbm_params,n_estimators=10000)",
+   "model = LGBMClassifier(objective=\"binary\", **lgbm_params,n_estimators=10000, random_state=0)"
+  ],
+  [
+   "early_stopping_rounds=300, verbose=1)",
+   "callbacks=[lightgbm.early_stopping(300), lightgbm.log_evaluation(1)])"
+  ],
+  [
+   "from lightgbm import LGBMClassifier\n",
+   "from lightgbm import LGBMClassifier\nimport lightgbm\n"
+  ],
+  [
+   "X_test = test_df.drop(['EventId'], axis=1)",
+   "X_test = test_df.drop(['EventId'], axis=1)\npd.DataFrame({'EventId': test_df.EventId, 'Prediction': model.predict_proba(X_test)[:, 1]}).to_csv('/work/out/submission.csv', index=False)"
+  ]
+ ]
+}

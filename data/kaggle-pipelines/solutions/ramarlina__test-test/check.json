@@ -1,0 +1,21 @@
+{
+ "competition": "liberty-mutual-group-property-inspection-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seed, xgboost default seed 0), patches-noise.json (seed 1); patches.md",
+ "holdout": "the competition's shared holdout (20.10/2): 10200 of 50999 rows, random (regression, not stratified); normalized Gini on Hazard",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "normalized_gini",
+  "adapter": 0.36722,
+  "note": "FLAG own-stat: every column (MSS T1_V2, T1_V1, T1_V11 included) is label encoded by a LabelEncoder fitted on training and holdout rows together (lines 33-37), transferred as written (Seeds rule, as eikedehling and rahulpawade); the codes are ranks of the union, so a perturbation in either part shifts the codes of both parts alike: it is carried into training, not damped; a constant column encodes to code 0 whatever its value, so mean_imputation and zero_fill give identical predictions (probe: gini 0.35892 both for T1_V2, 0.34785 both for T1_V1, 0.36755 both for T1_V11). Author bug transferred as written (line 72: labels[::-1] is never assigned, so the second booster learns reversed rows against unreversed labels): it stops after 11 rounds (best 5), its predictions span 0.9306-1.0093 (std 0.0027 against 0.2475 for the first booster), gini of booster 1 alone 0.36743, of booster 2 alone -0.0158, of the submitted sum 0.36722; the author prints only the validation RMSE of log(Hazard) and the header claims LB 0.38019, so the score is not far from the author's and no author-bug flag. Hand-typed (04.11 j/k): xgboost parameters, offset 5000, 2000 rounds, early stopping after 5, all from Devin's xgboost benchmark 0.38019 (lines 1-10 name it, after Abhishek's Caterpillar benchmark). Seeds rule: the early-stopping rows are the first 5000 training rows by position (fixed, not random); xgboost's library default seed 0 is replaced by the run seed (seed 0 reproduces the author's run). library drift (05.11 s): xgboost 3.4.1 predicts with every tree built (booster 1: 511 trees, best iteration 505), as Booster.predict with the default ntree_limit did in 2015 (unverified). MSS columns: none is dropped, none encoded or filled on the holdout alone, no operation on them raises: probes of the protocol perturbations (whole column: mean_imputation, zero_fill, gaussian_noise at 0.01-1.0, seed 0) and the screening candidates (partial_missing on all three, category_typo on T1_V11, 10 % of rows drawn with the crc32 rng) all ran (probe_mss log: every line 'ok'). Predictions are in log units of Hazard (sum of two log-scale boosters); normalized Gini needs only their order."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.36722,
+  "noise_original": 0.0061,
+  "noise_adapter": 0.0063,
+  "threshold": 0.0063,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact: the saved adapter predictions (float32) and the original's submission read with float_precision='round_trip' differ by max 0.0 at seed 0 vs seed_a and at seed 1 vs seed_b (xgboost seed 1 in patches-noise.json); adapter seed s maps to xgboost seed s, so adapter and original agree seed for seed. Repeat at seed 0 gives identical predictions. Gini: original 0.36722 / 0.36773, adapter seeds 0, 1, 2: 0.36722, 0.36773, 0.36884."
+ }
+}

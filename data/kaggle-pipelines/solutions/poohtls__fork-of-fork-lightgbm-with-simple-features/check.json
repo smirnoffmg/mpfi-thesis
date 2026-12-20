@@ -1,0 +1,21 @@
+{
+ "competition": "home-credit-default-risk",
+ "original_env": "adapter env with compatibility patches (20.10/7)",
+ "holdout": "the competition's shared holdout (20.10/2), 20000 of 100000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.78772,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.78772,
+  "noise_original": 0.0117,
+  "noise_adapter": 0.0117,
+  "threshold": 0.0117,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match; the author's unseeded LightGBM seeded for the noise run (01.11 (a))"
+ }
+}

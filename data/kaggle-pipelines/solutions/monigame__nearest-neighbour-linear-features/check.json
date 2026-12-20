@@ -1,0 +1,26 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.77871,
+  "status": "excluded",
+  "reason": "02.11 (h): copy of trottefox/nearest-neighbour-linear-features, the earliest frame solution with the same structure"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.77953,
+  "noise_original": 0.0386,
+  "noise_adapter_pairs": {
+   "0-1": 0.0377,
+   "0-2": 0.0393,
+   "1-2": 0.038
+  },
+  "threshold": 0.0393,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 12 (original rnd 12 vs 13 for its noise; rnd seeds both the column shuffle and the forest); the adapter at seed 12 reproduces roc_auc 0.77953. Two adapter runs at seed 0 give identical predictions (roc_auc 0.77871); about 120 s per adapter run with 4 threads, 2.7 GB peak; the original about 58-69 s on all cores (author's n_jobs -1), 2.4 GB. Compatibility: text as object, normalize dropped from LinearRegression (ignored without intercept in scikit-learn 0.17), log_loss as in scikit-learn 0.17 (today's refuses scores outside [0, 1]). REVIEW: target-derived features in training — the 15 added columns are least-squares fits to the target on the same training rows the forest learns from (in-sample, no folds); the holdout's labels are never used, so condition 11 (leakage) is not applied"
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "competition": "loan-default-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "leakage: features derived outside the notebook from the full Kaggle train (decision 02.11 (f)) - cell 39 hard-codes the feature lists of the 2nd-place solution (freedomljc/Loan_Default_Prediction, features.py; cells 1, 38): feature_pair_sub_list (49 pairs), _plus_list, _mul_list, _divide_list, _sub_mul_list (a-b)*c and the *_list2/_sub_list_sf variants, column-index pairs and triples that its README says were 'selected by computing the pearson corrlation with the loss' on the competition's train_v2, which contains our holdout; every model input is built from them (cells 43-47: the RandomForestClassifier on 16 top f_regression features + 49+39+51+20+20 pair features, the SVR and xgboost regressors on 100 top features + 503+100+40+59+291 pair features), so holdout labels reach the model through the feature choice. Also noted, not the reason: the in-notebook f_regression top-feature choice (cells 40-41) uses only the training part; the test table is mean-imputed on its own (cells 29-34); the model would be RF(n_estimators=145, max_depth=18, random_state=42) classifying default, then 0.5*SVR(C=16, gamma=0.000122) + 0.5*xgboost(eta 0.005, depth 10, 1749 rounds, seed 10) on log(loss) for predicted defaults (cells 54-81)"
+ }
+}

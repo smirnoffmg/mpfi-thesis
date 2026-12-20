@@ -1,0 +1,44 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\nimport os\nOUT = os.environ['E71_OUT']\n"
+  ],
+  [
+   "from sklearn.preprocessing import Imputer",
+   "from sklearn.impute import SimpleImputer as Imputer"
+  ],
+  [
+   "Imputer(missing_values='NaN', strategy='mean')",
+   "Imputer(missing_values=np.nan, strategy='mean')"
+  ],
+  [
+   "%col)\n            X_train[col], tmp_indexer = pd.factorize(X_train[col], na_sentinel=-1)\n            test[col] = tmp_indexer.get_indexer(test[col])\n            print('\\n')\n        ## encoding ordinal",
+   "%col)\n            X_train[col], tmp_indexer = pd.factorize(X_train[col], use_na_sentinel=True)\n            test[col] = tmp_indexer.get_indexer(test[col])\n            print('\\n')\n        ## encoding ordinal"
+  ],
+  [
+   "X_train[col], tmp_indexer = pd.factorize(X_train[col], na_sentinel=-1)",
+   "X_train[col], tmp_indexer = pd.factorize(X_train[col], use_na_sentinel=True)"
+  ],
+  [
+   "collinear_features = collinear_features.append(collinear_features_tmp)",
+   "collinear_features = pd.concat([collinear_features, collinear_features_tmp])"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "random_state=1,",
+   "random_state=int(os.environ['E71_SEED']),"
+  ],
+  [
+   "tgrammat_submission.to_csv(tgrammat_submission_filename, index=False)",
+   "tgrammat_submission.to_csv(OUT + '/' + tgrammat_submission_filename, index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "competition": "santander-value-prediction-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step (hypothesis.md, substitution reasons; condition of E70). The only submitted model is a Keras functional network (original/keras-simple-model.ipynb cell 5: Dense 1024/512/64 with LeakyReLU, Adam lr 1e-4, custom RMSE loss in cell 6, fit with ReduceLROnPlateau and EarlyStopping in cell 8, prediction in cell 9 written to submission in cell 10); the notebook fits no scikit-learn, xgboost, lightgbm or catboost model (21.10/1 has no other submission to pick)."
+ }
+}

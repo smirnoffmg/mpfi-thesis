@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "from sklearn import cross_validation",
+   "from sklearn import model_selection as cross_validation"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "train_test_split(train_X,train_y,test_size=0.1)",
+   "train_test_split(train_X,train_y,test_size=0.1,random_state=0)"
+  ],
+  [
+   "ensemble.RandomForestClassifier()",
+   "ensemble.RandomForestClassifier(random_state=0, n_jobs=4)"
+  ],
+  [
+   "to_csv('sampleSubmission.csv',index=False)",
+   "to_csv('/work/out/sampleSubmission.csv',index=False)"
+  ]
+ ]
+}

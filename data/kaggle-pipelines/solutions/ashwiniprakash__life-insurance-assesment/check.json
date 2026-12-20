@@ -1,0 +1,25 @@
+{
+ "competition": "prudential-life-insurance-assessment",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run, seed 0) and patches-noise.json (noise run, seed 1)",
+ "holdout": "the competition's shared holdout, 20 % of rows stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "quadratic_kappa",
+  "adapter": 0.4259,
+  "note": "Submitted model: clf_DT, GridSearchCV over DecisionTreeClassifier max_depth range(1, 20, 2), cv 10, accuracy (cells 40, 43), a hyperparameter search over a fixed model (02.11 (g)); fitted on three quarters of the training part from an unseeded train_test_split (cell 36), the remaining quarter only printed. The split and the tree are unseeded in the notebook and take the run's model seed (01.11 (a)). Gaps are filled per table from that table's own statistics (cells 15-27): the holdout is filled with its own medians/mean, 7456 of 11877 holdout rows (62.8 %) have at least one filled value; holdout vs training statistic: Employment_Info_1 median 0.06 vs 0.06, Employment_Info_4 median 0.0 vs 0.0, Medical_History_1 median 4.0 vs 4.0, Insurance_History_5 median 0.00098 vs 0.000971873, Employment_Info_6 mean 0.36158 vs 0.36144 (an open question to the user on test-own statistics). Hand-typed choices made on the full Kaggle train (04.11 (j)), transferred as written: the dropped columns Medical_History_10/15/24/32 and Family_Hist_2-5, read off the missing-value bar chart of cell 11; median vs mean per column from the boxplots of cells 13-22; the depth grid range(1, 20, 2) (cell 40). Product_Info_2 label encoder fitted on train, no unseen holdout value. Not carried over: the random forest search (cell 41), which the author does not submit (cell 42)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.4259,
+  "noise_original": 0.1426,
+  "noise_adapter_pairs": {
+   "0-1": 0.1426,
+   "0-2": 0.1566,
+   "1-2": 0.1429
+  },
+  "threshold": 0.1566,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; the adapter at seed 1 also gives the original noise run's kappa 0.41002"
+ }
+}

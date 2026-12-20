@@ -1,0 +1,22 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author's run), original-env/patches-noise.json (noise run); original-env/add_dropoff.py restores the training-only dropoff_datetime the notebook drops by name",
+ "holdout": "the competition's shared holdout, 20000 of 100000 rows (20.10/2); RMSLE on the predicted durations",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.47826,
+  "dummy": 0.80345,
+  "note": "FLAG zero-noise: LGBMRegressor at the author's settings has no random step (subsample and colsample_bytree 1, no bagging; bin_construct_sample_cnt 200000 above the 79997 training rows, so data_random_seed samples nothing), so seeds 0, 1, 2 and the original's noise run give identical predictions and CES has no seed noise floor here. Seeds rule: the author leaves LightGBM unseeded, so the offset mapping is used (data_random_seed 1+s, feature_fraction_seed 2+s, bagging_seed 3+s, drop_seed 4+s, objective_seed 5+s, extra_seed 6+s; +1 in patches-noise.json); seed 0 is the author's run. 04.11 (j): n_estimators=500, the passenger_count != 0 training filter (cell 22; drops 3 of 80000 training rows), the weekday-to-number map (cells 38, 55) and the feature list (cells 62, 64) were typed by the author; no source kernel is named. 05.11 (q): the haversine formula and the Earth radius 6371 km (cell 41) are a hand-typed external fact. MSS columns pickup_longitude, dropoff_latitude, pickup_latitude are dropped as raw columns (cells 44-47) and reach the model only through the haversine distance (cells 42, 53); dropoff_longitude is not an MSS column. No MSS column sets a filter or is encoded on the holdout alone; every feature is computed row by row, so nothing is fitted on train and holdout together. Probes of all 7 protocol cells and the 9 applicable candidates on each MSS column (a scratch probe with the formulas copied from mpfi ces.py, whole column for the protocol, crc32 draws over the whole frame for candidates, run seed 0): nothing raises and no prediction is NaN (math.sin/asin take NaN without error; the -999, x1000 and outlier latitudes of the screening draws did not raise in math.asin/math.sqrt); category_typo does not apply to these numeric columns. column_swap on dropoff_latitude (partner pickup_latitude) changes nothing (screening only): the haversine distance is symmetric in the two latitudes. Holdout store_and_fwd_flag outside N/Y would map to NaN, which LightGBM takes. Kernel metadata enables a GPU, but the code sets no GPU option (LGBMRegressor on the CPU), so 05.11 (u) does not apply."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.47826,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match: the adapter's seed-0 predictions equal the original's submission read with float_precision='round_trip' on all 20000 rows (max absolute difference 0.0), and also equal the original's noise run and adapter seeds 1 and 2; a repeat of the base run gives identical predictions. Threshold 0 because the seed changes nothing (see e70.note, FLAG zero-noise)."
+ }
+}

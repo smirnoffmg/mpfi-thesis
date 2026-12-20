@@ -1,0 +1,27 @@
+{
+  "id": "samiranasri/predicting-car-auction-outcomes-with-data-mining",
+  "id_no": 67335577,
+  "title": "\ud83d\ude99Predicting Car Auction Outcomes with Data Mining",
+  "code_file": "predicting-car-auction-outcomes-with-data-mining.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "data cleaning",
+    "outlier analysis",
+    "decision tree",
+    "data analytics",
+    "feature extraction"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "DontGetKicked"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:a16cda2c5d52fa988d413876f3ffad7a46cca58678514601feb175990dc187c0",
+  "machine_shape": "None"
+}

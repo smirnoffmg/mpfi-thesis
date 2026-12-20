@@ -1,0 +1,20 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/private/tmp/claude-501/-Users-m-my-masters/44e6c54a-ebd4-41c6-b35c-defe39f36e66/scratchpad/infinitewing/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/private/tmp/claude-501/-Users-m-my-masters/44e6c54a-ebd4-41c6-b35c-defe39f36e66/scratchpad/infinitewing/work/test_part.csv')"
+  ],
+  [
+   "dtype=np.float)",
+   "dtype=float)"
+  ],
+  [
+   "xgb.train(xgb_params, d_train, 5000,  watchlist, feval=gini_xgb,",
+   "xgb.train(xgb_params, d_train, 5000, evals=watchlist, custom_metric=gini_xgb,"
+  ]
+ ]
+}

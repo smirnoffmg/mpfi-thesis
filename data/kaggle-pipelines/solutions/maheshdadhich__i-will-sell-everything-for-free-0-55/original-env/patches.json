@@ -1,0 +1,66 @@
+{
+ "skip_cells": [
+  5,
+  7,
+  9,
+  37
+ ],
+ "replace": [
+  [
+   "import seaborn as sns #for making plots\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt # for plotting\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.tsv', sep='\\t')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.tsv', sep='\\t')",
+   "pd.read_csv('/work/test_part.csv').rename(columns={'train_id': 'test_id'})"
+  ],
+  [
+   "keys = list(set(keys))",
+   "keys = list(dict.fromkeys(keys))  # 01.11 (a): set order follows the hash seed"
+  ],
+  [
+   "keys2 = list(set(keys2))",
+   "keys2 = list(dict.fromkeys(keys2))  # 01.11 (a)"
+  ],
+  [
+   "keys3 = list(set(keys3))",
+   "keys3 = list(dict.fromkeys(keys3))  # 01.11 (a)"
+  ],
+  [
+   "test_tfidf = tfidf_vec.transform(test_df['item_description'].values.tolist())\n\nn_comp = 40\nsvd_obj = TruncatedSVD(n_components=n_comp, algorithm='arpack')",
+   "test_tfidf = tfidf_vec.transform(test_df['item_description'].values.tolist())\n\nn_comp = 40\nsvd_obj = TruncatedSVD(n_components=n_comp, algorithm='arpack', random_state=0)"
+  ],
+  [
+   "test_tfidf = tfidf_vec.transform(test_df['name'].values.tolist())\n\nn_comp = 40\nsvd_obj = TruncatedSVD(n_components=n_comp, algorithm='arpack')",
+   "test_tfidf = tfidf_vec.transform(test_df['name'].values.tolist())\n\nn_comp = 40\nsvd_obj = TruncatedSVD(n_components=n_comp, algorithm='arpack', random_state=0)"
+  ],
+  [
+   "'lambda': 2.0, 'nthread': -1,",
+   "'lambda': 2.0, 'nthread': 4, 'seed': 0,"
+  ],
+  [
+   "to_csv('mahesh_xgb_submission_mercari.csv', index=False)",
+   "to_csv('/work/out/mahesh_xgb_submission_mercari.csv', index=False)"
+  ],
+  [
+   "from haversine import haversine # for calculating haversine distance\n",
+   ""
+  ],
+  [
+   "import nltk\nfrom nltk.corpus import stopwords\n",
+   ""
+  ],
+  [
+   "import pandas as pd  #pandas for using dataframe and reading csv \n",
+   "import pandas as pd  #pandas for using dataframe and reading csv \npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ]
+ ]
+}

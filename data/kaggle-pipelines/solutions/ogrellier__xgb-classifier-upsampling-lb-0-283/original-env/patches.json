@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "from numba import jit\n",
+   ""
+  ],
+  [
+   "@jit\ndef eval_gini",
+   "def eval_gini"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\", index_col=0)",
+   "pd.read_csv(\"/work/train_part.csv\", index_col=0)"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\", index_col=0)",
+   "pd.read_csv(\"/work/test_part.csv\", index_col=0)"
+  ],
+  [
+   "    clf.fit(trn_dat, trn_tgt, \n            eval_set=[(trn_dat, trn_tgt), (val_dat, val_tgt)],\n            eval_metric=gini_xgb,\n            early_stopping_rounds=None,\n            verbose=False)",
+   "    # xgboost 2+: the metric and early stopping are set on the estimator, and a custom metric\n    # takes (y_true, y_pred); the author's gini_xgb reads the labels through get_label().\n    class _Truth:\n        def __init__(self, y): self.y = y\n        def get_label(self): return self.y\n    def gini(y_true, y_pred):\n        return gini_xgb(y_pred, _Truth(y_true))[0][1]\n    clf.set_params(eval_metric=gini, early_stopping_rounds=None)\n    clf.fit(trn_dat, trn_tgt, \n            eval_set=[(trn_dat, trn_tgt), (val_dat, val_tgt)],\n            verbose=False)"
+  ],
+  [
+   "clf.predict_proba(val_dat, ntree_limit=best_round)",
+   "clf.predict_proba(val_dat, iteration_range=(0, best_round))"
+  ],
+  [
+   "clf.predict_proba(sub_df, ntree_limit=best_round)",
+   "clf.predict_proba(sub_df, iteration_range=(0, best_round))"
+  ],
+  [
+   "to_csv(\"submission.csv\"",
+   "to_csv(\"/work/out/submission.csv\""
+  ]
+ ]
+}

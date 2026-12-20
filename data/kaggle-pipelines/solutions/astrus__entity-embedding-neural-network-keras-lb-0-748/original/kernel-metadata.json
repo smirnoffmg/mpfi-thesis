@@ -1,0 +1,25 @@
+{
+  "id": "astrus/entity-embedding-neural-network-keras-lb-0-748",
+  "id_no": 1077702,
+  "title": "Entity Embedding Neural Network Keras [LB 0.748]",
+  "code_file": "entity-embedding-neural-network-keras-lb-0-748.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "beginner",
+    "deep learning",
+    "binary classification"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "home-credit-default-risk"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:0d45942ef07f876f60dcac4ce82814354f7869e6cfb920caf8fc121ca930d281",
+  "machine_shape": "NvidiaTeslaT4"
+}

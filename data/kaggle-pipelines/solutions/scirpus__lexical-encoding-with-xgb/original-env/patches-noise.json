@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "    directory = '../input/'\n    train = pd.read_csv(directory + 'train.csv')\n    test = pd.read_csv(directory + 'test.csv')",
+   "    directory = '/work/'\n    train = pd.read_csv(directory + 'train_part.csv')\n    test = pd.read_csv(directory + 'test_part.csv')"
+  ],
+  [
+   "        'booster': 'gbtree',\n    }",
+   "        'booster': 'gbtree',\n        'nthread': 4,\n    }"
+  ],
+  [
+   "        submission.to_csv('xgbsubmission.csv', index=None)",
+   "        submission.to_csv('/work/out/xgbsubmission.csv', index=None)"
+  ],
+  [
+   "from sklearn.cross_validation import KFold",
+   "from sklearn.model_selection import KFold"
+  ],
+  [
+   "feval=xg_eval_mae, maximize=False,\n                         verbose_eval=50, early_stopping_rounds=25)",
+   "custom_metric=xg_eval_mae, maximize=False,\n                         verbose_eval=50, early_stopping_rounds=25)"
+  ],
+  [
+   "        allpredictions['p1'] = \\\n            gbdt.predict(dtest, ntree_limit=gbdt.best_ntree_limit)",
+   "        allpredictions['p1'] = \\\n            gbdt.predict(dtest, iteration_range=(0, gbdt.best_iteration + 1))"
+  ],
+  [
+   "        submission.iloc[:, 1] = np.exp(allpredictions.p1.values)-shift",
+   "        submission = submission.astype({submission.columns[1]: 'float64'})\n        submission.iloc[:, 1] = np.exp(allpredictions.p1.values)-shift"
+  ],
+  [
+   "        'seed': 0,",
+   "        'seed': 1,"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "competition": "higgs-boson",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only models are two TensorFlow/Keras recurrent networks on the row-normalised features reshaped to (30, 1) sequences: a two-layer LSTM (60 units each, recurrent_dropout 0.1, Dense 128, dropout 0.2, Dense 1 with LeakyReLU) and the same with GRU (dropout 0.25), both trained with MeanSquaredLogarithmicError, adam, 20 epochs, batch 128, ReduceLROnPlateau/EarlyStopping/ModelCheckpoint on the StratifiedShuffleSplit validation part (cells 28, 35, 38, 41); sklearn supplies only LabelEncoder, normalize and StratifiedShuffleSplit, there is no sklearn/xgboost/lightgbm/catboost model in the notebook; same reason as karma86/keras-v-2, yangnanhai/keras-around-0-9633 and ouranos/lasagne-nn"
+ }
+}

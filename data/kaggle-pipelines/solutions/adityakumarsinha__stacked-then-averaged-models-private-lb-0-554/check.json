@@ -1,0 +1,8 @@
+{
+  "competition": "mercedes-benz-greener-manufacturing",
+  "e70": {
+    "status": "excluded",
+    "reason": "leakage (condition 11, 12.10/5): original/stacked-then-averaged-models-private-lb-0-554.py lines 181-215 replace the submitted predictions of 32 Kaggle test IDs by hand-typed target values (dict leaks, applied at line 215); hand-typed test-ID values are leakage of test labels under 12.10/5 even when no such ID is in our holdout. In addition, lines 109-118 sort train+test together by X0 and ID and add lag1/lead1 = the neighbouring rows' target y as features of the model at line 151; these are the neighbouring training rows' targets, not the row's own, so that step alone falls under 02.11 (c), and the exclusion rests on 12.10/5 (agent review 30).",
+    "hypothesis": "experiments/2026-10-20-g-study-transfer/hypothesis.md, exclusion reason: leakage (condition 11, 12.10/5)"
+  }
+}

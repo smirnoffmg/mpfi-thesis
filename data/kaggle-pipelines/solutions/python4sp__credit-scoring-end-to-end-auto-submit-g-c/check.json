@@ -1,0 +1,26 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 4), patches-noise.json (forest seed 5)",
+ "holdout": "shared holdout of the competition, a fifth of the rows, stratified (20.10/2)",
+ "carried_over": "random forest fitted on the 5000-row sample, whose probabilities are the only submission (cells 31-35, 42)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.8279,
+  "note": "no leakage: the income imputer is fitted on the training table only and applied to the test (cells 17, 37); the IQR multiplier 2 (cell 19, marked TODO by the author) and the sample size 5000 (cell 29) are typed-in constants, but the bounds themselves are computed from the training part, not chosen on the full Kaggle train; cell 24's text (keep a fraction of class 0) contradicts the code, which samples all rows alike: the code is carried over"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.8279,
+  "noise_original": 0.0148,
+  "noise_adapter_pairs": {
+   "0-1": 0.0145,
+   "0-2": 0.0142,
+   "1-2": 0.0155
+  },
+  "threshold": 0.0155,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 4 (ROC AUC 0.82790 both); repeat run at seed 4 gives identical predictions; 13013 of 20000 holdout rows have a nonzero score, more than round(0.0671 * 20000) = 1342"
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "rahulpawade/allstate-claims-severity-xgboost-regression",
+  "id_no": 11418486,
+  "title": "Allstate Claims Severity|xgboost|Regression",
+  "code_file": "allstate-claims-severity-xgboost-regression.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "regression",
+    "beginner",
+    "data visualization"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "allstate-claims-severity"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:594cecd4f19def128c340b6c07f17a7ab67a0c74305e27eef4dc96a818fc7d88",
+  "machine_shape": "None"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "scirpus/santander-gp-clustering-ii",
+  "id_no": 1232154,
+  "title": "Santander GP Clustering II",
+  "code_file": "santander-gp-clustering-ii.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-value-prediction-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:c5dcb001b761de80cc002be9005b8611222a43088c2e3b2565764fd4c5c37235",
+  "machine_shape": "None"
+}

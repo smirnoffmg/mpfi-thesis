@@ -1,0 +1,12 @@
+{
+ "replace": [
+  ["import matplotlib.pyplot as plt\n", ""],
+  ["from sklearn.cross_validation import train_test_split", "from sklearn.model_selection import train_test_split"],
+  ["check_output([\"ls\", \"../input\"])", "check_output([\"ls\", \"/work/\"])"],
+  ["pd.read_csv('../input/train.csv')", "pd.read_csv('/work/train_part.csv')"],
+  ["pd.read_csv('../input/test.csv')", "pd.read_csv('/work/test_part.csv')"],
+  ["train_test_split(X_train, y_train, test_size=0.3)", "train_test_split(X_train, y_train, test_size=0.3, random_state=4242)"],
+  ["clf.fit(X_train, y_train, early_stopping_rounds=20, eval_metric=\"auc\", eval_set=[(X_eval, y_eval)])", "clf.set_params(early_stopping_rounds=20, eval_metric=\"auc\")\nclf.fit(X_train, y_train, eval_set=[(X_eval, y_eval)])"],
+  ["submission.to_csv(\"submission.csv\", index=False)", "submission.to_csv(\"/work/out/submission.csv\", index=False)"]
+ ]
+}

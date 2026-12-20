@@ -1,0 +1,23 @@
+{
+  "id": "mubashir44/xgboost-with-kfold-valid-lb-0-368",
+  "id_no": 346573,
+  "title": "Xgboost with Kfold Valid. (LB 0.368)",
+  "code_file": "xgboost-with-kfold-valid-lb-0-368.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

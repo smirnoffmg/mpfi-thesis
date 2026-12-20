@@ -1,0 +1,25 @@
+{
+ "competition": "prudential-life-insurance-assessment",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run), patches-noise.json (noise run)",
+ "holdout": "the competition's shared holdout, 20 % of rows stratified by Response (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "quadratic_kappa",
+  "adapter": 0.64636,
+  "note": "FLAG high-noise: seed threshold 0.3193 (a third of the holdout labels change with the seed); the scores behind the labels at seed 0 (booster prediction plus class offset) range from -2.687 to 10.088 with 11867 distinct values on 11877 rows, no exact .5 ties, 800 rows within 0.05 of a rounding boundary; the offsets fitted by fmin_powell move far between seeds (seed 0: 0.129, -2.099, -4.687, -1.257, -0.704, -0.072, 0.298, 2.088), which moves the class boundaries. FLAG own-stat: Product_Info_2 is pd.factorize-coded over the training part and the holdout appended together (lines 44, 47), codes by first appearance with the training rows first; every holdout value occurs in training (0 unseen), so the holdout gets the training codes; the column is not an MSS column, so the step neither damps nor carries a perturbation. fillna(-1) over both parts (line 51) is a constant, not a statistic. Seeds: xgboost's library default seed (0) replaced by the run seed; the column Split (line 57) is random integers 0-4 from numpy's unseeded global generator over train and test rows together and is never dropped, so it is a pure-noise feature of the model (gain 13.3 at seed 0): seeded with RandomState(model seed) in the adapter, np.random.seed(0)/(1) in the original (01.11 a). Mapping: run seed s -> xgboost seed s and Split from seed s; seed 0 reproduces the author run. A holdout row's Split value depends on its position after the training rows (one stream over all rows), not on other holdout values. 04.11 (j): hand-typed by the author, transferred as written: parameters (reg:linear, eta 0.1, min_child_weight 80, subsample 0.75, colsample_bytree 0.30, max_depth 9; lines 14-26), 250 rounds (line 36), prediction clip [-0.99, 8.99] (lines 78-79), start offsets -0.5 (line 82); where they were chosen is not in the script. The offsets are fitted on the training predictions of the same booster (in-sample), on the training target only (02.11 c). MSS: BMI, Wt, Medical_History_15 reach the booster as raw columns; Medical_History_15 gaps (8963 of 11877 holdout rows) become -1 with every other gap. No step raises on an MSS value: probes on a 10000-row slice (mean_imputation, zero_fill, gaussian_noise dose 1.0 on the whole column; partial_missing on 10 % of rows) all ran for each of the three columns. library drift (05.11 s): unverified, not run: the author's predict(ntree_limit=model.best_iteration) without early stopping may have used 249 of 250 trees (xgboost 1.x set best_iteration to the last round index) or failed differently in 2016; today every tree is used, in adapter and original. reg:linear is a deprecated alias of reg:squarederror in xgboost 3.4.1 (warning only); silent is ignored."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.64636,
+  "noise_original": 0.3193,
+  "noise_adapter_pairs": {
+   "0-1": 0.3193,
+   "0-2": 0.3128,
+   "1-2": 0.2928
+  },
+  "threshold": 0.3193,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "0 of 11877 labels differ between adapter seed 0 and the original's author run (kappa 0.64636 both); adapter seed 1 and the original's noise run (np.random.seed(1), xgboost seed 1) also agree, 0 of 11877 labels differ, kappa 0.64338 both, so adapter and original agree seed for seed (max kappa difference 0). Both write labels only, so no score difference is measured. Repeat of the base run at seed 0: identical predictions."
+ }
+}

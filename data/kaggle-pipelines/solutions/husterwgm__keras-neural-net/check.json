@@ -1,0 +1,7 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only model is a Keras MLP (Sequential: Dense 50 tanh, Dropout 0.1, Dense 40 relu, Dense 1 sigmoid; binary_crossentropy, rmsprop, batch 500, 100 epochs, lines 106-128); sklearn is used only for train_test_split and StandardScaler, no sklearn/xgboost/lightgbm/catboost model in the script, same reason as ouranos/lasagne-nn in this competition and the Keras MLPs excluded in talkingdata (draws.csv)"
+ }
+}

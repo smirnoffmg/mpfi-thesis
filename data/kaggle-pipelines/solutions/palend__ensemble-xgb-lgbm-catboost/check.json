@@ -1,0 +1,7 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md, E70 exclusion reasons). Cell 4 (0-based cell index of original/ensemble-xgb-lgbm-catboost.ipynb, lines 9-10) left-merges rating and totalVotes from the separate Kaggle dataset tmdb-box-office-movies-rating-total-votes (trainRatingTotalVotes.csv, testRatingTotalVotes.csv; features from kernel kamalchhirang/eda-simple-feature-engineering-external-data), which is not part of the competition data (dataset/kaggle_data/tmdb-box-office-prediction holds only train.csv, test.csv, sample_submission.csv); prepare() in cell 3 (lines 5-7, 24-30, 69-70) builds weightedRating, seven ratio features and two group means from these columns, so the submitted XGB+LGBM+CatBoost blend cannot be run without the external file."
+ }
+}

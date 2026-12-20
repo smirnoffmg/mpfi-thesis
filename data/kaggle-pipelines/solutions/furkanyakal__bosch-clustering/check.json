@@ -1,0 +1,7 @@
+{
+  "competition": "bosch-production-line-performance",
+  "e70": {
+    "status": "excluded",
+    "reason": "transfer impossible: external data — the only input of the analysis is station_one_hot.csv read from ../input/bosch-dataset (cell 1), a dataset of the author that is not a file of the competition and is not listed in kernel-metadata dataset_sources (empty string); its 52 per-station indicator columns feed the whitened PCA (cells 9, 11) and the 2-component projection on which KMeans is fitted (cells 12, 16-18); how the table was built from the competition files is not in the notebook. train_numeric.csv is read only to take the Response column (cells 2-4), which is attached to the external table by position and used only to colour the PCA plots. Also noted, not the reason: there is no model of Response at all — KMeans (n_clusters=100, unseeded) clusters a 1183747-row sample of the PCA projection, the cluster ids are written to Parts_id_cluster.csv and Cluster{i}_station.csv (cells 22-23), and there is no prediction on held-out rows and no submission"
+  }
+}

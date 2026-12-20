@@ -1,0 +1,25 @@
+# Pinned to the versions of the other Kaggle adapters (shivamb's Home Credit set) plus featuretools 1.31.0 and what it pulls in, pandas held at 2.x for woodwork; mpfi and ces_runner are installed apart.
+cloudpickle==3.1.2
+featuretools==1.31.0
+holidays==0.108
+importlib-resources==7.1.0
+joblib==1.6.0
+lightgbm==4.7.0
+narwhals==2.26.0
+numpy==2.5.3
+packaging==26.3
+# woodwork 0.31.0 (featuretools 1.31.0) does not work on pandas 3: DataFrame.ww.init leaves no schema
+pandas==2.3.3
+psutil==7.2.2
+pyarrow==25.0.1
+python-dateutil==2.9.0.post0
+pytz==2026.6
+scikit-learn==1.9.1
+scipy==1.18.1
+# woodwork 0.31.0 imports pkg_resources, which setuptools 81 removed
+setuptools==80.9.0
+six==1.17.0
+threadpoolctl==3.7.0
+tqdm==4.70.1
+tzdata==2026.6
+woodwork==0.31.0

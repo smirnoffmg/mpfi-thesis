@@ -1,0 +1,56 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "from sklearn.grid_search import GridSearchCV",
+   "from sklearn.model_selection import GridSearchCV"
+  ],
+  [
+   "train['PropertyField29'].fillna(0.5, inplace=True)",
+   "train['PropertyField29'] = train['PropertyField29'].fillna(0.5)"
+  ],
+  [
+   "test['PropertyField29'].fillna(0.5, inplace=True)",
+   "test['PropertyField29'] = test['PropertyField29'].fillna(0.5)"
+  ],
+  [
+   "train['PersonalField84'].fillna(0, inplace=True)",
+   "train['PersonalField84'] = train['PersonalField84'].fillna(0)"
+  ],
+  [
+   "test['PersonalField84'].fillna(0, inplace=True)",
+   "test['PersonalField84'] = test['PersonalField84'].fillna(0)"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/private/tmp/claude-501/akshay/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/private/tmp/claude-501/akshay/work/test_part.csv\")"
+  ],
+  [
+   "RandomForestClassifier(verbose=2)",
+   "RandomForestClassifier(verbose=2, random_state=0)"
+  ],
+  [
+   "'n_jobs':[-1]",
+   "'n_jobs':[4]"
+  ],
+  [
+   "cv=3, iid=False, verbose=2)",
+   "cv=3, verbose=2)"
+  ],
+  [
+   "    submission = pd.read_csv(\"../input/sample_submission.csv\")\n    submission.QuoteConversion_Flag = Y_test\n    submission.to_csv(\"RF_grid.csv\", index=False)",
+   "    submission = pd.DataFrame({\"QuoteNumber\": QNos_test, \"QuoteConversion_Flag\": clf.predict_proba(X_test)[:, 1]})\n    submission.to_csv(sys.argv[1] + \"/RF_grid.csv\", index=False)"
+  ],
+  [
+   "import re\n",
+   "import re\nimport sys\n"
+  ]
+ ]
+}

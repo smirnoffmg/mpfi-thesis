@@ -1,0 +1,23 @@
+{
+  "id": "zhoulingyan0228/shelter-animal-outcome-prediction-w-nn",
+  "id_no": 1238570,
+  "title": "Shelter Animal Outcome Prediction w/ NN",
+  "code_file": "shelter-animal-outcome-prediction-w-nn.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "shelter-animal-outcomes"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:0d45942ef07f876f60dcac4ce82814354f7869e6cfb920caf8fc121ca930d281",
+  "machine_shape": "NvidiaTeslaT4"
+}

@@ -1,0 +1,22 @@
+{
+ "competition": "springleaf-marketing-response",
+ "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author's seed), original-env/patches-noise.json (noise run)",
+ "holdout": "shared holdout of the competition (20.10/2): 20 % of the capped train, stratified, seed 20261020; 80000 training rows, 20000 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.7304,
+  "dummy": 0.5,
+  "note": "Seeds: the author's df_train.sample(n=20000) is unseeded (cell 25) and takes the run seed (01.11 a); xgboost's default seed 0 is replaced by the run seed; the original runs with random_state=0 and xgboost's default seed (author run) and random_state=1, seed 1 (noise run). The model is fitted on 20000 of the 80000 training rows: the random sample drops three quarters of them. 04.11 (j), typed by the author: the drop of every column with more than one missing value (cells 3-5; the counts are taken on our training part, 525 of 1934 columns dropped), the value maps of VAR_0001, VAR_0005, VAR_1934 (cells 11, 13, 15, read off the unique values printed in cells 10, 12, 14), max_depth 2, eta 1, 20 rounds and the sample size 20000 (cell 25; the printed messages about the 8GB memory limit follow the wording of a public starter script, source kernel not verified). Author bug kept: all four VAR_0005 columns carry the map of C (cell 13). The test table is filled with -1 on its own (cell 17), a constant, no statistic; the holdout has no missing value in the kept columns. MSS columns VAR_1082, VAR_1180, VAR_1081: kept, none missing in the training part, not encoded or filled on the holdout, no filter. The author predicts in batches of len/10000 rows because of Kaggle's memory limit; the adapter predicts all rows at once (per-row predictions do not depend on the batch). The author submits probabilities."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.7304,
+  "noise_original": 0.1637,
+  "noise_adapter": 0.1723,
+  "threshold": 0.1723,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match: the adapter at seed 0 and the original with the author's seed give the same labels on all 20000 holdout rows (ROC AUC 0.73040 both; adapter seed 1 and the original noise run both 0.72321); every holdout row has a nonzero score (min 0.0103)"
+ }
+}

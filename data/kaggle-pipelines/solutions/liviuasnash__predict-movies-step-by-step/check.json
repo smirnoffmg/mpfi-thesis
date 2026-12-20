@@ -1,0 +1,7 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (E70 exclusion reasons in hypothesis.md, 12.10/12). Cell 3 of original/predict-movies-step-by-step.ipynb reads ../input/imdb-web-scraping-4/imdb.csv, a table the author scraped from IMDb in a separate kernel (cell 0), and cell 5 left-joins it on imdb_id; its columns reach the submitted stacked model: imdb_year corrects release_date_year (cell 25), imdb_runtime fills runtime (cell 27), mpaa_rating is split, label encoded and expanded into 100 reason indicators (cells 42-44). The table is not part of the competition data (kernel-metadata.json lists no dataset source) and is not available to the CES harness."
+ }
+}

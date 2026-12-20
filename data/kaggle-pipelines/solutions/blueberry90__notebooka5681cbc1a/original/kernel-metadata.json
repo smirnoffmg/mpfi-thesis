@@ -1,0 +1,23 @@
+{
+  "id": "blueberry90/notebooka5681cbc1a",
+  "id_no": 12437096,
+  "title": "notebooka5681cbc1a",
+  "code_file": "notebooka5681cbc1a.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "springleaf-marketing-response"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0f5fd6f83b5e8fe13132c6b471287ffe3e226ecbfb4bf39401dcd96bf4504a22",
+  "machine_shape": "None"
+}

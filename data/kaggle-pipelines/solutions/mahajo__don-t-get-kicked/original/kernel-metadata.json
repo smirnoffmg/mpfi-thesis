@@ -1,0 +1,25 @@
+{
+  "id": "mahajo/don-t-get-kicked",
+  "id_no": 32668561,
+  "title": "Don't get kicked!",
+  "code_file": "don-t-get-kicked.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "DontGetKicked"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:c75700eb2ebadc2512e3da6d394c0bb3e0fc8c8cd3598e6b3f94c6873e7a5dca",
+  "machine_shape": "Gpu"
+}

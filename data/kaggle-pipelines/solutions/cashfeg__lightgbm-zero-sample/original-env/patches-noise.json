@@ -1,0 +1,48 @@
+{
+ "skip_cells": [
+  2,
+  3,
+  4,
+  7,
+  9,
+  11
+ ],
+ "replace": [
+  [
+   "pd.read_csv(\"../input/bnp-paribas-cardif-claims-management/train.csv.zip\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/bnp-paribas-cardif-claims-management/test.csv.zip\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "sample_df = pd.read_csv(\"../input/bnp-paribas-cardif-claims-management/sample_submission.csv.zip\")",
+   ""
+  ],
+  [
+   "test_size=0.2\n)",
+   "test_size=0.2, random_state=1\n)"
+  ],
+  [
+   "\"objective\": \"binary\", ",
+   "\"objective\": \"binary\", \"num_threads\": 4, "
+  ],
+  [
+   ".to_csv(\"sample_lgb.csv\", index=False)",
+   ".to_csv(\"/work/out/sample_lgb.csv\", index=False)"
+  ],
+  [
+   "dtrain = lgb.Dataset(train_x, train_y, free_raw_data=False)",
+   "dtrain = lgb.Dataset(train_x, train_y, free_raw_data=False, categorical_feature=categorical_columns)"
+  ],
+  [
+   "valid_sets=[dtrain, dvalid], categorical_feature=categorical_columns)",
+   "valid_sets=[dtrain, dvalid])"
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ]
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "file='Data/x_concat_train.npy'",
+   "file='/work/x_concat_train.npy'"
+  ],
+  [
+   "file='Data/x_concat_test.npy'",
+   "file='/work/x_concat_test.npy'"
+  ],
+  [
+   "file='Data/y_labels.npy'",
+   "file='/work/y_labels.npy'"
+  ],
+  [
+   "np.load('Data/x_concat_train.npy')",
+   "np.load('/work/x_concat_train.npy')"
+  ],
+  [
+   "np.load('Data/y_labels.npy')",
+   "np.load('/work/y_labels.npy')"
+  ],
+  [
+   "np.load('Data/x_concat_test.npy')",
+   "np.load('/work/x_concat_test.npy')"
+  ],
+  [
+   "to_csv('stacking_submission.csv', index=False)",
+   "to_csv('/work/out/stacking_submission.csv', index=False)"
+  ],
+  [
+   "thread_count=16,",
+   "thread_count=4,"
+  ],
+  [
+   "    lgb_params['early_stopping_round'] = 20\n",
+   "    lgb_params['early_stopping_round'] = 20\n    lgb_params['num_threads'] = 4\n"
+  ],
+  [
+   "    xgb_params['silent'] = 1\n\n    cg",
+   "    xgb_params['silent'] = 1\n    xgb_params['nthread'] = 4\n\n    cg"
+  ],
+  [
+   "    xgb_params['seed'] = 2017\n",
+   "    xgb_params['seed'] = 2017\n    xgb_params['nthread'] = 4\n"
+  ],
+  [
+   "from sklearn.cross_validation import KFold",
+   "from sklearn.model_selection import KFold"
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "    kf = KFold(ntrain, n_folds=5,\n               shuffle=True, random_state=2017)",
+   "    kf = list(KFold(n_splits=5,\n               shuffle=True, random_state=2017).split(train))"
+  ],
+  [
+   "self.gbdt = lgb.train(self.param, dtrain, self.nrounds)",
+   "self.gbdt = lgb.train({k: v for k, v in self.param.items() if k != 'early_stopping_round'}, dtrain, self.nrounds)"
+  ]
+ ]
+}

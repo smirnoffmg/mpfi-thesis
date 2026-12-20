@@ -1,0 +1,26 @@
+{
+ "competition": "allstate-claims-severity",
+ "original_env": "adapter env, no compatibility patches needed (20.10/7); patches.json (author seed 0), patches-noise.json (seed 1)",
+ "holdout": "the competition's shared holdout, 20 % of rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 1470.96185,
+  "dummy": 1931.81592,
+  "note": "XGBoost settings (eta 0.01, 100 rounds, subsample and colsample 0.5, depth 6, min_child_weight 3) typed by hand; the notebook shows no search (cell 21, the cross-validation task, is empty). Label encoders are fitted on the training part only. The unseen-label replacement takes the first entry of list(set(...)), an order set by Python's per-process string hashing; seeded per 01.11 a (15 of 20000 holdout rows affected). Dummy: the training part's mean loss."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1470.96185,
+  "noise_original": 0.011,
+  "noise_adapter_pairs": {
+   "0-1": 0.011,
+   "0-2": 0.011,
+   "1-2": 0.0098
+  },
+  "threshold": 0.011,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: the original's float32 losses equal the adapter's bitwise; a repeat of the adapter at seed 0 gives identical predictions"
+ }
+}

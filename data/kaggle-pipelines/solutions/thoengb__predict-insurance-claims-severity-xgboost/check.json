@@ -1,0 +1,26 @@
+{
+ "competition": "allstate-claims-severity",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed run) and patches-noise.json (noise run, seed 1)",
+ "holdout": "the competition's shared holdout (20.10/2), 20000 rows; training part 80000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 1575.56171,
+  "note": "Hand-typed choices (04.11 j): loss cap 20000 (cell 15, chosen from the EDA of cells 12-14 on the full Kaggle train; drops 208 of 80000 training rows); max_depth 9, min_child_weight 7, subsample 1.0, colsample_bytree 0.8, eta 0.05 typed in cells 31, 34, 36 after the author's xgb.cv grid searches on the full Kaggle train (on our training part the same grids pick 9/5, 1.0/0.8 and 0.01; the typed values are used). The test is coded on its own categories (cell 39, cat.codes over test alone), as the training part on its own (cell 17); kept as written: 18 of 116 cat columns have a different category set in the holdout than in the filtered training part; in 15 of them codes shift (cat105, cat107, cat115, cat116 for 99.97-99.98 % of holdout rows, cat109 88 %, cat110 98 %), so every holdout row has at least one code that differs from the training coding. Validation split random_state 43 (cell 19) is the author's and stays fixed. Target log(loss) but predictions exp(p) - 1 (cells 16, 42): kept. Library default seed (xgboost 0) replaced by the run seed.",
+  "review": "REVIEW: author bug puts the holdout score far from the author's own validation score. The booster is trained on StandardScaler-scaled features (cell 18) but predicts the unscaled test codes and cont values (cells 39-41: test.values, no scaler.transform). On our parts the original's own early-stopping validation reaches log-MAE 0.4157 (cell 38 output), the holdout gets log-MAE 0.5796, MAE 1575.56 (median-of-training predictor 1761.02); the same fitted model with the holdout scaled by the training scaler would give MAE 1155.09, log-MAE 0.4284 (diagnostic, not transferred). Transferred exactly as written (TrainOnlyScaler scales in fit_transform only); closest rule: 04.11 brief 'an author bug that puts the holdout score far from the author's own validation score is REVIEW even when the transfer is exact'. The notebook stores no outputs, so the author's Kaggle score is unknown."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1575.56171,
+  "noise_original": 0.0864,
+  "noise_adapter_pairs": {
+   "0-1": 0.0864,
+   "0-2": 0.0636,
+   "1-2": 0.0557
+  },
+  "threshold": 0.0864,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: the adapter at seed 0 equals the original at the author's (default) seed bitwise in MAE and divergence 0.0000; the noise run (seed 1) equals the adapter at seed 1 (MAE 1588.43239); repeat of the base run gives identical predictions"
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step (hypothesis.md, replacement rules; 12.10/5 not involved). The only submission (mean.csv, line 667, split == -1) is np.expm1 of the unweighted mean of four models (line 663): Ridge (line 315) and three Keras networks - sparse MLP (defined lines 340-364, fitted line 375), fastText-style embedding network (defined lines 422-461, fitted line 472) and sparse char-ngram MLP (defined lines 508-541, fitted line 552), built on tensorflow/keras (lines 7-21). Three of the four averaged predictions come from Keras networks; dropping them would submit a model the author never submitted (21.10/1 picks what the code submits)."
+ }
+}

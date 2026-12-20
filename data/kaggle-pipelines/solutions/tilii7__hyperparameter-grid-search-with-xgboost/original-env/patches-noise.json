@@ -1,0 +1,29 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv'",
+   "pd.read_csv('/work/train_part.csv'"
+  ],
+  [
+   "pd.read_csv('../input/test.csv'",
+   "pd.read_csv('/work/test_part.csv'"
+  ],
+  [
+   "silent=True, nthread=1)",
+   "silent=True, nthread=1, random_state=1)"
+  ],
+  [
+   "n_jobs=4, cv=skf.split(X,Y), verbose=3, random_state=1001 )",
+   "n_jobs=4, cv=list(skf.split(X,Y)), verbose=3, random_state=1002 )"
+  ],
+  [
+   "results.to_csv('xgb-random-grid-search-results-01.csv', index=False)",
+   "results.to_csv('/work/xgb-random-grid-search-results-01-seed_b.csv', index=False)"
+  ],
+  [
+   "results_df.to_csv('submission-random-grid-search-xgb-porto-01.csv', index=False)",
+   "results_df.to_csv('/work/seed_b/submission-random-grid-search-xgb-porto-01.csv', index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "competition": "DontGetKicked",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows stratified by IsBadBuy (20.10/2)",
+ "carried_over": "pipe of cell 36 (elastic-net LogisticRegression after RandomOverSampler), the only model the submission of cells 50-51 predicts with; LightGBM (cells 33-35) and Keras (cell 39) are not submitted (21.10/1)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.696263
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.69626,
+  "noise_original": 0.0114,
+  "noise_adapter_pairs": {
+   "0-1": 0.0114,
+   "0-2": 0.0123,
+   "1-2": 0.0123
+  },
+  "threshold": 0.0123,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seeds (adapter seed 0: Isolation Forest 42, oversampler and regression 8); probabilities differ by at most 1.1e-16 (CSV round trip); noise run of the original: Isolation Forest 42 -> 43, oversampler and regression 8 -> 9, the author's 70/30 split (random_state 42) kept in both; adapter seed 1 gives the noise run's AUC 0.69607"
+ }
+}

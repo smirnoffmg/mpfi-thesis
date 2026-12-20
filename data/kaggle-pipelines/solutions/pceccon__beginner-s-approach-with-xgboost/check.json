@@ -1,0 +1,7 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md, E70 exclusion reasons). The submitted xgboost model (cells 73, 84 of original/beginner-s-approach-with-xgboost.ipynb) is trained on features from two external Kaggle datasets that are not part of the competition: the Central Park weather table of mathijs/weather-data-in-new-york-city-2016 (read in cell 9, cleaned in cell 56, inner-merged on the pickup date in cell 57 for training and cell 79 for the test, so its temperature, precipitation, snow fall and snow depth columns reach the model through select_dtypes in cells 70 and 83) and the holiday list of pceccon/nyc2016holidays (read in cell 7, merged into the Holiday flag in cells 63-64 and 80). Both are downloaded data files (kernel-metadata.json dataset_sources), not hand-typed facts, so 05.11 (q) does not apply; the community-district geojson (cell 22) feeds only plots."
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's run) and patches-noise.json (noise run, xgboost seed 1)",
+ "holdout": "the shared 20 % of the 100000-row frame, stratified (20.10/2): 80000 training rows, 20000 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "normalized_gini",
+  "adapter": 0.25958,
+  "note": "Seeds: the author sets no booster seed, so xgboost's library default seed 0 is replaced by the run seed (seed 0 replays the author's run); the validation split keeps the author's fixed random_state 4242 (l. 26). 04.11 (j): eta 0.02, max_depth 6, subsample 0.9, colsample_bytree 0.9, at most 10000 rounds, early stopping after 100, validation fifth (l. 26, 34-41, 69) typed by the author, tuned on the full Kaggle train or leaderboard (title 'BTB 0.27+'); the Gini code is taken from a Kaggle discussion (l. 43), a metric, not a feature. All three MSS columns (ps_car_11_cat, ps_calc_02, ps_car_12) are raw features of the model; no step on them raises: probes on the whole column in training and holdout (mean_imputation, zero_fill, gaussian_noise at dose 1.0) and partial_missing on the crc32 rows (screening only) all ran (churn 0.0100-0.0158 against seed 0). No preprocessing is fitted; -1 (missing) goes to the model as a value, as the author's. Booster.predict uses all 242 trees (best iteration 141 + 100 + 1) in xgboost 3.4.1, as in adapter and original; the author's xgboost of 2017 predicted with ntree_limit=0, all trees, too (unverified, not run); with the best-iteration trees the holdout Gini would be 0.26240 (label churn 0.0085). Author's validation Gini on our part 0.22937 at round 140 (printed by the original), holdout 0.25958. Labels: 734 of 20000 positive at the class share; scores are probabilities, 19965 distinct, all nonzero."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.25958,
+  "noise_original": 0.0179,
+  "noise_adapter": 0.0179,
+  "threshold": 0.0179,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: the adapter's probabilities at seed 0 (one extra fit of its pipeline) equal the original's submission read with float_precision='round_trip' to the last bit (max difference 0.0, 20000 rows, same id order). Adapter seed s and the original's seed agree seed for seed: seed 1 gives 0.26433 in both. Adapter noise by pairs 0-1 0.0179, 0-2 0.0175, 1-2 0.0174. Repeat at seed 0 identical."
+ }
+}

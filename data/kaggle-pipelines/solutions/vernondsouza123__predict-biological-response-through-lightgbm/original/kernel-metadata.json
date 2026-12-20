@@ -1,0 +1,23 @@
+{
+  "id": "vernondsouza123/predict-biological-response-through-lightgbm",
+  "id_no": 10458822,
+  "title": "Predict Biological Response through LightGBM",
+  "code_file": "predict-biological-response-through-lightgbm.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gradient boosting"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bioresponse"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:9f7d0e02de1b4fbe89098db04849a84213471a5b87a8cbaafff32e1c4fe36392",
+  "machine_shape": "None"
+}

@@ -1,0 +1,26 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed run), patches-noise.json (noise run)",
+ "holdout": "shared 20 % holdout of the competition, stratified (20.10/2): 60816 training rows, 15204 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.84494,
+  "dummy": 0.5,
+  "note": "Seeds rule: the author types seed=4242 on the XGBClassifier (l. 61); the adapter puts the run's model seed there, 4242 in the author's run. The eval split train_test_split(test_size=0.3) (l. 63) is unseeded: seeded with the model seed in the adapter and with 4242 / 4243 in the original's two runs (01.11 a). Early stopping (20 rounds on AUC, l. 66) watches a 30 % split of the very rows the booster is fitted on, so the AUC rises through all 350 rounds and never stops (best_iteration 349 in the adapter and both original runs); every tree predicts, today and in old xgboost alike. 04.11 (j): hyperparameters typed by the author, chosen outside the script, not said where (title 'LB ~0.84' points to the leaderboard): max_depth 5, 350 trees, learning_rate 0.03, subsample 0.95, colsample_bytree 0.85, early_stopping_rounds 20, eval test_size 0.3. Constant (std 0) and duplicate columns are found on the training part only (l. 29-48) and dropped from the holdout; 301 features remain. All three MSS columns (var15, saldo_medio_var5_hace2, saldo_medio_var5_ult1) reach the model; none is dropped on our training part, no step raises on a missing value (xgboost takes nan as missing); a perturbation that makes an MSS column constant or equal to another column on the training rows would make the std/duplicate rule drop it. Predictions are probabilities of the positive class (l. 71), labelled at the training share: 602 of 15204 positive; every holdout row has a nonzero score (0.00075-0.716). The author's printed 'Overall AUC' is on training rows (0.891 here), not a validation score."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.84494,
+  "noise_original": 0.0047,
+  "noise_adapter_pairs": {
+   "0-1": 0.003,
+   "0-2": 0.0041,
+   "1-2": 0.0049
+  },
+  "threshold": 0.0049,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "0 of 15204 labels differ. Adapter seed 4242 and the original's author run (split random_state 4242, xgboost seed=4242) agree seed for seed: the adapter's float32 probabilities against the submission read with float_precision='round_trip' differ by at most 2.04e-08, which is the CSV's shortest decimal of each float32 (cast back to float32, 0 of 15204 rows differ). The xgboost seed passed as random_state in the adapter and as seed= in the original gives the same model. Original noise run: AUC 0.84534."
+ }
+}

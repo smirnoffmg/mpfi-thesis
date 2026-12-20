@@ -1,0 +1,7 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (decision 02.11 (d)); the script never predicts y for new rows: RandomForestRegressor is used only in cross_val_predict for out-of-fold predictions on train (original/you-want-outliers-we-got-them-outliers.py line 156, written to prediction-train-oof-10fold-RFR.csv line 158); the only predictions on test are IsolationForest outlier flags (line 144) and t-SNE nearest-neighbour outlier IDs (lines 170-185), written to test-isof-outliers.csv and test-outliers.csv, no submission of the target exists"
+ }
+}

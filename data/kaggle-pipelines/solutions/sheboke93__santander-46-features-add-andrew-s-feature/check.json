@@ -1,0 +1,22 @@
+{
+  "competition": "santander-value-prediction-challenge",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 3), patches-noise.json (seed 4)",
+  "holdout": "the competition's shared holdout (20.10/2): 892 of 4459 rows, training part 3567 rows",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "rmsle",
+    "adapter": 1.32613,
+    "estimate": "adapter 12 s x 5 + original 8 s x 2 = 76 s, 3567 training rows (whole training part, smoke run of the original)",
+    "note": "04.11 (j)/(k): the 40 columns of get_selected_features (lines 19-29) are typed by hand, chosen outside the notebook on the full Kaggle train; the title names a base kernel 'Santander_46_features', the source is ogrellier/santander-46-features (agent review 25: the same 40 columns, LightGBM hyperparameters, KFold and seed 3; the feature step differs, so not a copy under (h)), 04.11 (k). LightGBM hyperparameters (lines 84-99) come from a Bayesian optimisation the author records in the comment of lines 81-83, run outside the notebook: (j). The zero-share threshold 0.70 (line 44) is a hand-typed constant: (j). 05.11 (l): \"Andrew's feature\" of the title is the row statistics per zero-share group (lines 50-62; the author's comment on line 46 calls it part of a trick), plain arithmetic on columns from another kernel, no labels; the groups themselves are computed in the notebook on the training part only. Seeds rule: the author's LightGBM seed 3 becomes the run's model seed; KFold random_state 1 stays fixed. The adapter at seed 3 agrees with the author's run of the original seed for seed (max relative difference 2.2e-16, median 0). Holdout: zeros become NaN and row statistics are per row; nothing is fitted on the holdout. MSS columns f190486d6, 024c577b9, 5c6487af1 are all among the 40 selected columns and enter the row statistics; their zeros become NaN (so a zero_fill disturbance turns into missing values); no operation on them raises on a missing value; none is dropped, encoded or filled on the holdout alone, none sets a training filter. No training filter. The competition's known row/column time-shift leak is not used."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 1.32613,
+    "noise_original": 0.0407,
+    "noise_adapter": 0.044,
+    "threshold": 0.044,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "exact match up to the last bit (max relative difference 2.2e-16); repeat at seed 3 identical"
+  }
+}

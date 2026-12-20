@@ -1,0 +1,102 @@
+{
+ "skip_cells": [
+  30,
+  38,
+  39,
+  40,
+  42,
+  43,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  67,
+  68
+ ],
+ "replace": [
+  [
+   "import matplotlib.gridspec as gridspec\n",
+   ""
+  ],
+  [
+   "import seaborn as sns #Graph library that use matplot in background\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt #to plot some parameters in seaborn\n",
+   ""
+  ],
+  [
+   "from yellowbrick.cluster import KElbowVisualizer\n# Model selection",
+   "# Model selection"
+  ],
+  [
+   "from catboost import CatBoostRegressor, CatBoostClassifier\n",
+   ""
+  ],
+  [
+   "# Imbalanced data \nfrom imblearn.datasets import fetch_datasets\n# to correctly set up the cross-validation\nfrom imblearn.pipeline import make_pipeline\nfrom imblearn.under_sampling import (\n    RandomUnderSampler,\n    CondensedNearestNeighbour,\n    TomekLinks,\n    OneSidedSelection,\n    EditedNearestNeighbours,\n    RepeatedEditedNearestNeighbours,\n    AllKNN,\n    NeighbourhoodCleaningRule,\n    NearMiss,\n    InstanceHardnessThreshold\n)\nfrom imblearn.over_sampling import (\n    RandomOverSampler,\n    SMOTE,\n    ADASYN,\n    BorderlineSMOTE,\n    SVMSMOTE,\n)\n",
+   ""
+  ],
+  [
+   "import category_encoders as ce\n",
+   "import category_encoders as ce\n# category_encoders >= 2.5 refuses X and y with different indexes; the author's 2.3 kept each\n# index and let y.groupby(X[col]) align them by label (cell 23 fits the WOE so). Restored here.\nimport category_encoders.utils as _ce_utils\ndef _convert_inputs_2021(X, y, columns=None, index=None, deep=False):\n    X = _ce_utils.convert_input(X, columns=columns, deep=deep, index=index)\n    if y is not None:\n        y = _ce_utils.convert_input_vector(y, X.index)\n        if X.shape[0] != y.shape[0]:\n            raise ValueError(\"The length of X is \" + str(X.shape[0]) + \" but length of y is \" + str(y.shape[0]) + \".\")\n    return X, y\n_ce_utils.convert_inputs = _convert_inputs_2021\n"
+  ],
+  [
+   "pd.read_csv('../input/GiveMeSomeCredit/cs-training.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "test = pd.read_csv('../input/GiveMeSomeCredit/cs-test.csv')",
+   "test = pd.read_csv('/work/test_part.csv')\ntest.insert(1, 'SeriousDlqin2yrs', np.nan)  # cs-test.csv carries the target column empty\ntest_ids = test['Unnamed: 0'].to_numpy()"
+  ],
+  [
+   "test.loc[(test.NumberOfDependents.isnull()), 'NumberOfDependents'] = test_predicted",
+   "test.loc[(test.NumberOfDependents.isnull()), 'NumberOfDependents'] = test_predicted.astype(test['NumberOfDependents'].dtype)"
+  ],
+  [
+   "train.loc[(train.NumberOfDependents.isnull()), 'NumberOfDependents'] = train_predicted",
+   "train.loc[(train.NumberOfDependents.isnull()), 'NumberOfDependents'] = train_predicted.astype(train['NumberOfDependents'].dtype)"
+  ],
+  [
+   "    plot_roc(y_test,preds)\n",
+   ""
+  ],
+  [
+   "sub = pd.read_csv('../input/GiveMeSomeCredit/sampleEntry.csv')",
+   "sub = pd.DataFrame({'Id': test_ids})"
+  ],
+  [
+   "sub.to_csv('sclf1.csv', index=False)",
+   "sub.to_csv('/work/out/sclf1.csv', index=False)"
+  ],
+  [
+   "            'random_state': 42,\n            # regression\n            'objective':'reg:squarederror', ",
+   "            'random_state': 43,\n            # regression\n            'objective':'reg:squarederror', "
+  ],
+  [
+   "MiniBatchKMeans(n_clusters=self.num_clusters, random_state=0)",
+   "MiniBatchKMeans(n_clusters=self.num_clusters, random_state=1)"
+  ],
+  [
+   "SEED = 42",
+   "SEED = 43"
+  ],
+  [
+   "                                 'random_state': 42,\n                                 'metric': 'auc',",
+   "                                 'random_state': 43,\n                                 'metric': 'auc',"
+  ]
+ ]
+}

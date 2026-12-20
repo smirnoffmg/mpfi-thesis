@@ -1,0 +1,26 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's run) and patches-noise.json (noise run)",
+ "holdout": "the competition's shared holdout, a fifth of the rows stratified by Cover_Type (20.10/2)",
+ "carried_over": "the notebook's only submission: LGBMClassifier(200 trees, 63 leaves, lr 0.2, max_depth -1) on every training row (cells 33-36); the logistic regression, random forest, default LightGBM and both grid searches (cells 11-32) only feed values the author typed into cell 33",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.87897,
+  "note": "FLAG zero-noise: the submitted LightGBM uses no random step at its defaults (bagging_fraction 1.0, feature_fraction 1.0, no dart or extra_trees; bin_construct_sample_cnt 200000 above our 12096 training rows, LightGBM docs via Context7), so changing every LightGBM seed changes no label (adapter seeds 0/1/2 and the original's two runs: 0 of 3024 labels differ; max predict_proba difference between adapter seeds 0 and 1 is 9.3e-15). Seeds rule: the author leaves the submitted LightGBM unseeded, so the adapter uses the offset mapping (data_random_seed 1+s, feature_fraction_seed 2+s, bagging_seed 3+s, drop_seed 4+s, objective_seed 5+s, extra_seed 6+s), seed 0 being LightGBM's defaults = the author's run (05.11 m); the author's fixed random_state 17 on the 70/30 split, the logit, the forest and the cell-22 booster stays in the original and none of them reaches the submission. 04.11 (j): n_estimators 200, num_leaves 63, max_depth -1 and learning_rate 0.2 of cell 33 were typed in by the author after his grid searches (cells 26-32) on a 70/30 split of the full Kaggle train; on our training part the same searches pick num_leaves 63, max_depth -1 and learning_rate 0.2154 (run_a.log). The submission ids are numbered from 15121 by hand (cell 9, Kaggle's first test Id); not patched, the rows are in holdout order. No MSS column is dropped, filtered on or encoded: Elevation, Horizontal_Distance_To_Roadways and Horizontal_Distance_To_Fire_Points reach LightGBM raw. Probe at seed 0 on the whole frame, all 3 MSS columns: none of 21 protocol cells (mean_imputation, zero_fill, gaussian_noise 0.01-1.0) raises and none drops a column; none of the nine numeric screening candidates raises (screening only); category_typo is not applicable to these numeric columns; monotone_scale changes no label (trees split on bins), mean_imputation and zero_fill give the same labels (the column becomes a constant either way); churn ranges 0.030-0.131. Timing: a full adapter run takes 7.4 s with CES_N_JOBS=4 and sys time about equal to user time (5.3 s each): LightGBM's own four OpenMP threads spin on 12096 rows; with CES_N_JOBS=1 the run takes 4.3 s, sys 0.23 s, with identical predictions; there is one booster and no joblib pool, so no nested pools. Original full runs 37.3 s and 35.0 s, user/real 2.96."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.87897,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "0 of 3024 labels differ between the adapter at seed 0 and the original's author run; the original submits predict() labels, so no scores exist to compare. Threshold 0: no seed of the submitted LightGBM has an effect at its default settings (see e70.note, FLAG zero-noise); this pipeline has no seed noise floor in CES. A repeat of the adapter at seed 0 gives identical predictions."
+ }
+}

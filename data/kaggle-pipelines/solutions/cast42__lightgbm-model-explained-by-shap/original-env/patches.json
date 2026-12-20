@@ -1,0 +1,127 @@
+{
+ "skip_cells": [
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  58
+ ],
+ "replace": [
+  [
+   "pd.read_csv('../input/sample_submission.csv')",
+   "pd.read_csv('/work/sample_submission.csv')"
+  ],
+  [
+   "pd.read_csv('../input/bureau_balance.csv')",
+   "pd.read_csv('/work/bureau_balance.csv')"
+  ],
+  [
+   "pd.read_csv('../input/bureau.csv')",
+   "pd.read_csv('/work/bureau.csv')"
+  ],
+  [
+   "pd.read_csv('../input/previous_application.csv')",
+   "pd.read_csv('/work/previous_application.csv')"
+  ],
+  [
+   "pd.read_csv('../input/POS_CASH_balance.csv')",
+   "pd.read_csv('/work/POS_CASH_balance.csv')"
+  ],
+  [
+   "pd.read_csv('../input/credit_card_balance.csv')",
+   "pd.read_csv('/work/credit_card_balance.csv')"
+  ],
+  [
+   "pd.read_csv('../input/installments_payments.csv')",
+   "pd.read_csv('/work/installments_payments.csv')"
+  ],
+  [
+   "pd.read_csv('../input/application_train.csv')",
+   "pd.read_csv('/work/application_train.csv')"
+  ],
+  [
+   "pd.read_csv('../input/application_test.csv')",
+   "pd.read_csv('/work/application_test.csv')"
+  ],
+  [
+   "lgbm_submission.to_csv('subm_lgbm_auc{:.8f}.csv'.format(score)",
+   "lgbm_submission.to_csv('/work/out/subm_lgbm_auc{:.8f}.csv'.format(score)"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "avg_buro = buro_full.groupby('SK_ID_CURR').mean()",
+   "avg_buro = buro_full.groupby('SK_ID_CURR').mean(numeric_only=True)"
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "avg_prev = prev.groupby('SK_ID_CURR').mean()",
+   "avg_prev = prev.groupby('SK_ID_CURR').mean(numeric_only=True)"
+  ],
+  [
+   "avg_pos = pos.groupby('SK_ID_CURR').mean()",
+   "avg_pos = pos.groupby('SK_ID_CURR').mean(numeric_only=True)"
+  ],
+  [
+   "avg_cc_bal = cc_bal.groupby('SK_ID_CURR').mean()",
+   "avg_cc_bal = cc_bal.groupby('SK_ID_CURR').mean(numeric_only=True)"
+  ],
+  [
+   "                 early_stopping_rounds= 30,\n                 verbose_eval= 10\n",
+   "                 callbacks=[lgb.early_stopping(30), lgb.log_evaluation(10)]\n"
+  ],
+  [
+   "train_data=lgb.Dataset(train_x,label=train_y)",
+   "train_data=lgb.Dataset(train_x.to_numpy(dtype=float),label=train_y)"
+  ],
+  [
+   "valid_data=lgb.Dataset(valid_x,label=valid_y)",
+   "valid_data=lgb.Dataset(valid_x.to_numpy(dtype=float),label=valid_y)"
+  ]
+ ]
+}

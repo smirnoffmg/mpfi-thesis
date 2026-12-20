@@ -1,0 +1,171 @@
+{
+ "skip_cells": [
+  15,
+  16,
+  19,
+  33,
+  34,
+  35,
+  36,
+  39,
+  48,
+  53,
+  55,
+  69,
+  72,
+  85,
+  93,
+  95,
+  98,
+  109,
+  111,
+  114,
+  125,
+  127,
+  138,
+  140,
+  195,
+  201,
+  202,
+  207,
+  208,
+  213,
+  214,
+  219,
+  220,
+  221,
+  226,
+  227,
+  228,
+  230,
+  231,
+  235,
+  236
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\nimport matplotlib as mpl\n",
+   ""
+  ],
+  [
+   "sns.set(palette='muted', style='whitegrid')\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/santander-customer-satisfaction/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/santander-customer-satisfaction/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "train['var15'] = pd.cut(train['var15'].values, bins, labels=False)\ntest['var15'] = pd.cut(test['var15'].values, bins, labels=False)\nhistplot_target('var15')",
+   "train['var15'] = pd.cut(train['var15'].values, bins, labels=False)\ntest['var15'] = pd.cut(test['var15'].values, bins, labels=False)"
+  ],
+  [
+   "    df['var38'] = np.log(df['var38']).values\nhistplot_target('var38', bins=20)",
+   "    df['var38'] = np.log(df['var38']).values"
+  ],
+  [
+   "# --- cell 100\nfor df in [train, test]:\n    df.loc[df[col] != 0, col] = np.log(df.loc[df[col] != 0, col])\nhistplot_comb(col, train=train, test=test)",
+   "# --- cell 100\nfor df in [train, test]:\n    df.loc[df[col] != 0, col] = np.log(df.loc[df[col] != 0, col])"
+  ],
+  [
+   "# --- cell 116\nfor df in [train, test]:\n    df.loc[df[col] != 0, col] = np.log(df.loc[df[col] != 0, col])\nhistplot_comb(col, train=train, test=test)",
+   "# --- cell 116\nfor df in [train, test]:\n    df.loc[df[col] != 0, col] = np.log(df.loc[df[col] != 0, col])"
+  ],
+  [
+   "train.to_pickle('/kaggle/working/train.pkl')\ntest.to_pickle('/kaggle/working/test.pkl')",
+   "train.to_pickle('/work/out/train.pkl')\ntest.to_pickle('/work/out/test.pkl')"
+  ],
+  [
+   "train = pd.read_pickle('/kaggle/working/train.pkl')\ntest = pd.read_pickle('/kaggle/working/test.pkl')",
+   "train = pd.read_pickle('/work/out/train.pkl')\ntest = pd.read_pickle('/work/out/test.pkl')"
+  ],
+  [
+   "X_train.to_pickle('/kaggle/working/X_train.pkl')\nX_test.to_pickle('/kaggle/working/X_test.pkl')",
+   "X_train.to_pickle('/work/out/X_train.pkl')\nX_test.to_pickle('/work/out/X_test.pkl')"
+  ],
+  [
+   "X_train = pd.read_pickle('/kaggle/working/X_train.pkl')\nX_test = pd.read_pickle('/kaggle/working/X_test.pkl')",
+   "X_train = pd.read_pickle('/work/out/X_train.pkl')\nX_test = pd.read_pickle('/work/out/X_test.pkl')"
+  ],
+  [
+   "X_train_1.to_pickle('/kaggle/working/X_train_1.pkl')\nX_test_1.to_pickle('/kaggle/working/X_test_1.pkl')",
+   "X_train_1.to_pickle('/work/out/X_train_1.pkl')\nX_test_1.to_pickle('/work/out/X_test_1.pkl')"
+  ],
+  [
+   "train.to_pickle('/kaggle/working/train_' + file)\n    test.to_pickle('/kaggle/working/test_' + file)",
+   "train.to_pickle('/work/out/train_' + file)\n    test.to_pickle('/work/out/test_' + file)"
+  ],
+  [
+   "pd.read_pickle('/kaggle/working/train_normal.pkl')\ntest = pd.read_pickle('/kaggle/working/test_normal.pkl')",
+   "pd.read_pickle('/work/out/train_normal.pkl')\ntest = pd.read_pickle('/work/out/test_normal.pkl')"
+  ],
+  [
+   "def find_best_params(model, params, cv=10, n_jobs=-1, X_train=X_train):",
+   "def find_best_params(model, params, cv=10, n_jobs=4, X_train=X_train):"
+  ],
+  [
+   "n_jobs=10, oob_score=False, random_state=42,",
+   "n_jobs=4, oob_score=False, random_state=42,"
+  ],
+  [
+   "model_xgb = xgb.XGBClassifier(n_jobs=-1,\n                              nthread=-1,",
+   "model_xgb = xgb.XGBClassifier(n_jobs=4,\n                              nthread=4,"
+  ],
+  [
+   "model_lgb.best_score_, model_lgb.best_iteration_",
+   "print('lgb best', model_lgb.best_score_, model_lgb.best_iteration_)"
+  ],
+  [
+   "best_y_pred_df.to_csv('/kaggle/working/'+dataset+'_submission.csv', index=False)",
+   "best_y_pred_df.to_csv('/work/out/'+dataset+'_submission.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "train['var3'].replace(-999999, 2, inplace=True)\ntest['var3'].replace(-999999, 2, inplace=True)",
+   "train['var3'] = train['var3'].replace(-999999, 2)\ntest['var3'] = test['var3'].replace(-999999, 2)"
+  ],
+  [
+   "            df.loc[df[col] >= 0, col] = np.log1p(df.loc[df[col] >= 0, col].values)",
+   "            df[col] = df[col].astype(float)  # pandas 3 refuses floats in an int column; old pandas upcast it\n            df.loc[df[col] >= 0, col] = np.log1p(df.loc[df[col] >= 0, col].values)"
+  ],
+  [
+   "OneHotEncoder(sparse=True, handle_unknown='ignore')",
+   "OneHotEncoder(sparse_output=True, handle_unknown='ignore')"
+  ],
+  [
+   "ohe.get_feature_names(input_features=col)",
+   "ohe.get_feature_names_out(input_features=col)"
+  ],
+  [
+   "cc_model_dt = CalibratedClassifierCV(model_dt, cv='prefit')",
+   "from sklearn.frozen import FrozenEstimator\ncc_model_dt = CalibratedClassifierCV(FrozenEstimator(model_dt))"
+  ],
+  [
+   "cc_model_rf = CalibratedClassifierCV(model_rf, cv='prefit')",
+   "cc_model_rf = CalibratedClassifierCV(FrozenEstimator(model_rf))"
+  ],
+  [
+   "max_depth=2000, max_features='auto',",
+   "max_depth=2000, max_features='sqrt',"
+  ],
+  [
+   "model_xgb.fit(X_train, y_train, eval_set=eval_set,\n              eval_metric=eval_metric, early_stopping_rounds=50, verbose=20)",
+   "model_xgb.set_params(eval_metric=eval_metric, early_stopping_rounds=50)  # xgboost 2+: on the estimator\nmodel_xgb.fit(X_train, y_train, eval_set=eval_set, verbose=20)"
+  ],
+  [
+   "model_lgb.fit(X_train, y_train, eval_set=eval_set,\n              eval_metric=eval_metric, early_stopping_rounds=50, verbose=20)",
+   "model_lgb.fit(X_train, y_train, eval_set=eval_set,\n              eval_metric=eval_metric, callbacks=[lgb.early_stopping(50), lgb.log_evaluation(20)])"
+  ],
+  [
+   "model_lgb = lgb.LGBMClassifier(n_jobs=-1,\n                               nthread=-1,",
+   "model_lgb = lgb.LGBMClassifier(n_jobs=4,\n                               nthread=4,"
+  ],
+  [
+   "                               max_depth=7,\n                               random_state=42)",
+   "                               max_depth=7,\n                               random_state=43)"
+  ]
+ ]
+}

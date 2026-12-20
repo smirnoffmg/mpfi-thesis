@@ -1,0 +1,72 @@
+{
+ "replace": [
+  [
+   "pd.read_table('../input/train.tsv', engine='c')",
+   "pd.read_csv('/work/train_part.csv', engine='c')"
+  ],
+  [
+   "pd.read_table('../input/test.tsv', engine='c')",
+   "pd.read_csv('/work/test_part.csv', engine='c').rename(columns={'train_id': 'test_id'})"
+  ],
+  [
+   "submission.to_csv(\"submission_ridge_2xlgbm.csv\", index=False)",
+   "submission.to_csv(\"/work/out/submission_ridge_2xlgbm.csv\", index=False)"
+  ],
+  [
+   "import pyximport; pyximport.install()\n",
+   ""
+  ],
+  [
+   "    dataset['general_cat'].fillna(value='missing', inplace=True)",
+   "    dataset['general_cat'] = dataset['general_cat'].fillna(value='missing')"
+  ],
+  [
+   "    dataset['subcat_1'].fillna(value='missing', inplace=True)",
+   "    dataset['subcat_1'] = dataset['subcat_1'].fillna(value='missing')"
+  ],
+  [
+   "    dataset['subcat_2'].fillna(value='missing', inplace=True)",
+   "    dataset['subcat_2'] = dataset['subcat_2'].fillna(value='missing')"
+  ],
+  [
+   "    dataset['brand_name'].fillna(value='missing', inplace=True)",
+   "    dataset['brand_name'] = dataset['brand_name'].fillna(value='missing')"
+  ],
+  [
+   "    dataset['item_description'].fillna(value='missing', inplace=True)",
+   "    dataset['item_description'] = dataset['item_description'].fillna(value='missing')"
+  ],
+  [
+   "normalize=False, random_state=101,",
+   "random_state=101,"
+  ],
+  [
+   "early_stopping_rounds=1000, verbose_eval=1000)",
+   "callbacks=[lgb.early_stopping(1000), lgb.log_evaluation(1000)])"
+  ],
+  [
+   "early_stopping_rounds=500, verbose_eval=500)",
+   "callbacks=[lgb.early_stopping(500), lgb.log_evaluation(500)])"
+  ],
+  [
+   "                                          sparse=True).values)",
+   "                                          sparse=False).values.astype(float))"
+  ],
+  [
+   "lgb.Dataset(train_X, label=train_y, max_bin=8192)",
+   "lgb.Dataset(train_X, label=train_y, params={'max_bin': 8192})"
+  ],
+  [
+   "lgb.Dataset(valid_X, label=valid_y, max_bin=8192)",
+   "lgb.Dataset(valid_X, label=valid_y, params={'max_bin': 8192})"
+  ],
+  [
+   "lgb.Dataset(train_X2, label=train_y2, max_bin=8192)",
+   "lgb.Dataset(train_X2, label=train_y2, params={'max_bin': 8192})"
+  ],
+  [
+   "lgb.Dataset(valid_X2, label=valid_y2, max_bin=8192)",
+   "lgb.Dataset(valid_X2, label=valid_y2, params={'max_bin': 8192})"
+  ]
+ ]
+}

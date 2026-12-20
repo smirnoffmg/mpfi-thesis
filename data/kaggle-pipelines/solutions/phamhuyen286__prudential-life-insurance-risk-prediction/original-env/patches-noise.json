@@ -1,0 +1,33 @@
+{
+ "skip_cells": [
+  13,
+  21,
+  22
+ ],
+ "replace": [
+  [
+   "pd.read_csv('../input/prudential-life-insurance-assessment/train.csv.zip', index_col='Id')",
+   "pd.read_csv('/work/train_part.csv', index_col='Id')"
+  ],
+  [
+   "y = df['Response'] # Target variable (should be integers 1-8)\n",
+   "y = df['Response'] # Target variable (should be integers 1-8)\nX_test = pd.read_csv('/work/test_part.csv', index_col='Id')[features]\n"
+  ],
+  [
+   "oof_preds = np.zeros(len(df)) # To store Out-Of-Fold predictions (continuous)\n",
+   "oof_preds = np.zeros(len(df)) # To store Out-Of-Fold predictions (continuous)\ntest_preds = np.zeros(len(X_test))\ndtest = xgb.DMatrix(X_test)\n"
+  ],
+  [
+   "    oof_preds[val_idx] = val_preds_cont # Store OOF predictions\n",
+   "    oof_preds[val_idx] = val_preds_cont # Store OOF predictions\n    test_preds += model.predict(dtest, iteration_range=(0, model.best_iteration)) / N_SPLITS\n"
+  ],
+  [
+   "print(f\"Final Optimized Thresholds: {final_rounder.coef_}\")\n",
+   "print(f\"Final Optimized Thresholds: {final_rounder.coef_}\")\npd.DataFrame({'Id': X_test.index, 'Response': np.asarray(final_rounder.predict(test_preds))}).to_csv('/work/out/submission.csv', index=False)\n"
+  ],
+  [
+   "SEED = 42   # Random seed for reproducibility",
+   "SEED = 1   # Random seed for reproducibility"
+  ]
+ ]
+}

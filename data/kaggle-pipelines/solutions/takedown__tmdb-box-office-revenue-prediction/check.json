@@ -1,0 +1,7 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md, E70 exclusion reasons). In original/tmdb-box-office-revenue-prediction.ipynb, cell 14 (0-based cell index) merges ../input/release-dates/release_dates_per_country.csv and cell 16 merges ../input/additionnal-features/TrainAdditionalFeatures.csv and TestAdditionalFeatures.csv (popularity2, rating, totalVotes); both are datasets outside the competition, and prepare() in cell 39 builds features from their columns (theatrical, rating, totalVotes), so the submitted LightGBM/XGBoost/CatBoost blend of cell 60 cannot run on the competition data alone."
+ }
+}

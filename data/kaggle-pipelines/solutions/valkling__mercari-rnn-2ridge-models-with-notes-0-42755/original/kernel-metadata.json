@@ -1,0 +1,24 @@
+{
+  "id": "valkling/mercari-rnn-2ridge-models-with-notes-0-42755",
+  "id_no": 555364,
+  "title": "Mercari RNN + 2Ridge models with notes (~0.42755)",
+  "code_file": "mercari-rnn-2ridge-models-with-notes-0-42755.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "rnn",
+    "neural networks"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercari-price-suggestion-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7fb13acf60709efe2c3908932ffe31590e2a938f80f9f7d9f5ba0f4ad5888a85",
+  "machine_shape": "None"
+}

@@ -1,0 +1,4 @@
+# uv venv --python 3.12; the springleaf notebook needs pandas 2 string handling
+pandas==2.2.3
+scikit-learn==1.9.1
+numpy==2.2.6

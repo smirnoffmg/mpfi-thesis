@@ -1,0 +1,27 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed) and patches-noise.json (noise run); patches.md",
+ "holdout": "the competition's shared holdout (20.10/2), 20000 of 100000 rows, stratified; ROC AUC, labels at the training part's class share (20.10/5)",
+ "carried_over": "the final XGBoost pipeline of cell 53, whose probabilities are the only submission (output_predictions.csv, cell 61)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.8623,
+  "dummy": 0.5,
+  "note": "Screening: no leakage (the author's own 70/30 split of the training table, no test labels), Python, xgboost inside a scikit-learn Pipeline, no external data; the base run passes. The notebook stores no outputs; its markdown (cells 1, 52) reports ROC AUC 0.866 on his 30 % split and 0.864 in CV on the full Kaggle train; the original on our training part prints 0.8648 on his 30 % split, the adapter scores 0.8623 on the shared holdout. Seeds rule: train_test_split(test_size 0.3, random_state 42) of cell 40 is the author's fixed seed and stays fixed; the model is fitted on its 70 % (56000 of 80000 training rows), the other 30 % feed only printed scores. XGBClassifier of cell 53 has no random_state: library default seed (0) replaced by the run seed. 04.11 (j): the hyperparameters of cell 53 (max_depth 4, learning_rate 0.01, n_estimators 800, subsample 0.5, scale_pos_weight 20) are typed in by hand, chosen by the author's RandomizedSearchCV of cell 48 on the full Kaggle train (markdown cells 47, 52); the scale_pos_weight grid [10, 15, 20] of cell 48 comes from the class ratio 94:6 of the full Kaggle train (comment in cell 48). Not transferred into the adapter: the five-model cross-validation (cell 45) and the random search (cell 48), whose results are only printed; both are kept in the original. MSS columns: all three (RevolvingUtilizationOfUnsecuredLines, NumberOfTimes90DaysLate, NumberOfTime30-59DaysPastDueNotWorse) reach the model through SimpleImputer(median) and PowerTransformer fitted on training rows only; none is dropped, filled from the holdout or used in a filter, and no step raises on a missing value. Timing: original 77 s at 7000 and 127 s at 21000 training rows (slices), full runs 188 s and 178 s (user/real 1.42 and 1.35); adapter full run 5.5 s (user/real 0.77)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.8623,
+  "noise_original": 0.0028,
+  "noise_adapter_pairs": {
+   "0-1": 0.0028,
+   "0-2": 0.0031,
+   "1-2": 0.0029
+  },
+  "threshold": 0.0031,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "0 of 20000 labels differ. Adapter seed and original agree seed for seed: adapter seed 0 vs the author's run (xgboost default seed 0) and adapter seed 1 vs the noise run (random_state=1) give the same ROC AUC (0.86230, 0.86257); the max absolute difference of the scores, the original's submission read with float_precision='round_trip' against the adapter's float32 probabilities in float64, is 2.98e-08 and 2.98e-08 — the original writes float32 probabilities to the CSV as short decimals; parsed back to float32, every one of the 20000 values equals the adapter's. 19931 distinct adapter scores, all nonzero, so no label is set by row order. Repeat of the base run at seed 0: identical labels and metric."
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "samusram/film-industry-curiosities-box-office-prediction",
+  "id_no": 3576964,
+  "title": "Film industry curiosities & box office prediction",
+  "code_file": "film-industry-curiosities-box-office-prediction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "data visualization",
+    "exploratory data analysis",
+    "data cleaning",
+    "feature engineering",
+    "beginner",
+    "movies and tv shows"
+  ],
+  "dataset_sources": [
+    "samusram/tmdb-preprocessed"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

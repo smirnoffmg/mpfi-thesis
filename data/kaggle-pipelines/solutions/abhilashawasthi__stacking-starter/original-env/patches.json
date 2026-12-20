@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "DATA_DIR = \"../input\"",
+   "DATA_DIR = \"/private/tmp/claude-501/-Users-m-my-masters/44e6c54a-ebd4-41c6-b35c-defe39f36e66/scratchpad/stack/work\""
+  ],
+  [
+   "TRAIN_FILE = \"{0}/train.csv\"",
+   "TRAIN_FILE = \"{0}/train_part.csv\""
+  ],
+  [
+   "TEST_FILE = \"{0}/test.csv\"",
+   "TEST_FILE = \"{0}/test_part.csv\""
+  ],
+  [
+   "submission = pd.read_csv(SUBMISSION_FILE)",
+   "submission = pd.read_csv(TEST_FILE, usecols=[ID]).assign(loss=0.0)"
+  ],
+  [
+   "from sklearn.cross_validation import KFold",
+   "from sklearn.model_selection import KFold"
+  ],
+  [
+   "kf = KFold(ntrain, n_folds=NFOLDS, shuffle=True, random_state=SEED)",
+   "kf = KFold(n_splits=NFOLDS, shuffle=True, random_state=SEED)"
+  ],
+  [
+   "enumerate(kf)",
+   "enumerate(kf.split(x_train))"
+  ],
+  [
+   "y_train = train[TARGET].ravel()",
+   "y_train = train[TARGET].to_numpy().ravel()"
+  ]
+ ]
+}

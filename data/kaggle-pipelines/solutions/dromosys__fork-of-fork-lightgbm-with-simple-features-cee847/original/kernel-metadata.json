@@ -1,0 +1,21 @@
+{
+  "id": "dromosys/fork-of-fork-lightgbm-with-simple-features-cee847",
+  "id_no": 1240725,
+  "title": "Fork_of_ForK_LightGBM_with_Simple_Features  cee847",
+  "code_file": "fork-of-fork-lightgbm-with-simple-features-cee847.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "home-credit-default-risk"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:c5dcb001b761de80cc002be9005b8611222a43088c2e3b2565764fd4c5c37235",
+  "machine_shape": "None"
+}

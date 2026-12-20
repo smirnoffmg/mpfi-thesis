@@ -1,0 +1,24 @@
+{
+ "replace": [
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "learning_rate = 0.1)",
+   "learning_rate = 0.1,\n                        random_state = 0)"
+  ],
+  [
+   "test_df.values[:,0].astype(int))",
+   "test_df.values[:,0])"
+  ],
+  [
+   "ab_sub_df.to_csv(\"submission.csv\", index = False)",
+   "ab_sub_df.to_csv(\"/work/out/submission.csv\", index = False)"
+  ]
+ ]
+}

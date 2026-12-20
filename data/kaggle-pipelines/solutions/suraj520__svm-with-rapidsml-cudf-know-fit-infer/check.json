@@ -1,0 +1,33 @@
+{
+  "competition": "forest-cover-type-prediction",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 42), patches-noise.json (noise run, split seed 43)",
+  "carried_over": "the SVM whose kernel wins on the author's validation split (cells 26-40), refitted on the same 80 % (cell 48), the notebook's only submission; the kernel search stays inside the model (02.11 g). cuML LinearSVC/SVC (GPU) replaced by scikit-learn's classes of the same name and defaults, in the adapter and the original alike",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "accuracy",
+    "adapter": 0.715939,
+    "status": "deferred_gpu",
+    "reason": "05.11 (u): the author's GPU model is kept; this solution waits for a GPU machine and is not part of the CPU transfer (the CPU files in the solution folder are a draft to be switched back to the author's GPU settings)."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.715939,
+    "noise_original": 0.040013,
+    "noise_adapter_pairs": {
+      "0-1": 0.03836,
+      "0-2": 0.034722,
+      "1-2": 0.032738
+    },
+    "threshold": 0.040013,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "exact match at the author's seed 42; rbf wins the kernel search in both original runs (validation accuracy 0.7182 and 0.7343). REVIEW: cuML (GPU, not a protocol library) cannot run here, so both sides use scikit-learn; the check measures transfer errors, not cuML vs scikit-learn"
+  },
+  "before_review": {
+    "e70_cpu": {
+      "conditions_1_3": "pass",
+      "metric": "accuracy",
+      "adapter": 0.715939
+    }
+  }
+}

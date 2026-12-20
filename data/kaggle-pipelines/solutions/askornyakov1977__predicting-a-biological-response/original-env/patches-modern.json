@@ -1,0 +1,78 @@
+{
+ "skip_cells": [
+  2,
+  5,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  16,
+  25,
+  30,
+  33,
+  36,
+  39,
+  41,
+  44,
+  45,
+  46,
+  47,
+  48,
+  50,
+  53,
+  55,
+  56,
+  57,
+  58,
+  60,
+  61,
+  62,
+  63,
+  67,
+  71,
+  74,
+  78,
+  80,
+  83,
+  84,
+  85,
+  86,
+  87,
+  89,
+  90,
+  102,
+  103,
+  104,
+  106,
+  107,
+  109
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt #для визуализации\n",
+   ""
+  ],
+  [
+   "df_train = pd.read_csv(DATA_DIR+'/train.csv')",
+   "df_train = pd.read_csv('train_part.csv')"
+  ],
+  [
+   "df_test = pd.read_csv(DATA_DIR+'/test.csv')",
+   "df_test = pd.read_csv('test_part.csv')"
+  ],
+  [
+   "sample_submission = pd.read_csv(DATA_DIR+'/svm_benchmark.csv')",
+   "sample_submission = pd.DataFrame({'MoleculeId': np.arange(1, len(df_test) + 1)})"
+  ],
+  [
+   "    criterion=study.best_params['criterion']\n)\n",
+   "    criterion=study.best_params['criterion']\n)\nmodel.fit(X_train, y_train)\n"
+  ],
+  [
+   "sample_submission.to_csv('submission.csv', index=False)",
+   "sample_submission.to_csv(os.path.join(os.environ['E71_OUT'], 'submission.csv'), index=False)"
+  ]
+ ]
+}

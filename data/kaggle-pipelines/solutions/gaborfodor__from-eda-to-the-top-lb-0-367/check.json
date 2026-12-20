@@ -1,0 +1,7 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md, E70 replacement reasons) — cell 36 of original/from-eda-to-the-top-lb-0-367.ipynb reads fastest_routes_train_part_1.csv, fastest_routes_train_part_2.csv and fastest_routes_test.csv from the non-competition dataset oscarleo/new-york-city-taxi-with-osrm (credited in cell 0) and left-merges total_distance, total_travel_time and number_of_steps on id; these OSRM route columns are not in the competition's train.csv, are not in do_not_use_for_training (cell 37), and so enter feature_names of the only submitted model, xgb.train on all features (cells 43-44) whose test prediction is written in cell 52"
+ }
+}

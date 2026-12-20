@@ -1,0 +1,25 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/sample_submission.csv.gz')",
+   "pd.read_csv('/work/sample_submission.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/test.csv.gz')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/train.csv.gz')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "df_submission.to_csv('mysubmission.csv', index=False)",
+   "df_submission.to_csv('/work/out/mysubmission.csv', index=False)"
+  ],
+  [
+   "df_submission.iloc[:,1:] = y_tes_predic_proba",
+   "df_submission = df_submission.astype({c: float for c in df_submission.columns[1:]})  # pandas 3 refuses to set floats into the int columns of sample_submission (LossySetitemError); older pandas upcast them\ndf_submission.iloc[:,1:] = y_tes_predic_proba"
+  ]
+ ]
+}

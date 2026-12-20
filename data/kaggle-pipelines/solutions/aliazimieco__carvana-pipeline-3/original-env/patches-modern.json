@@ -1,0 +1,39 @@
+{
+ "skip_cells": [
+  1
+ ],
+ "replace": [
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "# --- cell 2\nimport pandas as pd\n\ndf = pd.read_csv('/kaggle/input/DontGetKicked/training.csv')",
+   "# --- cell 2\nimport pandas as pd\n\ndf = pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "# --- cell 47\ntest = pd.read_csv('/kaggle/input/DontGetKicked/test.csv')",
+   "# --- cell 47\ntest = pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "df = pd.read_csv('/kaggle/input/DontGetKicked/training.csv')\ndf.set_index('RefId', inplace=True, drop=True)\n\n\ny = df.IsBadBuy",
+   "df = pd.read_csv('/work/train_part.csv')\ndf.set_index('RefId', inplace=True, drop=True)\n\n\ny = df.IsBadBuy"
+  ],
+  [
+   "# --- cell 61\ntest = pd.read_csv('/kaggle/input/DontGetKicked/test.csv')",
+   "# --- cell 61\ntest = pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "X_train= X_train.drop(columns=drop_list_3, axis=1)\nX_test= X_test.drop(columns=drop_list_3, axis=1)",
+   "X_train= X_train.drop(columns=drop_list_3)\nX_test= X_test.drop(columns=drop_list_3)"
+  ],
+  [
+   "import xgboost as xgb\n",
+   ""
+  ],
+  [
+   "pipe_2 = pipeline_2.fit(X, y)\npredictions_2 = pipe_2.predict(test)",
+   "pipe_2 = pipeline_2.fit(X, y)\npredictions_2 = pipe_2.predict(test)\npd.DataFrame({'RefId': test.index, 'proba': pipe_2.predict_proba(test)[:, 1]}).to_csv('/work/out/proba.csv', index=False)"
+  ]
+ ]
+}

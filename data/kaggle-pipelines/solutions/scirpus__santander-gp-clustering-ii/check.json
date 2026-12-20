@@ -1,0 +1,7 @@
+{
+ "competition": "santander-value-prediction-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "leakage (02.11 (f)): the two cluster features the model is trained on, GPClusterX and GPClusterY (cell 5, used in cells 6 and 10), are 128 hand-typed genetic-programming formulas with fitted constants over the columns s0..s273 of the author's pipeline (cell 1: 100 PCA components, out-of-fold random-forest class probabilities of four target binnings, row statistics, then a StandardScaler fitted on train and test together, cell 3); they were evolved outside the notebook on Kaggle's full train, which contains our holdout, and cell 8 shows them as a clustering coloured by log1p(target). The XGBoost model (cell 11) takes these two columns beside the 274 pipeline columns, so the holdout's labels reach the model through the formulas; there is no in-notebook step that derives them from the training part alone."
+ }
+}

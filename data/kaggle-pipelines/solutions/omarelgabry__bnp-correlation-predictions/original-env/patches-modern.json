@@ -1,0 +1,52 @@
+{
+ "skip_cells": [
+  2,
+  3,
+  7,
+  8,
+  10,
+  11
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\nsns.set_style('whitegrid')\n",
+   ""
+  ],
+  [
+   "from sklearn import cross_validation\n",
+   ""
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "bnp_df[f][np.isnan(bnp_df[f])] = bnp_df[f].mean()",
+   "bnp_df.loc[np.isnan(bnp_df[f]), f] = bnp_df[f].mean()"
+  ],
+  [
+   "test_df[f][np.isnan(test_df[f])] = test_df[f].mean()",
+   "test_df.loc[np.isnan(test_df[f]), f] = test_df[f].mean()"
+  ],
+  [
+   "bnp_df[f][bnp_df[f] != bnp_df[f]] = bnp_df[f].value_counts().index[0]",
+   "bnp_df.loc[bnp_df[f] != bnp_df[f], f] = bnp_df[f].value_counts().index[0]"
+  ],
+  [
+   "test_df[f][test_df[f] != test_df[f]] = test_df[f].value_counts().index[0]",
+   "test_df.loc[test_df[f] != test_df[f], f] = test_df[f].value_counts().index[0]"
+  ],
+  [
+   "submission.to_csv('bnp.csv', index=False)",
+   "submission.to_csv('/work/seed_a/bnp.csv', index=False)"
+  ]
+ ]
+}

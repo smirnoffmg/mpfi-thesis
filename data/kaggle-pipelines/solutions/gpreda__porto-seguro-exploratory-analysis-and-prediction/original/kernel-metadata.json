@@ -1,0 +1,27 @@
+{
+  "id": "gpreda/porto-seguro-exploratory-analysis-and-prediction",
+  "id_no": 538880,
+  "title": "Porto Seguro Exploratory Analysis and Prediction",
+  "code_file": "porto-seguro-exploratory-analysis-and-prediction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "beginner",
+    "exploratory data analysis",
+    "data visualization",
+    "model comparison",
+    "finance"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:c5dcb001b761de80cc002be9005b8611222a43088c2e3b2565764fd4c5c37235",
+  "machine_shape": "None"
+}

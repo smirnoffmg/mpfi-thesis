@@ -1,0 +1,7 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step (hypothesis.md, E70 exclusion reasons; 05.11 aa). The only model and the only submission (original/neural-network-keras-playground.ipynb, cells 11-15, DNN_submission.csv) is a bare keras Sequential (Dense 64 relu, Dropout, BatchNormalization, Dense 32, softmax) compiled and fitted directly with model.fit and early stopping; KerasClassifier is imported in cell 1 but never used, so no sklearn-compatible wrapper exists. No other model is fitted, so 21.10/1 offers no alternative submission."
+ }
+}

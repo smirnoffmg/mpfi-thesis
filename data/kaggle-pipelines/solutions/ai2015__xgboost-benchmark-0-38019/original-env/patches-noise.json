@@ -1,0 +1,20 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv', index_col=0)",
+   "pd.read_csv('/work/train_part.csv', index_col=0)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', index_col=0)",
+   "pd.read_csv('/work/test_part.csv', index_col=0)"
+  ],
+  [
+   "params[\"max_depth\"] = 70\n",
+   "params[\"max_depth\"] = 70\nparams[\"nthread\"] = 4  # thread cap: other runs share the machine\nparams[\"ndcg_exp_gain\"] = False  # xgboost 2+: the default ndcg metric refuses Hazard > 31 with exponential gain\nparams[\"seed\"] = 1  # noise run: xgboost default seed 0 -> 1\n"
+  ],
+  [
+   "preds.to_csv('xgboost_benchmark.csv')",
+   "preds.to_csv('/work/out/xgboost_benchmark.csv', float_format='%.17g')"
+  ]
+ ]
+}

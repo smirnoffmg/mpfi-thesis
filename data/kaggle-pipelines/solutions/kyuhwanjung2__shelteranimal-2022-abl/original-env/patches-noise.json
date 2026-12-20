@@ -1,0 +1,40 @@
+{
+ "skip_cells": [
+  12,
+  13
+ ],
+ "replace": [
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/train.csv.gz')",
+   "pd.read_csv('/work/train.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/test.csv.gz')",
+   "pd.read_csv('/work/test.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/sample_submission.csv.gz')",
+   "pd.read_csv('/work/sample_submission.csv')"
+  ],
+  [
+   "svd = TruncatedSVD(n_components = 5)",
+   "svd = TruncatedSVD(n_components = 5, random_state = 1)"
+  ],
+  [
+   "lgb = LGBMClassifier(learning_rate = 0.1, n_estimators = 1000)",
+   "lgb = LGBMClassifier(learning_rate = 0.1, n_estimators = 1000, n_jobs = 4, random_state = 1)"
+  ],
+  [
+   "sub.iloc[:,1:] = result",
+   "sub = sub.astype({c: float for c in sub.columns[1:]})  # pandas 3 refuses floats in int columns\nsub.iloc[:,1:] = result"
+  ],
+  [
+   "sub.to_csv('base.csv', index = 0)",
+   "sub.to_csv('/work/out/base.csv', index = 0)"
+  ]
+ ]
+}

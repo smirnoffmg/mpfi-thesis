@@ -1,0 +1,25 @@
+{
+  "id": "knowledgegrappler/a-simple-nn-solution-with-keras-0-48611-pl",
+  "id_no": 449732,
+  "title": "A simple nn solution with Keras (~0.48611 PL)",
+  "code_file": "a-simple-nn-solution-with-keras-0-48611-pl.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "deep learning",
+    "nlp",
+    "rnn"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercari-price-suggestion-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

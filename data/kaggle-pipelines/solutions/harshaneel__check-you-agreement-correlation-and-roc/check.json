@@ -1,0 +1,28 @@
+{
+  "competition": "flavours-of-physics",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json and patches-noise.json; inputs built by build_inputs.py with evaluation.py",
+  "holdout": "the competition's shared holdout, 20 % of rows stratified (20.10/2); 54042 training and 13511 holdout rows",
+  "e70": {
+    "status": "excluded",
+    "reason": "02.11 (h): copy of benhamner/rf-xgboost-example (kernel id 10724 < 11022), the earliest frame solution with the same structure (agent review 30: same features, RandomForestClassifier + xgb.train averaged; only RF/XGB hyperparameters differ, and the added KS/CvM/AUC printouts do not reach the submission; same as the copies abhishek, adamwong and triskelion in copies.csv). The agent's E71 equivalent verdict is kept in check.json before_review."
+  },
+  "before_review": {
+    "e70": {
+      "conditions_1_3": "pass",
+      "metric": "roc_auc",
+      "adapter": 0.93609,
+      "dummy": 0.5,
+      "note": "Ben Hamner's RF + XGBoost example with the author's KS/CvM/AUC printouts added (script lines 1-12); the printouts use check_agreement.csv, check_correlation.csv and the training-only columns production, mass, min_ANNmuon (12.10/12), which the original gets rebuilt by original-env/build_inputs.py and which never reach the model. Seeds rule: the author fixes random_state=1 on the forest (line 33) and seed=1 on the booster (line 44); the run's seed goes to both, so seed 1 reproduces the author's run. 04.11 (j)/(k): the feature slice train.columns[1:-5] (drops SPDhits for the agreement check, line 29-30) and all hyperparameters (500 entropy trees; eta 0.003, depth 6, min_child_weight 9, subsample and colsample 0.7, 1000 rounds) are typed by hand as in the source kernel benhamner/rf-xgboost-example. MSS columns IPSig, IP and dira all reach both models; no fill, encoding, filter or own-stat step touches them; mean_imputation, zero_fill, gaussian_noise at dose 1.0 and partial_missing (screening only, NaN taken by both models) on each of the three run without raising (probe on 5000 rows, seed 0: AUC 0.92103-0.92408). Holdout labels at the class share: 8335 of 13511 positive at seed 1, 13511 distinct scores, one tie at the boundary. Full adapter run 37 s at CES_N_JOBS=4 (user/real 3.5)."
+    },
+    "e71": {
+      "status": "equivalent",
+      "original": 0.93609,
+      "noise_original": 0.0068,
+      "noise_adapter": 0.0081,
+      "threshold": 0.0081,
+      "divergence": 0.0,
+      "rule": "20.10/6, 20.10/7",
+      "note": "exact match: the adapter's holdout scores at seed 1 (one extra fit of its pipeline) equal the original's seed_a submission read with float_precision='round_trip' to the last bit (max difference 0.0, 0 of 13511 rows differ); labels 0 of 13511 differ. Repeat of the base run at seed 1 gives identical labels and metric. Original noise run: seed 2 on both forest and booster."
+    }
+  }
+}

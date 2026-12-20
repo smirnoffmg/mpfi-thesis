@@ -1,0 +1,20 @@
+{
+ "competition": "springleaf-marketing-response",
+ "original_env": "py312-pandas2",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.77639,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.77643,
+  "divergence": 0.019,
+  "note": "author fits medians and categories per fold, the adapter once on the training part",
+  "noise_original": 0.023,
+  "noise_adapter": 0.0227,
+  "threshold": 0.023,
+  "rule": "20.10/6"
+ }
+}

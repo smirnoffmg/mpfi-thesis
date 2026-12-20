@@ -1,0 +1,86 @@
+{
+ "skip_cells": [
+  7,
+  8,
+  11,
+  13,
+  14,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  23,
+  24,
+  33,
+  35,
+  41,
+  42,
+  43,
+  44,
+  46,
+  50,
+  52,
+  54,
+  60,
+  61,
+  62,
+  63,
+  64
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/DontGetKicked/training.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/DontGetKicked/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "corrMatt = train.corr()\nmask = np.array(corrMatt)\nmask[np.tril_indices_from(mask)] = False\nfig,ax= plt.subplots()\nfig.set_size_inches(120,60)\nsns.heatmap(corrMatt, cmap=\"Greens\", mask=mask,vmax=.8, square=True,annot=True)",
+   ""
+  ],
+  [
+   "train.fillna((train.median()), inplace=True)",
+   "train.fillna((train.median(numeric_only=True)), inplace=True)"
+  ],
+  [
+   "test.fillna((train.median()), inplace=True)",
+   "test.fillna((train.median(numeric_only=True)), inplace=True)"
+  ],
+  [
+   "train[\"Transmission\"].replace(\"Manual\", \"MANUAL\", inplace=True)",
+   "train[\"Transmission\"] = train[\"Transmission\"].replace(\"Manual\", \"MANUAL\").cat.remove_categories(\"Manual\")  # pandas 1.x dropped the replaced category"
+  ],
+  [
+   "train = pd.get_dummies(train, columns=one_hot_enc_candidates, prefix = one_hot_enc_candidates)",
+   "one_hot_enc_candidates = sorted(one_hot_enc_candidates)  # pandas 3 refuses a set as columns; a set's order follows string hashing\ntrain = pd.get_dummies(train, columns=one_hot_enc_candidates, prefix = one_hot_enc_candidates)"
+  ],
+  [
+   "df_class_1.sample(count_class_0, replace=True)",
+   "df_class_1.sample(count_class_0, replace=True, random_state=43)"
+  ],
+  [
+   "\ndf_test_over.IsBadBuy.value_counts().plot(kind='bar', title='Count (target)');",
+   ""
+  ],
+  [
+   "train=train.drop(\"IsBadBuy\",1)",
+   "train=train.drop(\"IsBadBuy\",axis=1)"
+  ],
+  [
+   "submit.to_csv('lightgbm_baseline.csv', index = False)",
+   "submit.to_csv('/work/out/lightgbm_baseline.csv', index = False)"
+  ]
+ ]
+}

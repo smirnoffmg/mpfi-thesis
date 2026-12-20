@@ -1,0 +1,96 @@
+{
+ "skip_cells": [
+  7,
+  8,
+  20,
+  22,
+  24,
+  26,
+  29,
+  30,
+  31,
+  33,
+  39,
+  51,
+  53,
+  54
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns    \n",
+   ""
+  ],
+  [
+   "import missingno as missno\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/GiveMeSomeCredit/cs-training.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/GiveMeSomeCredit/cs-test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "test = test.drop('SeriousDlqin2yrs', axis=1)\n",
+   ""
+  ],
+  [
+   "plt.figure(figsize=(10, 6))\nsns.heatmap(correlation, annot=True)\nplt.title('Kendall Correlation', size=18)\n",
+   ""
+  ],
+  [
+   "plt.figure(figsize = (10, 6))\nsns.heatmap(correlation, annot=True)\nplt.title('Pearson Correlation', size=18)",
+   ""
+  ],
+  [
+   "result = base_model.predict_proba(test)[:,1]\nsample = pd.read_csv('/kaggle/input/GiveMeSomeCredit/sampleEntry.csv')",
+   "result = base_model.predict_proba(test)[:,1]\nsample = pd.DataFrame({'Id': pd.read_csv('/work/test_part.csv')['Unnamed: 0']})"
+  ],
+  [
+   "sample.to_csv('result.csv', index=False)",
+   "sample.to_csv('/work/out/result.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "result = best_estimator.predict_proba(test)[:, 1]\nsample = pd.read_csv('/kaggle/input/GiveMeSomeCredit/sampleEntry.csv')",
+   "result = best_estimator.predict_proba(test)[:, 1]\nprint('submitted model', type(best_estimator).__name__)\nsample = pd.DataFrame({'Id': pd.read_csv('/work/test_part.csv')['Unnamed: 0']})"
+  ],
+  [
+   "sample.to_csv('submit.csv', index=False)",
+   "sample.to_csv('/work/out/submit.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "xg_model = XGBClassifier()",
+   "xg_model = XGBClassifier(n_jobs=4, random_state=1)"
+  ],
+  [
+   "gb_model = GradientBoostingClassifier()",
+   "gb_model = GradientBoostingClassifier(random_state=1)"
+  ],
+  [
+   "rf_model = RandomForestClassifier()",
+   "rf_model = RandomForestClassifier(n_jobs=4, random_state=1)"
+  ],
+  [
+   "ab_model = AdaBoostClassifier()",
+   "ab_model = AdaBoostClassifier(random_state=1)"
+  ],
+  [
+   "dt_model = DecisionTreeClassifier()",
+   "dt_model = DecisionTreeClassifier(random_state=1)"
+  ],
+  [
+   "from keras.models import Sequential\n",
+   "import tensorflow as tf\ntf.config.threading.set_intra_op_parallelism_threads(4)\ntf.config.threading.set_inter_op_parallelism_threads(1)\nfrom keras.models import Sequential\n"
+  ],
+  [
+   "all_models = (('gb', gb), ('xg', xg))",
+   "all_models = [('gb', gb), ('xg', xg)]"
+  ]
+ ]
+}

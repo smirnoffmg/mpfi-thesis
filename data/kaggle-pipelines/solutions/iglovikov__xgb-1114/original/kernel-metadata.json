@@ -1,0 +1,21 @@
+{
+  "id": "iglovikov/xgb-1114",
+  "id_no": 110013,
+  "title": "xgb 1114",
+  "code_file": "xgb-1114.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "allstate-claims-severity"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

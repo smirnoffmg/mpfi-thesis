@@ -1,0 +1,25 @@
+{
+ "competition": "loan-default-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json and patches-noise.json",
+ "holdout": "shared holdout of the competition, regression, not stratified (20.10/2); the forest's 0/1 class (loss_as_binary) is the submitted loss",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 0.7723,
+  "dummy": 0.7696
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.7723,
+  "noise_original": 0.0084,
+  "noise_adapter_pairs": {
+   "0-1": 0.00915,
+   "0-2": 0.0119,
+   "1-2": 0.01075
+  },
+  "threshold": 0.0119,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 42 (max absolute difference 0; both select the same 186 columns, 197 before the importance cut, and predict 100 positives of 20000); adapter seed 1 also matches the original's noise run (both forests random_state 1) exactly. compared by hand: the predictions are 0/1 classes in a regression competition, and compare.py's median relative difference is nan on zeros (its run printed nan for every noise, the threshold and the divergence, verdict not_equivalent by the nan comparison, and the MAE lines original seed_a 0.77230, seed_b 0.77100, adapter seeds 0/1/2/42 0.77245/0.77100/0.77385/0.77230); share of differing labels instead, adapter seeds 0, 1, 2 and the author's 42, original with the author's seeds and with both forests at random_state 1. A repeat at seed 42 gives identical predictions. The submitted model is RFC_imp (cell 47, the forest on the columns left after the importance cut): the author writes both forests' submissions (cell 67) and calls the reduced one improved (cell 48); E70 precedent of carrying the model the author named better. The author's predictions path imputes and standardizes the test table on its own statistics (cells 55, 57); the adapter keeps that. Not leakage: correlation filters and the importance cut are fitted on the training part only. f466 is uint64 in the frame but float64 to read_csv (as the author's cell 6 counts), so the adapter casts it to float. The forest predicts default for 0.4-0.7 % of rows, so it is not constant (01.11 (b)); its MAE is just above the dummy's, dummy being the median (0) regressor on the same holdout (mean regressor 1.42532). Compatibility patch: np.bool -> bool (cell 23)"
+ }
+}

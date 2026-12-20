@@ -1,0 +1,28 @@
+{
+ "skip_cells": [
+  8,
+  9
+ ],
+ "replace": [
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/train.csv')",
+   "pd.read_csv('../train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/test.csv')",
+   "pd.read_csv('../test_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/sampleSubmission.csv')",
+   "test[['Id']].copy()"
+  ],
+  [
+   "    # Use float64 for calculations\n    for col, dtype in df.dtypes.iteritems():",
+   "    # Use float64 for calculations\n    for col, dtype in df.dtypes.items():"
+  ],
+  [
+   "    # Downcast variables\n    for col, dtype in df.dtypes.iteritems():",
+   "    # Downcast variables\n    for col, dtype in df.dtypes.items():"
+  ]
+ ]
+}

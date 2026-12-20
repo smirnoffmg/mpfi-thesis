@@ -1,0 +1,22 @@
+{
+ "competition": "talkingdata-mobile-user-demographics",
+ "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author run), original-env/patches-noise.json (noise run); original-env/patches.md",
+ "holdout": "the competition's shared holdout (20.10/2): 59716 training rows, 14929 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 2.31253,
+  "dummy": 2.42791,
+  "note": "FLAG high-noise: threshold 0.3030 of argmax labels; the only random step is the author's unseeded 80/20 train_test_split (line 115), which changes the rows the booster is fitted on; holdout argmax probability 0.1050-0.9709 (seed 0), 5263 distinct probability rows of 14929 (devices without events share their brand+model document), no exact top-2 ties, 4614 rows with a top-2 gap below 0.01. FLAG own-stat: TfidfVectorizer is fitted on the training part and the holdout together (lines 94-101), transferred as written as in the accepted eikedehling and rahulpawade; the idf weights of every row come from both parts, so a perturbed brand or model on training rows also shifts the idf of those tokens for the holdout, carrying the perturbation across rather than damping it. Seeds: the split is unseeded (01.11 a): the adapter takes the model seed, the original uses random_state 0 (author run) and 1 (noise run); xgboost's library default seed 0 is replaced by the run seed, and with no row or column sampling it has no effect. 04.11 (j): eta 0.2, 65 rounds and the 0.8 fit share are typed by the author with no search in the script (lines 115, 124-133). Data: app_lab, the author's bag of app label ids per device (lines 22-47), is built from app_labels, app_events and events in load_frame and is a column of the frame (as the side-table means of the accepted shivamb); 51336 of 74645 devices have no events and get the token nan, as astype(np.str) gave the author. MSS: phone_brand and device_model reach the model as TF-IDF tokens; a missing value becomes the token nan and an unseen string a new token, nothing raises; n_events is not read by the model (the author uses the raw events, not the count), so CES perturbations of n_events cannot reach it. library drift (05.11 s): line 135 predicts with ntree_limit=gbm.best_iteration; xgboost 0.60 (training.py v0.60 lines 108-113, read, not run) set best_iteration = 64 without early stopping, so the author probably predicted with 64 of 65 rounds; xgboost 3.4.1 has neither, and adapter and original both predict with all 65 rounds (unverified which xgboost the kernel ran on; xgboost's default tree method also changed to hist, unverified). Python 2.7 script runs unchanged in syntax under Python 3.12."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.31253,
+  "noise_original": 0.2742,
+  "noise_adapter": 0.303,
+  "threshold": 0.303,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "compare.py has no mlogloss comparison (it exits with 'compare by hand'), so its multiclass measure, the share of differing argmax labels, was computed by hand from the stored adapter runs (compare.py run, seeds 0, 1, 2) and the two original submissions; adapter noise pairs 0-1 0.2742, 0-2 0.3030, 1-2 0.2616. Adapter seed 0 vs original author run (split random_state 0, xgboost default seed 0): 0 of 14929 labels differ and all 179148 probabilities are equal as float32, xgboost's own output type (the CSV text read as float64 is within 2.95e-08; mlogloss difference 1.0e-07 from that text rounding). Adapter seed 1 vs original noise run (random_state 1, seed 1): 0 labels differ, all probabilities equal as float32, mlogloss 2.31211 both. Adapter and original agree seed for seed. Base run and repeat at seed 0 give identical predictions. Timings: adapter 38 s, original 87-89 s per full run (user/real 1.6 and 1.25)."
+ }
+}

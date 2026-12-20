@@ -1,0 +1,57 @@
+{
+ "skip_cells": [
+  44,
+  45,
+  46
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "from xgboost import XGBClassifier\n",
+   ""
+  ],
+  [
+   "from bayes_opt import BayesianOptimization\n",
+   ""
+  ],
+  [
+   "from catboost import CatBoostClassifier\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/costa-rican-household-poverty-prediction/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/costa-rican-household-poverty-prediction/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/costa-rican-household-poverty-prediction/sample_submission.csv')",
+   "pd.read_csv('/work/test_part.csv', usecols=['Id']).assign(Target=4)"
+  ],
+  [
+   "df.fillna(method='bfill',inplace=True)",
+   "df.bfill(inplace=True)"
+  ],
+  [
+   "df_test.fillna(method='bfill',inplace=True)",
+   "df_test.bfill(inplace=True)"
+  ],
+  [
+   "df.fillna(method='ffill',inplace=True)",
+   "df.ffill(inplace=True)"
+  ],
+  [
+   "df_test.fillna(method='ffill',inplace=True)",
+   "df_test.ffill(inplace=True)"
+  ],
+  [
+   "# samp_sub.to_csv('sub1.csv',index = False)",
+   "samp_sub.to_csv('/work/out/sub1.csv',index = False)"
+  ]
+ ]
+}

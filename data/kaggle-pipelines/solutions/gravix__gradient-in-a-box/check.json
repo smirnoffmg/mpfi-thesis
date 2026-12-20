@@ -1,0 +1,25 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2), 600 of 3000",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 2.18485,
+  "dummy": 3.71333
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.18485,
+  "noise_original": 0.14,
+  "noise_adapter_pairs": {
+   "0-1": 0.08,
+   "0-2": 0.1215,
+   "1-2": 0.1373
+  },
+  "threshold": 0.14,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match (max abs difference 3.0e-8 of revenue, max relative 2.2e-16, CSV round trip); the author sets no seed, but LightGBM without one is deterministic: its only random step here, the feature_fraction column sample, uses the default feature_fraction_seed 2, so the adapter's model seed is feature_fraction_seed and the author's run is model seed 2 (a diagnostic fit without the seed on all threads matched feature_fraction_seed 2 on one thread exactly); author run as written, noise run feature_fraction_seed 3, which the adapter at seed 3 also matches exactly (max abs 6.0e-8); the final fit watches the author's 80/20 split of rows it is fitted on and never stops early (592 trees in both); repeat of the adapter at seed 2 identical (max abs difference 0.0); compatibility patches: dense frame for the removed pd.SparseDataFrame, get_feature_names_out, unused xgboost import dropped; the preliminary fit of cell 27 that chose 592 trees is not run; dummy is the training mean of revenue; about 5 s per run"
+ }
+}

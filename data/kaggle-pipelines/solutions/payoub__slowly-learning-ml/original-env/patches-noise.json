@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "from sklearn.grid_search import GridSearchCV",
+   "from sklearn.model_selection import GridSearchCV"
+  ],
+  [
+   "in_file_train = '../input/train.csv'",
+   "in_file_train = '/work/train_part.csv'"
+  ],
+  [
+   "in_file_test = '../input/test.csv'",
+   "in_file_test = '/work/test_part.csv'"
+  ],
+  [
+   "data.drop(['AnimalID','OutcomeSubtype'],axis=1, inplace=True)",
+   "data.drop(['AnimalID'],axis=1, inplace=True)"
+  ],
+  [
+   "pd_test.drop('ID',inplace=True,axis=1)",
+   "pd_test.drop('AnimalID',inplace=True,axis=1)"
+  ],
+  [
+   "rfc = RandomForestClassifier()",
+   "rfc = RandomForestClassifier(random_state=1, n_jobs=4)"
+  ],
+  [
+   "forest = RandomForestClassifier(n_estimators = 400, max_features='auto')",
+   "forest = RandomForestClassifier(n_estimators = 400, max_features='sqrt', random_state=1, n_jobs=4)"
+  ],
+  [
+   "output.to_csv('predictions.csv')",
+   "output.to_csv('/work/out/predictions.csv')"
+  ]
+ ]
+}

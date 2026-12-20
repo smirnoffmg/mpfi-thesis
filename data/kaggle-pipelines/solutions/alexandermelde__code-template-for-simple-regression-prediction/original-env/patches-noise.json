@@ -1,0 +1,21 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "df_test_y.to_csv(\"submission.csv\")",
+   "df_test_y.to_csv(\"/work/seed_b/submission.csv\", float_format=\"%.17g\")"
+  ],
+  [
+   "pd.read_csv(\"submission.csv\").head(5)",
+   "pd.read_csv(\"/work/seed_b/submission.csv\").head(5)"
+  ]
+ ]
+}

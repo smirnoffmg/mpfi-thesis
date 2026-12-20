@@ -1,0 +1,7 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md, replacement reasons: 'внешние данные'). The submitted RandomForestRegressor (original/last-cab-to-new-york-animated-heatmap-trips-folium.ipynb, cells[90] and cells[92], 0-based over all cells of the stored file; submission written in cells[94]) is fitted on features merged in cells[85] from the Kaggle dataset new-york-city-taxi-with-osrm (fastest_routes_train_part_1.csv, fastest_routes_train_part_2.csv, fastest_routes_test.csv: total_distance, total_travel_time, number_of_steps, joined by trip id). These are OSRM routes computed outside the competition data and are not in the competition's train table; cells[87] and cells[88] keep them among the predictors (only id, datetimes, raw distances and speeds are dropped). The dataset is not even listed in kernel-metadata.json dataset_sources. Dropping the three columns would change the author's model, so no adapter was written."
+ }
+}

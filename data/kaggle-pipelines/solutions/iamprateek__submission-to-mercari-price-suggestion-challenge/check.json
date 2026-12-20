@@ -1,0 +1,15 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "Transfer impossible (user decision 05.11 (o)): the submission blends LightGBM with wordbatch FM_FTRL (cells 22, 24) on wordbatch WordBag features (cells 13-14), and wordbatch 1.4.9 does not install in a Python 3.12 arm64 env (undeclared Cython, hard-coded -fopenmp/-mavx2, Python 2 syntax in ftrl.pyx); the build errors are kept in check.json before_review."
+ },
+ "before_review": {
+  "e70": {
+   "status": "failed",
+   "reason": "REVIEW: the submission (cell 24, last lines: preds_final = predsFM * 0.33 + predsL * 0.67) blends LightGBM with wordbatch FM_FTRL (cell 22), and both models read wordbatch WordBag hashed features (cells 13-14); wordbatch is outside the protocol's libraries and cannot be installed in a Python 3.12 adapter env without patching its source and build",
+   "review": "Closest rule: 'transfer impossible' of hypothesis.md (E70 exclusion reasons), which names neural networks without an sklearn-compatible step, external data and non-Python code, but not a model library that does not install; 21.10/1 names the protocol's libraries (sklearn, xgboost, lightgbm, catboost) only for choosing among submissions. 20.10/7 covers compatibility patches of author code, not of a library's build. Measured 05.11 on the Mac (Python 3.12.4, arm64): wordbatch 1.4.9 is sdist-only; (1) its setup.py imports Cython without declaring it, so the isolated build of `ces env` (uv pip install -r requirements.txt) fails with ModuleNotFoundError: No module named 'Cython'; (2) with Cython 3.3.1 and --no-build-isolation clang++ rejects the hard-coded '-fopenmp' and '-mavx2' (unsupported for arm64-apple-darwin); (3) without them, '-std=gnu11' is not allowed with C++; (4) without that, Cython 3 fails on Python 2 syntax in wordbatch/models/ftrl.pyx:209 (print \"Total e:\", e_total). The author's call wordbatch.WordBatch(normalize_text, extractor=..., procs=8) is also the pre-1.4 API (1.4.9 has wordbatch.pipelines.WordBatch with a batcher). Transferring would need either a patched wordbatch build (no OpenMP changes FM_FTRL threads=4 to one thread; a shared change to the env builder for build dependencies) or a reimplementation of FM_FTRL and WordBag. User's call: exclude as transfer impossible, or schedule a patched-library transfer separately.",
+   "not_done": "no adapter, requirements.txt, ces env, timing or E71 runs; screening found no leakage by 12.10/5: TargetEncoder (cell 2, used in cell 24) is fitted on the training target only (02.11 c), its noise_level 0.01 draws unseeded np.random.randn (01.11 a would seed it); merge-level counts and normalisation in cells 9 and 11 use train and test features together"
+  }
+ }
+}

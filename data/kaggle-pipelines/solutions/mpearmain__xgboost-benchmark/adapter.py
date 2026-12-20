@@ -1,0 +1,125 @@
+"""CES adapter: Kaggle kernel mpearmain/xgboost-benchmark (E70, 01.11.2026).
+
+homesite-quote-conversion: whether a quoted customer buys the insurance plan. The
+script's XGBoost benchmark re-expressed as a scikit-learn Pipeline; the script is not
+executed. Line numbers are those of xgboost-benchmark.py.
+
+  features — the author's preparation, kept as written (lines 12–44): QuoteNumber
+             dropped (lines 13–14); Original_Quote_Date parsed and replaced by Year and
+             Month (the first characters of the timestamp's text) and weekday, appended
+             after the other columns (lines 16–33); every gap filled with -1, text
+             columns included (lines 35–36); every text column of the training part
+             label encoded over the values of the training and test parts together — a
+             text column with gaps then holds strings and the integer -1, which the
+             encoder sees as text, '-1' (lines 38–44). Like the author's train/test pair,
+             it is fitted on every row at once: the training part first, the holdout
+             after (`first_part` rows); the joint codes are the author's and kept.
+  model    — XGBClassifier: 25 trees, max_depth 10, learning_rate 0.025, subsample 0.8,
+             colsample_bytree 0.8, fitted on the whole training part (lines 46–54);
+             predict_proba of class 1 (line 56).
+
+The author sets no xgboost seed (0 by default); here the run's model seed. nthread -1
+→ CES_N_JOBS (threads; the trees do not depend on it); silent=True dropped (logging).
+eval_metric="auc" in fit (line 54) has no evaluation set to score and changes nothing;
+xgboost 3 no longer takes it in fit, so it is dropped (20.10/7). Today's xgboost grows
+trees by histogram where the author's grew them exactly; version drift (20.10/7).
+Not carried over: the unused train_test_split import (sklearn.cross_validation is gone),
+the printout of the encoded columns (line 40), the submission file (lines 57–59).
+No MODEL_PARAMS: the classifier is the Pipeline's own last step, where mpfi sees it.
+
+Evaluation (20.10/2): the competition's shared holdout (`ces_runner.kaggle`), metric
+ROC AUC, predictions are labels at the training part's class share (20.10/5).
+
+Data: the competition's training frame as check-data built it (E65, 100 000 rows of
+train.csv), cached as <data_dir>/frame.parquet on first load.
+"""
+
+import os
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+from sklearn import preprocessing
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.metrics import roc_auc_score
+from sklearn.pipeline import Pipeline
+
+from ces_runner import kaggle
+from ces_runner.adapter import RunResult
+
+NAME = "mpearmain/xgboost-benchmark"
+COMPETITION = "homesite-quote-conversion"
+TASK = "binary"
+TARGET = "QuoteConversion_Flag"
+METRIC = "roc_auc"
+MSS_COLUMNS = ("SalesField8", "SalesField5", "Field7")  # 20.10/4
+SPLIT_SEED = kaggle.SPLIT_SEED
+
+N_JOBS = int(os.environ.get("CES_N_JOBS", "1"))
+
+
+def _dates(part: pd.DataFrame) -> pd.DataFrame:
+    part = part.drop('QuoteNumber', axis=1)
+    part['Date'] = pd.to_datetime(pd.Series(part['Original_Quote_Date']))
+    part = part.drop('Original_Quote_Date', axis=1)
+    part['Year'] = part['Date'].apply(lambda x: int(str(x)[:4]))
+    part['Month'] = part['Date'].apply(lambda x: int(str(x)[5:7]))
+    part['weekday'] = part['Date'].dt.dayofweek
+    return part.drop('Date', axis=1).fillna(-1)
+
+
+class AuthorFeatures(BaseEstimator, TransformerMixin):
+    """Lines 12–44 over every row; the codes are fitted on both parts, as the author's are."""
+
+    def __init__(self, first_part: int = 0) -> None:
+        self.first_part = first_part
+
+    def fit(self, X: pd.DataFrame, y: Any = None) -> "AuthorFeatures":
+        return self
+
+    def transform(self, X: pd.DataFrame) -> pd.DataFrame:
+        X = X.astype({c: object for c in X.columns if pd.api.types.is_string_dtype(X[c])})
+        cut = self.first_part or len(X)
+        train, test = _dates(X.iloc[:cut].copy()), _dates(X.iloc[cut:].copy())
+        for f in train.columns:
+            if train[f].dtype == 'object':
+                lbl = preprocessing.LabelEncoder()
+                lbl.fit(list(train[f].values) + list(test[f].values))
+                train[f] = lbl.transform(list(train[f].values))
+                if len(test):
+                    test[f] = lbl.transform(list(test[f].values))
+        return pd.concat([train, test]) if len(test) else train
+
+
+def load_frame(data_dir: Path) -> pd.DataFrame:
+    cache = Path(data_dir) / "frame.parquet"
+    if cache.exists():
+        return pd.read_parquet(cache)
+    frame, _ = kaggle.competition_frame(COMPETITION)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    frame.to_parquet(cache)
+    return frame
+
+
+def build_pipeline() -> Pipeline:
+    model = xgb.XGBClassifier(n_estimators=25, n_jobs=N_JOBS, max_depth=10, learning_rate=0.025,
+                              subsample=0.8, colsample_bytree=0.8, random_state=0)
+    return Pipeline([("features", AuthorFeatures()), ("model", model)])
+
+
+def run(pipeline: Pipeline, frame: pd.DataFrame, model_seed: int, split_seed: int) -> RunResult:
+    test = kaggle.holdout(frame, TARGET, TASK, split_seed)
+    train, held = frame.loc[~test], frame.loc[test]
+    seeded = {k: model_seed for k in pipeline.get_params() if k.endswith("random_state")}
+    pipeline = pipeline.set_params(**seeded)
+    if "features" in pipeline.named_steps:
+        pipeline.set_params(features__first_part=len(train))
+    prepare, model = pipeline[:-1], pipeline.steps[-1][1]
+    features = prepare.fit_transform(pd.concat([train, held]).drop(columns=[TARGET]))
+    model.fit(features.iloc[:len(train)], train[TARGET].to_numpy())
+    probabilities = model.predict_proba(features.iloc[len(train):])[:, 1]
+    metric = roc_auc_score(held[TARGET], probabilities)
+    labels = kaggle.labels_at_share(probabilities, float(train[TARGET].mean()))
+    return RunResult(float(metric), held.index.to_numpy(), np.asarray(labels))

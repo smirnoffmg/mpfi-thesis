@@ -1,0 +1,8 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model — the notebook is a course exercise in preparation and never predicts IsBadBuy: drops columns and sets RefId as index, fixes Transmission/Color codes and groups rare Color/Make as OTHER (cells 1-2), splits 70/30 with random_state=1 (cell 4), nulls out-of-range values (cells 5-6), screens features by coefficient of variation, mode share and distinct share (cells 9-10), drops IsolationForest outliers (unsupervised, contamination 0.01, random_state 42, cells 12-13), rows with 4+ missing prices and rows half missing (cells 14-17), imputes by median and mode (cells 18-19), ChiMerge bins of VehBCost/WarrantyCost (cells 25-26), Box-Cox (cells 29-30) and writes the feature sets to CSV (cell 32); cells 33-38 only build preprocessing pipelines with min-max scaling, PCA, LDA and an RFECV(DecisionTreeClassifier) wrapper used as feature selection, and the two fits that include RFECV cannot run as written (cell 35 starts with an indented line, IndentationError; cells 35 and 37 fit the filtered X_train_discretized against the unfiltered y_train, a length mismatch); there is no predict on held-out rows and no submission, so building a pipeline would mean inventing the author's model (decision 02.11 d)",
+  "rule": "hypothesis.md E70 exclusion reasons (transfer impossible); user decision 02.11 (d): no model"
+ }
+}

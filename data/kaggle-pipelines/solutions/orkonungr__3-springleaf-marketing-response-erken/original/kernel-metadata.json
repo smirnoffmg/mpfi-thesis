@@ -1,0 +1,21 @@
+{
+  "id": "orkonungr/3-springleaf-marketing-response-erken",
+  "id_no": 9728695,
+  "title": "3.Springleaf marketing response Erken",
+  "code_file": "3-springleaf-marketing-response-erken.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "springleaf-marketing-response"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:e27704be0d7bf72d810cbce87059a0cf8386f9b2747af80385c0d8db33c9ebda",
+  "machine_shape": "None"
+}

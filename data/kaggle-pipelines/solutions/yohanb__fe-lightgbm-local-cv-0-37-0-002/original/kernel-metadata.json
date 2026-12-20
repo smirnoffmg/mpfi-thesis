@@ -1,0 +1,27 @@
+{
+  "id": "yohanb/fe-lightgbm-local-cv-0-37-0-002",
+  "id_no": 316935,
+  "title": "FE + LightGBM (local CV ~ 0.37 + 0.002)",
+  "code_file": "fe-lightgbm-local-cv-0-37-0-002.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gradient boosting"
+  ],
+  "dataset_sources": [
+    "",
+    "meinertsen/new-york-city-taxi-trip-hourly-weather-data",
+    "mathijs/weather-data-in-new-york-city-2016"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

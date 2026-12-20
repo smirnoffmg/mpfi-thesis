@@ -1,0 +1,53 @@
+{
+ "skip_cells": [
+  6,
+  7,
+  8,
+  86,
+  89,
+  94,
+  98
+ ],
+ "replace": [
+  [
+   "from fastai.imports import *\nfrom fastai.structured import *\n",
+   "# fastai 0.7.0 cannot be installed under Python 3.12 (it pins torch 0.3); the functions of\n# fastai/structured.py the notebook calls, as in 0.7.0, with the imports they need.\nimport math, re\nimport numpy as np\nimport pandas as pd\nfrom pandas.api.types import is_string_dtype, is_numeric_dtype\n\ndef add_datepart(df, fldname, drop=True, time=False):\n    fld = df[fldname]\n    if not np.issubdtype(fld.dtype, np.datetime64):\n        df[fldname] = fld = pd.to_datetime(fld, infer_datetime_format=True)\n    targ_pre = re.sub('[Dd]ate$', '', fldname)\n    attr = ['Year', 'Month', 'Week', 'Day', 'Dayofweek', 'Dayofyear',\n            'Is_month_end', 'Is_month_start', 'Is_quarter_end', 'Is_quarter_start', 'Is_year_end', 'Is_year_start']\n    if time: attr = attr + ['Hour', 'Minute', 'Second']\n    # pandas 2+: Series.dt.week is removed; dt.isocalendar().week is its documented replacement\n    for n in attr: df[targ_pre + n] = fld.dt.isocalendar().week.astype(np.int64) if n == 'Week' else getattr(fld.dt, n.lower())\n    df[targ_pre + 'Elapsed'] = fld.astype(np.int64) // 10 ** 9\n    if drop: df.drop(fldname, axis=1, inplace=True)\n\ndef train_cats(df):\n    for n,c in df.items():\n        if is_string_dtype(c): df[n] = c.astype('category').cat.as_ordered()\n\ndef apply_cats(df, trn):\n    for n,c in df.items():\n        if (n in trn.columns) and (trn[n].dtype.name=='category'):\n            df[n] = pd.Categorical(c, categories=trn[n].cat.categories, ordered=True)\n\ndef fix_missing(df, col, name, na_dict):\n    if is_numeric_dtype(col):\n        if pd.isnull(col).sum() or (name in na_dict):\n            df[name+'_na'] = pd.isnull(col)\n            filler = na_dict[name] if name in na_dict else col.median()\n            df[name] = col.fillna(filler)\n            na_dict[name] = filler\n    return na_dict\n\ndef numericalize(df, col, name, max_n_cat):\n    if not is_numeric_dtype(col) and ( max_n_cat is None or col.nunique()>max_n_cat):\n        df[name] = col.cat.codes+1\n\ndef proc_df(df, y_fld=None, skip_flds=None, ignore_flds=None, do_scale=False, na_dict=None,\n            preproc_fn=None, max_n_cat=None, subset=None, mapper=None):\n    if not ignore_flds: ignore_flds=[]\n    if not skip_flds: skip_flds=[]\n    if subset: df = get_sample(df,subset)\n    ignored_flds = df.loc[:, ignore_flds]\n    df.drop(ignore_flds, axis=1, inplace=True)\n    df = df.copy()\n    if preproc_fn: preproc_fn(df)\n    if y_fld is None: y = None\n    else:\n        if not is_numeric_dtype(df[y_fld]): df[y_fld] = df[y_fld].cat.codes\n        y = df[y_fld].values\n        skip_flds += [y_fld]\n    df.drop(skip_flds, axis=1, inplace=True)\n\n    if na_dict is None: na_dict = {}\n    for n,c in df.items(): na_dict = fix_missing(df, c, n, na_dict)\n    if do_scale: mapper = scale_vars(df, mapper)\n    for n,c in df.items(): numericalize(df, c, n, max_n_cat)\n    df = pd.get_dummies(df, dummy_na=True)\n    df = pd.concat([ignored_flds, df], axis=1)\n    res = [df, y, na_dict]\n    if do_scale: res = res + [mapper]\n    return res\n\ndef rf_feat_importance(m, df):\n    return pd.DataFrame({'cols':df.columns, 'imp':m.feature_importances_}\n                       ).sort_values('imp', ascending=False)\n"
+  ],
+  [
+   "from pandas_summary import DataFrameSummary\n",
+   ""
+  ],
+  [
+   "from IPython.display import display\n",
+   ""
+  ],
+  [
+   "PATH = \"../input/\"",
+   "PATH = \"/work/\""
+  ],
+  [
+   "df_raw = pd.read_csv(f'{PATH}train.csv',",
+   "df_raw = pd.read_csv(f'{PATH}train_part.csv',"
+  ],
+  [
+   "df_test = pd.read_csv(f'{PATH}test.csv',",
+   "df_test = pd.read_csv(f'{PATH}test_part.csv',"
+  ],
+  [
+   "df_test_raw = pd.read_csv(f'{PATH}test.csv',",
+   "df_test_raw = pd.read_csv(f'{PATH}test_part.csv',"
+  ],
+  [
+   "#rf with hyper parameters\nm = RandomForestRegressor(",
+   "#rf with hyper parameters\nm = RandomForestRegressor(random_state=1, "
+  ],
+  [
+   "m = RandomForestRegressor(n_estimators=100,",
+   "m = RandomForestRegressor(random_state=1, n_estimators=100,"
+  ],
+  [
+   "submission.to_csv('tmdb_predictions_kaggle.csv'",
+   "submission.to_csv('/work/out/tmdb_predictions_kaggle.csv'"
+  ]
+ ]
+}

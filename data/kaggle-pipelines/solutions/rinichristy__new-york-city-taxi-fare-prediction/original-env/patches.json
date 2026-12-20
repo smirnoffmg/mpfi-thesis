@@ -1,0 +1,118 @@
+{
+ "skip_cells": [
+  8,
+  9,
+  10,
+  12,
+  13,
+  14,
+  16,
+  30,
+  32,
+  34,
+  35,
+  37,
+  39,
+  41,
+  43,
+  45,
+  47,
+  49,
+  50,
+  52,
+  54,
+  55,
+  56,
+  57,
+  58,
+  61,
+  63,
+  64,
+  65,
+  67,
+  69,
+  73,
+  75,
+  78,
+  80,
+  83,
+  91,
+  94,
+  96,
+  98,
+  101,
+  103,
+  104,
+  106,
+  107,
+  109,
+  110,
+  112,
+  114,
+  115,
+  117,
+  125,
+  127,
+  129,
+  130,
+  132,
+  133,
+  135,
+  136,
+  138,
+  139,
+  141,
+  142,
+  144,
+  145,
+  151,
+  152,
+  153
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sb\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/new-york-city-taxi-fare-prediction/train.csv', nrows=25000)",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/new-york-city-taxi-fare-prediction/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "df['fare_amount'][df['fare_amount']<0] = 0.1",
+   "df.loc[df['fare_amount']<0, 'fare_amount'] = 0.1"
+  ],
+  [
+   "sb.set(style=\"white\", palette=\"muted\", color_codes=True)\nf, axes = plt.subplots(2,2,figsize=(10, 10), sharex=False, sharey = False)#\nsb.despine(left=True)\nsb.distplot(df_data_new['pickup_latitude'].values, label = 'pickup_latitude',color=\"b\",bins = 100, ax=axes[0,0])\nsb.distplot(df_data_new['pickup_longitude'].values, label = 'pickup_longitude',color=\"r\",bins =100, ax=axes[0,1])\nsb.distplot(df_data_new['dropoff_latitude'].values, label = 'dropoff_latitude',color=\"b\",bins =100, ax=axes[1, 0])\nsb.distplot(df_data_new['dropoff_longitude'].values, label = 'dropoff_longitude',color=\"r\",bins =100, ax=axes[1, 1])\nplt.setp(axes, yticks=[])\nplt.tight_layout()\n\nplt.show()",
+   ""
+  ],
+  [
+   "f, axes = plt.subplots(2,2,figsize=(10, 10), sharex=False, sharey = False)#\nsb.despine(left=True)\nsb.distplot(df['haversine_distance'], label = 'haversine_distance',color=\"b\",bins = 100, ax=axes[0,0])\naxes[0,0].set_title('Histogram of distance')\nsb.distplot(df['haversine_distance_log'], label = 'haversine_distance_log',color=\"yellow\",bins =100, ax=axes[0,1])\naxes[0,1].set_title('Histogram of log of distance')\nsb.distplot(df['haversine_distance_sqrt'], label = 'haversine_distance_sqrt',color=\"magenta\",bins =100, ax=axes[1, 0])\naxes[1,0].set_title('Histogram of sqrt of distance')\nsb.distplot(df['haversine_distance_sq'], label = 'haversine_distance_sq',color=\"green\",bins =100, ax=axes[1, 1])\naxes[1,1].set_title('Histogram of square of distance')\nplt.setp(axes, yticks=[])\nplt.tight_layout()\n\nplt.show()",
+   ""
+  ],
+  [
+   "test_X= scaler.transform(df_test_copy)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)",
+   "test_X= scaler.transform(df_test_copy)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)"
+  ],
+  [
+   "GB = GradientBoostingRegressor()",
+   "GB = GradientBoostingRegressor(random_state=0)"
+  ],
+  [
+   "model_train_evaluation(y_test, Yhat_GB, 'Gradient Boosting Regression Model')",
+   ""
+  ],
+  [
+   "test_pred = GB.predict(test_X)",
+   "test_pred = GB.predict(np.nan_to_num(test_X))"
+  ],
+  [
+   "Submission.to_csv('Submission.csv', index = False)",
+   "Submission.to_csv('out/Submission.csv', index = False)"
+  ]
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "skip_cells": [
+  13,
+  35
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/new-york-city-taxi-fare-prediction/train.csv\", nrows = 1000000)",
+   "pd.read_csv(\"../train_part.csv\", nrows = 1000000)"
+  ],
+  [
+   "pd.read_csv(\"../input/new-york-city-taxi-fare-prediction/test.csv\")",
+   "pd.read_csv(\"../test_part.csv\")"
+  ],
+  [
+   "pd.read_csv('../input/new-york-city-taxi-fare-prediction/test.csv')",
+   "pd.read_csv('../test_part.csv')"
+  ]
+ ]
+}

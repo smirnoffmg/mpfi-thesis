@@ -1,0 +1,24 @@
+{
+ "competition": "flavours-of-physics",
+ "original_env": "adapter env, input and output patches only (20.10/7), patches.json",
+ "holdout": "shared holdout of the competition (20.10/2), stratified a fifth of the rows; ROC AUC",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.942926
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.94293,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match, 0 of 13511 labels differ at the author's seed 0 (xgboost's default), probabilities within 3e-8 (CSV round-off); the model is the default XGBClassifier because cell 13 builds a params dict and never passes it (author's error kept, as for scirpus/python-xgb-lb-41047 in E70), and without subsampling it does not depend on its seed, so both noises are zero; a repeat of the adapter at seed 0 gives identical predictions"
+ }
+}

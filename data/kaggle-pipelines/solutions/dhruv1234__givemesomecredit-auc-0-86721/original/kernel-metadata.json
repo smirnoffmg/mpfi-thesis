@@ -1,0 +1,23 @@
+{
+  "id": "dhruv1234/givemesomecredit-auc-0-86721",
+  "id_no": 34028156,
+  "title": "GiveMeSomeCredit_AUC_0.86721",
+  "code_file": "givemesomecredit-auc-0-86721.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "GiveMeSomeCredit"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:58b0d9153f3fee16f9c9d349c9cb2f28fedbd3a2b590381c8d28d5fc6a2aa5f2",
+  "machine_shape": "Gpu"
+}

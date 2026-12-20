@@ -1,0 +1,80 @@
+{
+ "skip_cells": [
+  2,
+  3,
+  9,
+  11,
+  15,
+  17,
+  20,
+  26,
+  30,
+  34,
+  36,
+  37,
+  39,
+  43,
+  46,
+  54,
+  55,
+  61,
+  63,
+  66,
+  67,
+  69,
+  71,
+  72,
+  73,
+  74,
+  76,
+  77,
+  78,
+  79
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "from wordcloud import WordCloud, STOPWORDS\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "sns.catplot(x='has_homepage', y='revenue', data=data);\nplt.title('Revenue for film with and without homepage');",
+   ""
+  ],
+  [
+   "sns.catplot(x='collection', y='revenue', data=data);\nplt.title('Revenue for film with and without collection');",
+   ""
+  ],
+  [
+   "sns.catplot(x='overview', y='revenue', data=data);\nplt.title('Revenue for film with and without overview');",
+   ""
+  ],
+  [
+   "sns.catplot(x='isTaglineNA', y='revenue', data=data);\nplt.title('Revenue for film with and without tagline');",
+   ""
+  ],
+  [
+   "train_test_split(X, y, test_size=0.2)",
+   "train_test_split(X, y, test_size=0.2, random_state=0)"
+  ],
+  [
+   "model_gboost = GradientBoostingRegressor()",
+   "model_gboost = GradientBoostingRegressor(random_state=0)"
+  ],
+  [
+   "to_csv('submission_GradientBoosting.csv', index=False)",
+   "to_csv('/work/out/submission_GradientBoosting.csv', index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "print(os.listdir(\"../input\"))",
+   "print(os.listdir(\"/work/\"))"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "    x = df_all[c].values\n",
+   "    x = df_all[c].values.copy()  # pandas 3 Copy-on-Write: .values is a read-only view\n"
+  ],
+  [
+   "y = train[target_name].values\n",
+   "y = train[target_name].values - 1  # xgboost 3: classes must be 0..3\n"
+  ],
+  [
+   "objective='multi:softmax',\n                    silent=True, nthread=4)",
+   "objective='multi:softmax',\n                    silent=True, nthread=1)  # thread cap: 4 grid workers x 1"
+  ],
+  [
+   "cv=skf.split(X,y), verbose=0, random_state=1001",
+   "cv=list(skf.split(X,y)), verbose=0, random_state=1001"
+  ],
+  [
+   "cv=skf.split(X,y), verbose=0,refit=True",
+   "cv=list(skf.split(X,y)), verbose=0,refit=True"
+  ],
+  [
+   "y_test = random_search.predict(test)\nsub = pd.read_csv(\"../input/sample_submission.csv\")",
+   "y_test = random_search.predict(test) + 1\nsub = pd.read_csv(\"/work/sample_submission.csv\")"
+  ],
+  [
+   "y_test = grid.predict(test)\nsub = pd.read_csv(\"../input/sample_submission.csv\")",
+   "y_test = grid.predict(test) + 1\nsub = pd.read_csv(\"/work/sample_submission.csv\")"
+  ],
+  [
+   "y_test = bayes_cv_tuner.predict(test)\nsub = pd.read_csv(\"../input/sample_submission.csv\")",
+   "y_test = bayes_cv_tuner.predict(test) + 1\nsub = pd.read_csv(\"/work/sample_submission.csv\")"
+  ],
+  [
+   "    \"\"\"Status callback durring bayesian hyperparameter search\"\"\"\n",
+   "    \"\"\"Status callback durring bayesian hyperparameter search\"\"\"\n    if not hasattr(bayes_cv_tuner, \"cv_results_\"):  # scikit-optimize 0.10 + scikit-learn 1.9: no cv_results_ until the search ends\n        return None\n"
+  ],
+  [
+   "sub.to_csv(\"xgb2.csv\", index= False)",
+   "sub.to_csv(\"/work/out/xgb2.csv\", index= False, float_format='%.17g')"
+  ],
+  [
+   "        tree_method='approx'\n    ),",
+   "        tree_method='approx',\n        random_state=1  # noise run: booster seed (author: xgboost default 0)\n    ),"
+  ],
+  [
+   "    refit = True,\n    random_state = 42\n)",
+   "    refit = True,\n    random_state = 1  # noise run: search seed (author: 42)\n)"
+  ]
+ ]
+}

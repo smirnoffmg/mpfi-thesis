@@ -1,0 +1,21 @@
+{
+  "id": "thoengb/predict-insurance-claims-severity-xgboost",
+  "id_no": 16161200,
+  "title": "Predict insurance claims severity - XGBoost",
+  "code_file": "predict-insurance-claims-severity-xgboost.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "allstate-claims-severity"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:da8df81cfa243148eed7af89d88ab85a88419749938682aa3d380cf04de90034",
+  "machine_shape": "None"
+}

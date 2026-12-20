@@ -1,0 +1,83 @@
+{
+ "skip_cells": [
+  12,
+  19,
+  25,
+  29,
+  30,
+  42,
+  61,
+  62,
+  63,
+  64,
+  71,
+  72,
+  85
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/GiveMeSomeCredit/cs-training.csv',index_col=0)",
+   "pd.read_csv('/work/train_part.csv',index_col=0)"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/GiveMeSomeCredit/cs-test.csv',index_col=0)",
+   "pd.read_csv('/work/test_part.csv',index_col=0)"
+  ],
+  [
+   "\"RandomForestClassifier\" : RandomForestClassifier(),",
+   "\"RandomForestClassifier\" : RandomForestClassifier(n_jobs=4),"
+  ],
+  [
+   "imbalanced_make_pipeline(SMOTE(sampling_strategy='minority'),RandomForestClassifier())",
+   "imbalanced_make_pipeline(SMOTE(sampling_strategy='minority'),RandomForestClassifier(n_jobs=4))"
+  ],
+  [
+   "private_test_result['LogisticRegression'][:,1]})\nresult.to_csv('result.csv',index=0)",
+   "private_test_result['LogisticRegression'][:,1]})\nresult.to_csv('/work/result_smote_rf.csv',index=0)"
+  ],
+  [
+   "'Probability': preds_private_test})\nresult.to_csv('result.csv',index=0)",
+   "'Probability': preds_private_test})\nresult.to_csv('/work/out/result.csv',index=0)"
+  ],
+  [
+   "test = test.drop(columns=['SeriousDlqin2yrs'])",
+   "test = test.drop(columns=['SeriousDlqin2yrs'], errors='ignore')"
+  ],
+  [
+   "data.NumberOfDependents.fillna(data.NumberOfDependents.mean(),inplace=True)",
+   "data['NumberOfDependents'] = data.NumberOfDependents.fillna(data.NumberOfDependents.mean())"
+  ],
+  [
+   "data.MonthlyIncome.fillna(data.MonthlyIncome.mean(),inplace=True)",
+   "data['MonthlyIncome'] = data.MonthlyIncome.fillna(data.MonthlyIncome.mean())"
+  ],
+  [
+   "test.NumberOfDependents.fillna(test.NumberOfDependents.mean(),inplace=True)",
+   "test['NumberOfDependents'] = test.NumberOfDependents.fillna(test.NumberOfDependents.mean())"
+  ],
+  [
+   "test.MonthlyIncome.fillna(test.MonthlyIncome.mean(),inplace=True)",
+   "test['MonthlyIncome'] = test.MonthlyIncome.fillna(test.MonthlyIncome.mean())"
+  ],
+  [
+   "original_Xtrain.drop(columns=['SeriousDlqin2yrs'], axis = 1)",
+   "original_Xtrain.drop(columns=['SeriousDlqin2yrs'])"
+  ],
+  [
+   "original_Xtest.drop(columns=['SeriousDlqin2yrs'], axis = 1)",
+   "original_Xtest.drop(columns=['SeriousDlqin2yrs'])"
+  ],
+  [
+   "NearMiss().fit_sample(",
+   "NearMiss().fit_resample("
+  ],
+  [
+   "                early_stopping_rounds = 800,\n                verbose_eval = False,",
+   "                callbacks = [lgb.early_stopping(800, verbose=False)],"
+  ]
+ ]
+}

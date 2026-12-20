@@ -1,0 +1,25 @@
+{
+ "competition": "loan-default-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json and patches-noise.json",
+ "holdout": "shared holdout of the competition, regression, not stratified (20.10/2); fill, scaling and PCA fitted on the training part and the holdout together, as the author fits them on train and test (cell 2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 0.81737,
+  "dummy": 0.7696
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.81737,
+  "noise_original": 0.16915,
+  "noise_adapter_pairs": {
+   "0-1": 0.16915,
+   "0-2": 0.1518,
+   "1-2": 0.17345
+  },
+  "threshold": 0.17345,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at seed 0 (max absolute difference 0; 1560 nonzero predictions of 20000 in both); adapter seed 1 also matches the original's noise run (max absolute difference 4.4e-16). compared by hand: the predictions are 0 or the Lasso's value, mostly 0, in a regression competition, and compare.py's median relative difference is nan on zeros (its run printed nan for every noise, the threshold and the divergence, verdict not_equivalent by the nan comparison, and the MAE lines original seed_a 0.81737, seed_b 0.83857, adapter seeds 0/1/2 0.81737/0.83857/0.82251); share of differing predictions instead, adapter seeds 0, 1, 2, original with both samples and the tree at random_state 0 (author run; the author leaves them unseeded, 01.11 (a)) and 1. A repeat at seed 0 gives identical predictions. Transferred submission: cell 18 (combined.csv, the last from the protocol's libraries, 21.10/1): DecisionTreeClassifier codes gate LassoCV. LassoCV picks alpha 10 and zeroes every coefficient, so the Lasso part is its intercept (0.76927 at seed 0); the whole model gives 0 or that value, 1560 nonzero, so it is near-constant, not constant (01.11 (i)); its MAE is worse than the dummy's. Dummy is the median (0) regressor on the same holdout (mean regressor 1.42532). Cell 14's torch network is not carried over (and reads loss as a feature); cell 16 calls the undefined clf_xgb_final (NameError on any data) and is skipped. Compatibility patches: pandas strings as object, matplotlib import removed, AdaBoost algorithm='SAMME' removed (sklearn 1.8+); see patches.md"
+ }
+}

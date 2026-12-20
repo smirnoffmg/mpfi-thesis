@@ -1,0 +1,26 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 42) and patches-noise.json (seed 43)",
+ "holdout": "the shared 20 % of the training table, stratified (20.10/2); 20000 rows, all scored",
+ "carried_over": "the XGBoost booster of cell 108, the only submission (submission_xgb_final.csv, cells 110-114)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.86386,
+  "note": "Hand-typed choices kept as written (04.11 j): the training filter age >= 21 (cell 91, read off the age histograms of cells 28-31; it drops 1 of 80000 training rows, age 0), the input column list (cell 94) and the booster settings eta 0.1, max_depth 3, subsample 0.8, colsample_bytree 0.8, 100 rounds (cell 108). The author fixed the inner split train_test_split(test_size 0.2, random_state 42) on which the booster is fitted (80 % of the training rows); it stays fixed, the booster seed 42 becomes the run's model seed. The test table is imputed by an IterativeImputer fitted on the test rows alone (cell 105, imputer.fit_transform(test_inputs)), transferred as written: 20.0 % of holdout rows have a gap (MonthlyIncome 20.0 %, NumberOfDependents 2.76 %); the imputed MonthlyIncome averages 1478 on the holdout against 4189 on the training rows, NumberOfDependents 0.44 against 0.54. All three MSS columns (RevolvingUtilizationOfUnsecuredLines, NumberOfTimes90DaysLate, NumberOfTime30-59DaysPastDueNotWorse) are regressors of that holdout-only imputer; none is dropped or sets a training filter. IterativeImputer is left unseeded as the author left it: with its defaults it draws nothing at random."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.86386,
+  "noise_original": 0.0058,
+  "noise_adapter_pairs": {
+   "0-1": 0.0056,
+   "0-2": 0.0056,
+   "1-2": 0.005
+  },
+  "threshold": 0.0058,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: the adapter at seed 42 and the original at seed 42 give the same labels on all 20000 holdout rows (ROC AUC 0.86386 both); base run and repeat identical"
+ }
+}

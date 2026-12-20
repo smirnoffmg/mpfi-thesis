@@ -1,0 +1,54 @@
+{
+ "skip_cells": [
+  2,
+  3,
+  10,
+  47,
+  62,
+  71,
+  95,
+  97
+ ],
+ "replace": [
+  [
+   "from sklearn.preprocessing import Imputer #imputing  missing values\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/loan-default-prediction/train_v2.csv.zip\")",
+   "pd.read_csv(\"/private/tmp/shadab-loan/work/train_part.csv\")"
+  ],
+  [
+   ".astype(np.bool)",
+   ".astype(bool)"
+  ],
+  [
+   "round((clf.score(X_train,y_train)).mean(),4)",
+   "round((np.float64(clf.score(X_train,y_train))).mean(),4)"
+  ],
+  [
+   "\n from sklearn.metrics import f1_score",
+   "\nfrom sklearn.metrics import f1_score"
+  ],
+  [
+   "RandomForestClassifier(n_jobs=-1, n_estimators=250)",
+   "RandomForestClassifier(n_jobs=4, n_estimators=250, random_state=0)"
+  ],
+  [
+   "RandomForestClassifier(n_estimators =15)",
+   "RandomForestClassifier(n_estimators =15, random_state=0)"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/loan-default-prediction/test_v2.csv.zip\")",
+   "pd.read_csv(\"/private/tmp/shadab-loan/work/test_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/loan-default-prediction/sampleSubmission.csv\")",
+   "pd.DataFrame({'id': test_data.id, 'loss': 0})"
+  ],
+  [
+   "submission.to_csv(r'SUBMISSION.csv',index=False)",
+   "submission.to_csv(r'/private/tmp/shadab-loan/work/seed_a/SUBMISSION.csv',index=False)"
+  ]
+ ]
+}

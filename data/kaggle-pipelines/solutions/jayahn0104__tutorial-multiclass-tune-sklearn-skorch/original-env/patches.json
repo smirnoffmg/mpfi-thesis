@@ -1,0 +1,86 @@
+{
+ "skip_cells": [
+  31,
+  54,
+  59,
+  64
+ ],
+ "replace": [
+  [
+   "'random_state': 2022\n}",
+   "'random_state': 2022\n}\nimport os\nos.environ['OMP_NUM_THREADS'] = '1'  # torch and xgboost each load a libomp on macOS: segfault or hang otherwise\nimport ray\nray.init(local_mode=True, num_cpus=1, include_dashboard=False, _temp_dir='/private/tmp/r554')  # Ray's socket path <= 103 bytes; trials one at a time\nimport sys, types\n_skopt = types.ModuleType('ray.tune.search.skopt')  # tune-sklearn 0.5.0 imports SkOptSearch, removed from Ray; only search_optimization='bayesian' uses it\n_skopt.SkOptSearch = type('SkOptSearch', (), {})\nsys.modules['ray.tune.search.skopt'] = _skopt\nimport tune_sklearn._trainable as _tt\nfrom sklearn.model_selection import cross_validate as _cv\n_tt.cross_validate = lambda *a, fit_params=None, **k: _cv(*a, params=fit_params, **k)  # scikit-learn 1.6 renamed cross_validate(fit_params) to params\n"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/{}/train.csv'.format(config['data_name']))",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/{}/test.csv'.format(config['data_name']))",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "    n_jobs=-1,\n    random_state=config['random_state'])",
+   "    n_jobs=4,\n    random_state=config['random_state'])"
+  ],
+  [
+   "\nimport plotly.express as px\nfig = px.histogram(normality_df, x='normality', width=400, height=400)\nfig.add_vline(x=threshold, line_width=3, line_dash=\"dash\", line_color=\"red\")\nfig.show()",
+   ""
+  ],
+  [
+   "import plotly.express as px\nfig = px.parallel_coordinates(tune_result_df, color='mean_test_accuracy')\nfig.show()\n\n# --- cell 43",
+   "\n# --- cell 43"
+  ],
+  [
+   "import plotly.express as px\nfig = px.parallel_coordinates(tune_result_df, color='mean_test_accuracy')\nfig.show()\n\n# --- cell 45",
+   "\n# --- cell 45"
+  ],
+  [
+   "import plotly.express as px\nfig = px.parallel_coordinates(tune_result_df, color='mean_test_accuracy')\nfig.show()\n\n# --- cell 47",
+   "\n# --- cell 47"
+  ],
+  [
+   "import plotly.express as px\nfig = px.parallel_coordinates(tune_result_df, color='mean_test_accuracy')\nfig.show()\n\n# --- cell 49",
+   "\n# --- cell 49"
+  ],
+  [
+   "import plotly.express as px\nfig = px.parallel_coordinates(tune_result_df, color='mean_test_accuracy')\nfig.show()\n\n# --- cell 51",
+   "\n# --- cell 51"
+  ],
+  [
+   "import plotly.express as px\nfig = px.parallel_coordinates(tune_result_df, color='mean_test_accuracy')\nfig.show()\n\n# --- cell 57",
+   "\n# --- cell 57"
+  ],
+  [
+   "    RandomForestClassifier(),\n",
+   "    RandomForestClassifier(n_jobs=4),\n"
+  ],
+  [
+   "    XGBClassifier(),\n",
+   "    XGBClassifier(n_jobs=4),\n"
+  ],
+  [
+   "model_name = 'rf'\n\n## Save the optimal hyper parmater values\nbest_cv_df.loc[best_cv_df['model']==model_name, 'best_hyper_param'] = str(tune_search.best_params_)",
+   "model_name = 'rf'\n\n## Save the optimal hyper parmater values\nbest_cv_df.loc[best_cv_df['model']==model_name, 'best_hyper_param'] = str({**tune_search.best_params_, 'n_jobs': 4})  # thread cap of the refits"
+  ],
+  [
+   "model_name = 'xgb'\n\n## Save the optimal hyper parmater values\nbest_cv_df.loc[best_cv_df['model']==model_name, 'best_hyper_param'] = str(tune_search.best_params_)",
+   "model_name = 'xgb'\n\n## Save the optimal hyper parmater values\nbest_cv_df.loc[best_cv_df['model']==model_name, 'best_hyper_param'] = str({**tune_search.best_params_, 'n_jobs': 4})  # thread cap of the refits"
+  ],
+  [
+   "best_cv_df.to_csv('best_cv_results.csv', index=False)",
+   "best_cv_df.to_csv('/work/out/best_cv_results.csv', index=False)"
+  ],
+  [
+   "res_df.to_csv('subission.csv', index=False)",
+   "res_df.to_csv('/work/out/submission.csv', index=False)"
+  ],
+  [
+   "    'loss': ['log'],",
+   "    'loss': ['log_loss'],  # scikit-learn 1.3 renamed loss='log' to 'log_loss'"
+  ],
+  [
+   "    'max_features': ['auto'],",
+   "    'max_features': ['sqrt'],  # scikit-learn 1.3 removed 'auto', which meant 'sqrt' for classifiers"
+  ]
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "skip_cells": [0, 3, 7, 8, 9, 10, 11, 12, 13, 14, 21, 23, 24, 25, 26, 27],
+ "replace": [
+  [
+   "import pandas as pd\nfrom sklearn.feature_selection",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\nfrom sklearn.feature_selection"
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "from sklearn.metrics import plot_confusion_matrix, classification_report\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/costa-rican-household-poverty-prediction/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/costa-rican-household-poverty-prediction/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "train_test_split(X, y, test_size=0.2)",
+   "train_test_split(X, y, test_size=0.2, random_state=42)"
+  ],
+  [
+   "xgbc.fit(X_ros, y_ros);",
+   "xgbc.fit(X_ros, y_ros - 1);  # xgboost 1.6+: no use_label_encoder, classes must be 0..3"
+  ],
+  [
+   "test['Target'] = xgbc.predict(feats_exp).astype(int)",
+   "test['Target'] = (xgbc.predict(feats_exp) + 1).astype(int)"
+  ],
+  [
+   "test[['Id', 'Target']].to_csv('submission.csv', index=False)",
+   "test[['Id', 'Target']].to_csv('/work/out/submission.csv', index=False)"
+  ]
+ ]
+}

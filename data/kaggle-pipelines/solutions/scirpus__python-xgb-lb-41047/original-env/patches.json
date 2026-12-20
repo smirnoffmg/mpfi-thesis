@@ -1,0 +1,6 @@
+{"replace": [
+  ["pd.read_csv('../input/train.csv')", "pd.read_csv('/work/train_part.csv')"],
+  ["pd.read_csv('../input/test.csv')", "pd.read_csv('/work/test_part.csv')"],
+  ["submission.to_csv(\"simplexgbtrain.csv\", index=False)", "submission.to_csv(\"/work/out/simplexgbtrain.csv\", index=False)"],
+  ["submission.to_csv(\"simplexgbtest.csv\", index=False)", "submission.to_csv(\"/work/out/simplexgbtest.csv\", index=False)"]
+]}

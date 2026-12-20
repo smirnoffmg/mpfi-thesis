@@ -1,0 +1,21 @@
+{
+  "id": "sudharshann/lightbgm-optuna",
+  "id_no": 25312594,
+  "title": "LightBGM_Optuna",
+  "code_file": "lightbgm-optuna.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "higgs-boson"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:4dfdfe2be20e8bf9da5eec9d10188e893eb2ab99f08e6aa854fcff0b6bb10823",
+  "machine_shape": "None"
+}

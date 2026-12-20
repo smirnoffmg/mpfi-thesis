@@ -1,0 +1,23 @@
+{
+ "competition": "prudential-life-insurance-assessment",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "carried_over": "random forest (submission_rf.csv); the notebook also writes a network submission and names neither (question 27)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "quadratic_kappa",
+  "adapter": 0.51786
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.51517,
+  "noise_original": 0.112,
+  "noise_adapter_pairs": {
+   "0-1": 0.1119,
+   "0-2": 0.1085,
+   "1-2": 0.1079
+  },
+  "threshold": 0.112,
+  "divergence": 0.1111,
+  "rule": "20.10/6, 20.10/7, 20.10/10"
+ }
+}

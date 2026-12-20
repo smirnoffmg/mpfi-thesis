@@ -1,0 +1,24 @@
+{
+  "id": "hmendonca/lightgbm-predictions-explained-with-shap-0-796",
+  "id_no": 1438465,
+  "title": "LightGBM Predictions Explained with SHAP [0.796]",
+  "code_file": "lightgbm-predictions-explained-with-shap-0-796.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "feature engineering",
+    "gradient boosting"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "home-credit-default-risk"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

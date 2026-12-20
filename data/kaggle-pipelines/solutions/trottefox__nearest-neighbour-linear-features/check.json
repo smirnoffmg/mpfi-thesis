@@ -1,0 +1,29 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "original_env": [
+  "original-env/patches.json",
+  "original-env/patches-noise.json"
+ ],
+ "holdout": "the competition's shared holdout (20.10/2): 20000 of 100000 rows, stratified; 80000 training rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.77948,
+  "dummy": 0.5,
+  "note": "No FLAG applies: every MSS column reaches the forest raw (v22 and v56 factorized on the training part, unseen -1; v50 rounded to 5 decimals); v22 also through its four character codes v22-1..v22-4 and the linear groups. Probe of the adapter at seed 12 on a 12500-row sample of the perturbed frame (10000 training rows): mean_imputation, zero_fill and gaussian_noise at doses 0.01 and 1.0 on v22, v50, v56 run (e.g. zero_fill(v22) AUC 0.72701), the other noise doses 0.03, 0.1, 0.3 from reading the code; candidates (screening only) partial_missing, partial_missing_mnar, sentinel, outliers, unit_error, precision_loss, column_swap (v22<->v56), category_typo, monotone_scale all run where applicable, slice_offset and column_swap on v50 not applicable (no second numeric MSS column); 0 cells raise, none drops a column. zero_fill writes '__ces_missing__' into v22: longer than four characters, the '@' padding adds nothing and the codes take its first four characters. Exact-value step: the author fills every gap with -999, so a sentinel of -999 in v50 becomes indistinguishable from a gap. Seeds rule: the author's rnd = 12 seeds Python's random (column shuffle of the grouping, l. 21, 37) and ExtraTrees (l. 123); the run's seed goes to both, seed 12 is the author's run. Which columns form the 20 linear groups depends on the run's seed and on the training target (02.11 c: least-squares fits to the training target, no holdout label), so it also changes under perturbations (at seed 12 v22 is in group ['v12','v36','v22'] and v50 in ['v50','v80','v113'], v56 in none); every MSS column still reaches the forest raw. 04.11 (j): drop_list of 18 columns (l. 102), the -999 fill, the '@@@@' padding of v22, n_ft = 20 and max_elts = 3 (l. 22–23) and the ExtraTrees hyperparameters (l. 122–123) are hand-typed by the author, chosen on the full Kaggle train; the v91 drop is also in the accepted khaledfayed__xgb-quick-hack1. 20.10/7 patches in both adapter and original: strings as object (pandas 3), normalize dropped (ignored with fit_intercept=False), log_loss input clipped to [1e-15, 1 - 1e-15] as the old library did (unverified). library drift (05.11 s): LinearRegression in scikit-learn 1.9 passes tol=1e-6 as lstsq cond, the author's version had no such cut (unverified effect)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.77948,
+  "noise_original": 0.0369,
+  "noise_adapter_pairs": {
+   "0-1": 0.0415,
+   "0-2": 0.0413,
+   "1-2": 0.0427
+  },
+  "threshold": 0.0427,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "Labels at the class share: 0 of 20000 differ at seed 12; scores of one extra adapter fit at seed 12 against the original's submission read with float_precision='round_trip': max abs difference 2.2e-16 on 298 of 20000 rows (same 20 linear groups; the original's forest predicts on 4 threads, the adapter's on one, which adds the trees in another order). Repeat of the adapter at seed 12: identical labels and AUC. Original seed_b = rnd 13."
+ }
+}

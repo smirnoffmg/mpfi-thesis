@@ -1,0 +1,113 @@
+{
+ "skip_cells": [
+  3,
+  5,
+  7,
+  22,
+  25,
+  65,
+  74,
+  80,
+  86,
+  87,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  118
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import xgboost as xgs\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import matplotlib.gridspec as gridspec\n",
+   ""
+  ],
+  [
+   "from mlxtend import classifier\n",
+   ""
+  ],
+  [
+   "plt.style.use('fivethirtyeight')\n",
+   ""
+  ],
+  [
+   "import shap\n",
+   ""
+  ],
+  [
+   "import catboost as ctb",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/GiveMeSomeCredit/cs-training.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "testData = pd.read_csv('/kaggle/input/GiveMeSomeCredit/cs-test.csv')",
+   "testData = pd.read_csv('/work/test_part.csv')\ntestData.insert(1, 'SeriousDlqin2yrs', np.nan)  # cs-test.csv has the empty target column, cell 18 drops it"
+  ],
+  [
+   "finalTrain = finalTrain[-((finalTrain",
+   "finalTrain = finalTrain[~((finalTrain"
+  ],
+  [
+   "finalTrain['MonthlyIncome'].fillna(finalTrain['MonthlyIncome'].median(), inplace=True)",
+   "finalTrain['MonthlyIncome'] = finalTrain['MonthlyIncome'].fillna(finalTrain['MonthlyIncome'].median())"
+  ],
+  [
+   "finalTrain['NumberOfDependents'].fillna(0, inplace = True)",
+   "finalTrain['NumberOfDependents'] = finalTrain['NumberOfDependents'].fillna(0)"
+  ],
+  [
+   "finalTest['MonthlyIncome'].fillna(finalTrain['MonthlyIncome'].median(), inplace=True)",
+   "finalTest['MonthlyIncome'] = finalTest['MonthlyIncome'].fillna(finalTrain['MonthlyIncome'].median())"
+  ],
+  [
+   "finalTest['NumberOfDependents'].fillna(0, inplace = True)",
+   "finalTest['NumberOfDependents'] = finalTest['NumberOfDependents'].fillna(0)"
+  ],
+  [
+   "finalData['MonthlyIncomePerPerson'].fillna(0, inplace=True)",
+   "finalData['MonthlyIncomePerPerson'] = finalData['MonthlyIncomePerPerson'].fillna(0)"
+  ],
+  [
+   "finalData['MonthlyDebt'].fillna(finalData['DebtRatio'],inplace=True)",
+   "finalData['MonthlyDebt'] = finalData['MonthlyDebt'].fillna(finalData['DebtRatio'])"
+  ],
+  [
+   "lgbDF.to_csv('submission.csv', index=False)",
+   "lgbDF.to_csv('/work/out/submission.csv', index=False)"
+  ]
+ ]
+}

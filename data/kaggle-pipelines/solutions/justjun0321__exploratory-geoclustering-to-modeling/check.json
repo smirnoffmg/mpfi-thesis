@@ -1,0 +1,25 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "shared 20 % of the 100 000-row check-data frame (20.10/2), 20 000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmse",
+  "adapter": 6.911943,
+  "dummy": 10.008634
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 6.91194,
+  "noise_original": 0.032,
+  "noise_adapter_pairs": {
+   "0-1": 0.0319,
+   "0-2": 0.0322,
+   "1-2": 0.0316
+  },
+  "threshold": 0.0322,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: predictions differ by at most 3.6e-15 (CSV text round trip), 17 933 of 20 000 bitwise equal; the author seeds the split (42) and the forest (21) but not the two KMeans, which are seeded by 01.11 (a): 21 in the author's run (22 in the noise run), the model seed in the adapter (author's seed 21); cleaning of cells 7-23 exercised on the training part (80 000 -> 75 141 rows), the forest is fitted on the author's 70 % of them; REVIEW: one holdout row (82195) has no dropoff coordinates, which KMeans.predict refuses, so the clustering input of the test takes fillna(0) in both the original and the adapter, a patch beyond input and output; the adapter is deterministic (repeat at seed 21 identical)"
+ }
+}

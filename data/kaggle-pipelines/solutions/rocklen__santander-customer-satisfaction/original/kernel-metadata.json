@@ -1,0 +1,23 @@
+{
+  "id": "rocklen/santander-customer-satisfaction",
+  "id_no": 25831055,
+  "title": "\ud83d\udd7a Santander Customer Satisfaction \ud83d\udd7a",
+  "code_file": "santander-customer-satisfaction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-customer-satisfaction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:f9d385c9827d93e78614c0a565c3ae6d5926386901a9ca70eb9d9674e04dbbde",
+  "machine_shape": "Gpu"
+}

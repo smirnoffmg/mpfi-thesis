@@ -1,0 +1,72 @@
+{
+ "skip_cells": [
+  6,
+  8,
+  19,
+  28,
+  30,
+  32,
+  37,
+  39,
+  43,
+  45,
+  47,
+  49,
+  51,
+  53,
+  54,
+  56,
+  58,
+  66
+ ],
+ "replace": [
+  [
+   "import pandas_profiling\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "TRAIN_PATH = '../input/new-york-city-taxi-fare-prediction/train.csv'",
+   "TRAIN_PATH = '/work/train_part.csv'"
+  ],
+  [
+   "TEST_PATH = '../input/new-york-city-taxi-fare-prediction/test.csv'",
+   "TEST_PATH = '/work/test_part.csv'"
+  ],
+  [
+   "    'metric' : 'rmse'\n}",
+   "    'metric' : 'rmse',\n    'num_threads': 4\n}"
+  ],
+  [
+   "    'metric': 'rmse'\n}",
+   "    'metric': 'rmse',\n    'num_threads': 4,\n    'seed': 1\n}"
+  ],
+  [
+   "submission.to_csv('submission_10_10_20_comb.csv', index=False)",
+   "submission.to_csv('/work/out/submission.csv', index=False)"
+  ],
+  [
+   "lgbm.Dataset(x_train, y_train, silent=True)",
+   "lgbm.Dataset(x_train, y_train)"
+  ],
+  [
+   "lgbm.Dataset(x_val, y_val, silent=True)",
+   "lgbm.Dataset(x_val, y_val)"
+  ],
+  [
+   "valid_sets=lgbm_val, verbose_eval=100)",
+   "valid_sets=lgbm_val, callbacks=[lgbm.log_evaluation(100)])"
+  ],
+  [
+   "test = modelling_features(test)",
+   "test = modelling_features(test.fillna(0))"
+  ]
+ ]
+}

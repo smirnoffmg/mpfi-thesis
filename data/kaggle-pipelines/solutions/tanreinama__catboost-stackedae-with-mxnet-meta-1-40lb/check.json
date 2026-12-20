@@ -1,0 +1,7 @@
+{
+ "competition": "santander-value-prediction-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: a neural network without an sklearn-compatible step (hypothesis.md, replacement reasons). The submitted CatBoostRegressor (original/catboost-stackedae-with-mxnet-meta-1-40lb.py, lines 213-237) is trained on X_all, which includes manifold_X (line 209): the bottleneck features of a stacked autoencoder written in MXNet Gluon (lines 31-162: Model(Block) with eight nn.Dense layers, layer-wise pretraining and fine-tuning with Adam, model.manifold at lines 153-159; called at lines 175-177). MXNet is not one of the libraries the protocol allows (21.10/1: sklearn, xgboost, lightgbm, catboost), and the script writes only this one submission (lines 241-244), so no other model can be chosen under 21.10/1. Dropping the autoencoder features or rewriting the network in another library would remove or replace the author's computation."
+ }
+}

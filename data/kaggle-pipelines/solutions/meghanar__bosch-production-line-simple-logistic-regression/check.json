@@ -1,0 +1,24 @@
+{
+ "competition": "bosch-production-line-performance",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author seeds), patches-noise.json (noise run)",
+ "holdout": "the shared 20 % holdout (20.10/2), all 20000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.600729
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.60073,
+  "noise_original": 0.0086,
+  "noise_adapter_pairs": {
+   "0-1": 0.0086,
+   "0-2": 0.0085,
+   "1-2": 0.0027
+  },
+  "threshold": 0.0086,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; undefined train_data_num in cell 2 read as train_num in both (02.11 e, supported by the printed 174 columns); unseeded draws of cell 7 seeded (01.11 a); none of the MSS columns survives the author's column filter"
+ }
+}

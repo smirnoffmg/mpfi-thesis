@@ -1,0 +1,7 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data — every feature set rests on non-competition inputs joined by trip id or pickup hour: OSRM fastest routes (oscarleo/new-york-city-taxi-with-osrm; inner merge on id, cell 7, gives total_distance, total_travel_time, number_of_steps, street/step features), the author's own pickup/dropoff city tables (nyc-tax-train-test-remain, -2; not listed in kernel-metadata dataset_sources), the Zillow NY neighborhoods shapefile (jackcook/neighborhoods-in-new-york, county mapping) and hourly weather (selfishgene/historical-hourly-weather-data); cell 3"
+ }
+}

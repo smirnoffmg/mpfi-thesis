@@ -1,0 +1,24 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 42), patches-noise.json (seed 43)",
+ "holdout": "the competition's shared holdout, 20 % of rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 1.98674,
+  "dummy": 3.02509,
+  "model": "mean of expm1 of RandomForestRegressor, XGBRegressor and LightGBM on log1p(revenue) (cells 110, 115-124); the last submission, cell 126 (21.10/1)",
+  "review": "REVIEW: cell 9 replaces budgets and revenues of 44 training ids by values typed in by hand 'based on Discussion forums' (cell 8) — external facts typed in as constants, which the brief keeps as REVIEW. Closest rule: 04.11 (j), hand-typed choices transferred as written; it does not settle the case because the values are not choices made on the Kaggle train but facts from outside the notebook, and (f) does not fit either, since nothing is derived from the Kaggle train. Transferred as written: the fixes apply to the training part only, as the author applies them to `train`. Four of them change training targets (ids 16, 313, 451, 1865, none in our holdout); five corrected budget ids (513, 640, 1007, 1112, 2252) lie in our holdout and stay uncorrected, as in the original run on test_part. Cell 10 fixes budgets of Kaggle test ids 3033+ only, none in our holdout.",
+  "note": "Transferred as written per 04.11 (j): the column list of cell 40, the forest hyperparameters of cell 110 (20 trees, min_samples_leaf 4, max_features 0.3, chosen on the author's 10 % validation in cells 102-108), the XGBoost and LightGBM settings of cells 115 and 118, the 2017 date cutoff of cell 63, 'Released' and '10/19/2001' for missing test values (cells 49, 62; no missing status or release date in our holdout). Preprocessing over training and test rows together: LabelEncoder of original_language, status and collection_name fitted on train+test (cells 47, 50, 72). The holdout is filled with training statistics only (median positive budget, median runtime). Cell 53 makes homepage the constant 1 (the second line tests notnull after the first filled every null), kept. MSS columns: production_companies and cast are replaced by the length of their parsed lists (cell 72); budget has its zeros filled with the training part's median positive budget and flagged (26.3 % of holdout rows are zero), and the author's hand fixes of cell 9 overwrite it on training rows. No training filter. Seeds: the forest's random_state 42 becomes the model seed; XGBoost (default seed 0) and LightGBM (default seeds 2/3/1): library default seed replaced by the run seed; the split's random_state 42 (cell 77) stays fixed. The author prints validation scores but the stored notebook has no outputs, so condition 3 is judged against the constant expm1(mean log1p) on the same split."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1.98674,
+  "noise_original": 0.0933,
+  "noise_adapter": 0.0879,
+  "threshold": 0.0933,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match: all 600 holdout predictions of the adapter at seed 42 equal the original's seed-42 submission. Compatibility patches in patches.md (object strings, homepage cast to int after a loc assignment to every row, dt.isocalendar().week, xgboost and LightGBM early stopping API, tqdm outside Jupyter); the homepage cast follows the pandas 1.3.0 whatsnew, the old behaviour for an all-True boolean mask is unverified by a run."
+ }
+}

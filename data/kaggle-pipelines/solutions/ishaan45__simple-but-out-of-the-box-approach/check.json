@@ -1,0 +1,22 @@
+{
+ "competition": "santander-value-prediction-challenge",
+ "original_env": "adapter env, input and output only (20.10/7): patches.json (seed 0), patches-noise.json (seed 1)",
+ "holdout": "the shared holdout of 20.10/2: 892 of 4459 rows, training part 3567",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 1.874,
+  "dummy": 1.70903,
+  "note": "SelectKBest(mutual_info_regression, k=200) -> MaxAbsScaler -> Lasso(alpha=1e-7, max_iter=10000) on log1p(target), as in cells 22, 32-37. mutual_info_regression is unseeded in cell 32: seeded with the model seed (01.11 a). Cell 35 fits MaxAbsScaler again on the test (te_data = scaler.fit_transform(X_te)): the holdout is scaled by its own maximum absolute values, transferred as written (known open question, test with its own statistics); it affects all 892 holdout rows and all 200 selected columns; holdout/training max-abs ratio over the selected columns at seed 0: median 0.670, range 0.150-3.512. All three MSS columns (f190486d6, 024c577b9, 5c6487af1) are among the 200 selected at seed 0 and are scaled on the holdout alone: max abs 72400000, 72200000, 115538000 on the holdout against 319612000 on training for each. The hand-typed k=200, alpha=1e-7 and max_iter=10000 are the author's choices (04.11 j; the notebook shows no search for them). The notebook prints no validation score. Adapter RMSLE 1.874 is worse than the constant expm1(mean log1p) at 1.709; with the scaler fitted on training instead (a diagnostic run, not the transfer) it is 1.653, so the own-statistics scaling of cell 35 accounts for the loss; 22 of 892 holdout predictions exceed 1e8 against a holdout target maximum of 4e7. The clip in cell 38 is commented out by the author; the score clips negatives to 0 (none occur at seed 0)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1.874,
+  "noise_original": 0.1152,
+  "noise_adapter": 0.1152,
+  "threshold": 0.1152,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "compare.py prints divergence 0.0000; predictions differ from the original's at most by 2.2e-16 relative (last bit). Adapter noise by pairs 0-1 0.1152, 0-2 0.0886, 1-2 0.1127. Original runs with random_state 0 (author run) and 1 (noise run) of mutual_info_regression; adapter seed 0 compared with the author run."
+ }
+}

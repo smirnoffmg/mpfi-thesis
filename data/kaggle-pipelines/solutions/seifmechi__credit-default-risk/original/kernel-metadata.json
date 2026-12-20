@@ -1,0 +1,27 @@
+{
+  "id": "seifmechi/credit-default-risk",
+  "id_no": 41056169,
+  "title": "Credit Default Risk",
+  "code_file": "credit-default-risk.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "feature engineering",
+    "exploratory data analysis",
+    "ensembling",
+    "random forest",
+    "intermediate"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "home-credit-default-risk"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:2b87137d46eb423469ea86ac4507cdab734e9d2637fd5ee7fc7f25480001aed6",
+  "machine_shape": "None"
+}

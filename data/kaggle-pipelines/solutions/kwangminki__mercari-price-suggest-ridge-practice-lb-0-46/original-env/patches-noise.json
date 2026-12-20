@@ -1,0 +1,48 @@
+{
+ "skip_cells": [
+  13,
+  14
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv('/kaggle/working/train.tsv', sep='\\t')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/working/test_stg2.tsv', sep='\\t')",
+   "pd.read_csv('/work/test_part.csv').rename(columns={'train_id': 'test_id'})"
+  ],
+  [
+   "from lightgbm import LGBMRegressor\n",
+   ""
+  ],
+  [
+   "combined_matrix_train = (X_name[:1482535], X_descp[:1482535], X_brand_name[:1482535], X_item_condition_id[:1482535], X_shipping[:1482535],\n                   X_category_1[:1482535], X_category_2[:1482535], X_category_3[:1482535])",
+   "n_train = len(train_df)  # the author's 1482535: the row count of the full Kaggle train\ncombined_matrix_train = (X_name[:n_train], X_descp[:n_train], X_brand_name[:n_train], X_item_condition_id[:n_train], X_shipping[:n_train],\n                   X_category_1[:n_train], X_category_2[:n_train], X_category_3[:n_train])"
+  ],
+  [
+   "combined_matrix_test = (X_name[1482535:], X_descp[1482535:], X_brand_name[1482535:], X_item_condition_id[1482535:], X_shipping[1482535:],\n                   X_category_1[1482535:], X_category_2[1482535:], X_category_3[1482535:])",
+   "combined_matrix_test = (X_name[n_train:], X_descp[n_train:], X_brand_name[n_train:], X_item_condition_id[n_train:], X_shipping[n_train:],\n                   X_category_1[n_train:], X_category_2[n_train:], X_category_3[n_train:])"
+  ],
+  [
+   "mercari_df.drop(columns=['train_id', 'test_id'], axis = 1)",
+   "mercari_df.drop(columns=['train_id', 'test_id'])"
+  ],
+  [
+   "finals.to_csv('submission.csv'",
+   "finals.to_csv('/work/out/submission.csv'"
+  ],
+  [
+   "Ridge(solver = \"lsqr\", fit_intercept=False)",
+   "Ridge(solver = \"lsqr\", fit_intercept=False, random_state=1)"
+  ]
+ ]
+}

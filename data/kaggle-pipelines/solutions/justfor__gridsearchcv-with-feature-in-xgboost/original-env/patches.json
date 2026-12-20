@@ -1,0 +1,44 @@
+{
+ "replace": [
+  [
+   "from sklearn.cross_validation import *\n",
+   ""
+  ],
+  [
+   "import evaluation\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/training.csv\")",
+   "pd.read_csv(\"train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"test_part.csv\")"
+  ],
+  [
+   "check_agreement = pd.read_csv('../input/check_agreement.csv')\ncheck_correlation = pd.read_csv('../input/check_correlation.csv')\n",
+   ""
+  ],
+  [
+   "check_agreement = add_features(check_agreement)\ncheck_correlation = add_features(check_correlation)\n",
+   ""
+  ],
+  [
+   "train_eval = train[train['min_ANNmuon'] > 0.4]\n",
+   ""
+  ],
+  [
+   "agreement_probs= 0.5*rf.predict_proba(check_agreement[features])[:,1] + 0.5* gbm.predict(xgb.DMatrix(check_agreement[features]))\n#agreement_probs= 0.4*rf.predict_proba(check_agreement[features])[:,1] + 0.4* gbm.predict(xgb.DMatrix(check_agreement[features])) + 0.2*rf1.predict_proba(check_agreement[features])[:,1]\n\nprint('Checking agreement...')\nks = evaluation.compute_ks(\n\tagreement_probs[check_agreement['signal'].values == 0],\n\tagreement_probs[check_agreement['signal'].values == 1],\n\tcheck_agreement[check_agreement['signal'] == 0]['weight'].values,\n\tcheck_agreement[check_agreement['signal'] == 1]['weight'].values)\nprint ('KS metric 0.5:', ks, ks < 0.09)\n",
+   ""
+  ],
+  [
+   "print ('Calculating AUC...')\ntrain_eval_probs_rf = rf.predict_proba(train_eval[features])[:,1]\nAUC = evaluation.roc_auc_truncated(train_eval['signal'], train_eval_probs_rf)\nprint ('AUC UB ', AUC)\n\ntrain_eval_probs_gbm = gbm.predict(xgb.DMatrix(train_eval[features]))\nAUC = evaluation.roc_auc_truncated(train_eval['signal'], train_eval_probs_gbm)\nprint ('AUC XGB', AUC)\n\n#train_eval_probs_rf1 = rf1.predict_proba(train_eval[features])[:,1]\n#AUC3 = evaluation.roc_auc_truncated(train_eval['signal'], train_eval_probs_rf1)\n#print ('AUC RF', AUC3)\n\ntrain_eval_probs = 0.5*train_eval_probs_rf + 0.5*train_eval_probs_gbm\nAUC = evaluation.roc_auc_truncated(train_eval['signal'], train_eval_probs)\nprint ('AUC 0.5', AUC)\n\ntrain_eval_probs = 0.6*train_eval_probs_rf + 0.4*train_eval_probs_gbm\nAUC = evaluation.roc_auc_truncated(train_eval['signal'], train_eval_probs)\nprint ('AUC 0.6', AUC)\n\n#train_eval_probs = 0.4*train_eval_probs_rf + 0.4*train_eval_probs_gbm + 0.2*train_eval_probs_rf1\n#AUC = evaluation.roc_auc_truncated(train_eval['signal'], train_eval_probs)\n#print ('AUC 3x 0.4', AUC)\n",
+   ""
+  ],
+  [
+   "submission.to_csv(\"ub_xgboost_6_4_submission.csv\", index=False)",
+   "submission.to_csv(\"out/ub_xgboost_6_4_submission.csv\", index=False)"
+  ]
+ ]
+}

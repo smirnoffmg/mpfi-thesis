@@ -1,0 +1,7 @@
+{
+ "competition": "higgs-boson",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the notebook's only submission (cells 89, 92, submission_Rnn.csv) comes from a TensorFlow/Keras recurrent network on the row-normalised features (sklearn normalize, cell 83) reshaped to (30, 1) sequences: LSTM 60 (return_sequences, recurrent_dropout 0.1), LSTM 60, Dense 128, dropout 0.2, Dense 1 with LeakyReLU, trained with MeanSquaredLogarithmicError, adam, 40 epochs, batch 100, ReduceLROnPlateau/EarlyStopping/ModelCheckpoint on the StratifiedShuffleSplit validation part (cells 84, 87, 90); the logistic regression, decision trees, random forests and xgboost of cells 32-69 are exploratory comparisons on the author's own train_test_split and never write a submission (cell 62 even uses xgb_pars before cell 66 defines it), so by 21.10/1 the author's chosen model is the network"
+ }
+}

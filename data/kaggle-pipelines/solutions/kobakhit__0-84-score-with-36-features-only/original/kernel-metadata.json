@@ -1,0 +1,21 @@
+{
+  "id": "kobakhit/0-84-score-with-36-features-only",
+  "id_no": 46646,
+  "title": "~0.83 score with 36 features only",
+  "code_file": "0-84-score-with-36-features-only.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-customer-satisfaction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

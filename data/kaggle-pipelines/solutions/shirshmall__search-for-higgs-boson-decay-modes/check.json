@@ -1,0 +1,7 @@
+{
+ "competition": "higgs-boson",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — every trained classifier is a neural network on the IterativeImputer(XGBRegressor)-imputed features: a Keras MLP Dense 100-50-1 (cells 28-29), a keras_tuner Hyperband MLP with BatchNormalization (cells 32-37) and the last model, a PyTorch MLP Linear 200-100-1 with dropout 0.1, BCEWithLogitsLoss, Adam, 20 epochs (cells 46-54); XGBClassifier, RandomForestClassifier and MLPClassifier are imported in cell 3 but never used, XGBRegressor serves only as the imputer's estimator (cell 23), and the notebook writes no submission, so by 21.10/1 there is no model on the protocol's libraries to carry over"
+ }
+}

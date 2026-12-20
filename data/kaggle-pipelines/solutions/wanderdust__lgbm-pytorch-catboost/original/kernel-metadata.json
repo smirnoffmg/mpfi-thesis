@@ -1,0 +1,23 @@
+{
+  "id": "wanderdust/lgbm-pytorch-catboost",
+  "id_no": 3474594,
+  "title": "LGBM+Pytorch+CatBoost",
+  "code_file": "lgbm-pytorch-catboost.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "music"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:d5cff4b8aaeb8c1d7262bd7b313cc580bc5e7451930dbcc0cefdf6331c9fcb3a",
+  "machine_shape": "NvidiaTeslaT4"
+}

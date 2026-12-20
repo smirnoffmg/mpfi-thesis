@@ -1,0 +1,88 @@
+{
+ "skip_cells": [
+  6,
+  7
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "'../input/home-credit-default-risk/application_train.csv'",
+   "'/work/application_train.csv'"
+  ],
+  [
+   "'../input/home-credit-default-risk/application_test.csv'",
+   "'/work/application_test.csv'"
+  ],
+  [
+   "'../input/home-credit-default-risk/bureau_balance.csv'",
+   "'/work/bureau_balance.csv'"
+  ],
+  [
+   "'../input/home-credit-default-risk/bureau.csv'",
+   "'/work/bureau.csv'"
+  ],
+  [
+   "'../input/home-credit-default-risk/installments_payments.csv'",
+   "'/work/installments_payments.csv'"
+  ],
+  [
+   "'../input/home-credit-default-risk/POS_CASH_balance.csv'",
+   "'/work/POS_CASH_balance.csv'"
+  ],
+  [
+   "'../input/home-credit-default-risk/credit_card_balance.csv'",
+   "'/work/credit_card_balance.csv'"
+  ],
+  [
+   "'../input/home-credit-default-risk/previous_application.csv'",
+   "'/work/previous_application.csv'"
+  ],
+  [
+   "pd.get_dummies(CCB, columns= ['NAME_CONTRACT_STATUS'] )",
+   "pd.get_dummies(CCB, columns= ['NAME_CONTRACT_STATUS'], dtype=np.uint8)"
+  ],
+  [
+   "from lightgbm import LGBMClassifier\n",
+   "from lightgbm import LGBMClassifier, early_stopping, log_evaluation\n"
+  ],
+  [
+   "df['DAYS_EMPLOYED'].replace(365243, np.nan, inplace = True)",
+   "df['DAYS_EMPLOYED'] = df['DAYS_EMPLOYED'].replace(365243, np.nan)"
+  ],
+  [
+   "eval_metric = 'auc', verbose = 200, early_stopping_rounds = 200)",
+   "eval_metric = 'auc', callbacks = [early_stopping(200), log_evaluation(200)])"
+  ],
+  [
+   "if df_prev[i].dtypes == \"O\":",
+   "if df_prev[i].dtypes == \"O\" or pd.api.types.is_string_dtype(df_prev[i]):"
+  ],
+  [
+   "df = df.append(test_df).reset_index()",
+   "df = pd.concat([df, test_df]).reset_index()"
+  ],
+  [
+   "n_jobs = -1,\n                n_estimators",
+   "n_jobs = 4,\n                n_estimators"
+  ],
+  [
+   "test_df[['SK_ID_CURR', 'TARGET']].to_csv(\"submission_lightgbm.csv\", index= False)",
+   "test_df[['SK_ID_CURR', 'TARGET']].to_csv(\"/work/out/submission_lightgbm.csv\", index= False, float_format='%.17g')"
+  ],
+  [
+   "    display_importances(feature_importance_df)\n",
+   ""
+  ],
+  [
+   "silent=-1,",
+   "random_state=1,\n                silent=-1,"
+  ]
+ ]
+}

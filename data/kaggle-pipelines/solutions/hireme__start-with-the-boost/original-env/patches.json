@@ -1,0 +1,25 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "check_output([\"ls\", \"../input\"])",
+   "check_output([\"ls\", \"/work/\"])"
+  ],
+  [
+   "pd.read_csv('../input/train.csv', na_values=\"-1\")",
+   "pd.read_csv('/work/train_part.csv', na_values=\"-1\")"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', na_values=\"-1\")",
+   "pd.read_csv('/work/test_part.csv', na_values=\"-1\")"
+  ],
+  [
+   "gradient_iterations = i+1",
+   "leaf_estimation_iterations = i+1"
+  ],
+  [
+   "sub.to_csv('cat_predicts.csv', index=False)",
+   "sub.to_csv('/work/seed_a/cat_predicts.csv', index=False)"
+  ]
+ ]
+}

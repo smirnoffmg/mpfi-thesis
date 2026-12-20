@@ -1,0 +1,24 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/private/tmp/gp79/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/private/tmp/gp79/work/test_part.csv')"
+  ],
+  [
+   "if train[c].dtype == 'object':",
+   "if train[c].dtype == 'object' or pd.api.types.is_string_dtype(train[c]):"
+  ],
+  [
+   "    'silent': 1\n}",
+   "    'silent': 1,\n    'seed': 42\n}"
+  ],
+  [
+   "output.to_csv('submission_baseLine.csv', index=False)",
+   "output.to_csv('/private/tmp/gp79/work/seed_a/submission_baseLine.csv', index=False)"
+  ]
+ ]
+}

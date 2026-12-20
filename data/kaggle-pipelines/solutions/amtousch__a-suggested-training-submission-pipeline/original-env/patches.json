@@ -1,0 +1,24 @@
+{
+ "replace": [
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "exec(open(\"../input/evaluation.py\").read())",
+   "exec(open(\"/work/evaluation.py\").read())"
+  ],
+  [
+   "    #result.to_csv(submission_name, index=False, sep=',')",
+   "    result.to_csv('/work/out/submission.csv', index=False)"
+  ],
+  [
+   "submissions.ix[pd.pnow('s')] = [id_submission, validation_auc]",
+   "submissions.loc[pd.Period.now('s')] = [id_submission, validation_auc]"
+  ],
+  [
+   "    folder = '../input/'",
+   "    folder = '/work/'"
+  ]
+ ]
+}

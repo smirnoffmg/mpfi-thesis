@@ -1,0 +1,249 @@
+{
+ "skip_cells": [
+  6,
+  8,
+  10,
+  12,
+  15,
+  18,
+  22,
+  25,
+  27,
+  30,
+  31,
+  33,
+  36,
+  38,
+  39,
+  41,
+  46,
+  50,
+  52,
+  58,
+  59,
+  61,
+  64,
+  66,
+  75,
+  77,
+  84,
+  86,
+  87,
+  90,
+  94,
+  97,
+  108,
+  112,
+  113,
+  120,
+  121,
+  122,
+  124,
+  126,
+  128,
+  130,
+  132,
+  134,
+  135,
+  137,
+  139,
+  141,
+  143,
+  149,
+  153,
+  156,
+  171,
+  173,
+  174,
+  175,
+  177,
+  178,
+  179,
+  180,
+  181,
+  184,
+  186,
+  188,
+  190,
+  198,
+  201,
+  203,
+  204,
+  206,
+  207,
+  208,
+  210,
+  211,
+  212,
+  214,
+  216,
+  218,
+  220,
+  222,
+  224,
+  226,
+  227,
+  234,
+  236,
+  247,
+  249,
+  253,
+  254,
+  261,
+  263,
+  265,
+  267,
+  269,
+  271,
+  272,
+  274,
+  275,
+  276,
+  278,
+  279,
+  282,
+  283,
+  285,
+  289,
+  290,
+  292,
+  294,
+  295,
+  297,
+  299,
+  300,
+  302,
+  304,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310,
+  312,
+  314,
+  315,
+  316,
+  319,
+  320,
+  321,
+  323,
+  324,
+  326,
+  329,
+  330,
+  331,
+  332,
+  334,
+  335,
+  336,
+  337,
+  338,
+  340,
+  344,
+  346,
+  348,
+  350,
+  352,
+  353,
+  355
+ ],
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "submission.to_csv('gmb_10fold_selected.csv', index = False)",
+   "submission.to_csv('out/gmb_10fold_selected.csv', index = False)"
+  ],
+  [
+   "# Visualization\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "plt.style.use('fivethirtyeight')\nplt.rcParams['font.size'] = 18\nplt.rcParams['patch.edgecolor'] = 'k'",
+   ""
+  ],
+  [
+   "plot_categoricals('hhsize-diff', 'Target', heads)",
+   ""
+  ],
+  [
+   "plot_categoricals('walls', 'Target', heads)",
+   ""
+  ],
+  [
+   "plot_categoricals('walls+roof+floor', 'Target', heads, annotate=False)",
+   ""
+  ],
+  [
+   "sns.violinplot('bonus', 'Target', data = heads,\n                figsize = (10, 6));\nplt.title('Target vs Bonus Variable');",
+   ""
+  ],
+  [
+   "plot_categoricals('inst', 'Target', ind, annotate = False);",
+   ""
+  ],
+  [
+   "plt.figure(figsize = (10, 8))\nsns.violinplot('Target', 'escolari/age', data = ind);",
+   ""
+  ],
+  [
+   "from IPython.display import display",
+   "display = print  # IPython is not in the environment; display only prints"
+  ],
+  [
+   "data = train.append(test, ignore_index = True)",
+   "data = pd.concat([train, test], ignore_index = True)  # DataFrame.append is gone in pandas 2"
+  ],
+  [
+   "ind_agg = ind.drop(columns = 'Target').groupby('idhogar').agg(['min', 'max', 'sum', 'count', 'std', range_])",
+   "# pandas 0.23 left out, silently, a column on which one of the functions failed (Id: std of\n# strings; rez_esc-missing: range of booleans); pandas 3 raises instead.\n_ind = ind.drop(columns = 'Target')\n_results, _keys = [], []\nfor _col in _ind.columns.drop('idhogar'):\n    try:\n        _results.append(_ind.groupby('idhogar')[_col].agg(['min', 'max', 'sum', 'count', 'std', range_]))\n    except TypeError:\n        continue\n    _keys.append(_col)\nind_agg = pd.concat(_results, keys = _keys, axis = 1)"
+  ],
+  [
+   "corr_matrix = ind_agg.corr()\n\n# Select upper triangle of correlation matrix\nupper = corr_matrix.where(np.triu(np.ones(corr_matrix.shape), k=1).astype(np.bool))",
+   "corr_matrix = ind_agg.corr()\n\n# Select upper triangle of correlation matrix\nupper = corr_matrix.where(np.triu(np.ones(corr_matrix.shape), k=1).astype(bool))"
+  ],
+  [
+   "corr_matrix = train_set.corr()\n\n# Select upper triangle of correlation matrix\nupper = corr_matrix.where(np.triu(np.ones(corr_matrix.shape), k=1).astype(np.bool))",
+   "corr_matrix = train_set.corr()\n\n# Select upper triangle of correlation matrix\nupper = corr_matrix.where(np.triu(np.ones(corr_matrix.shape), k=1).astype(bool))"
+  ],
+  [
+   "from sklearn.preprocessing import Imputer",
+   "from sklearn.impute import SimpleImputer as Imputer  # Imputer is gone since scikit-learn 0.22"
+  ],
+  [
+   "model.fit(X_train, y_train, early_stopping_rounds = 100, \n                  eval_metric = macro_f1_score,\n                  eval_set = [(X_train, y_train), (X_valid, y_valid)],\n                  eval_names = ['train', 'valid'],\n                  verbose = 200)",
+   "model.fit(X_train, y_train, \n                  eval_metric = macro_f1_score,\n                  eval_set = [(X_train, y_train), (X_valid, y_valid)],\n                  eval_names = ['train', 'valid'],\n                  callbacks = [lgb.early_stopping(100), lgb.log_evaluation(200)])  # LightGBM 4: callbacks"
+  ],
+  [
+   "    predictions = predictions.reshape(len(np.unique(labels)), -1 ).argmax(axis = 0)",
+   "    predictions = np.asarray(predictions).T  # LightGBM 4 passes (rows, classes), 2018 a class-major flat array\n    predictions = predictions.reshape(len(np.unique(labels)), -1 ).argmax(axis = 0)"
+  ],
+  [
+   "predictions = predictions.append(fold_predictions)",
+   "predictions = pd.concat([predictions, fold_predictions])  # DataFrame.append is gone in pandas 2"
+  ],
+  [
+   "selected_features = train_set.columns[np.where(selector.ranking_==1)]",
+   "selected_features = train_set.columns[np.where(selector.ranking_==1)[0]]  # pandas 3 Index takes no tuple key"
+  ],
+  [
+   "n_jobs = -1, n_estimators = 10000,",
+   "n_jobs = 4, n_estimators = 10000,"
+  ],
+  [
+   "estimator = RandomForestClassifier(random_state = 10, n_estimators = 100,  n_jobs = -1)",
+   "estimator = RandomForestClassifier(random_state = 10, n_estimators = 100,  n_jobs = 4)"
+  ],
+  [
+   "selector = RFECV(estimator, step = 1, cv = 3, scoring= scorer, n_jobs = -1)",
+   "selector = RFECV(estimator, step = 1, cv = 3, scoring= scorer, n_jobs = 4)"
+  ]
+ ]
+}

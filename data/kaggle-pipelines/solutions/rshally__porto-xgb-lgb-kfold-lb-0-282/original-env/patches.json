@@ -1,0 +1,41 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv', na_values=-1)",
+   "pd.read_csv('/private/tmp/claude-501/rshally/work/train_part.csv', na_values=-1)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', na_values=-1)",
+   "pd.read_csv('/private/tmp/claude-501/rshally/work/test_part.csv', na_values=-1)"
+  ],
+  [
+   "dtype=np.float)",
+   "dtype=float)"
+  ],
+  [
+   "skf = StratifiedKFold(n_splits=kfold, random_state=0)",
+   "skf = StratifiedKFold(n_splits=kfold)"
+  ],
+  [
+   "skf = StratifiedKFold(n_splits=kfold, random_state=1)",
+   "skf = StratifiedKFold(n_splits=kfold)"
+  ],
+  [
+   "xgb_model = xgb.train(params, d_train, nrounds, watchlist, early_stopping_rounds=100, \n                          feval=gini_xgb, maximize=True, verbose_eval=100)",
+   "xgb_model = xgb.train(params, d_train, nrounds, evals=watchlist, early_stopping_rounds=100, \n                          custom_metric=gini_xgb, maximize=True, verbose_eval=100)"
+  ],
+  [
+   "ntree_limit=xgb_model.best_ntree_limit+50)",
+   "iteration_range=(0, min(xgb_model.best_iteration+1+50, xgb_model.num_boosted_rounds())))"
+  ],
+  [
+   "lgb.Dataset(X_eval, label=y_eval), verbose_eval=100, \n                  feval=gini_lgb, early_stopping_rounds=100)",
+   "lgb.Dataset(X_eval, label=y_eval), \n                  feval=gini_lgb, callbacks=[lgb.early_stopping(100), lgb.log_evaluation(100)])"
+  ],
+  [
+   "sub.to_csv('sub10.csv', index=False, float_format='%.5f')",
+   "sub.to_csv('sub10.csv', index=False, float_format='%.10f')"
+  ]
+ ]
+}

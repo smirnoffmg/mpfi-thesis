@@ -1,0 +1,26 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seed 42), patches-noise.json (seed 43); patches.md",
+ "holdout": "the competition's shared holdout (20.10/2): 20000 of 100000 rows, stratified, seed 20261020",
+ "carried_over": "random forest of cells 176-180 (submission1.csv), the last submission (21.10/1); the notebook also writes submission.csv of a decision tree (cells 122-126), and cell 181 calls the forest the better one",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.85855,
+  "note": "The author submits predict() labels to a ROC AUC competition; the adapter returns the forest's probabilities and scores them as probabilities (05.11 x), labels at the class share (20.10/5). Hand-typed choices (04.11 j): frac 0.06684 of the negative rows (cell 21) equals the positive share of the full Kaggle train, 10026 of 150000 (05.11 n); the forest's hyperparameters of cell 176 (800 trees, max_depth 12, max_leaf_nodes 89, max_features 5, min_samples_split 11) were read off the author's tuning loops (cells 149-168) on his 75/25 split of the full Kaggle train. Training filter: the negative sample drops 87.05 % of the training part (80000 -> 10357 rows at seed 42, positive share 0.518; on the full Kaggle train the same frac gives 9356 negatives to 10026 positives, share 0.517). The holdout is clipped to mean +- 2 std of its own rows (cells 28, 31), as the author clips the Kaggle test by its own statistics (transferred as written): 3759 of 20000 holdout rows (18.8 %) are clipped in at least one column; holdout vs training limits for the MSS columns: RevolvingUtilizationOfUnsecuredLines [-528.9, 543.5] vs [-186.5, 193.6] (28 holdout rows clipped), NumberOfTimes90DaysLate upper 9.074 vs 17.87 (42 rows), NumberOfTime30-59DaysPastDueNotWorse upper 9.282 vs 18.1 (40 rows); the largest gaps elsewhere are MonthlyIncome upper 64130 vs 21760 and NumberOfDependents upper 2.963 vs 3.168 (1751 rows). MSS columns: all three reach the model; none is dropped or sets a training filter; all three are clipped on the holdout by its own statistics; gaps go to the median imputer, no step raises on a missing value. Seeds: the forest's random_state 42 (author-fixed) takes the run's model seed; the author's unseeded negative sample (cell 21) and 75/25 split (cell 58) take it too (01.11 a). The forest fits on CES_N_JOBS threads and predicts on one."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.85855,
+  "noise_original": 0.0112,
+  "noise_adapter_pairs": {
+   "0-1": 0.0214,
+   "0-2": 0.02,
+   "1-2": 0.0236
+  },
+  "threshold": 0.0236,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: labels at the class share differ in 0 of 20000 rows and ROC AUC is 0.8585490272069579 in both. The original's sample and split, unseeded by the author, are seeded 42 like his forest in the author run (43 for all three in the noise run, 01.11 a), so adapter seed and original agree seed for seed. The original keeps the author's tuning loops (about 420 forests of 800 trees), 594 and 597 s per run; the adapter fits one forest."
+ }
+}

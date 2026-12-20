@@ -1,0 +1,26 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 2022) and patches-noise.json (tree and bagging seed 2023)",
+ "holdout": "shared holdout of the competition (20.10/2), 15204 rows; training part 60816 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.84187,
+  "dummy": 0.5,
+  "note": "Three submissions (cells 4, 5, 6), none named as chosen: by 21.10/1 the last one is carried over, GridSearchCV over BaggingClassifier(DecisionTreeClassifier) of cell 6; the hyperparameter search is transferred inside fit (02.11 g: a search over a fixed model, not AutoML). The grids of cells 3 and 6 are hand-typed by the author (04.11 j, typed in the notebook, chosen outside it). Seeds rule: the fold seed StratifiedKFold(random_state=2022) is the author's fixed split seed and stays fixed; the tree and bagging seeds 2022 take the run's model seed. No preprocessing: every column but ID (index_col=0) and TARGET reaches the model as read, so all three MSS columns (var15, saldo_medio_var5_hace2, saldo_medio_var5_ult1) reach it untouched; none is dropped, encoded, filled or used in a filter, and no operation on them raises on a missing value. Repeat with seed 2022 gives identical predictions (602 positives of 15204). Author's CV best_score_ on our training part 0.82316, holdout 0.84187."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.84187,
+  "noise_original": 0.0108,
+  "noise_adapter_pairs": {
+   "0-1": 0.0087,
+   "0-2": 0.0072,
+   "1-2": 0.007
+  },
+  "threshold": 0.0108,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; adapter seed 2022 and the original's seed 2022 (tree and bagging, folds fixed at 2022) agree seed for seed. Every holdout row has a nonzero score (min 0.0035), so the 602 labels at the class share are set by score, not by row order. The original keeps cells 4 and 5 (single tree with cross_val_score, tree grid search); their submissions go to /work/other/. Compatibility patches: base_estimator -> estimator in the constructor and the grid keys (scikit-learn 1.4), each after its error; n_jobs=4 on cross_val_score and both GridSearchCV."
+ }
+}

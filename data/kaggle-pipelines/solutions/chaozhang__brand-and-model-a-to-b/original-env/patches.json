@@ -1,0 +1,72 @@
+{
+ "skip_cells": [
+  4,
+  5,
+  7,
+  9,
+  11,
+  14,
+  16,
+  19,
+  21,
+  22,
+  24,
+  25,
+  27,
+  31,
+  35,
+  37,
+  38,
+  40,
+  41,
+  43,
+  45,
+  47,
+  50,
+  51,
+  53,
+  54,
+  56,
+  59,
+  61,
+  63
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import matplotlib.cm as cm\n",
+   ""
+  ],
+  [
+   "from sklearn.cross_validation import KFold",
+   "from sklearn.model_selection import KFold"
+  ],
+  [
+   "pd.read_csv('../input/gender_age_train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "train_A = gadata[:37323]",
+   "train_A = gadata"
+  ],
+  [
+   "train_B = pd.DataFrame(data=gadata[37323:].get_values(), columns=['device_id', 'gender', 'age', 'group'])",
+   "train_B = pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/phone_brand_device_model.csv',encoding='utf-8')",
+   "pd.read_csv('/data/phone_brand_device_model.csv.zip',encoding='utf-8')"
+  ],
+  [
+   "to_csv('pbm_subm.csv', index=True)",
+   "to_csv('/work/out/pbm_subm.csv', index=True)"
+  ]
+ ]
+}

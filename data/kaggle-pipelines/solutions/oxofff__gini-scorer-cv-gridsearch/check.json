@@ -1,0 +1,7 @@
+{
+ "competition": "liberty-mutual-group-property-inspection-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (02.11 d; hypothesis.md, exclusion reason 'перенос невозможен'). In original/gini-scorer-cv-gridsearch.py the GridSearchCV over XGBRegressor (test(), lines 43-89) and the prediction and submission write (score(), lines 92-99) are reached only through main() (lines 101-103), whose call is commented out at line 105 ('#main()'); the code the script executes (lines 107-124) only prints test cases of the normalized_gini function, so no predictor is fitted and no test prediction is computed. The model is not un-commented or invented (02.11 d)."
+ }
+}

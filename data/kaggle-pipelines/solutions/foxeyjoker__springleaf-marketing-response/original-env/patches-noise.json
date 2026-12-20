@@ -1,0 +1,41 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "from IPython.display import display\n",
+   ""
+  ],
+  [
+   "train = pd.read_csv(\"../input/springleaf-marketing-response/train.csv.zip\")",
+   "train = pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "trainData = pd.read_csv(\"../input/springleaf-marketing-response/train.csv.zip\"",
+   "trainData = pd.read_csv(\"/work/train_part.csv\""
+  ],
+  [
+   "label = pd.read_csv(\"../input/springleaf-marketing-response/train.csv.zip\"",
+   "label = pd.read_csv(\"/work/train_part.csv\""
+  ],
+  [
+   "testData = pd.read_csv(\"../input/springleaf-marketing-response/test.csv.zip\", skiprows",
+   "testData = pd.read_csv(\"/work/test_part.csv\", skiprows"
+  ],
+  [
+   "testData = pd.read_csv(\"../input/springleaf-marketing-response/test.csv.zip\", usecols",
+   "testData = pd.read_csv(\"/work/test_part.csv\", usecols"
+  ],
+  [
+   "pd.read_csv('../input/springleaf-marketing-response/sample_submission.csv.zip')",
+   "pd.read_csv('/work/sample_submission.csv')"
+  ],
+  [
+   "df_submit.to_csv('submission.csv', index=False)",
+   "df_submit.to_csv('/work/out/submission.csv', index=False)\nimport os\nos.makedirs('/work/out/scores', exist_ok=True)\npd.DataFrame({'ID': df_submit['ID'], 'decision': clf.decision_function(X_norm)}).to_csv('/work/out/scores/decision.csv', index=False)"
+  ],
+  [
+   "class_weight=None, verbose=False, max_iter=-1, random_state=None)",
+   "class_weight=None, verbose=False, max_iter=-1, random_state=1)"
+  ]
+ ]
+}

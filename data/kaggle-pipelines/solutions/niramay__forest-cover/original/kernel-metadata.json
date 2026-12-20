@@ -1,0 +1,23 @@
+{
+  "id": "niramay/forest-cover",
+  "id_no": 28935361,
+  "title": "forest-cover",
+  "code_file": "forest-cover.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "uciml/forest-cover-type-dataset"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "forest-cover-type-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:76ca9d0ddaaaba2f5755164c94644a491d798a44518de63d373bc59c788b321e",
+  "machine_shape": "None"
+}

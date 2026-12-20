@@ -1,0 +1,21 @@
+{
+  "id": "himanshuarora1703/feature-engineering-on-taxi-data",
+  "id_no": 53558581,
+  "title": "Feature Engineering on Taxi Data",
+  "code_file": "feature-engineering-on-taxi-data.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:24ca49e254f48e56cb9b636f989b4237af10a8dcb54f94ebb78d92bdcf7bea3e",
+  "machine_shape": "None"
+}

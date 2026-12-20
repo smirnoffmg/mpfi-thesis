@@ -1,0 +1,7 @@
+{
+ "competition": "higgs-boson",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only trained model is a TensorFlow/Keras recurrent network on the row-normalised features (sklearn normalize, cell 12) reshaped to (1, 30) sequences: LSTM 64 (return_sequences, recurrent_dropout 0.2), LSTM 32, Dense 128, dropout 0.3, Dense 1 with LeakyReLU, trained with MeanSquaredLogarithmicError, adam, up to 500 epochs, batch 16, ReduceLROnPlateau/EarlyStopping/ModelCheckpoint on the last KFold validation fold (cells 16, 21, 23, 26); the DNN (cell 14) and the XGBoost model (cells 17-18) are commented out and never run; sklearn supplies only LabelEncoder, normalize and KFold, there is no sklearn/xgboost/lightgbm/catboost model that runs in the notebook; same reason as ouranos/lasagne-nn and the Keras MLPs excluded in talkingdata (draws.csv)"
+ }
+}

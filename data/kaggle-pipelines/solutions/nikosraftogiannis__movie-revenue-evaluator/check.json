@@ -1,0 +1,25 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2), 600 of 3000",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 2.05617,
+  "dummy": 3.71333
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.05617,
+  "noise_original": 0.1613,
+  "noise_adapter_pairs": {
+   "0-1": 0.1613,
+   "0-2": 0.1469,
+   "1-2": 0.1553
+  },
+  "threshold": 0.1613,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match (max abs difference 3.0e-8, CSV round trip of revenue); the author seeds nothing, so by the decision of 01.11 (a) the 10 % validation split, the five forests (num_models * SEED + i) and the grid search's forest are seeded alike in the adapter and the original (patches.md); author run SEED 0, noise run SEED 1, adapter compared at seed 0; in both runs of the original and at adapter seed 0 the best of the five forests was chosen, not the grid model (cell 54 takes the last forest's RMSE, kept); the adapter runs the grid search only when it is chosen; the author's target fixes (cell 29) are applied to the training labels inside the model; one compatibility patch: DataFrame.append -> pd.concat; repeat of the adapter at seed 0 identical (max abs difference 0.0); dummy is the training mean of revenue; adapter 31 s per run without the grid, original 8-9 min (it always runs the grid)"
+ }
+}

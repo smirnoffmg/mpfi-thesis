@@ -1,0 +1,48 @@
+{
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.tsv', sep='\\t', encoding='utf-8', quoting=csv.QUOTE_NONE)",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.tsv', sep='\\t', encoding='utf-8', quoting=csv.QUOTE_NONE)",
+   "pd.read_csv('/work/test_part.csv').rename(columns={'train_id': 'test_id'})"
+  ],
+  [
+   "    df_train['{}_{}_price'.format(col, type)].fillna(na_value, inplace=True)",
+   "    df_train['{}_{}_price'.format(col, type)] = df_train['{}_{}_price'.format(col, type)].fillna(na_value)"
+  ],
+  [
+   "    df_test['{}_{}_price'.format(col, type)].fillna(na_value, inplace=True)",
+   "    df_test['{}_{}_price'.format(col, type)] = df_test['{}_{}_price'.format(col, type)].fillna(na_value)"
+  ],
+  [
+   "    'metric': 'RMSE'\n}",
+   "    'metric': 'RMSE',\n    'num_threads': 4,\n}"
+  ],
+  [
+   "lgb.Dataset(train_X, label=train_y, max_bin=8192)",
+   "lgb.Dataset(train_X, label=train_y, params={'max_bin': 8192}, categorical_feature=cat_features)"
+  ],
+  [
+   "lgb.Dataset(valid_X, label=valid_y, max_bin=8192)",
+   "lgb.Dataset(valid_X, label=valid_y, params={'max_bin': 8192}, categorical_feature=cat_features)"
+  ],
+  [
+   "    early_stopping_rounds=20, verbose_eval=10, categorical_feature=cat_features) ",
+   "    callbacks=[lgb.early_stopping(20), lgb.log_evaluation(10)]) "
+  ],
+  [
+   "    ax = lgb.plot_importance(model)\n    plt.tight_layout()\n    plt.savefig('feature_importance_{}.png'.format(i))\n",
+   ""
+  ],
+  [
+   "output.to_csv('sub.csv', index=False)",
+   "output.to_csv('/work/out/sub.csv', index=False)"
+  ]
+ ]
+}

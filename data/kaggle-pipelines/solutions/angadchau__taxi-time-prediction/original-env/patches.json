@@ -1,0 +1,25 @@
+{
+ "skip_cells": [11, 12, 13, 14, 15, 16, 17],
+ "replace": [
+  [
+   "pd.read_csv('../input/nyc-taxi-trip-duration/test.zip')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/nyc-taxi-trip-duration/train.zip')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "m = LGBMRegressor(n_estimators=500) ",
+   "m = LGBMRegressor(n_estimators=500, n_jobs=4) "
+  ],
+  [
+   "submit = pd.read_csv('../input/nyc-taxi-trip-duration/sample_submission.zip', compression='zip')",
+   "submit = pd.DataFrame({'id': df_test_id})"
+  ],
+  [
+   "submit.to_csv('submission.csv', index=False)",
+   "submit.to_csv('/work/out/submission.csv', index=False, float_format='%.17g')"
+  ]
+ ]
+}

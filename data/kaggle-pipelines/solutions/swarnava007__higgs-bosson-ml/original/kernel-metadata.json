@@ -1,0 +1,23 @@
+{
+  "id": "swarnava007/higgs-bosson-ml",
+  "id_no": 31494801,
+  "title": "Higgs_Bosson_ML",
+  "code_file": "higgs-bosson-ml.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "higgs-boson"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:d4b884ef1abc81f6bf39e555c295a3107ed7ec965f4aa17cb7bb3348b15cf881",
+  "machine_shape": "None"
+}

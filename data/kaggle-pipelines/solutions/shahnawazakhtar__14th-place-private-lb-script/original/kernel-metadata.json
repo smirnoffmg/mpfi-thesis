@@ -1,0 +1,21 @@
+{
+  "id": "shahnawazakhtar/14th-place-private-lb-script",
+  "id_no": 61959,
+  "title": "14th Place Private LB Script ",
+  "code_file": "14th-place-private-lb-script.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-customer-satisfaction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

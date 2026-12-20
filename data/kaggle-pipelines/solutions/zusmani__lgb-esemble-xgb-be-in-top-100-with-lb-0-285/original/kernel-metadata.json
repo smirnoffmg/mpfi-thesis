@@ -1,0 +1,21 @@
+{
+  "id": "zusmani/lgb-esemble-xgb-be-in-top-100-with-lb-0-285",
+  "id_no": 413307,
+  "title": "Lgb Esemble + Xgb - Be in Top 100 with LB 0.285",
+  "code_file": "lgb-esemble-xgb-be-in-top-100-with-lb-0-285.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

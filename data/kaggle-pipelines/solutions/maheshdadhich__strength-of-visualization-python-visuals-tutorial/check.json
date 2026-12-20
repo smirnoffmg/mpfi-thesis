@@ -1,0 +1,7 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data — cells 5 and 62 read fastest_routes_train_part_1/2.csv, fastest_routes_test.csv and train.csv from the non-competition dataset new-york-city-taxi-with-osrm and left-merge total_distance, total_travel_time and number_of_steps on id; cells 88 and 102 add the OSRM turn counts straight/left/right, cells 89 and 104 left-merge daily weather (minimum temperature, precipitation, snow fall, snow depth) from mathijs/weather-data-in-new-york-city-2016 (kernel-metadata dataset_sources) on date; all of these, and speed_hvsn/speed_manhtn built on total_travel_time (cell 69), are in feature_names (cell 104) of the final XGBoost model_1 (cells 106-109), and the competition's train.csv has neither route nor weather data"
+ }
+}

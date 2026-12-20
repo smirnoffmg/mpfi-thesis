@@ -1,0 +1,21 @@
+{
+  "id": "ma12492002/ml-loan-default-prediction",
+  "id_no": 29485870,
+  "title": "ML: Loan Default Prediction",
+  "code_file": "ml-loan-default-prediction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "loan-default-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:ffbd8bdcbacbc07730641a7e29d358000805642a5408ced300093e9facfc427e",
+  "machine_shape": "None"
+}

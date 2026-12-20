@@ -1,0 +1,26 @@
+{
+  "id": "enric1296/complete-guide-eda-feat-model",
+  "id_no": 2999218,
+  "title": "Complete Guide +EDA+FEAT+MODEL",
+  "code_file": "complete-guide-eda-feat-model.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "beginner",
+    "exploratory data analysis",
+    "xgboost",
+    "data visualization"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:1608d7a1ab13555cef49e4327d64aab32e4f9fcf47a708dea2bc21a0c084c446",
+  "machine_shape": "None"
+}

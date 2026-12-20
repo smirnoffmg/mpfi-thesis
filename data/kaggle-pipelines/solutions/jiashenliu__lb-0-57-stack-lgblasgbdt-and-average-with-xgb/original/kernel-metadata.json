@@ -1,0 +1,21 @@
+{
+  "id": "jiashenliu/lb-0-57-stack-lgblasgbdt-and-average-with-xgb",
+  "id_no": 304865,
+  "title": "LB 0.57+ Stack lgbLasGBDT and average with xgb  ",
+  "code_file": "lb-0-57-stack-lgblasgbdt-and-average-with-xgb.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercedes-benz-greener-manufacturing"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

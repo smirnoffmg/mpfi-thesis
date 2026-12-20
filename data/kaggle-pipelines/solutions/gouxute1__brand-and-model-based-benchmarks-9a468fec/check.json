@@ -1,0 +1,20 @@
+{
+ "competition": "talkingdata-mobile-user-demographics",
+ "original_env": "py36-2017",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 2.38892,
+  "dummy": 2.42791
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.38892,
+  "divergence": 0.0,
+  "note": "deterministic model; largest probability difference 9.7e-17",
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "rule": "20.10/6"
+ }
+}

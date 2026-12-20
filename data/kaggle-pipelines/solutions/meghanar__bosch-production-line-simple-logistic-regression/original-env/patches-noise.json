@@ -1,0 +1,64 @@
+{
+ "skip_cells": [
+  3,
+  4,
+  5,
+  15,
+  16,
+  17
+ ],
+ "replace": [
+  [
+   "print(os.listdir(\"../input\"))",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/train_numeric.csv\",nrows=100000)",
+   "pd.read_csv(\"../train_part.csv\",nrows=100000)"
+  ],
+  [
+   "int(len(train_data_num)*0.3)",
+   "int(len(train_num)*0.3)"
+  ],
+  [
+   "df_class_0.sample(40000)",
+   "df_class_0.sample(40000, random_state=1)"
+  ],
+  [
+   "df_class_1.sample(60000,replace=True)",
+   "df_class_1.sample(60000,replace=True, random_state=1)"
+  ],
+  [
+   "df_test[\"Response\"].value_counts().plot(kind='bar', title='Count (target)');",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "RandomForestClassifier(random_state=0)",
+   "RandomForestClassifier(random_state=1)"
+  ],
+  [
+   "plt.figure(1)\nplt.title('Feature Importances')\nplt.barh(range(len(indices)), importances[indices])\nplt.xlabel('Relative Importance')\n",
+   ""
+  ],
+  [
+   "test_size=0.3, random_state=42)",
+   "test_size=0.3, random_state=43)"
+  ],
+  [
+   "LogisticRegression(penalty='l2',random_state=42, solver='saga')",
+   "LogisticRegression(penalty='l2',random_state=43, solver='saga')"
+  ],
+  [
+   "pd.read_csv(\"../input/test_numeric.csv\",nrows=100000)",
+   "pd.read_csv(\"../test_part.csv\",nrows=100000)"
+  ],
+  [
+   "my_submission = pd.DataFrame({'Id': test_num.Id, 'Pass/Fail': prediction})",
+   "my_submission = pd.DataFrame({'Id': test_num.Id, 'Pass/Fail': prediction, 'proba': lr.predict_proba(X_test)[:, 1]})"
+  ]
+ ]
+}

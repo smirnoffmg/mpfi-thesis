@@ -1,0 +1,21 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json; noise run patches-noise.json",
+ "holdout": "a fifth of the rows, stratified by OutcomeType (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 0.76418,
+  "dummy": 1.24314
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.76418,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "compared by hand: compare.py has no single-column comparison for mlogloss. Labels (class of highest probability) on all 5346 holdout rows; original with the author's random_state 42 (seed_a) and 1 (seed_b); adapter seed 42 equals seed_a and seed 1 equals seed_b (0 labels differ; mlogloss 0.76418 for both originals and adapter seeds 42, 0, 1, 2), largest probability difference adapter vs original 3.0e-8 (float32 probabilities through the CSV). Deterministic model: subsample and colsample are 1, so the seed draws nothing and both noises are 0 (adapter pairs 0-1, 0-2, 1-2). Dummy is the training part's class shares. Kept as written: the holdout's age gaps are filled with the holdout's own mean age (cell 3 does test apart). Compatibility patches in both: string labels coded in sorted order for xgboost 2+, infer_datetime_format dropped, round('h'). Two adapter runs at seed 42 give identical predictions, under 1 s per run"
+ }
+}

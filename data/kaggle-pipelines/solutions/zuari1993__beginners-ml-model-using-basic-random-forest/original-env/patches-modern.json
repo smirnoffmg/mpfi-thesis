@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import sys\nimport pandas as pd\n"
+  ],
+  [
+   "from sklearn.metrics import plot_roc_curve\nfrom sklearn.metrics import plot_confusion_matrix\n\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/homesite-quote-conversion/train.csv.zip')",
+   "pd.read_csv(sys.argv[1] + '/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/homesite-quote-conversion/test.csv.zip')",
+   "pd.read_csv(sys.argv[1] + '/test_part.csv')"
+  ],
+  [
+   "cls_to_encode = set(train_df.columns) - set(train_df._get_numeric_data().columns)",
+   "cls_to_encode = sorted(set(train_df.columns) - set(train_df._get_numeric_data().columns))"
+  ],
+  [
+   "rfc = RandomForestClassifier(n_jobs=-1)",
+   "rfc = RandomForestClassifier(n_jobs=4, random_state=int(sys.argv[3]))"
+  ],
+  [
+   "plot_roc_curve(rfc, X_test, y_test)\nplt.show()\n\nplot_confusion_matrix(rfc, X_test, y_test,values_format='d')\nplt.show()\n",
+   ""
+  ],
+  [
+   "'/kaggle/working/output_submission.csv'",
+   "sys.argv[2] + '/output_submission.csv'"
+  ]
+ ]
+}

@@ -1,0 +1,51 @@
+{
+  "competition": "santander-customer-satisfaction",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed), patches-noise.json (noise run)",
+  "holdout": "the competition's shared fifth of the training rows, stratified (20.10/2)",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "roc_auc",
+    "adapter": 0.84134,
+    "dummy": 0.5,
+    "note": "no leakage: fill, constant and duplicate columns, the xgboost split features and the undersampled folds are all fitted on the training part; the label encoder over train+test (l. 79-90) never fires, the frame has no text column. Hand-typed by the author (04.11 j): 500 trees, C 0.25, the 1:4 undersampling ratio (6 folds on our training part, no row filter by target beyond these folds, 02.11 c). Seeds rule: the fold seed 1580 has no effect under shuffle=False; xgboost's seed 1580 and the LogisticRegression seed 1580 are replaced by the run seed (with subsample and colsample 1 the xgboost seed changes nothing). 01.11 (a): the author iterates a Python set of split strings (l. 120, 130), whose order follows the process hash seed; adapter and both patches files fix it as the sorted split strings. MSS columns var15, saldo_medio_var5_hace2, saldo_medio_var5_ult1 are kept and reach the booster (2273, 585 and 369 split nodes in the author-seed dump), missing values are filled with -1 before the splits, no operation on them raises. The author's printed AUC (0.8496 here) is on the training rows, not a validation score; header reports leaderboard 0.822072"
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.84135,
+    "noise_original": 0.000395,
+    "noise_adapter_pairs": {
+      "0-1": 0.000395,
+      "0-2": 0.000395,
+      "1-2": 0.000526
+    },
+    "threshold": 0.000526,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "after fixing the set order (sorted split strings) in the adapter and both patches files: 0 of 15204 labels differ (602 positives at the class share); both runs build the same 2563 split features; the probabilities differ by at most 1.1e-16 (last bit, 11788 rows), which moves ROC AUC from 0.841345 (original) to 0.841337 (adapter) through ties. Adapter seed 1580 agrees with the original's seed 1580 for xgboost and liblinear (05.11 m: the author fixed 1580 on both). Scores are nonzero on every holdout row (minimum 0.0014). Repeat of the adapter at seed 1580 gave identical labels. compare.py prints 4 decimals; the values here are recomputed from its saved npz and the original's submissions"
+  },
+  "before_review": {
+    "why": "batch 22 verdict; redone in batch 26 with the set order fixed (05.11 resume)",
+    "e70": {
+      "conditions_1_3": "pass",
+      "metric": "roc_auc",
+      "adapter": 0.84123,
+      "dummy": 0.5,
+      "note": "no leakage: fill, constant and duplicate columns, the xgboost split features and the undersampled folds are all fitted on the training part; the label encoder over train+test (l. 79-90) never fires, the frame has no text column. Hand-typed by the author (04.11 j): 500 trees, C 0.25, the 1:4 undersampling ratio (6 folds on our training part, no row filter by target beyond these folds, 02.11 c), fold seed 1580 that has no effect under shuffle=False. xgboost's default seed and the author's LogisticRegression seed 1580 are replaced by the run seed. The author's printed AUC (0.8495 here) is on the training rows, not a validation score; header reports leaderboard 0.822072",
+      "review": "REVIEW (added by the batch 22 review): divergence equals the threshold (8 of 15204 labels), and the original iterates a Python set whose order follows the process hash seed, which the stored patches do not pin, so a replay of the original may land on either side of the threshold."
+    },
+    "e71": {
+      "status": "equivalent",
+      "original": 0.84124,
+      "noise_original": 0.000395,
+      "noise_adapter_pairs": {
+        "0-1": 0.000395,
+        "0-2": 0.000526,
+        "1-2": 0.000526
+      },
+      "threshold": 0.000526,
+      "divergence": 0.000526,
+      "rule": "20.10/6, 20.10/7, 20.10/10",
+      "note": "divergence equals the threshold: 8 of 15204 labels at the class share (602 positives); both runs build the same 2563 split features. The remainder is liblinear's coordinate order: the author iterates a Python set (column order follows the process hash seed), the adapter uses the dump's order of first appearance. Scores are nonzero on every holdout row (minimum 0.0013). compare.py prints 4 decimals; the values here are recomputed from its saved npz and the original's submissions"
+    }
+  }
+}

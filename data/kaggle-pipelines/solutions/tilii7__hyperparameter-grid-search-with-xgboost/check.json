@@ -1,0 +1,21 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seeds) and patches-noise.json (noise run)",
+ "holdout": "the competition's shared holdout (20.10/2): 20000 of 100000 rows, stratified; 80000 training rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "normalized_gini",
+  "adapter": 0.25151,
+  "note": "Model: RandomizedSearchCV over XGBClassifier inside fit (02.11 g: a hyperparameter search over a fixed model, not AutoML), refitted best estimator's predict_proba[:, 1] is the submission. 04.11 (j): the grid (cell 5), learning_rate 0.02, 600 trees, nthread 1 (cell 7), 3 folds and 5 combinations (cell 9) are typed in by the author; the notebook says they were chosen for running time on Kaggle, not found on the data. Seeds rule: the fold seed 1001 (cell 9) stays fixed; the search's random_state (1001) and xgboost's default seed 0 take the run's model seed. MSS columns ps_car_11_cat, ps_calc_02, ps_car_12 all reach the model as raw columns; no author operation touches them, nothing is fitted on train and test together, no training filter. Predicted labels at the class share: 734 positives of 20000 in every full run; the 2k and 10k timing runs gave 18 and 94 positives."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.25151,
+  "noise_original": 0.0163,
+  "noise_adapter": 0.0159,
+  "threshold": 0.0163,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match. The author seeds the search (1001) and the booster (library default 0) differently, so seed 1001 sets both in the adapter; the search draws the same 5 combinations and picks subsample 1.0, colsample_bytree 1.0, max_depth 3, min_child_weight 5, gamma 5, where the booster seed has no effect. Check with every author seed as in the original (search 1001, booster 0): the same best parameters, probabilities equal to the original's submission in float32 (max abs diff 4.0e-9, csv rounding); booster seed 1001 gives the same. Original noise run: search 1002, booster seed 1."
+ }
+}

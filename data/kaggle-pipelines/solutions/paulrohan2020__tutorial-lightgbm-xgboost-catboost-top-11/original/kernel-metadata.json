@@ -1,0 +1,27 @@
+{
+  "id": "paulrohan2020/tutorial-lightgbm-xgboost-catboost-top-11",
+  "id_no": 12436751,
+  "title": "Tutorial LightGBM + XGBoost + CatBoost (Top 11%)",
+  "code_file": "tutorial-lightgbm-xgboost-catboost-top-11.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "lightgbm",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "xgboost"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-value-prediction-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0f5fd6f83b5e8fe13132c6b471287ffe3e226ecbfb4bf39401dcd96bf4504a22",
+  "machine_shape": "None"
+}

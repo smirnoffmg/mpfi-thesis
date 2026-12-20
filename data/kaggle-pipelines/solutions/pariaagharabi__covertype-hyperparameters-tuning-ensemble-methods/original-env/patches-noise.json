@@ -1,0 +1,113 @@
+{
+ "skip_cells": [
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  22,
+  26,
+  27,
+  30,
+  32,
+  34,
+  36,
+  37,
+  38,
+  40,
+  41,
+  42,
+  44,
+  45,
+  46,
+  48,
+  49,
+  51,
+  52,
+  54,
+  55,
+  57,
+  58,
+  60,
+  61,
+  63,
+  64,
+  66,
+  68,
+  71,
+  72,
+  173,
+  175,
+  176,
+  177,
+  178,
+  179,
+  180,
+  181
+ ],
+ "replace": [
+  [
+   "print(check_output([\"ls\", \"../input\"]).decode(\"utf8\"))",
+   "print(check_output([\"ls\", \"/work/\"]).decode(\"utf8\"))"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\nfrom scikitplot.plotters import plot_learning_curve\nfrom mlxtend.plotting import plot_learning_curves\n",
+   ""
+  ],
+  [
+   "from yellowbrick.model_selection import FeatureImportances\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "to_csv(\"Final_Submission_ForestCoverType.csv\", index=False)",
+   "to_csv(\"/work/out/Final_Submission_ForestCoverType.csv\", index=False)"
+  ],
+  [
+   "param_grid=params_knn, \n                                cv=cv_method,\n                                verbose=1, \n                                n_jobs=-1,",
+   "param_grid=params_knn, \n                                cv=cv_method,\n                                verbose=1, \n                                n_jobs=4,  # E71: -1 capped at 4 cores (shared machine)"
+  ],
+  [
+   "param_grid=params_GNB, \n                                cv=cv_method,\n                                verbose=1, \n                                n_jobs=-1,",
+   "param_grid=params_GNB, \n                                cv=cv_method,\n                                verbose=1, \n                                n_jobs=4,  # E71: -1 capped at 4 cores (shared machine)"
+  ],
+  [
+   "param_grid=params_SVC, \n                                cv=cv_method,\n                                verbose=1, \n                                n_jobs=-1,",
+   "param_grid=params_SVC, \n                                cv=cv_method,\n                                verbose=1, \n                                n_jobs=4,  # E71: -1 capped at 4 cores (shared machine)"
+  ],
+  [
+   "param_grid=params_DT, \n                                cv=cv_method,\n                                verbose=1, \n                                n_jobs=-1,",
+   "param_grid=params_DT, \n                                cv=cv_method,\n                                verbose=1, \n                                n_jobs=4,  # E71: -1 capped at 4 cores (shared machine)"
+  ],
+  [
+   "import numpy as np\nimport pandas as pd\n",
+   "import numpy as np\nimport pandas as pd\n# E71: at most 4 cores in all (shared machine): one OpenMP/BLAS thread here and in every joblib worker\nfrom threadpoolctl import threadpool_limits\nfrom joblib import parallel_config\nthreadpool_limits(1)\nparallel_config(backend=\"loky\", inner_max_num_threads=1)\n"
+  ],
+  [
+   "cv_method = StratifiedKFold(n_splits=3, \n                            random_state=42\n                            )",
+   "cv_method = StratifiedKFold(n_splits=3  # sklearn 0.24+: random_state without shuffle raises; it had no effect\n                            )"
+  ],
+  [
+   "logistic_regression = linear_model.LogisticRegression(C=10, intercept_scaling=1, tol=0.0001, penalty=\"l2\", solver=\"liblinear\", random_state=42)",
+   "from sklearn.multiclass import OneVsRestClassifier  # sklearn 1.8+: liblinear refuses 3+ classes; old liblinear ran one-vs-rest itself\nlogistic_regression = OneVsRestClassifier(linear_model.LogisticRegression(C=10, intercept_scaling=1, tol=0.0001, penalty=\"l2\", solver=\"liblinear\", random_state=42))"
+  ],
+  [
+   "max_depth=8, min_impurity_split=2, min_samples_leaf=0.4",
+   "max_depth=8, min_samples_leaf=0.4"
+  ],
+  [
+   "random_forest = RandomForestClassifier(criterion=\"gini\", n_estimators=400, min_samples_leaf=1, min_samples_split=2, random_state=42)",
+   "random_forest = RandomForestClassifier(criterion=\"gini\", n_estimators=400, min_samples_leaf=1, min_samples_split=2, random_state=43)  # E71 noise run: seed 42 -> 43"
+  ]
+ ]
+}

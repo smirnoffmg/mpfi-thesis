@@ -1,0 +1,26 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seeds) and patches-noise.json (noise run), patches.md",
+ "holdout": "the competition's shared holdout (20.10/2): 20000 of 100000 rows, stratified, seed 20261020; training part 80000 rows",
+ "carried_over": "the only submission, LGBMClassifier tuned by hyperopt (cells 46-51)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.86322,
+  "note": "FLAG own-stat: cell 17 fills gaps of MonthlyIncome and NumberOfDependents with the median over training and holdout rows together (4001 of 20000 holdout rows, 20.0 %, for MonthlyIncome: median 5350 over both, 5333 on training, 5415 on the holdout; 551 holdout rows, 2.8 %, for NumberOfDependents: median 0 on all three); neither is an MSS column, so the step neither damps nor carries an MSS perturbation. 02.11 (e): cell 19 splits the appended table at the hand-typed position 146076, which equals the count of rows with NumberOfDependents on the full Kaggle train (150000 - 3924, 05.11 n); our table has 97891 rows, so as written the whole holdout went into training with no target and the test table was empty (smoke run: 'Train Shapes (19880, 10)', then SMOTE 'ValueError: Input y contains NaN.'); both adapter and original split at the count of training rows. 05.11 (t): cell 27 takes the median of a categorical column, which pandas 3 refuses; repaired as the median of the codes (one training row, age under 20, is filled); whether the author's pandas raised there is unverified. Seeds rule, offset mapping: the author seeds the hyperopt search with RandomState(1) (now default_rng(1), 20.10/7), the final LGBMClassifier with random_state 0 and leaves the cross-validated LGBMClassifier on LightGBM's default subseeds (library default seeds replaced by the run seed: 1+s ... 6+s); run seed s gives search 1+s, final model s, subseeds default+s; seed 0 reproduces the author's run (E71, max score difference 0). train_test_split random_state 42 (cell 31) stays fixed: the final model is fitted on 80 % of the training rows (62312 of 77891), the other 20 % feed only printed scores. 05.11 (p): the random forest (cell 37) and the RFECV LightGBM (cells 41-42) are unseeded and only feed printed scores and plots; SMOTE (random_state 0, cell 33) is not used (cell 35). 04.11 (j): AgeGroup bins 20/60/80/120 and its labels (cells 15, 18, chosen from Brazilian age rules, markdown 18), dropping training rows without NumberOfDependents (cells 7-8, under 5 % missing on the full train; 2109 of 80000 on ours), dropping age (cell 28), the search space and 20 evaluations of 5-fold ROC AUC (cells 46-47), all typed by the author. MSS columns (RevolvingUtilizationOfUnsecuredLines, NumberOfTimes90DaysLate, NumberOfTime30-59DaysPastDueNotWorse) all reach the model unchanged: none is dropped, filled, encoded or used in a filter, no step keys on their exact values; LightGBM takes NaN. Probe on the full frame with the search cut to 2 evaluations: mean_imputation, zero_fill, gaussian_noise at dose 1.0, partial_missing, sentinel and column_swap (screening only) run without error on all three columns (18 of 18 runs, e.g. 'PROBE NumberOfTimes90DaysLate sentinel: ok roc_auc 0.85803'); the other noise doses take the same path and outliers, unit_error, slice_offset, precision_loss, monotone_scale and partial_missing_mnar only change numeric values that LightGBM bins (from reading the code); category_typo does not apply to these numeric columns. Hyperparameters picked inside fit at seed 0: n_estimators 2610, max_depth 5, learning_rate 0.00346; at seed 1: 1310, 7, 0.00309."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.86322,
+  "noise_original": 0.0052,
+  "noise_adapter_pairs": {
+   "0-1": 0.0052,
+   "0-2": 0.0036,
+   "1-2": 0.0059
+  },
+  "threshold": 0.0059,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: adapter seed 0 and original seed_a give the same probabilities on all 20000 holdout rows (max abs difference 0, submission read with float_precision='round_trip'); adapter seed 1 and the noise run seed_b too (max abs difference 0): adapter and original agree seed for seed. All 20000 rows have a nonzero score (19333 distinct, 0.0034-0.8578). Feature matrices of adapter and original are equal bit for bit. Base run and repeat at seed 0 give identical labels and ROC AUC."
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only model is a Lasagne/Theano MLP (nolearn.lasagne.NeuralNet: dropout 0.1, Dense 50, dropout 0.2, Dense 40, sigmoid output; Nesterov momentum with per-epoch learning-rate and momentum schedules, 20 epochs, lines 120-160); no sklearn/xgboost/lightgbm/catboost model in the script, same reason as the Keras MLPs excluded in talkingdata (draws.csv)"
+ }
+}

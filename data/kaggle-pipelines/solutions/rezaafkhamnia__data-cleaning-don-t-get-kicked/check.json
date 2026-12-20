@@ -1,0 +1,7 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model — the notebook is data cleaning only and never fits a predictor of IsBadBuy: it drops columns (cell 3), nulls out-of-range values (cell 7), fixes Transmission and Color codes (cells 17, 21), screens features by coefficient of variation, mode share and distinct share (cells 23-29), fills PRIMEUNIT/AUCGUART with 'unknown' after Fisher tests (cells 34-45), drops IsolationForest outliers (unsupervised, contamination 0.01, cells 55-57) and rows with 4+ missing prices (cell 64), imputes Color/WheelType/Transmission by mode (cell 71) and writes DontGetKicked_Cleanedv2.csv (cell 73); there is no sklearn/xgboost/lightgbm/catboost classifier, no prediction and no submission, so building a pipeline would mean inventing the author's model (model-families frame: no final fit)"
+ }
+}

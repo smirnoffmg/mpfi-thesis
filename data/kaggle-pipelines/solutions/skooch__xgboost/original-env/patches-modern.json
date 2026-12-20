@@ -1,0 +1,56 @@
+{
+ "skip_cells": [
+  28,
+  29,
+  30,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  43,
+  44,
+  45
+ ],
+ "replace": [
+  [
+   "import matplotlib\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "y_subm['Id'] = test_ids",
+   "y_subm['Id'] = test_ids\nvc.voting = 'soft'\ny_subm['Target'] = vc.predict(test.drop(xgb_drop_cols, axis=1)) + 1\ny_subm.to_csv('/work/out/xgb.csv', index=False)"
+  ],
+  [
+   "from sklearn.externals.joblib import Parallel, delayed",
+   "from joblib import Parallel, delayed"
+  ],
+  [
+   "import pandas as pd \n",
+   "import pandas as pd \npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "train['num_over_18'] = train[train.age >= 18].groupby('idhogar').transform(\"count\")",
+   "train['num_over_18'] = train[train.age >= 18].groupby('idhogar').transform(\"count\").iloc[:, 0]"
+  ],
+  [
+   "test['num_over_18'] = test[test.age >= 18].groupby('idhogar').transform(\"count\")",
+   "test['num_over_18'] = test[test.age >= 18].groupby('idhogar').transform(\"count\").iloc[:, 0]"
+  ],
+  [
+   "    # fit the estimator\n",
+   "    # fit the estimator\n    # xgboost 2+: early stopping and the metric are set on the estimator, and a custom metric\n    # takes (y_true, y_pred); under multi:softmax y_pred are labels, one-hot keeps argmax intact.\n    if isinstance(estimator, xgb.XGBClassifier):\n        fit_params = dict(fit_params)\n        author_metric = fit_params.pop(\"eval_metric\")\n        class _Truth:\n            def __init__(self, y): self.y = y\n            def get_label(self): return self.y\n        def _metric(y_true, y_pred, author_metric=author_metric):\n            y_pred = np.asarray(y_pred)\n            if y_pred.ndim == 1:\n                y_pred = np.eye(4)[y_pred.astype(int)]\n            return author_metric(y_pred, _Truth(np.asarray(y_true)))[1]\n        estimator.set_params(early_stopping_rounds=fit_params.pop(\"early_stopping_rounds\"), eval_metric=_metric)\n"
+  ]
+ ]
+}

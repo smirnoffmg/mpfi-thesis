@@ -1,0 +1,14 @@
+{
+ "skip_cells": [13, 31, 32, 34, 40, 46, 50, 54, 58, 62, 65, 66, 73, 74, 76, 78, 79, 81, 86, 89, 91, 93, 95, 99, 102, 104],
+ "replace": [
+  ["import seaborn as sns\nimport matplotlib.pyplot as plt\n", ""],
+  ["data_train = pd.read_csv(\"../input/GiveMeSomeCredit/cs-training.csv\")", "data_train = pd.read_csv(\"/work/train_part.csv\")"],
+  ["data_test = pd.read_csv(\"../input/GiveMeSomeCredit/cs-test.csv\")", "data_test = pd.read_csv(\"/work/test_part.csv\")\ndata_test.insert(1, \"SeriousDlqin2yrs\", np.nan)  # cs-test.csv carries the empty target column"],
+  ["data_train['NumberOfDependents'].fillna(data_train['NumberOfDependents'].median(), inplace=True)", "data_train['NumberOfDependents'] = data_train['NumberOfDependents'].fillna(data_train['NumberOfDependents'].median())"],
+  ["data_test['NumberOfDependents'].fillna(data_test['NumberOfDependents'].median(), inplace=True)", "data_test['NumberOfDependents'] = data_test['NumberOfDependents'].fillna(data_test['NumberOfDependents'].median())"],
+  ["GBC = GradientBoostingClassifier(n_estimators=250, learning_rate=0.05 ,max_depth = 5)", "GBC = GradientBoostingClassifier(n_estimators=250, learning_rate=0.05 ,max_depth = 5, random_state=0)"],
+  ["draw_roc(FPR_GBC, TPR_GBC)\n", ""],
+  ["ids = np.arange(1, 101504)", "ids = data_test['ID'].to_numpy()"],
+  ["submission.to_csv('submission.csv', index=False)", "submission.to_csv('/work/out/submission.csv', index=False)"]
+ ]
+}

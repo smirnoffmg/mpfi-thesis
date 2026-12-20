@@ -1,0 +1,7 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "e70": {
+  "status": "excluded",
+  "reason": "leakage (condition 11, decision 12.10/5; user decision 02.11 c: a target among the features): cell 14 drops ID, leaving 370 columns (369 features + TARGET), and cell 22 takes X = train.iloc[:,:370], i.e. every column including TARGET; checked on the competition frame (371 columns, column 370 after dropping ID is TARGET). SMOTE (cell 24), StandardScaler (cell 34), the KFold last fold (cell 37) and PCA(57) (cell 40) are all fitted on X with TARGET, and the submitted blend 0.5*LightGBM + 0.4*RandomForest (cells 50, 58, 65, 67) is trained on those components; the test table (369 columns, no TARGET) gets its own StandardScaler and PCA fit (cells 31, 42). Also noted, not the reason: SMOTE is unseeded and the test table is scaled and projected on its own"
+ }
+}

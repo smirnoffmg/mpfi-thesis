@@ -1,0 +1,7 @@
+{
+ "competition": "flavours-of-physics",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step (hypothesis.md E70 replacement reasons; 21.10/1). The only submission is the blend 0.4*RF + 0.4*XGBoost + 0.1*Keras MLP + 0.1*hep_ml UGradientBoosting, rescaled by 2/max; the Keras network (4 PReLU layers, 75 epochs, Keras 0.x API) is part of the submitted model, and dropping it would change the author's model."
+ }
+}

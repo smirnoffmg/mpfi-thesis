@@ -1,0 +1,23 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "r2",
+  "adapter": 0.60535
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.60501,
+  "noise_original": 0.000554,
+  "noise_adapter_pairs": {
+   "0-1": 0.000698,
+   "0-2": 0.000597,
+   "1-2": 0.000772
+  },
+  "threshold": 0.000772,
+  "divergence": 0.000708,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "above the 0-1 pair alone (0.000698) by 0.00001; inside the spread of the three pairs"
+ }
+}

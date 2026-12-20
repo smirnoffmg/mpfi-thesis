@@ -1,0 +1,49 @@
+{
+ "skip_cells": [
+  7,
+  19,
+  20
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\nsns.set(rc={'figure.figsize':(12, 8)})\n",
+   ""
+  ],
+  [
+   "import category_encoders as ce\n",
+   ""
+  ],
+  [
+   "    X = data.drop(columns=['TARGET'], axis=1)\n    y = data['TARGET']\n    \n    #Testing",
+   "    X = data.drop(columns=['TARGET'])  # pandas 3 refuses columns= together with axis=\n    y = data['TARGET']\n    \n    #Testing"
+  ],
+  [
+   "random.seed(1234)\n",
+   "random.seed(1234)\nSEED = 0  # decision 01.11 a: the samplers and the forest are seeded; 1 in the noise run\n"
+  ],
+  [
+   "'over': RandomOverSampler(sampling_strategy=0.5)",
+   "'over': RandomOverSampler(sampling_strategy=0.5, random_state=SEED)"
+  ],
+  [
+   "'under':RandomUnderSampler(sampling_strategy=0.8)",
+   "'under':RandomUnderSampler(sampling_strategy=0.8, random_state=SEED)"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/santander-customer-satisfaction/train.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/santander-customer-satisfaction/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "model = esmb.RandomForestClassifier()",
+   "model = esmb.RandomForestClassifier(random_state=SEED)"
+  ],
+  [
+   "submission_df.to_csv('submission.csv', header=True, index=False)",
+   "submission_df.to_csv(f'seed_{SEED}/submission.csv', header=True, index=False)"
+  ]
+ ]
+}

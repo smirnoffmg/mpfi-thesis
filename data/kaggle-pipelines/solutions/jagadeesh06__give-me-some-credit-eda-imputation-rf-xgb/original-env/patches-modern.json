@@ -1,0 +1,75 @@
+{
+ "skip_cells": [
+  30,
+  33,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  65
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "from matplotlib import cm\n",
+   ""
+  ],
+  [
+   "import seaborn as sns",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/GiveMeSomeCredit/cs-training.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/GiveMeSomeCredit/cs-test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "df_s = pd.read_csv('../input/GiveMeSomeCredit/sampleEntry.csv')",
+   "df_s = pd.DataFrame({'Id': df_test['Unnamed: 0'], 'Probability': 0.0})"
+  ],
+  [
+   "df_train['MonthlyIncome'].fillna(df_train['MonthlyIncome'].mean(),inplace=True)",
+   "df_train['MonthlyIncome'] = df_train['MonthlyIncome'].fillna(df_train['MonthlyIncome'].mean())"
+  ],
+  [
+   "df_train['NumberOfDependents'].fillna(df_train['NumberOfDependents'].mode()[0], inplace=True)",
+   "df_train['NumberOfDependents'] = df_train['NumberOfDependents'].fillna(df_train['NumberOfDependents'].mode()[0])"
+  ],
+  [
+   "df_test['MonthlyIncome'].fillna(df_test['MonthlyIncome'].mean(),inplace=True)",
+   "df_test['MonthlyIncome'] = df_test['MonthlyIncome'].fillna(df_test['MonthlyIncome'].mean())"
+  ],
+  [
+   "df_test['NumberOfDependents'].fillna(df_test['NumberOfDependents'].mode()[0], inplace=True)",
+   "df_test['NumberOfDependents'] = df_test['NumberOfDependents'].fillna(df_test['NumberOfDependents'].mode()[0])"
+  ],
+  [
+   "from xgboost import XGBClassifier",
+   ""
+  ],
+  [
+   "s_X,s_y=smote.fit_sample(X_train,y_train)",
+   "s_X,s_y=smote.fit_resample(X_train,y_train)"
+  ],
+  [
+   "df_s.to_csv(\"submission_RF_S.csv\",index=False)",
+   "df_s.to_csv(\"/work/out/submission_RF_S.csv\",index=False)"
+  ]
+ ]
+}

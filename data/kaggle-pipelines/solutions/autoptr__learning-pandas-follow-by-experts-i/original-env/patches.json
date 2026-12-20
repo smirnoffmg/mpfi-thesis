@@ -1,0 +1,61 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "%matplotlib inline\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\nimport matplotlib.cm as cm\n",
+   ""
+  ],
+  [
+   "gatrain.head(3)\n# \ngatrain.shape[0] - gatrain.device_id.nunique()\ngatest.shape[0] - gatest.device_id.nunique()\n# None, great.\n# \n# ### Age and gender distributions\n# \n# Counts of target groups\ngatrain.group.value_counts().sort_index(ascending=False).plot(kind='barh')\n# Gender counts\ngatrain.gender.value_counts().plot(kind='barh')\n# Age distribution, lines denote target groups.\nc = gatrain.groupby(['age','gender']).size().unstack().reindex(index=np.arange(gatrain.age.min(), gatrain.age.max()+1)).fillna(0)\nax1, ax2 = c.plot(kind='bar',figsize=(12,6),subplots=True);\nax1.vlines(np.array([23,26,28,32,42])-0.5,0,1800,alpha=0.5,linewidth=1,color='r')\nax2.vlines(np.array([22,26,28,31,38])-0.5,0,3000,alpha=0.5,linewidth=1,color='r')\n",
+   ""
+  ],
+  [
+   "pred = np.ones((gatrain.shape[0],n_classes))/n_classes\nlog_loss(y, pred)\n# ### Class probabilities benchmark\n# \n# Best we can do without any features.\nkf = KFold(gatrain.shape[0], n_folds=10, shuffle=True, random_state=0)\npred = np.zeros((gatrain.shape[0],n_classes))\nfor itrain, itest in kf:\n    train = gatrain.iloc[itrain,:]\n    test = gatrain.iloc[itest,:]\n    ytrain, ytest = y[itrain], y[itest]\n    prob = train.groupby('group').size()/train.shape[0]\n    pred[itest,:] = prob.values\nprint(log_loss(y, pred))\n",
+   ""
+  ],
+  [
+   "phone.head(3)\nprint('{} rows'.format(phone.shape[0]))\nprint(\"unique values:\")\nfor c in phone.columns:\n    print('{}: {}'.format(c, phone[c].nunique()))\n# ### Duplicate devide_ids\ndup = phone.groupby('device_id').size()\ndup = dup[dup>1]\ndup.shape\ndup.value_counts()\n# 529 device ids have duplicate entries in phone dataframe. Are duplicate rows identical or different?\ndup = phone.loc[phone.device_id.isin(dup.index)]\nfirst = dup.groupby('device_id').first()\nlast = dup.groupby('device_id').last()\ndiff = (first != last).sum(axis=1).nonzero()\npd.concat((first.iloc[diff], last.iloc[diff]),axis=1)\n# Looks like 6 devices with duplicate rows have different values for brand and model. Are they in train or in test?\ndev = _.index\nprint(\"in train: {}\".format(sum(gatrain.device_id.isin(dev))))\nprint(\"in test: {}\".format(sum(gatest.device_id.isin(dev))))\n# For now just drop duplicates.\n",
+   ""
+  ],
+  [
+   "# ### Any models that can belong to different brands?\nc = phone.groupby('device_model')['phone_brand'].apply(pd.Series.nunique)\nc.value_counts()\n",
+   ""
+  ],
+  [
+   "# ### Brands and models popularity\nc = phone.brand.value_counts()\ns = c.cumsum()/c.sum()\nfig, (ax1,ax2) = plt.subplots(1,2,sharey=True,figsize=(10,4))\nax1.plot(np.arange(s.shape[0])+1, s.values*100)\nax1.set_xlim(0,30)\nax1.set_xlabel('N most popular brands')\nax1.set_title('% of devices');\nc = phone.model.value_counts()\ns = c.cumsum()/c.sum()\nax2.plot(np.arange(s.shape[0])+1, s.values*100)\nax2.set_xlim(0,400)\nax2.set_xlabel('N most popular models')\nax2.set_title('% of devices');\n# 9 most popular brands account for 90% of devices. For models the number to account for 90% of devices is 373.\n# \n# ### Gender ratios by phone brand\ntrain = gatrain.merge(phone[['device_id','brand','model']], how='left',on='device_id')\ndef plot_by(df, cat, by, perc = 0.95):\n    # Find popular categories\n    c = df[by].value_counts().cumsum()/df.shape[0]\n    take = c[c<=perc].index\n    # Pool rare categories into 'other' cat\n    gr = df[by].copy()\n    gr[~(df[by].isin(take))] = 'other'\n    # Count target classes in groups\n    c = df.groupby([gr,cat]).size().unstack().fillna(0)\n    total = c.sum(axis=1)\n    meanprobs = c.sum(axis=0).cumsum()/df.shape[0]\n    # Transform to probabilities\n    sortcol = c.columns[int(np.floor((c.shape[1]-1)/2))]\n    c = c.div(c.sum(axis=1), axis='index')\n    # Cumsum for stacked bars\n    c = c.cumsum(axis=1).sort_values(by=sortcol)\n    total = total.loc[c.index]\n    # Prepare plot data\n    left = np.array([0, *(total.iloc[:-1].cumsum().values)])\n    ticks = left + 0.5*total.values\n    colors = cm.rainbow(np.linspace(0.1,0.9,num=c.shape[1]))\n    fig, ax = plt.subplots(figsize=(10,5))\n    for (i,col) in enumerate(c.columns[::-1]):\n        height = c[col].values\n        ax.bar(left, height, total.values,label=col,color=colors[i],zorder = c.shape[0]+i)\n    for p in meanprobs.iloc[:-1]:\n        ax.hlines(p, 0, total.sum(),\n                  color='w',alpha=0.6,zorder=c.shape[0]*10,linewidth=1)\n    # legend placement needs more work\n    ax.legend(bbox_to_anchor=(1.1, 0.8),title=cat)\n    ax.set_xticks(ticks)\n    ax.set_xticklabels(total.index, rotation='vertical')\n    ax.set_xlabel(by)\n    ax.set_xlim(0,left[-1]+total.values[-1])\n    return ax\n# Bar widths represent group counts, ratio of genders in each group is shown. The line represents overall genders ratio.\nax = plot_by(train, 'gender','brand')\n# brands preferred by female users\nlebrand.classes_[[15, 7, 13]]\n# What about models?\nax = plot_by(train, 'gender','model')\n# Way too many device models here...\n# \n# ### Age distributions by phone brand\n# \n# Color = gender\n# \nbrands = train.brand.value_counts().index[:6]\nc = train[train.brand.isin(brands)]\ng = sns.FacetGrid(c, hue='gender', col='brand',col_wrap=2, aspect=2, xlim=(15,60))\ng.map(sns.distplot, 'age', bins=np.arange(15,70)+0.5)\n# Mostly look very similar.\n# \n# ### Age distributions by phone model\nmodels = train.model.value_counts().index[:6]\nc = train[train.model.isin(models)]\ng = sns.FacetGrid(c, hue='gender', col='model',col_wrap=2, aspect=2, xlim=(15,60))\ng.map(sns.distplot, 'age', bins=np.arange(15,70)+0.5)\n# So do these.\n# \n",
+   ""
+  ],
+  [
+   "ptrain.head(3)\nclass GenderProb(object):\n    def __init__(self, prior_weight=10.):\n        self.prior_weight = prior_weight\n    \n    def fit(self, df, by):\n        self.by = by\n        self.label = 'pF_' + by\n        self.prior = (df['gender']=='F').mean()\n        # fit age groups\n        prob = train.groupby(['gender','group']).size()\n        pF = prob['F']/prob['F'].sum()\n        pM = prob['M']/prob['M'].sum()\n        self.agegroups = pd.concat((pF,pM),axis=0)\n        # fit gender probs by grouping column\n        c = (df[['gender']]=='F').groupby(df[by]).agg(['sum','count'])\n        s = c[('gender','sum')]\n        n = c[('gender','count')]\n        prob = (s + self.prior*self.prior_weight) / (n + self.prior_weight)\n        self.prob = pd.DataFrame(prob, columns=[self.label])\n        return self\n    \n    def predict_proba(self, df):\n        pF = df[[self.by]].merge(self.prob, how='left', \n                                left_on=self.by, right_index=True).fillna(self.prior)[self.label]\n        pF = np.reshape(pF.values,(pF.shape[0],1))\n        pred = np.zeros((df.shape[0],12))\n        pred += self.agegroups.values\n        pred[:,:6] *= pF\n        pred[:,6:] *= 1-pF\n        return pred\nkf = KFold(ptrain.shape[0], n_folds=10, shuffle=True, random_state=0)\npred = np.zeros((ptrain.shape[0],n_classes))\nfor itrain, itest in kf:\n    train = ptrain.iloc[itrain,:]\n    test = ptrain.iloc[itest,:]\n    ytrain, ytest = y[itrain], y[itest]\n    clf = GenderProb().fit(train,'brand')\n    pred[itest,:] = clf.predict_proba(test)\nprint(log_loss(y, pred))\n# Wrap the scoring in a function to try different values for prior_weight.\ndef score(ptrain, by, prior_weight=10.):\n    kf = KFold(ptrain.shape[0], n_folds=10, shuffle=True, random_state=0)\n    pred = np.zeros((ptrain.shape[0],n_classes))\n    for itrain, itest in kf:\n        train = ptrain.iloc[itrain,:]\n        test = ptrain.iloc[itest,:]\n        ytrain, ytest = y[itrain], y[itest]\n        clf = GenderProb(prior_weight=prior_weight).fit(train,by)\n        pred[itest,:] = clf.predict_proba(test)\n    return log_loss(y, pred)\nweights = [0.1, 0.5, 1., 5., 10., 20.,40.]\nres = [score(ptrain,'brand',prior_weight=w) for w in weights]\nplt.plot(weights, res)\nplt.title('Best score {:.5f} at prior_weight = {}'.format(np.min(res),weights[np.argmin(res)]))\nplt.xlabel('prior_weight')\n# ### Benchmark: predict gender from device model\nweights = [0.1, 0.5, 1., 5., 10., 20.,40.]\nres = [score(ptrain,'model',prior_weight=w) for w in weights]\nplt.plot(weights, res)\nplt.title('Best score {:.5f} at prior_weight = {}'.format(np.min(res),weights[np.argmin(res)]))\nplt.xlabel('prior_weight')\n# An improvement of about 0.01 when going from predicting class probabilities to predicting gender based on device model.\n# \n# ### Benchmark: predict gender-age group from phone brand\n",
+   ""
+  ],
+  [
+   "    \ndef score(ptrain, by, prior_weight=10.):\n    kf = KFold(ptrain.shape[0], n_folds=10, shuffle=True, random_state=0)\n    pred = np.zeros((ptrain.shape[0],n_classes))\n    for itrain, itest in kf:\n        train = ptrain.iloc[itrain,:]\n        test = ptrain.iloc[itest,:]\n        ytrain, ytest = y[itrain], y[itest]\n        clf = GenderAgeGroupProb(prior_weight=prior_weight).fit(train,by)\n        pred[itest,:] = clf.predict_proba(test)\n    return log_loss(y, pred)\nweights = [0.5, 1., 5., 10., 20.,40.,100.]\nres = [score(ptrain,'brand',prior_weight=w) for w in weights]\nplt.plot(weights, res)\nplt.title('Best score {:.5f} at prior_weight = {}'.format(np.min(res),weights[np.argmin(res)]))\nplt.xlabel('prior_weight')\n# ### Benchmark: predict gender-age group from device model\nweights = [0.5, 1., 5., 10., 20.,40.,100.]\nres = [score(ptrain,'model',prior_weight=w) for w in weights]\nplt.plot(weights, res)\nplt.title('Best score {:.5f} at prior_weight = {}'.format(np.min(res),weights[np.argmin(res)]))\nplt.xlabel('prior_weight')\n# What if we combine predictions from phone brand and device model?\nkf = KFold(ptrain.shape[0], n_folds=10, shuffle=True, random_state=0)\npredb = np.zeros((ptrain.shape[0],n_classes))\npredm = np.zeros((ptrain.shape[0],n_classes))\nfor itrain, itest in kf:\n    train = ptrain.iloc[itrain,:]\n    test = ptrain.iloc[itest,:]\n    ytrain, ytest = y[itrain], y[itest]\n    clf = GenderAgeGroupProb(prior_weight=40.).fit(train,'brand')\n    predb[itest,:] = clf.predict_proba(test)\n    clf = GenderAgeGroupProb(prior_weight=40.).fit(train,'model')\n    predm[itest,:] = clf.predict_proba(test)\nlog_loss(y, 0.5*(predb+predm))\n",
+   ""
+  ],
+  [
+   "from sklearn.cross_validation import KFold",
+   "from sklearn.model_selection import KFold"
+  ],
+  [
+   "pd.read_csv('../input/gender_age_train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/gender_age_test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/phone_brand_device_model.csv',encoding='utf-8')",
+   "pd.read_csv('/data/phone_brand_device_model.csv.zip',encoding='utf-8')"
+  ],
+  [
+   "to_csv('pbm_subm.csv', index=True)",
+   "to_csv('/work/out/pbm_subm.csv', index=True)"
+  ]
+ ]
+}

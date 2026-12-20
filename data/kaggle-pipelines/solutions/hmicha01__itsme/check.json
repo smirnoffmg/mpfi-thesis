@@ -1,0 +1,25 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run, seeds 0), patches-noise.json (noise run, seeds 1)",
+ "holdout": "shared stratified 20 % of the capped training table (20.10/2), 20000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.5405,
+  "note": "Imputer fitted on train, then refitted on test (l. 94-98): training part and holdout are both filled with the holdout's column means; transferred as written (open question to the user, as eikedehling/rahulpawade). 84.4 % of holdout rows (and 84.4 % of training rows) have at least one gap, 33.4 % of holdout cells; holdout vs training column means differ by a median 0.0057 training sd (max 0.0282, v78), e.g. v50 1.4965 vs 1.5062. Hand-typed choices of the author (04.11 j, chosen outside the notebook, where is not stated): LinearSVC C=0.25, hinge, l2, dual; forest 200 trees, max_features None, min_samples_leaf 2, max_depth 30. LinearSVC and the forest are unseeded by the author and take the run's model seed (01.11 a). LinearSVC hits its 1000-iteration limit (ConvergenceWarning in adapter and original alike) and SelectFromModel keeps 24 of 131 columns without v50, so the model is weak (ROC AUC 0.5405) but not constant: 10830 distinct holdout probabilities. Base run and repeat at seed 0 give identical labels; the stored AUC differs in the last bit (forest probabilities summed across 4 threads)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.5405,
+  "noise_original": 0.0396,
+  "noise_adapter_pairs": {
+   "0-1": 0.0396,
+   "0-2": 0.0433,
+   "1-2": 0.0413
+  },
+  "threshold": 0.0433,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; all 20000 holdout rows have a nonzero score"
+ }
+}

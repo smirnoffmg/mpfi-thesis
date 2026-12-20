@@ -1,0 +1,55 @@
+{
+ "skip_cells": [
+  31,
+  34,
+  36,
+  38,
+  42,
+  44,
+  46,
+  54,
+  56,
+  57,
+  58,
+  59,
+  60,
+  62,
+  63,
+  66,
+  72
+ ],
+ "replace": [
+  [
+   "from matplotlib import pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "from xgboost import XGBClassifier\n",
+   ""
+  ],
+  [
+   "submission_sample = pd.read_csv('../input/forest-cover-type-prediction/sampleSubmission.csv')\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "xrf_grid_search = GridSearchCV(xrf_pipe, xrf_param_grid, cv=5, refit='True', n_jobs=-1)",
+   "xrf_grid_search = GridSearchCV(xrf_pipe, xrf_param_grid, cv=5, refit='True', n_jobs=2)"
+  ],
+  [
+   "submission.to_csv('submission.csv', index=False)",
+   "submission.to_csv('/work/out/submission.csv', index=False)"
+  ]
+ ]
+}

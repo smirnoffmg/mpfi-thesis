@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import os\nimport pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "from sklearn.cross_validation import KFold\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/application_train.csv')",
+   "pd.read_csv('/private/tmp/eliotbarr/work/train_part.csv').filter(regex='^(?!prev_)')"
+  ],
+  [
+   "pd.read_csv('../input/application_test.csv')",
+   "pd.read_csv('/private/tmp/eliotbarr/work/test_part.csv').filter(regex='^(?!prev_)')"
+  ],
+  [
+   "pd.read_csv('../input/previous_application.csv')",
+   "pd.read_csv('/private/tmp/eliotbarr/work/previous_application.csv')"
+  ],
+  [
+   "to_csv('first_submission.csv',",
+   "to_csv(os.path.join(os.environ['OUT'], 'first_submission.csv'),"
+  ]
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.tsv', sep='\\t')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.tsv', sep='\\t')",
+   "pd.read_csv('test_part.csv').rename(columns={'train_id': 'test_id'})"
+  ],
+  [
+   "to_csv(\"submission_ridge.csv\", index=False)",
+   "to_csv(\"out/submission_ridge.csv\", index=False)"
+  ],
+  [
+   "from sklearn.externals import joblib\n",
+   "import joblib\n"
+  ],
+  [
+   "pd.concat([df_train, df_test], 0)",
+   "pd.concat([df_train, df_test], axis=0)"
+  ],
+  [
+   "    df['category_name'].fillna(value='missing', inplace=True)",
+   "    df['category_name'] = df['category_name'].fillna(value='missing')"
+  ],
+  [
+   "    df['subcat_1'].fillna(value='missing', inplace=True)",
+   "    df['subcat_1'] = df['subcat_1'].fillna(value='missing')"
+  ],
+  [
+   "    df['subcat_2'].fillna(value='missing', inplace=True)",
+   "    df['subcat_2'] = df['subcat_2'].fillna(value='missing')"
+  ],
+  [
+   "    df['brand_name'].fillna(value='missing', inplace=True)",
+   "    df['brand_name'] = df['brand_name'].fillna(value='missing')"
+  ],
+  [
+   "    df['item_description'].fillna(value='missing', inplace=True)",
+   "    df['item_description'] = df['item_description'].fillna(value='missing')"
+  ],
+  [
+   "sparse=True).values)",
+   "sparse=False).values.astype(float))"
+  ],
+  [
+   "lgb.Dataset(X_train, label=y_train, max_bin=p['lgb_max_bin'])",
+   "lgb.Dataset(X_train, label=y_train, params={'max_bin': p['lgb_max_bin']})"
+  ],
+  [
+   "lgb.Dataset(X_valid, label=y_valid, max_bin=p['lgb_max_bin'])",
+   "lgb.Dataset(X_valid, label=y_valid, params={'max_bin': p['lgb_max_bin']})"
+  ],
+  [
+   "valid_sets=watchlist, early_stopping_rounds=50, verbose_eval=0,\n                                    callbacks=[])",
+   "valid_sets=watchlist,\n                                    callbacks=[lgb.early_stopping(50, verbose=False)])"
+  ]
+ ]
+}

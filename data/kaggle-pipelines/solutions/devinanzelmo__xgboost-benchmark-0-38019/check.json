@@ -1,0 +1,21 @@
+{
+  "competition": "liberty-mutual-group-property-inspection-prediction",
+  "original_env": "adapter env with the thread cap, no compatibility patches needed (20.10/7); patches.json (author's seed), patches-noise.json (noise run, seed 1)",
+  "holdout": "a fifth of the rows, random, seed 20261020 (20.10/2): 10200 of 50999; training part 40799 rows",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "normalized_gini",
+    "adapter": 0.37027,
+    "note": "Two xgb.train boosters (reg:linear, eta 0.01, max_depth 7, min_child_weight 5, subsample 0.8), early stopping after 5 rounds on the first 5000 training rows in file order and on the last 5000 (reversed order); the submission is the sum of the two predictions, returned as is. Label encoding of the string columns is fitted on training and test values together (lines 33-38), here on the training part and the holdout together; it covers the MSS column T1_V11 (string), so a perturbed category is always known to the encoder and nothing raises on it; the MSS columns T1_V2 and T1_V1 (integers) only go through astype(float). No MSS column is dropped, filled on the holdout alone or used as a training filter. Hand-typed choices (04.11 j, k): the xgboost parameters, the 5000-row early-stopping offset, 5 stopping rounds and 2000 rounds; the script says it is based on Abhishek's Caterpillar benchmark (kaggle.com/abhishek/caterpillar-tube-pricing/beating-the-benchmark-v1-0, another competition). Seeds rule: the author relies on xgboost's default seed 0, replaced by the run seed in the adapter; the early-stopping rows are fixed by row order, not drawn. Agent review 25 (CES risk): the author decides a column's type from the second training row (type(train[1,i]) is str, adapter l. 66); CES also perturbs training rows, so a missing value in that row of T1_V11 makes astype(float) raise."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.37027,
+    "noise_original": 0.0127,
+    "noise_adapter": 0.0132,
+    "threshold": 0.0132,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7",
+    "note": "exact match: adapter seed 0 equals the original run at the library default seed (0) and adapter seed 1 equals the noise run (seed 1) on all 10200 holdout rows as float32 (the csv differs only in its decimal rendering, max abs 9.3e-07); adapter and original seeds agree seed for seed. compare.py: noise adapter 0-1 0.0127, 0-2 0.0117, 1-2 0.0132."
+  }
+}

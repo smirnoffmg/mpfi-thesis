@@ -1,0 +1,25 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 42) and patches-noise.json (forest seed 43); add_subtype.py puts the training-only OutcomeSubtype back into train_part.csv before both runs",
+ "holdout": "the competition's shared holdout, a fifth of the rows stratified by OutcomeType (20.10/2): 21383 training rows, 5346 held out",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 0.84762,
+  "note": "FLAG ces-fails: SexuponOutcome zero_fill ('__ces_missing__') and a category_typo that hits an 'Unknown' value ('Unknown~') leave a string in IsFemale that cell 17's pd.to_numeric cannot parse, so the run raises (checked on the adapter: 'Unable to parse string \"__ces_missing__\"', 'Unable to parse string \"Unknown~\"'); partial_missing is filled with 'Unknown' and runs, typos on the other sex values run. MSS columns (DateTime, Name, SexuponOutcome): DateTime is dropped by the author (cell 32, called leakage in cell 25), so every DateTime perturbation leaves the metric unchanged (0.84762 under zero_fill, partial_missing and typo); Name reaches the model only as HasName (missing or not, cell 21), so zero_fill and typo of a present name change nothing and partial_missing turns names into 'no name'; SexuponOutcome reaches it as IsIntact and IsFemale (cell 17). Nothing is fitted before the model: the recoding is row by row, no own statistics of the holdout. Hand-typed choices (04.11 j): the forest's hyperparameters (criterion entropy, max_leaf_nodes 83, min_samples_split 10, n_estimators 173) are the result of the author's BayesSearchCV on the full Kaggle train, commented out in cell 38 and typed in; Breed and Color are dropped after the EDA of cells 25-31; a missing age is 0 years (cell 7, 18 rows of the frame, 4 in the holdout). The age conversion of cell 7 is unit arithmetic with no labels, probably taken from the andraszsom kernels the author cites in cell 0 (05.11 l, source not stated in the code). Seeds: the author fixes random_state=42 on the submitted forest (cell 41) and on the split and folds of the model comparison (cells 34-35), which only print scores and are not transferred; the adapter at model seed 42 replays the original exactly. Predicted labels (argmax) are never 'Died' but cover four classes in every run: smoke (8000 training rows) Adoption 1019, Euthanasia 15, Return_to_owner 387, Transfer 579; full seed 42 Adoption 2765, Euthanasia 48, Return_to_owner 977, Transfer 1556; the submission is the per-row probabilities, 340 distinct rows, so the model is not constant (01.11 b)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.84762,
+  "noise_original": 0.000748,
+  "noise_adapter_pairs": {
+   "0-1": 0.00318,
+   "0-2": 0.002245,
+   "1-2": 0.003928
+  },
+  "threshold": 0.003928,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: compare.py has no mlogloss comparison, so the comparison was done by hand from its saved runs (compare.py run at seeds 42, 0, 1, 2) as in gouxute1: labels are the argmax class, noise and divergence are shares of differing labels over the 5346 holdout rows. Adapter seed 42 against the original seed-42 run: 0 of 5346 labels differ, and the adapter's probabilities (one extra fit of its own pipeline at seed 42) against the original's submission read with float_precision='round_trip' differ by at most 0.0 over all 5346 x 5 values; mlogloss 0.84762 in both. Original seed 43 (noise run): mlogloss 0.84718, 4 of 5346 labels differ from seed 42, largest probability difference 0.0788. Repeat of the adapter at seed 42: identical predictions and metric. Timings: adapter 3.0 s per full run, original 3.3 s; user/real 0.85 and 0.92."
+ }
+}

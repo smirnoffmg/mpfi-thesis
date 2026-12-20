@@ -1,0 +1,44 @@
+{
+ "replace": [
+  [
+   "exec(open(\"../input/evaluation.py\").read())",
+   "exec(open(\"evaluation.py\").read())"
+  ],
+  [
+   "from sklearn.cross_validation import *",
+   "from sklearn.model_selection import StratifiedKFold"
+  ],
+  [
+   "from sklearn.grid_search import GridSearchCV",
+   "from sklearn.model_selection import GridSearchCV"
+  ],
+  [
+   "pd.read_csv(\"../input/training.csv\")",
+   "pd.read_csv(\"train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"test_part.csv\")"
+  ],
+  [
+   "check_agreement = pd.read_csv('../input/check_agreement.csv')\ncheck_correlation = pd.read_csv('../input/check_correlation.csv')\ncheck_agreement = add_features(check_agreement)\ncheck_correlation = add_features(check_correlation)\n",
+   ""
+  ],
+  [
+   "StratifiedKFold(train_eval['signal'], n_folds=5, shuffle=True)",
+   "list(StratifiedKFold(n_splits=5, shuffle=True, random_state=0).split(train_eval, train_eval['signal']))"
+  ],
+  [
+   "best_parameters, score, _ = max(clf.grid_scores_, key=lambda x: x[1])",
+   "best_parameters, score = clf.best_params_, clf.best_score_"
+  ],
+  [
+   "test_agreement_ = True",
+   "test_agreement_ = False"
+  ],
+  [
+   "submission.to_csv(\"xgboost_best_parameter_submission.csv\", index=False)",
+   "submission.to_csv(\"out/xgboost_best_parameter_submission.csv\", index=False)"
+  ]
+ ]
+}

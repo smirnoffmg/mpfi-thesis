@@ -1,0 +1,7 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data — the training part is cleaned with the author's own land/water mask, a Photoshop-thresholded PNG read from https://aiblog.nl/download/nyc_mask-74.5_-72.8_40.5_41.8.png (cells 29, 35; remove_datapoints_from_water drops every trip with pickup or dropoff in water, cell 36) before the features of cells 44 and 53 and the StandardScaler + LinearRegression of cells 101-107 that writes the submission (cell 110); kernel-metadata dataset_sources is empty, the competition data has no such mask, and on 2026-11-01 the URL answers 404, as do the two map images of cell 19, with no Wayback Machine snapshot of the mask, so the author's training rows cannot be reproduced and the notebook also fails at cell 19 on our training part"
+ }
+}

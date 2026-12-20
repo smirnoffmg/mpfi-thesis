@@ -1,0 +1,21 @@
+{
+  "id": "harshaneel/check-you-agreement-correlation-and-roc",
+  "id_no": 11022,
+  "title": "Check you Agreement, Correlation and ROC",
+  "code_file": "check-you-agreement-correlation-and-roc.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "flavours-of-physics"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

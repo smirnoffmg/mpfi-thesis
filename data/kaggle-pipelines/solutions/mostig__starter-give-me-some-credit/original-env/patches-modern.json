@@ -1,0 +1,92 @@
+{
+ "skip_cells": [
+  7,
+  8,
+  9,
+  14,
+  16,
+  17,
+  21,
+  23,
+  25,
+  26,
+  29,
+  33,
+  35,
+  37,
+  38,
+  39,
+  40,
+  41,
+  44,
+  45,
+  46,
+  47,
+  49,
+  52,
+  54,
+  56,
+  57,
+  59,
+  62,
+  65,
+  67,
+  68,
+  69,
+  72,
+  73,
+  74,
+  88,
+  90,
+  94,
+  98,
+  100,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  115
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "test_df = pd.read_csv(\"../input/GiveMeSomeCredit/cs-test.csv\")",
+   "test_df = pd.read_csv(\"/work/test_part.csv\")\ntest_df.insert(1, 'SeriousDlqin2yrs', np.nan)  # cs-test.csv keeps the empty target column"
+  ],
+  [
+   "train_df = pd.read_csv(\"../input/GiveMeSomeCredit/cs-training.csv\")",
+   "train_df = pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "    df['NumberOfDependents'].fillna(0, inplace=True)",
+   "    df['NumberOfDependents'] = df['NumberOfDependents'].fillna(0)"
+  ],
+  [
+   "lgbm = LGBMClassifier(is_unbalance = True,max_depth=14,num_leaves=30,max_bin=40,learning_rate=0.025,n_estimators=180,feature_fraction=0.6)",
+   "lgbm = LGBMClassifier(is_unbalance = True,max_depth=14,num_leaves=30,max_bin=40,learning_rate=0.025,n_estimators=180,feature_fraction=0.6,random_state=2021)"
+  ],
+  [
+   "pre_y = lgbm.predict_proba(test_X)[:,1]",
+   "pre_y = lgbm.predict_proba(test_X)[:,1]\nprint('author validation AUC', roc_auc_score(test_y, pre_y))"
+  ],
+  [
+   "result = pd.read_csv('/kaggle/input/GiveMeSomeCredit/sampleEntry.csv') ",
+   "result = pd.DataFrame({'Id': test_df['ID']})"
+  ],
+  [
+   "result.to_csv('./submit.csv',index=False)\nreload = pd.read_csv('./submit.csv')",
+   "result.to_csv('/work/out/submit.csv',index=False)\nreload = pd.read_csv('/work/out/submit.csv')"
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "niravnaik/santander-ml-decisiontreeclassifier-bagging",
+  "id_no": 32498538,
+  "title": "Santander_ML_DecisionTreeClassifier_Bagging",
+  "code_file": "santander-ml-decisiontreeclassifier-bagging.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-customer-satisfaction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:b6e76e491faf320ee0199256d68e26763370b8fd5a86b19b4780ea9b306d85cf",
+  "machine_shape": "None"
+}

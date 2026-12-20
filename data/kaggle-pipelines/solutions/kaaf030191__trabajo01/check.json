@@ -1,0 +1,21 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env with compatibility patches (20.10/7): strings as object (pandas 3); input and output, patches.json; noise run patches-noise.json",
+ "holdout": "a fifth of the rows, stratified by OutcomeType (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 0.93882,
+  "dummy": 1.24314
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.93882,
+  "noise_original": 0.026,
+  "noise_adapter": 0.026,
+  "threshold": 0.026,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "compared by hand: compare.py has no single-column comparison for mlogloss. Labels (class of highest probability) on all 5346 holdout rows; original with the author's forest random_state 0 (seed_a) and 1 (seed_b), the author's split random_state 42 in both; adapter seed 0 equals seed_a and seed 1 equals seed_b (0 labels differ; mlogloss 0.93882 and 0.93737). Adapter noise by pair 0-1 0.0260, 0-2 0.0221, 1-2 0.0181; adapter mlogloss at seed 2 0.93969. Dummy is the training part's class shares. Kept as written: the forest is fitted on 80 % of the training part (train_test_split random_state 42, the rest only scores the printed accuracy); the holdout is label encoded by encoders fitted on the holdout itself (AnimalType, SexuponOutcome, Breed, Color), so its codes need not match the training codes. Input patch: an empty OutcomeSubtype column put back at position 4, since the author drops columns by position. Compatibility patch: future.infer_string off, so the age loop can write integer bands into AgeuponOutcome. Not carried over: KMeans, AgglomerativeClustering and UMAP plots on the validation fifth (cell 4). Two adapter runs at seed 0 give identical predictions, about 3 s per run"
+ }
+}

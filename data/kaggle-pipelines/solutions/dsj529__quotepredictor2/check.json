@@ -1,0 +1,7 @@
+{
+ "competition": "homesite-quote-conversion",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (decision 02.11 (d)). original/quotepredictor2.py fits GradientBoostingClassifier (clf6, line 79, classifiers = [clf6] line 83) only inside score_clf (lines 102-110: cross_val_score with KFold(5) and a fit scored on the training rows themselves); the test prediction and the submission write are commented out (lines 121-125: '#    pred = clf.predict(X_testS)', '#    out.to_csv(...)'), so the script never predicts new rows and prints only cross-validation and training scores (lines 127-128). Per 02.11 (d) a model fitted but never predicting new rows is no model; the prediction step is not written in. Rule: hypothesis.md (E70 exclusion reason 'transfer impossible'), 02.11 (d)."
+ }
+}

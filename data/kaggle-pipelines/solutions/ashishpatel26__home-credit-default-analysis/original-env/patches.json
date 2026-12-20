@@ -1,0 +1,103 @@
+{
+ "skip_cells": [
+  11
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/application_train.csv', nrows= num_rows)",
+   "pd.read_csv('/work/train_part.csv', nrows= num_rows, usecols=lambda c: not c.startswith(('BURO_', 'ACT_', 'CLS_', 'PREV_', 'APR_', 'REF_', 'POS_', 'INS_', 'CC_')))"
+  ],
+  [
+   "pd.read_csv('../input/application_test.csv', nrows= num_rows)",
+   "pd.read_csv('/work/test_part.csv', nrows= num_rows, usecols=lambda c: not c.startswith(('BURO_', 'ACT_', 'CLS_', 'PREV_', 'APR_', 'REF_', 'POS_', 'INS_', 'CC_')))"
+  ],
+  [
+   "# --- cell 7\n# Preprocess bureau.csv and bureau_balance.csv\ndef bureau_and_balance(num_rows = None, nan_as_category = True):\n    bureau = pd.read_csv('../input/bureau.csv', nrows = num_rows)\n    bb = pd.read_csv('../input/bureau_balance.csv', nrows = num_rows)",
+   "# --- cell 7\n# Preprocess bureau.csv and bureau_balance.csv\ndef bureau_and_balance(num_rows = None, nan_as_category = True):\n    bureau = pd.read_csv('/work/bureau.csv', nrows = num_rows)\n    bb = pd.read_csv('/work/bureau_balance.csv', nrows = num_rows)"
+  ],
+  [
+   "pd.read_csv('../input/previous_application.csv'",
+   "pd.read_csv('/work/previous_application.csv'"
+  ],
+  [
+   "pd.read_csv('../input/POS_CASH_balance.csv'",
+   "pd.read_csv('/work/POS_CASH_balance.csv'"
+  ],
+  [
+   "pd.read_csv('../input/installments_payments.csv'",
+   "pd.read_csv('/work/installments_payments.csv'"
+  ],
+  [
+   "pd.read_csv('../input/credit_card_balance.csv'",
+   "pd.read_csv('/work/credit_card_balance.csv'"
+  ],
+  [
+   "test_df[['SK_ID_CURR', 'TARGET']].to_csv(submission_file_name, index= False)",
+   "test_df[['SK_ID_CURR', 'TARGET']].to_csv('/work/out/submission.csv', index= False, float_format='%.17g')"
+  ],
+  [
+   "    display_importances(feature_importance_df)\n",
+   ""
+  ],
+  [
+   "df = df.append(test_df).reset_index()",
+   "df = pd.concat([df, test_df]).reset_index()"
+  ],
+  [
+   "if df[col].dtype == 'object']",
+   "if df[col].dtype == 'object' or pd.api.types.is_string_dtype(df[col])]"
+  ],
+  [
+   "df['DAYS_EMPLOYED'].replace(365243, np.nan, inplace= True)",
+   "df['DAYS_EMPLOYED'] = df['DAYS_EMPLOYED'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_FIRST_DRAWING'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_FIRST_DRAWING'] = prev['DAYS_FIRST_DRAWING'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_FIRST_DUE'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_FIRST_DUE'] = prev['DAYS_FIRST_DUE'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_LAST_DUE_1ST_VERSION'] = prev['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_LAST_DUE'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_LAST_DUE'] = prev['DAYS_LAST_DUE'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_TERMINATION'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_TERMINATION'] = prev['DAYS_TERMINATION'].replace(365243, np.nan)"
+  ],
+  [
+   "eval_metric= 'auc', verbose= 100, early_stopping_rounds= 100)",
+   "eval_metric= 'auc', callbacks=[lgb.early_stopping(100), lgb.log_evaluation(100)])"
+  ],
+  [
+   "from lightgbm import LGBMClassifier\n",
+   "from lightgbm import LGBMClassifier\nimport lightgbm as lgb\n"
+  ],
+  [
+   "dummy_na= nan_as_category)",
+   "dummy_na= nan_as_category, dtype=np.uint8)"
+  ],
+  [
+   "train_x, train_y = train_df[feats].iloc[train_idx], train_df['TARGET'].iloc[train_idx]",
+   "train_x, train_y = train_df[feats].iloc[train_idx].to_numpy(dtype=float), train_df['TARGET'].iloc[train_idx]"
+  ],
+  [
+   "valid_x, valid_y = train_df[feats].iloc[valid_idx], train_df['TARGET'].iloc[valid_idx]",
+   "valid_x, valid_y = train_df[feats].iloc[valid_idx].to_numpy(dtype=float), train_df['TARGET'].iloc[valid_idx]"
+  ],
+  [
+   "clf.predict_proba(test_df[feats], num_iteration",
+   "clf.predict_proba(test_df[feats].to_numpy(dtype=float), num_iteration"
+  ]
+ ]
+}

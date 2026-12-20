@@ -1,0 +1,29 @@
+{
+  "id": "nullsar/loan-default-prediction",
+  "id_no": 14430558,
+  "title": "loan_default_prediction",
+  "code_file": "loan-default-prediction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "dataset_sources": [
+    "",
+    "raufomarov/loan-data"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "loan-default-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:993897c5431c85530f48a9fe6546d01decc42d91ab05f4d9eb31ab0da835fe90",
+  "machine_shape": "None"
+}

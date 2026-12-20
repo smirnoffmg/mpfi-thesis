@@ -1,0 +1,21 @@
+{
+  "id": "ogrellier/xgb-classifier-upsampling-lb-0-283",
+  "id_no": 396058,
+  "title": "XGB classifier, upsampling LB 0.283",
+  "code_file": "xgb-classifier-upsampling-lb-0-283.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

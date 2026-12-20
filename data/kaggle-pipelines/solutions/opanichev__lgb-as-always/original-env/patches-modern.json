@@ -1,0 +1,40 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('../train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('../test_part.csv')"
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "    x = df_all[c].values\n",
+   "    x = df_all[c].values.copy()  # pandas 3: .values is read-only; in the author's pandas it was a view of df_all\n"
+  ],
+  [
+   "df_all[c + '_' + s] = df_all[c].apply(lambda x: 1 if x == s else 0)",
+   "df_all[c + '_' + s] = pd.Series(x).apply(lambda x: 1 if x == s else 0).to_numpy()  # the column as the view left it"
+  ],
+  [
+   "sampler.fit_sample(train_index",
+   "sampler.fit_resample(train_index"
+  ],
+  [
+   "sampler.fit_sample(valid_index",
+   "sampler.fit_resample(valid_index"
+  ],
+  [
+   "        early_stopping_rounds=100, \n        verbose_eval=100, \n",
+   "        callbacks=[lgb.early_stopping(100), lgb.log_evaluation(100)],\n"
+  ],
+  [
+   "subm.to_csv('submission_{:.6f}_probas.csv'.format(err_mean), index=False)",
+   "os.makedirs('probas', exist_ok=True)\nsubm.to_csv('probas/submission_{:.6f}_probas.csv'.format(err_mean), index=False)"
+  ]
+ ]
+}

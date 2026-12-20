@@ -1,0 +1,27 @@
+{
+  "id": "kwangminki/mercari-price-suggest-ridge-practice-lb-0-46",
+  "id_no": 58894872,
+  "title": "Mercari Price Suggest \ud83c\udff7\ufe0f Ridge Practice [LB 0.46]",
+  "code_file": "mercari-price-suggest-ridge-practice-lb-0-46.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "nlp",
+    "regression",
+    "sklearn",
+    "beginner",
+    "computer science"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercari-price-suggestion-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:9e7fda277d7553e184c5146a8d2b68f8c6f470c719a13c08452ba38b27d65501",
+  "machine_shape": "None"
+}

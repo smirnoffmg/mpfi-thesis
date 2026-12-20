@@ -1,0 +1,8 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "base run fails (05.11 t, author code broken on any data; repair would have to be invented): cell 44 of original/random-forest-pipeline.ipynb adds np.exp(df_train[c].values) - 1 for every non-binary column after cell 34 cast the integer columns to int8, so np.exp returns float16 and ps_ind_15_exp, ps_car_06_cat_exp, ps_car_11_cat_exp, ps_calc_08_exp, ps_calc_10_exp, ps_calc_11_exp and ps_calc_14_exp hold inf (ps_car_11_cat_exp in 9139 of 10000 smoke rows); the RandomForestClassifier fit of cell 48 (and the GridSearchCV of cell 50 behind it) raises 'ValueError: Input X contains infinity or a value too large for dtype(float32)' on a 10000-row random slice and on the whole 80000-row training part. It is not caused by our holdout: ps_car_11_cat reaches 104 in the full Kaggle train too, and exp(104) exceeds float32 even without the int8 cast. The notebook stores no outputs (no printed shapes or scores), so no repair (dropping, clipping or replacing the inf columns) can be checked against what the author got.",
+  "done": "original copied; original-env/patches.json (input/output, plot cells, ggplot/seaborn/missingno/matplotlib imports, np.NaN and np.int compatibility patches per 20.10/7) runs the notebook to the failing fit; no adapter written, no full runs, no E71 comparison"
+ }
+}

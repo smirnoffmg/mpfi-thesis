@@ -1,0 +1,21 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seed 27), patches-noise.json (seed 28); fastai 0.7.0 structured.py functions inlined verbatim, sklearn_pandas DataFrameMapper replaced by a stand-in (patches.md)",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.39611,
+  "note": "Model: five xgboost multi:softmax boosters over StratifiedKFold(5, shuffle, random_state 1), labels averaged and truncated to int (cells 18-19, 22-23); fastai 0.7 is used only for preprocessing (apply_cats, proc_df), no network. Hand-typed choices transferred as written (04.11 j): the cat_vars/contin_vars lists (cell 5), the 48 new_features list (cell 13), eta 0.1, up to 10000 rounds with early stopping after 50 on merror, xgboost seed 27, k 5 and fold seed 1 (cells 18-19), all typed in the notebook. The 34 ratio features of cell 8 are credited by the author to the R kernel taindow/predicting-poverty-levels-with-r: plain arithmetic on columns, no labels, nothing fitted (05.11 l); Rent_per_over_65 and Bedrooms_per_over_65 divide by r4t3, as written. Categories and scalers are fitted on the training part; the household aggregates of cells 9-10 are computed within each part's own households (a household lies in one part), no statistic crosses rows of different households. 46 of 1961 holdout rows (0.0235) carry a dependency (44) or edjefa (2) value unseen in training, which fastai's apply_cats turns into missing, code 0. MSS columns: meaneduc, SQBmeaned and SQBdependency are kept as features (filled with the constant 0, standardised with training statistics; meaneduc and SQBdependency also enter the household means meaneduc_mean and SQBdependency_mean); none is dropped, encoded or filled on the holdout alone, none sets a filter. The author's printed fold merror (0.036-0.057 at the last printed round in our run of the original) is far from the holdout accuracy 0.633 (all persons): the author's folds split households between fit and eval folds, the holdout is by whole households (20.10/9); each fold booster alone scores 0.632-0.645 accuracy on the holdout, so the gap is the author's validation design, not a code bug. Not constant: heads predicted as classes 1/2/3/4 = 17/84/84/413. The model is trained and predicts on every person, as the author's; metric and predictions on heads of household."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.39611,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match on all 598 heads of household; repeat at seed 27 identical. Threshold 0: the seed changes nothing, both in the original (seed 27 vs 28 give byte-identical submissions) and in the adapter (seeds 0, 1, 2, 27 identical): the boosters draw no random sample (no subsample or colsample), and the only random step, the fold split, is fixed by the author (random_state 1); this pipeline has no seed noise floor in CES."
+ }
+}

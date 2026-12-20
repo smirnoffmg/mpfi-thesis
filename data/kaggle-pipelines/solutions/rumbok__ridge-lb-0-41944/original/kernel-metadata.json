@@ -1,0 +1,21 @@
+{
+  "id": "rumbok/ridge-lb-0-41944",
+  "id_no": 642579,
+  "title": "Ridge (LB 0.41943)",
+  "code_file": "ridge-lb-0-41944.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercari-price-suggestion-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0f4089a83e4f38898dc3a50aa6c756cbefaf8a25ec5811917257a60099c5af16",
+  "machine_shape": "None"
+}

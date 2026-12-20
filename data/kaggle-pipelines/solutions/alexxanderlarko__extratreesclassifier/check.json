@@ -1,0 +1,22 @@
+{
+ "competition": "homesite-quote-conversion",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's run, seed 0) and patches-noise.json (noise run, seed 1); make_sample_submission.py writes the sample_submission.csv the script reads",
+ "holdout": "the competition's shared holdout, 20 % of rows stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.96277,
+  "dummy": 0.5,
+  "note": "The author's LabelEncoder is fitted on the sampled training rows and the test rows together (lines 48-54); transferred as written, the encoder sees the holdout's feature values (open question to the user). The unseeded 40 000-row draw with replacement and the forest are seeded with the model seed (01.11 a)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.96277,
+  "noise_original": 0.0322,
+  "noise_adapter": 0.0322,
+  "threshold": 0.0322,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; 15032 of 20000 holdout rows have a nonzero score, more than round(share*n) = 3726"
+ }
+}

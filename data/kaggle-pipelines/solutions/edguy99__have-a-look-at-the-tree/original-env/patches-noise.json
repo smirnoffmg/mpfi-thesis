@@ -1,0 +1,20 @@
+{
+ "replace": [
+  [
+   "pandas.read_csv(\"../input/training.csv\")",
+   "pandas.read_csv(\"/work/training.csv\")"
+  ],
+  [
+   "pandas.read_csv(\"../input/test.csv\")",
+   "pandas.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "submission.to_csv(\"rf_submission.csv\", index=False)",
+   "submission.to_csv(\"/work/seed_b/rf_submission.csv\", index=False)"
+  ],
+  [
+   "RandomForestClassifier(n_estimators=15, random_state=1)",
+   "RandomForestClassifier(n_estimators=15, random_state=2)"
+  ]
+ ]
+}

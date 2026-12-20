@@ -1,0 +1,44 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split,cross_val_score",
+   "from sklearn.model_selection import train_test_split,cross_val_score"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "train_sample = np.random.choice(",
+   "np.random.seed(1)  # 01.11 a: the author's draw is unseeded\ntrain_sample = np.random.choice("
+  ],
+  [
+   "train = train.ix[train_sample]",
+   "train = train.loc[train_sample]"
+  ],
+  [
+   "X = train.ix[:, 0:299]",
+   "X = train.iloc[:, 0:299]"
+  ],
+  [
+   "min_samples_leaf= 8)",
+   "min_samples_leaf= 8, random_state=1, n_jobs=4)"
+  ],
+  [
+   "pd.read_csv('../input/sample_submission.csv')",
+   "pd.read_csv('/work/sample_submission.csv')"
+  ],
+  [
+   "sample.to_csv('extc_p.csv', index=False)",
+   "sample.to_csv('/work/out/extc_p.csv', index=False)"
+  ]
+ ]
+}

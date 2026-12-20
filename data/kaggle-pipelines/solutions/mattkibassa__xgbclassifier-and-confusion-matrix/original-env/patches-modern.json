@@ -1,0 +1,41 @@
+{
+ "skip_cells": [4, 25, 27, 29],
+ "replace": [
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\nsns.set(style=\"white\", color_codes=True)\n",
+   ""
+  ],
+  [
+   "from xgboost import plot_tree\nfrom matplotlib.pylab import rcParams",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/santander-customer-satisfaction/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/santander-customer-satisfaction/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "RandomForestClassifier(random_state=0, n_jobs=-1)",
+   "RandomForestClassifier(random_state=0, n_jobs=2)"
+  ],
+  [
+   "xgb.XGBClassifier(n_estimators=110, nthread=-1, max_depth = 4, seed=1729)",
+   "xgb.XGBClassifier(n_estimators=110, nthread=2, max_depth = 4, seed=1729, eval_metric=\"auc\")"
+  ],
+  [
+   "m2_xgb.fit(X_important_train, y_train, eval_metric=\"auc\", verbose = False,",
+   "m2_xgb.fit(X_important_train, y_train, verbose = False,"
+  ],
+  [
+   "probs = m2_xgb.predict_proba(X_test)",
+   "holdout = pd.read_csv(\"/work/test_part.csv\")\nprobs = m2_xgb.predict_proba(sfm.transform(holdout[X_train.columns]))\npd.DataFrame({\"ID\": holdout.ID, \"TARGET\": probs[:,1]}).to_csv(\"/work/out/submission.csv\", index=False)"
+  ]
+ ]
+}

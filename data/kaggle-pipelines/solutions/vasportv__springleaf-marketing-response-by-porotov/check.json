@@ -1,0 +1,27 @@
+{
+ "competition": "springleaf-marketing-response",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "the competition's shared holdout, 20 % of rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.637,
+  "dummy": 0.5,
+  "status": "excluded",
+  "reason": "02.11 (h): copy of isakov/starter-code, the earliest frame solution with the same structure"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.637,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: holdout probabilities differ by at most 3e-8 (the original's submission is written as float32 text; adapter nthread 1, original default); the seed changes nothing because no subsampling is set, so both noises are zero; the author reads the whole training file and keeps its first 10000 rows, so the float columns are chosen by the dtypes of the whole training part (477, the same set from the frame's dtypes and from read_csv of train_part.csv); no compatibility patches were needed, xgboost 3 only warns about the author's silent parameter; the code is the classic XGBoost benchmark that orkonungr/3-springleaf-marketing-response-erken also carries (kernel_sources empty, not declared a fork)"
+ }
+}

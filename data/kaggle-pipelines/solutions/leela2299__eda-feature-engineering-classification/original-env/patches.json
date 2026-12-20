@@ -1,0 +1,94 @@
+{
+ "skip_cells": [
+  6,
+  8,
+  9,
+  11,
+  12,
+  14,
+  15,
+  18,
+  21,
+  22,
+  24,
+  25,
+  27,
+  28,
+  29,
+  30,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  46,
+  47,
+  48,
+  49,
+  50,
+  65,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  80
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns",
+   "import os"
+  ],
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/train.csv')",
+   "pd.read_csv('work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/test.csv')",
+   "pd.read_csv('work/test_part.csv')"
+  ],
+  [
+   "from xgboost import XGBClassifier\n",
+   ""
+  ],
+  [
+   "rand=RandomForestClassifier()\nrand.fit(X,y)",
+   "rand=RandomForestClassifier(random_state=int(os.environ['SEED']))\nrand.fit(X,y)"
+  ],
+  [
+   "leela_submission.to_csv('leela_submision.csv',index=False)",
+   "leela_submission.to_csv(os.environ['OUT'] + '/leela_submision.csv',index=False)"
+  ],
+  [
+   "train.iloc[:,1:11]=df_train[:,0:10]",
+   "train = train.astype({c: float for c in train.columns[1:11]})  # pandas 3 refuses to upcast in iloc\ntrain.iloc[:,1:11]=df_train[:,0:10]"
+  ],
+  [
+   "test.iloc[:,1:11]=df_test[:,0:10]",
+   "test = test.astype({c: float for c in test.columns[1:11]})  # pandas 3 refuses to upcast in iloc\ntest.iloc[:,1:11]=df_test[:,0:10]"
+  ],
+  [
+   "train.drop(columns=['Id'],axis=1,inplace=True)",
+   "train.drop(columns=['Id'],inplace=True)"
+  ],
+  [
+   "test.drop(columns=['Id'],axis=1,inplace=True)",
+   "test.drop(columns=['Id'],inplace=True)"
+  ],
+  [
+   "X=train.drop(columns='Cover_Type',axis=1)",
+   "X=train.drop(columns='Cover_Type')"
+  ]
+ ]
+}

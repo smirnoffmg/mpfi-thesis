@@ -1,0 +1,16 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv', index_col=0)",
+   "pd.read_csv('/private/tmp/titericz-done3/work/train_part.csv', index_col=0)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', index_col=0)",
+   "pd.read_csv('/private/tmp/titericz-done3/work/test_part.csv', index_col=0)"
+  ],
+  [
+   "preds.to_csv('xgboost_benchmark.csv')",
+   "preds.to_csv('/private/tmp/titericz-done3/work/seed_a/xgboost_benchmark.csv')"
+  ]
+ ]
+}

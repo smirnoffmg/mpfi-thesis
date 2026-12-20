@@ -1,0 +1,24 @@
+{
+ "competition": "allstate-claims-severity",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 1133.727661
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1133.72766,
+  "noise_original": 0.0179,
+  "noise_adapter_pairs": {
+   "0-1": 0.0175,
+   "0-2": 0.0176,
+   "1-2": 0.0174
+  },
+  "threshold": 0.0179,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: at the author's seed 2016 the adapter's predictions equal the original's as float32 (max abs difference 8.6e-4 from CSV printing, median relative 1.2e-8), MAE 1133.72766 both; two adapter runs at seed 0 give identical predictions; the filter of category values found in only one part and the factorize codes are fitted on training and holdout features together, as the author does with train and test (no holdout label reaches training, as in misfyre); 2235 fixed rounds, no early stopping; the noise run moves the xgboost seed 2016 -> 2017. Constant (training median) MAE 1761.10"
+ }
+}

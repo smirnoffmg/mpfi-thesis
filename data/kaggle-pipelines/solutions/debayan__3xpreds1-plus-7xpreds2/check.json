@@ -1,0 +1,21 @@
+{
+ "competition": "liberty-mutual-group-property-inspection-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's run, xgboost default seed 0), patches-noise.json (noise run, seed 1); patches.md",
+ "holdout": "a fifth of the rows, seed 20261020 (20.10/2); 40799 training rows, 10200 held out",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "normalized_gini",
+  "adapter": 0.38098,
+  "note": "FLAG own-stat: every column, MSS columns T1_V2, T1_V1 and T1_V11 included, is label encoded with a LabelEncoder fitted on training and holdout values together (lines 40-44), transferred as written as in the accepted eikedehling and rahulpawade; the codes are ranks of distinct values over both parts, so a perturbation of holdout values shifts the codes of training rows too (a monotone re-coding: it carries holdout values into the encoding, not into the labels). No MSS column is dropped; the author drops T2_V10, T2_V7, T1_V13 and T1_V10 (lines 22-31), a list typed in by hand, chosen outside the script on the full Kaggle train (04.11 j). Hyperparameters (eta 0.01, min_child_weight 5, subsample 0.8, colsample_bytree 0.8, max_depth 8), the 5000 stopping rows, 2000 rounds, early stopping 50 and the blend weights 2.6/7.4 (line 91) are typed in by hand (04.11 j); the script's docstring names Abhishek's Caterpillar benchmark as its base (04.11 k). copies.csv: not_copy. Seeds: the author sets none; xgboost's library default seed 0 is replaced by the run seed (author's run = seed 0); the stopping rows are fixed by position (the first 5000 training rows, then the last 5000 for the reversed log model) and stay fixed. Probed CES perturbations on the adapter (whole column: mean_imputation, zero_fill, gaussian_noise dose 1.0; 10 % of rows: partial_missing, and category_typo on T1_V11): none raises. Booster.predict after early stopping uses every fitted tree in xgboost 3.4.1 (measured), in adapter and original alike. Timing: user/real 1.3 (adapter) and 1.4 (original) on full runs, no nested pools."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.38098,
+  "noise_original": 0.0193,
+  "noise_adapter": 0.0209,
+  "threshold": 0.0209,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match: the adapter's scores equal the original's submission read with float_precision='round_trip' to the last bit (max abs difference 0.0 over 10200 rows) at seed 0 against the author's run and at seed 1 against the noise run; adapter seed and original agree seed for seed. Regression, compared by median relative difference."
+ }
+}

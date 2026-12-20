@@ -1,0 +1,26 @@
+{
+  "id": "donniedarko/darktaxi-tripdurationprediction-lb-0-385",
+  "id_no": 317449,
+  "title": "--DarkTaxi-- TripDurationPrediction (LB: 0.385)",
+  "code_file": "darktaxi-tripdurationprediction-lb-0-385.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "xgboost",
+    "clustering",
+    "advanced",
+    "geospatial analysis"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

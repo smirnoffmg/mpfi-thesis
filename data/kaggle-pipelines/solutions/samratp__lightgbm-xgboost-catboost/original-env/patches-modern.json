@@ -1,0 +1,53 @@
+{
+ "skip_cells": [
+  5,
+  7,
+  9,
+  11,
+  14,
+  15,
+  31
+ ],
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "from IPython.display import display # Allows the use of display() for DataFrames\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "                      early_stopping_rounds=100, \n                      verbose_eval=150, \n                      evals_result=evals_result)",
+   "                      callbacks=[lgb.early_stopping(100), lgb.log_evaluation(150),\n                                 lgb.record_evaluation(evals_result)])"
+  ],
+  [
+   "xgb.train(params, tr_data, 2000, watchlist, maximize=False,",
+   "xgb.train(params, tr_data, 2000, evals=watchlist, maximize=False,"
+  ],
+  [
+   "ntree_limit=model_xgb.best_ntree_limit",
+   "iteration_range=(0, model_xgb.best_iteration + 1)"
+  ],
+  [
+   "pd.read_csv('../input/sample_submission.csv')",
+   "pd.read_csv('/work/test_part.csv', usecols=['ID'])"
+  ],
+  [
+   "sub.to_csv('sub_lgb_xgb_cat.csv', index=False)",
+   "sub.to_csv('/work/out/sub_lgb_xgb_cat.csv', index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared fifth of the rows, stratified (20.10/2)",
+ "carried_over": "the LightGBM with the settings typed in by hand in cell 89 that writes submission.csv (cell 116), the model the author names as chosen (cell 115); the XGBoost feeds no submission",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.850402
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.850402,
+  "noise_original": 0.0111,
+  "noise_adapter_pairs": {
+   "0-1": 0.0095,
+   "0-2": 0.01,
+   "1-2": 0.0111
+  },
+  "threshold": 0.0111,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match (probabilities differ by at most 1.1e-16, no label differs); seed_a is the author's random_state 2020 of the LightGBM, seed_b 2021, the author's split seed 2020 kept in both. Cell 44 drops training rows whose MonthlyIncome equals their target among those with DebtRatio above its 95 % quantile (165 of 80000 rows of our training part; cell 50 drops 128 more by RevolvingUtilizationOfUnsecuredLines > 13): a row filter that reads the training target, kept as written; no holdout label reaches training, so not leakage under 12.10/5. The caps 13/11/17 (train) and 19/9/18 (test) of the 96/98 codes are the author's constants and are kept. The notebook keeps no outputs, so no metric of the author's to compare with"
+ }
+}

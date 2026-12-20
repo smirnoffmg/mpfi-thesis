@@ -1,0 +1,25 @@
+{
+ "competition": "bosch-production-line-performance",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout, 20 % of rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.560920,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.560920,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: holdout probabilities differ by at most 1e-16 (adapter num_threads 1, original default); the seed changes nothing because no bagging or feature fraction is set, so both noises are zero; early stopping on the author's MCC at 0.5 of a random quarter (random_state 42) keeps iteration 58; S32 categorical and date columns joined from train_categorical/train_date at load, about 2 % of parts pass station 32; none of the MSS columns is among the author's five features"
+ }
+}

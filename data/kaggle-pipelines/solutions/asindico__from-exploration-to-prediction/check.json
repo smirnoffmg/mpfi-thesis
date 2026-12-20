@@ -1,0 +1,7 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md, E70 exclusion reasons). The last submission (21.10/1), pred_3_clusters_weather.csv from XGBRegressor in cells 48-53, uses features H, L, M, V and 'snow fall' taken from the Kaggle dataset mathijs/weather-data-in-new-york-city-2016 (cells 3-11, 50-51), which is not part of the competition data."
+ }
+}

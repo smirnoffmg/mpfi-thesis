@@ -1,0 +1,27 @@
+{
+  "id": "jerifate/customer-satisfaction-modeling-logistic-lgbm",
+  "id_no": 16099478,
+  "title": "Customer Satisfaction - Modeling[Logistic / LGBM]",
+  "code_file": "customer-satisfaction-modeling-logistic-lgbm.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "lightgbm",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-customer-satisfaction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:36cf6c012f2c2a866c63ef04c13567cd34b2097c27ae22eb096a8f2f0da7d82b",
+  "machine_shape": "Gpu"
+}

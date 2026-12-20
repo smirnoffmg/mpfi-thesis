@@ -1,0 +1,23 @@
+{
+  "id": "owenpb/forest-cover-type-0-81031-top-6-w-extratrees",
+  "id_no": 43008673,
+  "title": "Forest Cover Type: 0.81031 (Top 6%) w/ ExtraTrees",
+  "code_file": "forest-cover-type-0-81031-top-6-w-extratrees.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "forest-cover-type-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:06be44bb0cdd920e11adfa5aac1927b61741655325d2d62aa18a300c7cc2e8e8",
+  "machine_shape": "None"
+}

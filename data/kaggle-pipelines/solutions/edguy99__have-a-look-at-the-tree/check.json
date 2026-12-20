@@ -1,0 +1,23 @@
+{
+ "competition": "flavours-of-physics",
+ "original_env": "adapter env, no compatibility patches needed (20.10/7); patches.json (seed 1), patches-noise.json (seed 2), build_training.py",
+ "holdout": "the shared stratified fifth of the training table (20.10/2), 13511 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.91863,
+  "dummy": 0.5,
+  "note": "Features are training.columns[1:-5] (line 13): the author drops SPDhits so the submission passes Kaggle's agreement check (line 12), a choice made against the organisers' control file, not the training labels. n_estimators=15 is typed in by hand; lines 14-18 record leaderboard scores of forests of 150/100/80 trees and agreement-check failures at 50 and 10 trees, 15 itself is not among them. No train+test preprocessing, no row filter.",
+  "review": "REVIEW: n_estimators=15 is typed in by hand while the commented lines 14-18 show a leaderboard search over forest sizes (150, 100, 80, 50, 10) of models fit on the full Kaggle train, which contains our holdout; 15 itself is not among the probed values. Transferred as written."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.91863,
+  "noise_original": 0.0795,
+  "noise_adapter": 0.0856,
+  "threshold": 0.0856,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match. Forest scores take 16 distinct values (multiples of 1/15): at the class-share cut (8335 of 13511 labels) the score 0.4667 holds 509 rows, of which 10 are labelled 1 by row order; this holds for both the adapter and the original."
+ }
+}

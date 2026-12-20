@@ -1,0 +1,35 @@
+{
+ "skip_cells": [
+  18
+ ],
+ "replace": [
+  [
+   "input_dir = '../input/'",
+   "input_dir = './'"
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "\ntrain = pd.read_csv(os.path.join(input_dir, 'train.csv'))",
+   "\ntrain = pd.read_csv(os.path.join(input_dir, 'train_part.csv'))"
+  ],
+  [
+   "test = pd.read_csv(os.path.join(input_dir, 'test.csv'))",
+   "test = pd.read_csv(os.path.join(input_dir, 'test_part.csv'))"
+  ],
+  [
+   "ori_train = pd.read_csv(os.path.join(input_dir, 'train.csv'))",
+   "ori_train = pd.read_csv(os.path.join(input_dir, 'train_part.csv'))"
+  ],
+  [
+   "pred = pd.concat([test_Id, pred], axis=1, join_axes=[test_Id.index])",
+   "pred = pd.concat([test_Id, pred], axis=1).reindex(test_Id.index)"
+  ],
+  [
+   "pred.to_csv('20180801_lgbm.csv', index=False)",
+   "pred.to_csv('out/20180801_lgbm.csv', index=False)"
+  ]
+ ]
+}

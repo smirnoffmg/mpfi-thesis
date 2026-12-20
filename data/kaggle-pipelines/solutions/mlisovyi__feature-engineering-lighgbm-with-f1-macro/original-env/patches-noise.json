@@ -1,0 +1,52 @@
+{
+ "skip_cells": [
+  24,
+  25,
+  49,
+  50,
+  52,
+  53,
+  54,
+  56,
+  57,
+  58
+ ],
+ "replace": [
+  [
+   "import matplotlib\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "import pandas as pd \n",
+   "import pandas as pd \npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv('../input/train.csv', nrows=None)",
+   "pd.read_csv('train_part.csv', nrows=None)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "    pred_labels = predictions.reshape(len(np.unique(truth)),-1).argmax(axis=0)",
+   "    # LightGBM 4 hands an (n, classes) matrix; LightGBM 2 passed it flat, class by class\n    pred_labels = predictions.T.argmax(axis=0)"
+  ],
+  [
+   "    return c.fit(X_, y_, **fit_params_)",
+   "    # LightGBM 4: early stopping is a callback and fit takes no verbose\n    fit_params_ = dict(fit_params_)\n    fit_params_.pop('verbose', None)\n    rounds = fit_params_.pop('early_stopping_rounds', None)\n    if rounds:\n        fit_params_['callbacks'] = list(fit_params_.get('callbacks', [])) + [lgb.early_stopping(rounds, verbose=False)]\n    return c.fit(X_, y_, **fit_params_)"
+  ],
+  [
+   "clf_final = clfs_[0][1]",
+   "clf_final = clfs_[0][1]\nvc['vc_w0'].voting = 'soft'\npd.DataFrame({'Target': vc['vc_w0'].predict(test) + 1}).to_csv('out/vc_w0_soft.csv', index=False)"
+  ],
+  [
+   "outer_seed=314",
+   "outer_seed=315"
+  ],
+  [
+   "clf = train_single_model(model, X_out, y_out, 314+n_outer_fold",
+   "clf = train_single_model(model, X_out, y_out, 315+n_outer_fold"
+  ]
+ ]
+}

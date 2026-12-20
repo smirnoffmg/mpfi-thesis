@@ -1,0 +1,44 @@
+{
+ "replace": [
+  [
+   "from sklearn.grid_search import GridSearchCV\n",
+   ""
+  ],
+  [
+   "from sklearn.cross_validation import *\n",
+   ""
+  ],
+  [
+   "import evaluation\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/training.csv\")",
+   "pd.read_csv(\"train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"test_part.csv\")"
+  ],
+  [
+   "check_agreement = pd.read_csv('../input/check_agreement.csv')\ncheck_correlation = pd.read_csv('../input/check_correlation.csv')\n",
+   ""
+  ],
+  [
+   "check_agreement = add_features(check_agreement)\ncheck_correlation = add_features(check_correlation)\n",
+   ""
+  ],
+  [
+   "train_eval = train[train['min_ANNmuon'] > 0.4]\n",
+   ""
+  ],
+  [
+   "#agreement_probs= 0.5*rf.predict_proba(check_agreement[features])[:,1] + 0.5* gbm.predict(xgb.DMatrix(check_agreement[features]))\nagreement_probs= 0.4*rf.predict_proba(check_agreement[features])[:,1] + 0.4* gbm.predict(xgb.DMatrix(check_agreement[features])) + 0.2*rf1.predict_proba(check_agreement[features])[:,1]\n\nprint('Checking agreement...')\nks = evaluation.compute_ks(\n\tagreement_probs[check_agreement['signal'].values == 0],\n\tagreement_probs[check_agreement['signal'].values == 1],\n\tcheck_agreement[check_agreement['signal'] == 0]['weight'].values,\n\tcheck_agreement[check_agreement['signal'] == 1]['weight'].values)\nprint ('KS metric', ks, ks < 0.09)\n\n#correlation_probs = 0.5*rf.predict_proba(check_correlation[features])[:,1] + 0.5*gbm.predict(xgb.DMatrix(check_correlation[features]))\ncorrelation_probs = 0.4*rf.predict_proba(check_correlation[features])[:,1] + 0.4*gbm.predict(xgb.DMatrix(check_correlation[features])) + 0.2*rf1.predict_proba(check_correlation[features])[:,1]\n\nprint ('Checking correlation...')\ncvm = evaluation.compute_cvm(correlation_probs, check_correlation['mass'])\nprint ('CvM metric', cvm, cvm < 0.002)\n\n#train_eval_probs = 0.5*rf.predict_proba(train_eval[features])[:,1] + 0.5*gbm.predict(xgb.DMatrix(train_eval[features]))\ntrain_eval_probs = 0.4*rf.predict_proba(train_eval[features])[:,1] + 0.4*gbm.predict(xgb.DMatrix(train_eval[features])) + 0.2*rf1.predict_proba(train_eval[features])[:,1]\n\nprint ('Calculating AUC...')\nAUC = evaluation.roc_auc_truncated(train_eval['signal'], train_eval_probs)\nprint ('AUC', AUC)\n\nprint ('Calculating AUC...')\nAUC = evaluation.roc_auc_truncated(train_eval['signal'], train_eval_probs)\nprint ('AUC', AUC)\n\ntrain_eval_probs1 = rf.predict_proba(train_eval[features])[:,1]\nAUC1 = evaluation.roc_auc_truncated(train_eval['signal'], train_eval_probs1)\nprint ('AUC UB', AUC1)\n\ntrain_eval_probs2 = gbm.predict(xgb.DMatrix(train_eval[features]))\nAUC2 = evaluation.roc_auc_truncated(train_eval['signal'], train_eval_probs2)\nprint ('AUC XGB', AUC2)\n\ntrain_eval_probs3 = rf1.predict_proba(train_eval[features])[:,1]\nAUC3 = evaluation.roc_auc_truncated(train_eval['signal'], train_eval_probs3)\nprint ('AUC UB', AUC3)\n",
+   ""
+  ],
+  [
+   "submission.to_csv(\"ub_rf_xgboost_submission.csv\", index=False)",
+   "submission.to_csv(\"out/ub_rf_xgboost_submission.csv\", index=False)"
+  ]
+ ]
+}

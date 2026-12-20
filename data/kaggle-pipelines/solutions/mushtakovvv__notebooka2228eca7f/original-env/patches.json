@@ -1,0 +1,34 @@
+{
+ "skip_cells": [
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47
+ ],
+ "replace": [
+  [
+   "\"/kaggle/input/competitions/springleaf-marketing-response/train.csv.zip\"",
+   "\"/work/train_part.csv\""
+  ],
+  [
+   "\"/kaggle/input/competitions/springleaf-marketing-response/test.csv.zip\"",
+   "\"/work/test_part.csv\""
+  ],
+  [
+   "import torch\nimport torch.nn as nn\nfrom torch.utils.data import Dataset, DataLoader\n",
+   ""
+  ]
+ ]
+}

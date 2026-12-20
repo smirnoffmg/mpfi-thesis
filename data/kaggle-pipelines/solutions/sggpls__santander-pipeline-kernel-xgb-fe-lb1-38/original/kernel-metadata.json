@@ -1,0 +1,25 @@
+{
+  "id": "sggpls/santander-pipeline-kernel-xgb-fe-lb1-38",
+  "id_no": 1234287,
+  "title": "Santander Pipeline Kernel, xgb + fe [LB1.38]",
+  "code_file": "santander-pipeline-kernel-xgb-fe-lb1-38.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "feature engineering",
+    "xgboost",
+    "regression"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-value-prediction-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:2d7668563c0156cd53247c766217fb4926c43fcb11c1828dd60a9abc8a430fa2",
+  "machine_shape": "None"
+}

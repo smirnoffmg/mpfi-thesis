@@ -1,0 +1,13 @@
+{
+ "skip_cells": [11, 13, 19, 20, 23, 24, 25],
+ "replace": [
+  ["import matplotlib.pyplot as plt\n", ""],
+  ["import seaborn as sns\n", ""],
+  ["import pandas as pd\n", "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"],
+  ["train_path=\"../input/costa-rican-household-poverty-prediction/train.csv\"", "train_path=\"/work/train_part.csv\""],
+  ["test_path=\"../input/costa-rican-household-poverty-prediction/test.csv\"", "test_path=\"/work/test_part.csv\""],
+  ["    \"lambda_l2\": 1,\n", "    \"lambda_l2\": 1,\n    \"n_jobs\": 4,  # thread cap, shared machine\n"],
+  ["        verbose=100,\n        early_stopping_rounds=200,\n", "        callbacks=[lgb.early_stopping(200), lgb.log_evaluation(100)],  # LightGBM 4\n"],
+  ["submission.to_csv(\"submission.csv\", index=False)", "submission.to_csv(\"/work/out/submission.csv\", index=False)"]
+ ]
+}

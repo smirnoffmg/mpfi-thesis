@@ -1,0 +1,25 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "shared 20 % of the 100 000-row check-data frame (20.10/2), 20 000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmse",
+  "adapter": 6.186424,
+  "dummy": 10.008634
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 6.18642,
+  "noise_original": 0.0712,
+  "noise_adapter_pairs": {
+   "0-1": 0.0621,
+   "0-2": 0.0652,
+   "1-2": 0.0704
+  },
+  "threshold": 0.0712,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: predictions differ by at most 1.4e-14 absolute, 4.9e-16 relative (CSV text round trip), 16 170 of 20 000 bitwise equal; carried over is rf2_model (cells 182-184), the last submission and the saved model; the author reads a 1 % sample of train.csv through an unseeded random.random() in skiprows (cell 13), seeded by 01.11 (a): random.seed(42) in the author's run (43 in the noise run), the model seed in the adapter, which draws one number per row in file order as read_csv does (806 of 80 000 rows at seed 42, same keys as the original); KMeans, split and forest keep the author's 42 at model seed 42; cleaning of cells 22, 35, 52 exercised on the sample (806 -> 793 rows), the forest is fitted on the 634 rows of the author's 80 % split; the coordinate bounds of cell 35 are read off the features of the competition's test.csv (cells 32-33), no target, so not leakage; pandas 3 refuses the in-place .loc scaling of cell 136 (int and float32 columns), so the original assigns the columns, as old pandas upcast them; OneHotEncoder sparse -> sparse_output; one holdout row (82195) has no dropoff point, which KMeans.predict refuses, so the clustering input takes fillna(0) in both (02.11 (e)); RandomForestRegressor.predict accepts the gap; the adapter is deterministic (repeats at seeds 42 and 0 identical)"
+ }
+}

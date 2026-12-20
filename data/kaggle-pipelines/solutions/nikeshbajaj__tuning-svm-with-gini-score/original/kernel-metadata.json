@@ -1,0 +1,21 @@
+{
+  "id": "nikeshbajaj/tuning-svm-with-gini-score",
+  "id_no": 10346,
+  "title": "Tuning SVM with Gini score",
+  "code_file": "tuning-svm-with-gini-score.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "liberty-mutual-group-property-inspection-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

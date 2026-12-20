@@ -1,0 +1,32 @@
+{
+  "competition": "mercedes-benz-greener-manufacturing",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seeds), patches-noise.json (noise run)",
+  "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2)",
+  "e70": {
+    "status": "excluded",
+    "reason": "leakage (condition 11, decision 12.10/5), agent review of batch 19: lines 386-424 overwrite the predictions of 32 Kaggle test IDs with leaderboard-probed values typed in by hand (line 25: 'replace some values with LB Probing Values'), and the title's LB 0.578 depends on them; 12.10/5 removes notebooks with leakage, even though none of these IDs is a row of our holdout."
+  },
+  "before_review": {
+    "e70": {
+      "conditions_1_3": "pass",
+      "metric": "r2",
+      "adapter": 0.60226,
+      "review": "REVIEW: l. 390-424 overwrite the predictions of 32 Kaggle test IDs with values probed on the public leaderboard and typed in by hand (external facts, not covered by 12.10/5 or 02.11 f, which speak of the training data). None of the 32 IDs is a row of the training table, so on our holdout the step changes nothing; transferred as written (a no-op) by the closest rule. Should a kernel that overwrites test predictions with leaderboard-probed labels count as leakage (condition 11) and be excluded?",
+      "note": "Label encoding (l. 61-66) and the one-hot of X1-X8 (l. 70-75) are fitted on the training and test rows together, transferred as written, as in the accepted eikedehling (open question to the user). The X0 target mean ('magic', l. 136-143) is computed from the training part only and reaches no model (l. 287 takes the columns of the test frame, which lacks it). LightGBM 4.7 trains 500 iterations (num_iterations of the params wins over num_rounds 800 and num_boost_round 800); the same in both runs."
+    },
+    "e71": {
+      "status": "equivalent",
+      "original": 0.60226,
+      "noise_original": 0.003999,
+      "noise_adapter_pairs": {
+        "0-1": 0.003999,
+        "0-2": 0.003926,
+        "1-2": 0.004218
+      },
+      "threshold": 0.004218,
+      "divergence": 0.0,
+      "rule": "20.10/6, 20.10/7, 20.10/10",
+      "note": "exact match (largest absolute difference 1.4e-14); adapter seed 1 also equals the original's noise run exactly. Author's seed is model seed 0 (decompositions 420, boosters 42, gradient boosting 0)."
+    }
+  }
+}

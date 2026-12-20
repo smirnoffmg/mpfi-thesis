@@ -1,0 +1,7 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "e70": {
+  "status": "excluded",
+  "reason": "leakage: features derived outside the notebook from the full Kaggle train (decision 02.11 (f)) - cells 67-83 hard-code four engineered 2- and 3-way interaction features, X314+X315, X118+X314+X315, X10+X54 and X10+X29, which the author says are 'just the results (the new features engineered) of the work that I have done for long ... after multiple trials', chosen because 'their correlations are higher than their parent features' with y; the search ran on the competition's train.csv, which contains our holdout, and nothing in the notebook derives them (X10, X118 and X315 are not even in the cell 46 list of columns with |corr(y)| > 0.25), so holdout labels reach the model through the feature choice; all four enter the final xgb.train model (cells 108-110). Also noted, not the reason: cell 56 drops a hand-typed list of 8 duplicate columns (column selection, the open tgrammat/manels question); cell 39 drops columns by variance < 0.01 on the test table; LabelEncoder is fit on train+test categories (cell 61); training rows with y >= 150 are dropped (cell 20, 02.11 (c)); the model would be xgb.train(eta 0.005, max_depth 3, subsample 0.95, base_score mean(y), up to 1050 rounds with early stopping 70 on the training set itself) on 'reg:linear' (cell 110)"
+ }
+}

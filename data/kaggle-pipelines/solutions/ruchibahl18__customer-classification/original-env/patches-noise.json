@@ -1,0 +1,46 @@
+{
+ "skip_cells": [
+  42,
+  43,
+  52,
+  54
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/santander-customer-satisfaction/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/santander-customer-satisfaction/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "new_train_df = train_df\n",
+   "new_train_df = train_df\nrandom.seed(1)\n"
+  ],
+  [
+   "    new_train_df[col].fillna(round(random.uniform(min_val, max_val), 2), inplace =True)",
+   "    new_train_df[col] = new_train_df[col].fillna(round(random.uniform(min_val, max_val), 2))"
+  ],
+  [
+   "sm = SMOTE(kind = \"regular\")",
+   "sm = SMOTE(random_state=1)"
+  ],
+  [
+   "sm.fit_sample(X_train,y_train)",
+   "sm.fit_resample(X_train,y_train)"
+  ],
+  [
+   "RandomForestClassifier(n_jobs=-1)",
+   "RandomForestClassifier(n_jobs=4, random_state=1)"
+  ],
+  [
+   "submission.to_csv('RandomForect.csv'",
+   "submission.to_csv('/work/out/RandomForect.csv'"
+  ]
+ ]
+}

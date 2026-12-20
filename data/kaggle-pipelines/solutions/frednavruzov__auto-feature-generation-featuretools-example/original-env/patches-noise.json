@@ -1,0 +1,77 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "print(os.listdir(\"../input\"))",
+   "print(os.listdir(\"/work/\"))"
+  ],
+  [
+   "data_dir = '../input'",
+   "data_dir = '/work/'"
+  ],
+  [
+   "'app_train': pjoin(data_dir, 'application_train.csv')",
+   "'app_train': pjoin(data_dir, 'train_part.csv')"
+  ],
+  [
+   "'app_test': pjoin(data_dir, 'application_test.csv')",
+   "'app_test': pjoin(data_dir, 'test_part.csv')"
+  ],
+  [
+   "    'min_child_weight': 5,\n}",
+   "    'min_child_weight': 5,\n    'num_threads': 4,\n    'data_random_seed': 2, 'feature_fraction_seed': 3, 'bagging_seed': 4,\n    'drop_seed': 5, 'objective_seed': 6, 'extra_seed': 7,\n}"
+  ],
+  [
+   "    'featuretools_example_subm.csv',\n    index=False\n)",
+   "    '/work/out/featuretools_example_subm.csv',\n    index=False, float_format='%.17g'\n)"
+  ],
+  [
+   "es.entity_from_dataframe(\n    entity_id='apps', # define entity id",
+   "es.add_dataframe(\n    dataframe_name='apps', # define entity id"
+  ],
+  [
+   "    variable_types={\n        f: ft.variable_types.Categorical \n        for f in df_joint.columns",
+   "    logical_types={\n        f: 'Categorical' \n        for f in df_joint.columns"
+  ],
+  [
+   "es = es.entity_from_dataframe(\n    entity_id = 'prev_apps', ",
+   "es = es.add_dataframe(\n    dataframe_name = 'prev_apps', "
+  ],
+  [
+   "    variable_types={\n        f: ft.variable_types.Categorical \n        for f in df_app_prev.columns",
+   "    logical_types={\n        f: 'Categorical' \n        for f in df_app_prev.columns"
+  ],
+  [
+   "r_app_cur_to_app_prev = ft.Relationship(\n    es['apps']['SK_ID_CURR'],\n    es['prev_apps']['SK_ID_CURR']\n)",
+   "r_app_cur_to_app_prev = ft.Relationship(\n    es, 'apps', 'SK_ID_CURR',\n    'prev_apps', 'SK_ID_CURR'\n)"
+  ],
+  [
+   "es = es.add_relationship(r_app_cur_to_app_prev)",
+   "es = es.add_relationship(relationship=r_app_cur_to_app_prev)"
+  ],
+  [
+   "    target_entity=\"apps\", \n    features_only=True,",
+   "    target_dataframe_name=\"apps\", \n    features_only=True,"
+  ],
+  [
+   "    target_entity=\"apps\", \n    #features_only=True,",
+   "    target_dataframe_name=\"apps\", \n    #features_only=True,"
+  ],
+  [
+   "skf = StratifiedKFold(5, random_state=42)",
+   "skf = StratifiedKFold(5)"
+  ],
+  [
+   "    verbose_eval=25,\n)",
+   "    callbacks=[lgb.log_evaluation(25)],\n)"
+  ],
+  [
+   "int(len(cv_results['auc-mean']) * 5/4)",
+   "int(len(cv_results['valid auc-mean']) * 5/4)"
+  ],
+  [
+   "params_lgb['num_iteration'] = int(len(cv_results['valid auc-mean']) * 5/4)\n",
+   "params_lgb['num_iteration'] = int(len(cv_results['valid auc-mean']) * 5/4)\nparams_lgb.pop('early_stopping_round')\n"
+  ]
+ ]
+}

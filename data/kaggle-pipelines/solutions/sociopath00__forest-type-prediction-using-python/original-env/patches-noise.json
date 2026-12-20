@@ -1,0 +1,45 @@
+{
+ "skip_cells": [
+  8,
+  10,
+  12
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt \n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "check_output([\"ls\", \"../input\"])",
+   "check_output([\"ls\", \"/work/\"])"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "train=train.drop(['Id','Cover_Type'],1)",
+   "train=train.drop(['Id','Cover_Type'],axis=1)"
+  ],
+  [
+   "test=test.drop(['Id'],1)",
+   "test=test.drop(['Id'],axis=1)"
+  ],
+  [
+   "output.to_csv(\"output.csv\",index=False)",
+   "output.to_csv(\"/work/out/output.csv\",index=False)"
+  ],
+  [
+   "rf=RandomForestClassifier(n_estimators=300,class_weight='balanced',n_jobs=2,random_state=42)",
+   "rf=RandomForestClassifier(n_estimators=300,class_weight='balanced',n_jobs=2,random_state=43)"
+  ]
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "skip_cells": [
+  8,
+  20,
+  21,
+  30,
+  31,
+  32
+ ],
+ "replace": [
+  [
+   "from sklearn.cross_validation import train_test_split, StratifiedShuffleSplit",
+   "from sklearn.model_selection import train_test_split, StratifiedShuffleSplit"
+  ],
+  [
+   "from sklearn.grid_search import GridSearchCV",
+   "from sklearn.model_selection import GridSearchCV"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nfrom IPython.display import display, Image\n",
+   "def display(*args):  # IPython's display: output only\n    pass\n"
+  ],
+  [
+   "print(check_output([\"ls\", \"../input\"]).decode(\"utf8\"))",
+   "print(check_output([\"ls\", \"..\"]).decode(\"utf8\"))"
+  ],
+  [
+   "datadir=\"../input/\"",
+   "datadir=\"../\""
+  ],
+  [
+   "data = loadData(datadir,'train.csv')",
+   "data = loadData(datadir,'train_part.csv')"
+  ],
+  [
+   "test_data= loadData(datadir,'test.csv')",
+   "test_data= loadData(datadir,'test_part.csv')"
+  ],
+  [
+   "test_data.drop(['loss'],1,inplace=True)",
+   "test_data.drop(['loss'],axis=1,inplace=True)"
+  ],
+  [
+   "x=data.drop(['id','loss'],1)",
+   "x=data.drop(['id','loss'],axis=1)"
+  ],
+  [
+   "test_X=test_data.drop(['id'],1)",
+   "test_X=test_data.drop(['id'],axis=1)"
+  ],
+  [
+   "output_fname=\"result_submission.csv\"",
+   "output_fname=\"../result_submission_sum.csv\""
+  ]
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "submission.to_csv(\"simplexgbtrain.csv\", index=False)",
+   "submission.to_csv(\"/work/out/simplexgbtrain.csv\", index=False)"
+  ],
+  [
+   "submission.to_csv(\"simplexgbtest.csv\", index=False)",
+   "submission.to_csv(\"/work/out/simplexgbtest.csv\", index=False)"
+  ],
+  [
+   "from sklearn.cross_validation import StratifiedKFold",
+   "from sklearn.model_selection import StratifiedKFold"
+  ],
+  [
+   "StratifiedKFold(train.TARGET.values,\n                          n_folds=split,\n                          shuffle=False,\n                          random_state=42)",
+   "StratifiedKFold(n_splits=split,\n                          shuffle=False)"
+  ],
+  [
+   "for train_index, test_index in skf:",
+   "for train_index, test_index in skf.split(train, train.TARGET.values):"
+  ],
+  [
+   "    params[\"silent\"] = 1\n",
+   ""
+  ],
+  [
+   "visibletrain.TARGET.values,\n                        silent=True)",
+   "visibletrain.TARGET.values)"
+  ],
+  [
+   "blindtrain.TARGET.values,\n                        silent=True)",
+   "blindtrain.TARGET.values)"
+  ],
+  [
+   "train.TARGET.values,\n                        silent=True)",
+   "train.TARGET.values)"
+  ],
+  [
+   "csr_matrix(test[features]),\n                        silent=True)",
+   "csr_matrix(test[features]))"
+  ]
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "poonaml/last-cab-to-new-york-animated-heatmap-trips-folium",
+  "id_no": 353507,
+  "title": "Last Cab to New York!Animated Heatmap&Trips Folium",
+  "code_file": "last-cab-to-new-york-animated-heatmap-trips-folium.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "data visualization",
+    "random forest",
+    "exploratory data analysis",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "dataset_sources": [
+    "",
+    "mathijs/weather-data-in-new-york-city-2016"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0f4089a83e4f38898dc3a50aa6c756cbefaf8a25ec5811917257a60099c5af16",
+  "machine_shape": "None"
+}

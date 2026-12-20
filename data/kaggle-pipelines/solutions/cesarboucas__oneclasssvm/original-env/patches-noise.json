@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "from sklearn.preprocessing import Imputer",
+   "from sklearn.impute import SimpleImputer as Imputer  # used only in commented-out lines"
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "from sklearn.externals import joblib",
+   "import joblib"
+  ],
+  [
+   "NROWS = 50000\n",
+   "NROWS = 50000\nimport os\nos.chdir('/work/seed_b')  # the author's '../input/' is /work/input\n"
+  ],
+  [
+   "X_train, X_validate = train_test_split(X, test_size=0.25)",
+   "X_train, X_validate = train_test_split(X, test_size=0.25, random_state=1)"
+  ],
+  [
+   "    print(np.bincount(response))\n",
+   "    print(np.bincount(response))\n    pd.DataFrame({'Id': test.index.to_numpy().astype(int), 'Response': response, 'score': -clf.decision_function(X_test)}).to_csv('/work/seed_b/scores.csv', index=False, float_format='%.17g')\n"
+  ]
+ ]
+}

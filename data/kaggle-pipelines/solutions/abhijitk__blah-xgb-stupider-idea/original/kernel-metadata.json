@@ -1,0 +1,21 @@
+{
+  "id": "abhijitk/blah-xgb-stupider-idea",
+  "id_no": 15068,
+  "title": "Blah - XGB stupider idea",
+  "code_file": "blah-xgb-stupider-idea.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "liberty-mutual-group-property-inspection-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

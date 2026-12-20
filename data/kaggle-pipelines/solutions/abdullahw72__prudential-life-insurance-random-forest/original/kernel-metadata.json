@@ -1,0 +1,21 @@
+{
+  "id": "abdullahw72/prudential-life-insurance-random-forest",
+  "id_no": 40256749,
+  "title": "Prudential Life Insurance - Random Forest",
+  "code_file": "prudential-life-insurance-random-forest.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "prudential-life-insurance-assessment"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:46be4b76d45141f69af2ebc251b6603c4d3eed30045028e54eabb43c5e9e1795",
+  "machine_shape": "NvidiaTeslaT4"
+}

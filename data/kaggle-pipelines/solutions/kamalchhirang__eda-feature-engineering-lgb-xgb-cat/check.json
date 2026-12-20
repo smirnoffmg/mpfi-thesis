@@ -1,0 +1,7 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md, replacement reasons). The submitted blend (cell 90: xgboost 0.2 + LightGBM 0.4 + CatBoost 0.4 over 10 folds, submission in cell 92) is trained on features built in cell 82 of original/eda-feature-engineering-lgb-xgb-cat.ipynb (cells counted from 0 in the stored .ipynb, markdown included) from two Kaggle datasets outside the competition, listed in original/kernel-metadata.json dataset_sources: kamalchhirang/tmdb-competition-additional-features (TrainAdditionalFeatures.csv and TestAdditionalFeatures.csv merged on imdb_id, giving rating and totalVotes, which feed weightedRating, eight ratio features and two group means) and kamalchhirang/tmdb-box-office-prediction-more-training-data (additionalTrainData.csv, extra training rows with revenue concatenated to train). Neither file is part of the competition data, so the pipeline cannot be run on our training part and holdout without them. No adapter, environment or run was made."
+ }
+}

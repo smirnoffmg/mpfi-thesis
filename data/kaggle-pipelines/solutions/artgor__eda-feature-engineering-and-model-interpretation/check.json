@@ -1,0 +1,7 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data — cell 180 left-merges TrainAdditionalFeatures.csv / TestAdditionalFeatures.csv from the non-competition dataset kamalchhirang/tmdb-competition-additional-features (kernel-metadata dataset_sources) into X and X_test on imdb_id; every model after it (LightGBM cell 182, XGBoost 184, CatBoost 185, LightGBM 186-187, the LightGBM and RidgeCV stacks 189-191) is fitted on the merged frame, and all seven submissions of cell 192 (lgb, blend, blend1-3, stack_lgb, stack_rcv) come from those models, so no submission rests on competition data alone"
+ }
+}

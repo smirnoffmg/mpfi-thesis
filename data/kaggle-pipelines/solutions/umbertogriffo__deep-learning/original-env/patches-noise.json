@@ -1,0 +1,84 @@
+{
+ "replace": [
+  [
+   "os.environ['TF_CPP_MIN_LOG_LEVEL']='2'\n",
+   "os.environ['TF_CPP_MIN_LOG_LEVEL']='2'\nimport keras\nimport tensorflow as tf\ntf.config.threading.set_intra_op_parallelism_threads(4)  # thread cap, as CES_N_JOBS=4 in the adapter\ntf.config.threading.set_inter_op_parallelism_threads(1)\ntf.config.experimental.enable_op_determinism()  # 01.11 (a): seeded runs repeat exactly\n"
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "from pylab import savefig\n",
+   ""
+  ],
+  [
+   "check_output([\"ls\", \"../input\"])",
+   "check_output([\"ls\", \"/work/\"])"
+  ],
+  [
+   "model_path = 'keras_model.h5'",
+   "model_path = '/work/out_b/keras_model.h5'"
+  ],
+  [
+   "np.random.seed(seed)\n",
+   "np.random.seed(seed)\nkeras.utils.set_random_seed(43)  # 01.11 (a): Keras weights, dropout, shuffling\n"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "output.to_csv(str(r2)+'_submission_keras.csv', index=False)",
+   "output.to_csv('/work/out_b/'+str(r2)+'_submission_keras.csv', index=False)"
+  ],
+  [
+   "\n# fit estimator\nhistory = estimator.fit(",
+   "\n# fit estimator\nkeras.utils.set_random_seed(43)  # 01.11 (a): the final fit seeded on its own\nhistory = estimator.fit("
+  ],
+  [
+   "# summarize history for R^2\nfig_acc = plt.figure(figsize=(10, 10))\nplt.plot(history.history['r2_keras'])\nplt.plot(history.history['val_r2_keras'])\nplt.title('model accuracy')\nplt.ylabel('R^2')\nplt.xlabel('epoch')\nplt.legend(['train', 'test'], loc='upper left')\nplt.show()\nfig_acc.savefig(\"model_accuracy.png\")\n\n# summarize history for loss\nfig_loss = plt.figure(figsize=(10, 10))\nplt.plot(history.history['loss'])\nplt.plot(history.history['val_loss'])\nplt.title('model loss')\nplt.ylabel('loss')\nplt.xlabel('epoch')\nplt.legend(['train', 'test'], loc='upper left')\nplt.show()\nfig_loss.savefig(\"model_loss.png\")\n",
+   ""
+  ],
+  [
+   "# Plot in blue color the predicted data and in green color the\n# actual data to verify visually the accuracy of the model.\npredicted = estimator.predict(X_val)\nfig_verify = plt.figure(figsize=(100, 50))\nplt.plot(predicted, color=\"blue\")\nplt.plot(y_val, color=\"green\")\nplt.title('prediction')\nplt.ylabel('value')\nplt.xlabel('row')\nplt.legend(['predicted', 'actual data'], loc='upper left')\nplt.show()\nfig_verify.savefig(\"model_verify.png\")\n",
+   ""
+  ],
+  [
+   "output.to_csv('keras-baseline.csv', index=False)",
+   "output.to_csv('/work/seed_b/keras-baseline.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "from keras.wrappers.scikit_learn import KerasRegressor",
+   "from scikeras.wrappers import KerasRegressor  # keras.wrappers.scikit_learn removed; scikeras is its successor"
+  ],
+  [
+   "    nb_epoch=300, \n",
+   ""
+  ],
+  [
+   "    SS_res =  K.sum(K.square( y_true - y_pred )) \n    SS_tot = K.sum(K.square( y_true - K.mean(y_true) ) ) \n",
+   "    SS_res =  keras.ops.sum(keras.ops.square( y_true - y_pred ))  # Keras 3: sum, square, mean moved to keras.ops\n    SS_tot = keras.ops.sum(keras.ops.square( y_true - keras.ops.mean(y_true) ) ) \n"
+  ],
+  [
+   "    total[cf],\n    drop_first=False",
+   "    total[cf], dtype=np.uint8,  # pandas 2: bool dummies made .values an object array\n    drop_first=False"
+  ],
+  [
+   "    # fit estimator\n    history = estimator.fit(",
+   "    # fit estimator\n    estimator.set_params(callbacks=callbacks)  # scikeras drops callbacks passed to fit\n    history = estimator.fit("
+  ],
+  [
+   "\nhistory = estimator.fit(",
+   "\nestimator.set_params(callbacks=callbacks)  # scikeras drops callbacks passed to fit\nhistory = estimator.fit("
+  ],
+  [
+   "print(history.history.keys())",
+   "print(history.history_.keys())  # scikeras: fit returns the estimator, the history is history_"
+  ]
+ ]
+}

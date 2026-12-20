@@ -1,0 +1,48 @@
+{
+ "skip_cells": [
+  2,
+  3,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  13,
+  19
+ ],
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "from sklearn.cross_validation import KFold",
+   "from sklearn.model_selection import KFold"
+  ],
+  [
+   "enumerate(KFold(n=train.shape[0], n_folds=10, random_state=1))",
+   "enumerate(KFold(n_splits=10).split(train))"
+  ],
+  [
+   "        early_stopping_rounds=300,\n        verbose_eval=100\n",
+   "        callbacks=[lgb.early_stopping(300), lgb.log_evaluation(100)]\n"
+  ],
+  [
+   "pd.read_csv('../input/sample_submission.csv')",
+   "pd.read_csv('/work/test_part.csv', usecols=['ID'])"
+  ],
+  [
+   "sub.to_csv('sub_lgb_baseline.csv', index=False)",
+   "sub.to_csv('/work/out/sub_lgb_baseline.csv', index=False)"
+  ],
+  [
+   "    'verbose': 0\n}",
+   "    'verbose': 0,\n    'seed': 1\n}"
+  ]
+ ]
+}

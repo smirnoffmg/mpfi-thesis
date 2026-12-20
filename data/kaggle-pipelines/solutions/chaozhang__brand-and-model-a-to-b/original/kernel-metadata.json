@@ -1,0 +1,21 @@
+{
+  "id": "chaozhang/brand-and-model-a-to-b",
+  "id_no": 92051,
+  "title": "Brand and model A to B",
+  "code_file": "brand-and-model-a-to-b.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "talkingdata-mobile-user-demographics"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

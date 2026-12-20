@@ -1,0 +1,25 @@
+{
+ "competition": "higgs-boson",
+ "original_env": "adapter env with compatibility patches (20.10/7)",
+ "holdout": "a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.89393,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.89393,
+  "noise_original": 0.0354,
+  "noise_adapter_pairs": {
+   "0-1": 0.0354,
+   "0-2": 0.035,
+   "1-2": 0.0363
+  },
+  "threshold": 0.0363,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 42 (adapter roc_auc 0.89393 = original); carried over is the grid-searched random forest on StandardScaler + SMOTE rows that the author names best and uses for Predicted_Label (cells 72-73, 87, 122); the author seeds SMOTE, the split and the forest at 42, the noise run sets SMOTE and the forest to 1 (adapter seed 1 also gives the original seed_b's 0.89360); the test file is scaled by its own StandardScaler (cell 121), kept in both; the Weight regression is not carried over (train-only column, not the target); repeat of the base run at seed 42 gives identical predictions"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "df = pd.get_dummies(df, columns= categorical_columns, dummy_na= nan_as_category)",
+   "df = pd.get_dummies(df, columns= categorical_columns, dummy_na= nan_as_category, dtype=np.uint8)  # pandas 0.23 dummies were uint8"
+  ],
+  [
+   "df = df.append(test_df).reset_index()",
+   "df = pd.concat([df, test_df], sort=True).reset_index()"
+  ],
+  [
+   "df['DAYS_EMPLOYED'].replace(365243, np.nan, inplace= True)",
+   "df['DAYS_EMPLOYED'] = df['DAYS_EMPLOYED'].replace(365243, np.nan)"
+  ],
+  [
+   "df['NEW_LIVE_IND_SUM'] = df[live].sum(axis=1)",
+   "df['NEW_LIVE_IND_SUM'] = df[live].sum(axis=1, numeric_only=True)"
+  ],
+  [
+   "nthread=4, scale_pos_weight=11, seed=27, reg_lambda = 1.2)",
+   "nthread=4, scale_pos_weight=11, seed=27, reg_lambda = 1.2, eval_metric='auc', early_stopping_rounds=200)"
+  ],
+  [
+   "eval_metric= 'auc', verbose= 100, early_stopping_rounds= 200)",
+   "verbose= 100)"
+  ],
+  [
+   "feats = [f for f in train_df.columns if f not in ['TARGET','SK_ID_CURR','SK_ID_BUREAU','SK_ID_PREV','index']]\n",
+   "feats = [f for f in train_df.columns if f not in ['TARGET','SK_ID_CURR','SK_ID_BUREAU','SK_ID_PREV','index']]\n    # xgboost 1.x+ refuses inf, which the author's 2018 xgboost took as a value beyond all others\n    big = float(np.finfo(np.float32).max)\n    train_df = train_df.replace([np.inf, -np.inf], [big, -big])\n    test_df = test_df.replace([np.inf, -np.inf], [big, -big])\n"
+  ],
+  [
+   "submission_file_name = \"submission_kernel02_xgb.csv\"",
+   "submission_file_name = \"/private/tmp/tunguz-xgb/work/seed_a/submission_kernel02_xgb.csv\""
+  ],
+  [
+   "prev['DAYS_FIRST_DRAWING'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_FIRST_DRAWING'] = prev['DAYS_FIRST_DRAWING'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_FIRST_DUE'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_FIRST_DUE'] = prev['DAYS_FIRST_DUE'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_LAST_DUE_1ST_VERSION'] = prev['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_LAST_DUE'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_LAST_DUE'] = prev['DAYS_LAST_DUE'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_TERMINATION'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_TERMINATION'] = prev['DAYS_TERMINATION'].replace(365243, np.nan)"
+  ],
+  [
+   "'../input/application_train.csv'",
+   "'/private/tmp/tunguz-xgb/work/application_train.csv'"
+  ],
+  [
+   "'../input/application_test.csv'",
+   "'/private/tmp/tunguz-xgb/work/application_test.csv'"
+  ],
+  [
+   "'../input/bureau.csv'",
+   "'/private/tmp/tunguz-xgb/work/bureau.csv'"
+  ],
+  [
+   "'../input/bureau_balance.csv'",
+   "'/private/tmp/tunguz-xgb/work/bureau_balance.csv'"
+  ],
+  [
+   "'../input/previous_application.csv'",
+   "'/private/tmp/tunguz-xgb/work/previous_application.csv'"
+  ],
+  [
+   "'../input/POS_CASH_balance.csv'",
+   "'/private/tmp/tunguz-xgb/work/POS_CASH_balance.csv'"
+  ],
+  [
+   "'../input/installments_payments.csv'",
+   "'/private/tmp/tunguz-xgb/work/installments_payments.csv'"
+  ],
+  [
+   "'../input/credit_card_balance.csv'",
+   "'/private/tmp/tunguz-xgb/work/credit_card_balance.csv'"
+  ]
+ ]
+}

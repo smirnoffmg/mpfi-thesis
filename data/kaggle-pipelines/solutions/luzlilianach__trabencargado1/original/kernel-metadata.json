@@ -1,0 +1,21 @@
+{
+  "id": "luzlilianach/trabencargado1",
+  "id_no": 58076023,
+  "title": "TrabEncargado1",
+  "code_file": "trabencargado1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "shelter-animal-outcomes"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:16818676e778bfe1fe392473c3b38bc4ee9a6d5d7cde03a1cb11c5186639573b",
+  "machine_shape": "None"
+}

@@ -1,0 +1,62 @@
+{
+ "skip_cells": [
+  0,
+  1,
+  11,
+  12,
+  13,
+  15,
+  24,
+  26,
+  27,
+  28,
+  29,
+  30,
+  36,
+  38,
+  44,
+  46,
+  48,
+  51,
+  58,
+  65,
+  67,
+  77,
+  78,
+  80
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"../train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"../test_part.csv\")"
+  ],
+  [
+   "test.drop(\"Soil_Type7\",axis = 1,inplace = True)\ntest.drop(\"Soil_Type15\",axis = 1,inplace  =True)",
+   "test.drop([c for c in test.columns if c not in train.columns],axis = 1,inplace = True)"
+  ],
+  [
+   "ex1 = AdaBoostClassifier(base_estimator = ex,n_estimators = 5)",
+   "ex1 = AdaBoostClassifier(estimator = ex,n_estimators = 5)"
+  ],
+  [
+   "ex = ExtraTreesClassifier(random_state = 123,n_estimators = 1000)\nex1 = AdaBoostClassifier(base_estimator = ex,n_estimators = 10)",
+   "ex = ExtraTreesClassifier(random_state = 123,n_estimators = 1000)\nex1 = AdaBoostClassifier(estimator = ex,n_estimators = 10,random_state = 123)"
+  ],
+  [
+   " test = pd.concat([dataset,data_test]).sort_index()",
+   "test = pd.concat([dataset,data_test]).sort_index()"
+  ],
+  [
+   "my_submission3.to_csv(\"my_submisssion3\",index = False)",
+   "my_submission3.to_csv(\"my_submission3.csv\",index = False)"
+  ]
+ ]
+}

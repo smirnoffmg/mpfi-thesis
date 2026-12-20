@@ -1,0 +1,24 @@
+{
+  "id": "namakaho/nyctaxi",
+  "id_no": 1720610,
+  "title": "\u65e5\u672c\u4eba\u304cNYCtaxi\u3092\u3084\u3063\u3066\u307f\u305f",
+  "code_file": "nyctaxi.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "beginner",
+    "exploratory data analysis"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:9784f028e349eb16c0db263ac6d6aa9f75b79e4429c20da5e73879a88e219e39",
+  "machine_shape": "None"
+}

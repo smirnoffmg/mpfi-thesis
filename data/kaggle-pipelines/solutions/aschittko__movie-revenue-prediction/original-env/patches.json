@@ -1,0 +1,92 @@
+{
+ "skip_cells": [
+  8,
+  9,
+  11,
+  13,
+  17,
+  19,
+  21,
+  22,
+  23,
+  28,
+  31,
+  33,
+  36,
+  37,
+  38,
+  39,
+  47,
+  48,
+  51,
+  52,
+  58,
+  60,
+  67,
+  69,
+  70,
+  72,
+  82,
+  83,
+  84,
+  86,
+  87,
+  91,
+  93,
+  95,
+  98,
+  102,
+  105,
+  107
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport missingno as mno\n",
+   ""
+  ],
+  [
+   "input_path = \"../input/tmdb-box-office-prediction/\"",
+   "import sys\nOUT = sys.argv[1]\ninput_path = \"/private/tmp/aschittko/work/\""
+  ],
+  [
+   "pd.read_csv(input_path + 'train.csv', parse_dates=[\"release_date\"])",
+   "pd.read_csv(input_path + 'train_part.csv', parse_dates=[\"release_date\"])\nN_TRAIN = len(df_train)"
+  ],
+  [
+   "pd.read_csv(input_path + 'test.csv', parse_dates=[\"release_date\"])",
+   "pd.read_csv(input_path + 'test_part.csv', parse_dates=[\"release_date\"])"
+  ],
+  [
+   "    df_train = df.iloc[:3000,:]\n    df_test = df.iloc[3000:,:]",
+   "    df_train = df.iloc[:N_TRAIN,:]\n    df_test = df.iloc[N_TRAIN:,:]"
+  ],
+  [
+   "print(\"Set \" + str(totalSingle) + \" singles\")\ndf_all.info()\nmno.matrix(df_all, (10,5))",
+   "print(\"Set \" + str(totalSingle) + \" singles\")\ndf_all.info()"
+  ],
+  [
+   "pd.options.mode.chained_assignment = \"warn\"\nmno.matrix(df_all, (10,5))",
+   "pd.options.mode.chained_assignment = \"warn\""
+  ],
+  [
+   "actors_dict.append({'name':actor,'rating':0,'movies':0})",
+   "actors_dict.append({'name':actor,'rating':0.0,'movies':0})"
+  ],
+  [
+   "crews_dict.append({'name':crew,'rating':0,'movies':0})",
+   "crews_dict.append({'name':crew,'rating':0.0,'movies':0})"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nplt.rcParams[\"figure.figsize\"] = (12,6)\n\nfig, ax = plt.subplots()\nxi = np.arange(1, max_depth_k, step=1)\ny = train_scores\n\nplt.ylim(0.0,1.1)\nplt.plot(xi, y, marker='o', linestyle='--', color='b')\n\nplt.xlabel('max_depth')\nplt.xticks(np.arange(0, max_depth_k, step=1)) #change from 0-based array index to 1-based human-readable label\nplt.ylabel('Accuracy Score (%)')\nplt.title('RandomForestRegressor')\n\nplt.axhline(y=0.95, color='r', linestyle='-')\nplt.text(0.5, 0.85, '95% cut-off threshold', color = 'red', fontsize=16)\nplt.axhline(y=0.80, color='r', linestyle='-')\nplt.text(0.5, 0.70, '80% cut-off threshold', color = 'red', fontsize=16)\n\nax.grid(axis='x')\nplt.show()",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\nplt.rcParams[\"figure.figsize\"] = (12,6)\n\nfig, ax = plt.subplots()\nxi = np.arange(0, max_depth_k, step=1)\ny = train_scores\n\nplt.ylim(0.0,1.1)\nplt.plot(xi, y, marker='o', linestyle='--', color='b')\n\nplt.xlabel('Random Forest #')\nplt.xticks(np.arange(0, max_depth_k, step=1)) #change from 0-based array index to 1-based human-readable label\nplt.ylabel('Accuracy Score (%)')\nplt.title('GradientBoostingRegressor + Random Forest')\n\nplt.axhline(y=0.95, color='r', linestyle='-')\nplt.text(0.5, 0.85, '95% cut-off threshold', color = 'red', fontsize=16)\nplt.axhline(y=0.80, color='r', linestyle='-')\nplt.text(0.5, 0.70, '80% cut-off threshold', color = 'red', fontsize=16)\n\nax.grid(axis='x')\nplt.show()",
+   ""
+  ],
+  [
+   "X_submit = df_submit.drop(['revenue'],axis=1).to_numpy()\nfor m in selected_models:\n    generate_submission(X_submit, m['model'], m['name'])",
+   "X_submit = df_submit.drop(['revenue'],axis=1).to_numpy()\npd.DataFrame({'id': df_test['id'].to_numpy(), 'revenue': gb_rf_models[9].predict(X_submit)}).to_csv(OUT + '/submission.csv', index=False)"
+  ]
+ ]
+}

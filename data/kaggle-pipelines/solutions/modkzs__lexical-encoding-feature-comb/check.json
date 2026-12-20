@@ -1,0 +1,26 @@
+{
+ "competition": "allstate-claims-severity",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 17777.315745,
+  "status": "excluded",
+  "reason": "02.11 (c): the target ends up among the training features (column shift), leakage"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 17777.315745,
+  "noise_original": 0.0781,
+  "noise_adapter_pairs": {
+   "0-1": 0.0781,
+   "0-2": 0.0339,
+   "1-2": 0.0923
+  },
+  "threshold": 0.0923,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match (float32 predictions equal); training and test matrices checked bitwise equal to the author's code on the whole shared split; two adapter runs at seed 0 give identical predictions. The author's train.columns[1:-1] keeps log(loss + 200) as a training feature and drops the last pair, while test.columns[1:] has all 595 pairs, so from column 131 the test columns are shifted against the training ones; kept as written (a train/test skew, not leakage under 12.10/5: no holdout label reaches training), as in xuziyibnu/hululu. Hence the MAE is far worse than a constant (median of the training part 1761.10); all 20000 rounds run, since early stopping watches the training rows"
+ }
+}

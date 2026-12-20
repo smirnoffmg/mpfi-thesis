@@ -1,0 +1,7 @@
+{
+ "competition": "santander-value-prediction-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "leakage (condition 11, 12.10/5; 02.11 (c) and (f)): the stored notebook original/ligthgbm-with-bayesian-optimization.ipynb (cell numbers 0-based in the cells array) reads train_leak.csv/test_leak.csv from the kernel johnfarrell/breaking-lb-fresh-start-with-lag-selection (cells[3] and cells[15]); its compiled_leak column is the target reconstructed from time-lagged columns of other rows of the full Kaggle train and test, and the model trains on it as the feature log_leak (cells[19], cells[23]), so the target ends up among the features (02.11 (c)) and the artefact was derived outside the notebook on Kaggle data that contains our holdout (02.11 (f)); the feature list comes from feature_report.csv (cells[9], cells[12]), per-feature XGBoost RMSE against the target on the full Kaggle train computed outside this run (the code is commented out in cells[5]-cells[8]), also (f); and the final submission overwrites the model's predictions with the leak values for Kaggle test IDs (cells[27]), leakage of test labels by 12.10/5"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "carried_over": "extra trees chosen by the last grid search (cells 65, 67), the notebook's only submission; the search stays inside the model, as the Optuna study of artem2121/molecules",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.891865
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.891865,
+  "noise_original": 0.008598,
+  "noise_adapter_pairs": {
+   "0-1": 0.008598,
+   "0-2": 0.012235,
+   "1-2": 0.010251
+  },
+  "threshold": 0.012235,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 0 (and at seed 1); the search picks max_depth 32 at seeds 0 and 2, 34 at seed 1, min_samples_leaf 1 always"
+ }
+}

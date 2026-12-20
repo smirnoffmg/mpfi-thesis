@@ -1,0 +1,25 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 0), patches-noise.json (seed 1)",
+ "holdout": "shared holdout of the competition (20.10/2), 3024 of 15120 rows, stratified",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.89782,
+  "note": "FLAG own-stat: preprocess() (lines 13-25, 74-75) fills the zeros of Hillshade_3pm in each table with a RandomForestRegressor fitted on that table's own rows; the holdout's 20 of 3024 rows (0.66 %) get values from a forest fitted on the other 3004 holdout rows (mean filled value 26.6 against 19.5 for the 68 of 12096 training zeros, 0.56 %; nonzero mean 135.55 holdout, 135.97 training). The step carries an MSS perturbation into the filled Hillshade_3pm (the three MSS columns are inputs of both fill forests), it does not damp it. FLAG row-coupled: the filled Hillshade_3pm of those 20 holdout rows depends on the other holdout rows, so their churn is not row-wise; the other 3004 rows are unaffected. 02.11 (c): on the training table the fill forest's inputs include the target Cover_Type (the column list of line 16 drops only Hillshade_3pm and Id); the target is not among the classifier's features and no holdout label reaches the model (the holdout has no target), transferred as written. Seeds: the author seeds neither fill forest nor the ExtraTrees; 01.11 (a): all three take the run's model seed, the original's runs use 0 and 1. 04.11 (j)/(k), 05.11 (l): the nine sums and differences (lines 34-50, with the misspelled names Distanse_to_Hydrolody) are plain arithmetic from a widely shared kernel of this competition, the same as in the accepted nehabhandari1/forest-prediction-final (cells 50-51); Soil and Wilderness_Area (lines 52-59) decode the one-hot columns as in the dataset documentation; max_features 0.3 and 500 trees (line 108) are typed by the author, where chosen is not shown in the script. library drift (05.11 s): RandomForestRegressor() had 10 trees by default before scikit-learn 0.22, 100 today; kept at today's default in both adapter and original (unverified for the author's version). MSS columns (Elevation, Horizontal_Distance_To_Roadways, Horizontal_Distance_To_Fire_Points) all reach the model, directly and through the fill forests; none is dropped, encoded or used as a filter; a probe of the adapter on the whole frame with mean_imputation, zero_fill, gaussian_noise dose 1.0 (whole column) and partial_missing (10 % of rows, screening only) raised on none (churn 0.023-0.095). The test chunks of 10000 rows (lines 89-102) only bound memory; the holdout is one chunk. No inplace=True in the script."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.89782,
+  "noise_original": 0.0103,
+  "noise_adapter_pairs": {
+   "0-1": 0.0103,
+   "0-2": 0.0096,
+   "1-2": 0.0099
+  },
+  "threshold": 0.0103,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "0 of 3024 labels differ between adapter seed 0 and original seed 0, and 0 of 3024 between adapter seed 1 and the original's noise run (seed 1); accuracy equal (0.89782, 0.89947). Both return labels only, so no scores are compared. Base run and its repeat at seed 0 give identical predictions. Original single-threaded, user/real 0.97; adapter base run user/real 2.3."
+ }
+}

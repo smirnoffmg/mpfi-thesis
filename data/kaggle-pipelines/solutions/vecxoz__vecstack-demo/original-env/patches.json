@@ -1,0 +1,64 @@
+{
+ "replace": [
+  [
+   "dir_path = '../input/'",
+   "dir_path = '/work/'"
+  ],
+  [
+   "pd.read_csv(dir_path + 'train.csv', sep = ',', header = 0, low_memory = False)",
+   "pd.read_csv(dir_path + 'train_part.csv', sep = ',', header = 0, low_memory = False)"
+  ],
+  [
+   "pd.read_csv(dir_path + 'test.csv', sep = ',', header = 0)",
+   "pd.read_csv(dir_path + 'test_part.csv', sep = ',', header = 0)"
+  ],
+  [
+   "subm_df.to_csv('s.csv', sep = ',', index = False)",
+   "subm_df.to_csv('/work/out/s.csv', sep = ',', index = False, float_format='%.17g')"
+  ],
+  [
+   "    XGBRegressor(seed = 0, nthread = -1, colsample_bytree = 0.69,",
+   "    XGBRegressor(seed = 0, nthread = 4, colsample_bytree = 0.69,"
+  ],
+  [
+   "    ExtraTreesRegressor(random_state = 0, n_jobs = -1,",
+   "    ExtraTreesRegressor(random_state = 0, n_jobs = 4,"
+  ],
+  [
+   "    RandomForestRegressor(random_state = 0, n_jobs = -1,",
+   "    RandomForestRegressor(random_state = 0, n_jobs = 4,"
+  ],
+  [
+   "model = XGBRegressor(seed = 0, colsample_bytree = 0.79,",
+   "model = XGBRegressor(seed = 0, nthread = 4, colsample_bytree = 0.79,"
+  ],
+  [
+   "from sklearn.cross_validation import KFold\nfrom sklearn.cross_validation import StratifiedKFold",
+   "from sklearn.model_selection import KFold\nfrom sklearn.model_selection import StratifiedKFold"
+  ],
+  [
+   "        kf = KFold(len(y_train), n_folds, shuffle = shuffle, random_state = random_state)",
+   "        kf = KFold(n_folds, shuffle = shuffle, random_state = random_state)"
+  ],
+  [
+   "        S_test_temp = np.zeros((X_test.shape[0], len(kf)))",
+   "        S_test_temp = np.zeros((X_test.shape[0], kf.get_n_splits()))"
+  ],
+  [
+   "        for fold_counter, (tr_index, te_index) in enumerate(kf):",
+   "        for fold_counter, (tr_index, te_index) in enumerate(kf.split(X_train)):"
+  ],
+  [
+   "ohe = OneHotEncoder(sparse = True)",
+   "ohe = OneHotEncoder(sparse_output = True)"
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "subm_df.iloc[:, 1] = np.exp(",
+   "subm_df[subm_df.columns[1]] = np.exp("
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run, seed 0) and patches-noise.json (noise run, seed 1); make_sample_submission.py builds sample_submission.csv",
+ "holdout": "the competition's shared holdout (20.10/2): 20 % of the 100000-row frame, 20000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmse",
+  "adapter": 4.83488,
+  "review": "REVIEW: cell 54 types in the coordinates of the JFK, EWR and LGA airports, external facts the author took after reading other kernels (markdown cell 53), and builds six distance features from them. Closest rules: 04.11 (j)/(k) cover hand-typed choices (thresholds, column lists, hyperparameters), not facts about the world; 02.11 (f) covers features derived outside the notebook from the Kaggle train, which these are not (they carry no label information). Neither settles it; finished by (j): transferred as written.",
+  "note": "Submitted model by 21.10/1: the last submission is ensembled_submission.csv (cell 98), which writes the submission frame of cell 96 unchanged, so it holds the LightGBM predictions (checked: the file is byte-identical to lgbm_submission.csv); the title's stacked ensemble is never submitted. Cell 35 bounds the training coordinates by the test table's own min and max (test features used to filter training rows; transferred as written, the bounds come from the holdout in run): our holdout keeps outliers that Kaggle's test lacks (pickup longitude -75.417..40.78, pickup latitude -74.006..41.366, dropoff longitude -75.417..40.791, dropoff latitude -73.992..41.366, against the training part's -121.285..40.8, -3114.291..436.75, -121.285..40.833, -74.008..43.264), so the filter drops only 54 of 80000 training rows. Hand-typed choices made by the author on the Kaggle data, transferred as written (04.11 j): fare strictly between 0 and 350 (cell 39, from describe in cell 37), passenger_count strictly between 0 and 8 (cell 42), the 14 predictors (cell 76), LightGBM num_leaves 35 and 300 trees (cell 89). Training rows after all filters: 79660 of 80000. Kept author behaviour: the haversine converts the latitudes to radians twice inside the cosines (cell 45) and gives NaN where a > 1; the training coordinates are float32, the test's float64 (cell 20). The unseeded train_test_split of cell 76 (1/20 aside) is seeded with the model seed (01.11 a); LightGBM's library default seed replaced by the run seed. One holdout row has a missing dropoff coordinate; LightGBM takes it as missing, no patch. The notebook has no stored outputs, so there is no author score to compare."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 4.83488,
+  "noise_original": 0.0192,
+  "noise_adapter": 0.0192,
+  "threshold": 0.0192,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match"
+ }
+}

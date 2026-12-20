@@ -1,0 +1,21 @@
+{
+  "id": "anokas/simple-xgboost-btb-0-27",
+  "id_no": 377016,
+  "title": "Simple XGBoost BTB (0.27+)",
+  "code_file": "simple-xgboost-btb-0-27.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "funxexcel/p1-base-solution-linear-regression-yt",
+  "id_no": 29324669,
+  "title": "P1 : Base Solution Linear Regression YT",
+  "code_file": "p1-base-solution-linear-regression-yt.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercedes-benz-greener-manufacturing"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:ffbd8bdcbacbc07730641a7e29d358000805642a5408ced300093e9facfc427e",
+  "machine_shape": "None"
+}

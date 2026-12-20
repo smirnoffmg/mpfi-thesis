@@ -1,0 +1,21 @@
+{
+  "id": "akshaykurmi/rfgridsearch",
+  "id_no": 26825,
+  "title": "RFgridsearch",
+  "code_file": "rfgridsearch.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "homesite-quote-conversion"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

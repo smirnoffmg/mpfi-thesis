@@ -1,0 +1,64 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "    params[\"eval_metric\"] = \"logloss\"\n",
+   "    params[\"eval_metric\"] = \"logloss\"\n    params[\"nthread\"] = 4\n"
+  ],
+  [
+   "submission.to_csv(\"simplexgbtrain.csv\", index=False)",
+   "submission.to_csv(\"/work/out/simplexgbtrain.csv\", index=False)"
+  ],
+  [
+   "submission.to_csv(\"simplexgbtest.csv\", index=False)",
+   "submission.to_csv(\"/work/out/simplexgbtest.csv\", index=False)"
+  ],
+  [
+   "from sklearn.cross_validation import StratifiedKFold",
+   "from sklearn.model_selection import StratifiedKFold"
+  ],
+  [
+   "        StratifiedKFold(gptrain.TARGET.values,\n                        n_folds=splits,\n                        shuffle=False,\n                        random_state=42):",
+   "        StratifiedKFold(n_splits=splits,\n                        shuffle=False).split(gptrain, gptrain.TARGET.values):"
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "            train[col].fillna('Missing', inplace=True)",
+   "            train[col] = train[col].fillna('Missing')"
+  ],
+  [
+   "            test[col].fillna('Missing', inplace=True)",
+   "            test[col] = test[col].fillna('Missing')"
+  ],
+  [
+   "            traincounts = train[col].value_counts().reset_index()",
+   "            traincounts = train[col].value_counts().rename(col).rename_axis('index').reset_index()"
+  ],
+  [
+   "predictions = clf.predict(dvisiblevalid, ntree_limit = clf.best_ntree_limit)",
+   "predictions = clf.predict(dvisiblevalid, iteration_range=(0, clf.best_iteration + 1))"
+  ],
+  [
+   "print(clf.best_ntree_limit, log_loss(",
+   "print(clf.best_iteration + 1, log_loss("
+  ],
+  [
+   "test_preds = clf.predict(dfulltest, ntree_limit = clf.best_ntree_limit)",
+   "test_preds = clf.predict(dfulltest, iteration_range=(0, clf.best_iteration + 1))"
+  ],
+  [
+   "test_preds *= clf.predict(dfulltest, ntree_limit = clf.best_ntree_limit)",
+   "test_preds *= clf.predict(dfulltest, iteration_range=(0, clf.best_iteration + 1))"
+  ]
+ ]
+}

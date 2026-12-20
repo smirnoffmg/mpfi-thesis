@@ -1,0 +1,32 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "submission.to_csv('sub_v.csv', index=False)",
+   "submission.to_csv('out/sub_v.csv', index=False)"
+  ],
+  [
+   "joined[column].apply(lambda x: filter_cat(x), 1)",
+   "joined[column].apply(lambda x: filter_cat(x))"
+  ],
+  [
+   "X = train.drop(['loss', 'id'], 1)",
+   "X = train.drop(['loss', 'id'], axis=1)"
+  ],
+  [
+   "X_test = test.drop(['loss', 'id'], 1)",
+   "X_test = test.drop(['loss', 'id'], axis=1)"
+  ],
+  [
+   "model = xgb.train(params, xgtrain, int(2012 / 0.9), feval=evalerror)",
+   "model = xgb.train(params, xgtrain, int(2012 / 0.9), custom_metric=evalerror)"
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "jxtz518/applied-machine-learning-is-feature-engineering",
+  "id_no": 2035355,
+  "title": "Applied Machine Learning is Feature Engineering",
+  "code_file": "applied-machine-learning-is-feature-engineering.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "costa-rican-household-poverty-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:03c5982f9838ebb10948c16ea06ea11858efa133fae04c4fa45daf813e31d003",
+  "machine_shape": "None"
+}

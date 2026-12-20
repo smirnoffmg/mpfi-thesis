@@ -1,0 +1,26 @@
+{
+ "competition": "bosch-production-line-performance",
+ "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author's seed 0), original-env/patches-noise.json (seed 1); inputs built by original-env/build_inputs.py",
+ "holdout": "the competition's shared holdout (20.10/2): 20 % of the 100000-row frame, stratified, seed 20261020",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.61832,
+  "note": "Target means of the visible half (even training rows, l. 202) encode 7 categorical columns, DateCount and DateMedian of the blind half and of the test; the model is fitted on the blind half only, so half of the 80000 training rows never reach the fit (02.11 c: no holdout label reaches the model). The test is filled with its own statistic (l. 88, test filled with its own mean, transferred as written; open question to the user): share of holdout rows filled / fill value on holdout vs blind training half — L1_S24_F1510 0.8861 / 0.009082 vs 0.009138, L1_S24_F1525 0.8863 / 0.009112 vs 0.009169, L1_S24_F1559 0.8885 / 0.009361 both, L1_S24_F1582 0.9998 / 0.0 both, L1_S24_F1827 0.8861 / 0.00916 both, L3_S32_F3851 0.9816 / 0.045455 both, L3_S32_F3854 0.9817 / 0.044949 vs 0.044173, DateCount 0.0008 / 0.005805 vs 0.005834, DateMedian 0.5338 / 0.00718 vs 0.006089. Early stopping on the author's MCC over the training rows themselves (l. 270). DateCount and DateMedian include the Id column of the date file (usecols None, l. 105). Not carried over: the 0.08 label threshold (20.10/5).",
+  "review": "REVIEW: hand-typed column lists and hyperparameters of unknown origin — the 7 categorical and 14 numeric columns (l. 100–117, 205–223) are typed in by hand, presumably chosen by importance on the full Kaggle train, and eta 0.021, max_depth 7, colsample_bytree 0.82, min_child_weight 3, base_score 0.005 (l. 244–252) and the 0.08 threshold (l. 320) are typed in with an unused StratifiedKFold import (l. 5); transferred as written, as the accepted dainq1594 adapter with its typed list of 30 columns."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.61832,
+  "noise_original": 0.0017,
+  "noise_adapter_pairs": {
+   "0-1": 0.0017,
+   "0-2": 0.0019,
+   "1-2": 0.0006
+  },
+  "threshold": 0.0019,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; compared on rawxgbsubmission1.csv (probabilities, the file the labels submission is cut from); all 20000 holdout scores are positive, so labels at the class share (120 rows) are set by score; repeat run at seed 0 identical"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: text as object, as the author's pandas read it\n"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "    params[\"eval_metric\"] = \"logloss\"\n",
+   "    params[\"eval_metric\"] = \"logloss\"\n    params[\"nthread\"] = 4\n    params[\"seed\"] = 1\n"
+  ],
+  [
+   "secondtrain.to_csv('2ndnbxgbtrain.csv', index=False)",
+   "secondtrain.to_csv('/work/2ndnbxgbtrain.csv', index=False)"
+  ],
+  [
+   "secondtest.to_csv('2ndnbxgbtest.csv', index=False)",
+   "secondtest.to_csv('/work/out/2ndnbxgbtest.csv', index=False)"
+  ]
+ ]
+}

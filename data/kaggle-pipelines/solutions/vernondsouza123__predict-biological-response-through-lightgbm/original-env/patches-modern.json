@@ -1,0 +1,17 @@
+{
+ "skip_cells": [7, 9, 10, 12, 16, 18, 20, 25, 26, 28, 29, 30, 31, 32, 33, 35, 37],
+ "replace": [
+  [
+   "import seaborn as sns\n\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "X_train = pd.read_csv(\"../input/bioresponse/train.csv\")\nX_test =  pd.read_csv(\"../input/bioresponse/test.csv\")",
+   "X_train = pd.read_csv(\"/work/train_part.csv\")\nX_test =  pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "submission.to_csv('submission.csv',index=None)",
+   "submission.to_csv('/work/out/submission.csv',index=None)"
+  ]
+ ]
+}

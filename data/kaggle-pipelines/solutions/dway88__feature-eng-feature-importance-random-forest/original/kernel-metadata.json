@@ -1,0 +1,24 @@
+{
+  "id": "dway88/feature-eng-feature-importance-random-forest",
+  "id_no": 3402874,
+  "title": "Feature Eng., Feature Importance, Random Forest",
+  "code_file": "feature-eng-feature-importance-random-forest.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "random forest",
+    "feature engineering"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:2d7668563c0156cd53247c766217fb4926c43fcb11c1828dd60a9abc8a430fa2",
+  "machine_shape": "None"
+}

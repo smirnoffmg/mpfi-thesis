@@ -1,0 +1,21 @@
+{
+ "competition": "santander-value-prediction-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 42), patches-noise.json (seed 43)",
+ "holdout": "a fifth of the rows, seed 20261020 (20.10/2): 3567 training rows, 892 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 1.33138,
+  "note": "FLAG ces-fails: 0 of 21 protocol cells raise (probe of all 7 cells on f190486d6, 024c577b9, 5c6487af1, full adapter runs at seed 0); 4 of 21 cells drop the column: zero_fill on all three and mean_imputation on 5c6487af1 make the column constant on the training part, so line 23's std() == 0 removes it before the aggregates and the projection (mean_imputation and zero_fill of 5c6487af1 then give the same run, rmsle 1.32632); mean_imputation of f190486d6 and 024c577b9 keeps the column, because the float mean written into every row has a training-part std that is not exactly 0. Screening only: partial_missing and partial_missing_mnar raise on all three columns (ValueError: Input X contains NaN, SparseRandomProjection; the original's line 104 would raise the same, from reading the code); sentinel, outliers, unit_error, slice_offset, precision_loss, column_swap and monotone_scale run on all three; category_typo is not applicable (numeric columns). FLAG high-noise: threshold 0.1142 (median relative difference); holdout predictions 129925-26128305 at seed_a, 892 distinct of 892, regression so no label boundary. Steps keyed on exact values of the MSS columns: std() == 0 (line 23), np.array_equal (line 45) and != 0 (lines 63-91: weight, weight_count, count_not0, and var/mean/std/max/min over non-zero values); the three MSS columns are zero in 65-68 % of rows, so gaussian_noise at any dose makes every row of the column non-zero (count_not0 +1, the column's weight 1, its noise enters the non-zero statistics), and a kept mean_imputation does the same with the mean. All three MSS columns reach the model directly and through the aggregates and the projection; none is dropped, encoded or filled by the author. Seeds rule: LightGBM seed 42 and bagging_seed 42 typed by the author take the run's seed; train_test_split random_state 42 (line 123, the early-stopping split) is the author's fixed split seed and stays 42; SparseRandomProjection is unseeded (line 102) and takes the run's seed (01.11 a); seed 42 reproduces the author's run. The author fits the projection on train and test together (lines 67, 104); SparseRandomProjection reads only the number of columns from its input, so the adapter fits it on the training part and gets the same matrix (features and predictions equal to the last bit at seed 42); no holdout statistic reaches the model, so no own-stat. 04.11 (j): hyperparameters (num_leaves 40, learning_rate 0.005, feature_fraction 0.5, bagging_fraction 0.7, 5000 rounds, early stopping 100), n_components 100 and the 20 % validation split, typed by the author, chosen on the full Kaggle train or leaderboard (file name rp100_fe_lgbCV1.33, title LB 1.41). 'bagging_frequency' is not a LightGBM parameter name (LightGBM 4.7.0 aliases of bagging_freq: subsample_freq), so no bagging takes place, as written (the same in the author's LightGBM, unverified). On our training part the author's scan removes 317 constant columns and 78 duplicate columns (6 groups printed); best iteration 590 at seed 42 (validation RMSE 1.41635 on log1p), 797 at seed 43."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1.33138,
+  "noise_original": 0.1142,
+  "noise_adapter": 0.11,
+  "threshold": 0.1142,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact: adapter seed 42 against the original run with the author's seeds (patches.json), max absolute difference of the 892 holdout predictions 0.0 (npz against the submission read with float_precision='round_trip'); a 1000-row random slice of the training part also matched to the last bit (best iteration 423). Noise original seed 42 vs 43: 0.1142; adapter seed pairs 0-1 0.1002, 0-2 0.1100, 1-2 0.1063. Repeat of the adapter at seed 42: identical predictions. Timing: original 182.85 s real / 188.58 s user per full run (the pairwise duplicate scan of lines 41-50 dominates), adapter 13.93 s real / 22.09 s user."
+ }
+}

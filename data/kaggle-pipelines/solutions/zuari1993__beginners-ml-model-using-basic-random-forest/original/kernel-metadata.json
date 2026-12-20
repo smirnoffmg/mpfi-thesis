@@ -1,0 +1,21 @@
+{
+  "id": "zuari1993/beginners-ml-model-using-basic-random-forest",
+  "id_no": 10244216,
+  "title": "Beginners ML model - using basic Random Forest ",
+  "code_file": "beginners-ml-model-using-basic-random-forest.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "homesite-quote-conversion"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:f114e0b8e7fd2de3381e79ac7c5ab705efa926257902e2b4d03f788bf3b6b049",
+  "machine_shape": "None"
+}

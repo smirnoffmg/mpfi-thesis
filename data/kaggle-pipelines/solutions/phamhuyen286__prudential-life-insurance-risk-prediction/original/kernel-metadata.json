@@ -1,0 +1,21 @@
+{
+  "id": "phamhuyen286/prudential-life-insurance-risk-prediction",
+  "id_no": 80292085,
+  "title": "Prudential_Life Insurance Risk Prediction",
+  "code_file": "prudential-life-insurance-risk-prediction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "prudential-life-insurance-assessment"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:f4b6dd72d4ac48c76fbb02bce0798b80b284102886ad37e6041e9ab721dc8873",
+  "machine_shape": "None"
+}

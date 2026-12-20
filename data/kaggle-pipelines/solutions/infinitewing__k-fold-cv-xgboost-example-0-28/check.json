@@ -1,0 +1,21 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.63254,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.63254,
+  "noise_original": 0.0053,
+  "noise_adapter": 0.0061,
+  "threshold": 0.0061,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match: holdout probabilities equal to those of 5-foldCV_avg_sub.csv (max abs difference 6.3e-09, the csv's float32 digits), no label at the class share differs; the original's noise run (xgboost seed 1, patches-noise.json) and the adapter at seed 1 give the same AUC 0.63298. Two repeats of the adapter at seed 99 give identical predictions. The author's xgboost seed 99 is the adapter's random_state; KFold keeps the author's random_state 3228 with shuffle. The full booster predicts, as the author's predict without a tree limit; the fold sum is float32 under numpy 2, as in the original. The training part is dropped from the watchlist (printed only, early stopping reads the held-out fold). Both run with 2 threads (CES_N_JOBS=2, OMP_NUM_THREADS=2)"
+ }
+}

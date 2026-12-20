@@ -1,0 +1,44 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "from sklearn.cross_validation import KFold",
+   "from sklearn.model_selection import KFold"
+  ],
+  [
+   "DATA_TRAIN_PATH = '../input/train.csv'",
+   "DATA_TRAIN_PATH = '/work/train_part.csv'"
+  ],
+  [
+   "DATA_TEST_PATH = '../input/test.csv'",
+   "DATA_TEST_PATH = '/work/test_part.csv'"
+  ],
+  [
+   "kf = KFold(train.shape[0], n_folds=folds)\nfor i, (train_index, test_index) in enumerate(kf):",
+   "kf = KFold(n_splits=folds)\nfor i, (train_index, test_index) in enumerate(kf.split(train)):"
+  ],
+  [
+   "scores_val = clf.predict(d_valid, ntree_limit=clf.best_ntree_limit)",
+   "scores_val = clf.predict(d_valid, iteration_range=(0, clf.best_iteration + 1))"
+  ],
+  [
+   "y_pred = np.exp(clf.predict(d_test, ntree_limit=clf.best_ntree_limit))",
+   "y_pred = np.exp(clf.predict(d_test, iteration_range=(0, clf.best_iteration + 1)))"
+  ],
+  [
+   "result.to_csv(sub_file, index=True, index_label='id')",
+   "result.to_csv('/work/other/' + sub_file, index=True, index_label='id')"
+  ],
+  [
+   "result_full.to_csv(sub_file, index=True, index_label='id')",
+   "result_full.to_csv('/work/other/' + sub_file, index=True, index_label='id')"
+  ],
+  [
+   "result_fixed.to_csv(sub_file, index=True, index_label='id')",
+   "result_fixed.to_csv('/work/out/submission.csv', index=True, index_label='id')"
+  ]
+ ]
+}

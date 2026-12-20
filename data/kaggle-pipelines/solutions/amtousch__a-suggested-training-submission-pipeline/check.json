@@ -1,0 +1,26 @@
+{
+ "competition": "flavours-of-physics",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 11) and patches-noise.json (seed 12); author input folder built by build_inputs.py with evaluation.py",
+ "holdout": "the competition's shared holdout, a fifth of the rows stratified (20.10/2); ROC AUC, labels at the training part's class share (20.10/5)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.64672,
+  "dummy": 0.5,
+  "note": "the script computes the test prediction and only its file write is commented out (line 145): a model by 02.11 (d). The author's printed validation score (truncated weighted AUC of evaluation.py on rows with min_ANNmuon > 0.4, 0.836 in our original run) is on another subset and metric than the holdout ROC AUC."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.64672,
+  "noise_original": 0.0222,
+  "noise_adapter_pairs": {
+   "0-1": 0.0243,
+   "0-2": 0.0219,
+   "1-2": 0.0274
+  },
+  "threshold": 0.0274,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: adapter seed 11 and the original with the author's random_state 11 give the same labels; every holdout row has a nonzero score (13511 of 13511, 8335 positive labels), 6429 distinct scores"
+ }
+}

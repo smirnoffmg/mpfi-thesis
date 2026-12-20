@@ -1,0 +1,26 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed run), patches-noise.json (noise run)",
+ "holdout": "shared 20 % stratified holdout of the training table (20.10/2), 20000 rows; the author's model is trained on 80 % of the 80000-row training part (64000 rows)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.74877,
+  "dummy": 0.5,
+  "note": "LabelEncoder fitted on training and holdout features together, as written (cells 6, 10; as in the accepted eikedehling and rahulpawade); it assigns codes only, a gap is a category of its own. MSS columns: v22 and v56 are among these label-coded text columns (coded on train+holdout together, declared categorical to LightGBM); v50 is passed as is; none is dropped or filled. Seeds: the author's train_test_split (cell 13, test_size 0.2) is unseeded and takes the run's model seed (01.11 a); LightGBM's library default seed is replaced by the run seed, and with default settings it has no effect (adapter seed 0 equals the original with library defaults exactly). Hyperparameters: none typed by the author, LightGBM defaults with objective binary, 100 rounds, no early stopping; the 20 % validation part only feeds the training log. The author notes (cells 17-18) that the model overfits and submits it anyway as a bad example; it is transferred as submitted. All 20000 holdout scores are nonzero, labels at the class share give 15229 positives."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.74877,
+  "noise_original": 0.0879,
+  "noise_adapter_pairs": {
+   "0-1": 0.0879,
+   "0-2": 0.0879,
+   "1-2": 0.0908
+  },
+  "threshold": 0.0908,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match; author seed run uses split seed 0, noise run split seed 1; the seed noise comes only from the train_test_split of cell 13"
+ }
+}

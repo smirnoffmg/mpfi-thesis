@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)\n"
+  ],
+  [
+   "pd.read_csv(data_path + 'train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv(data_path + 'test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "subm.to_csv('submission.csv', index=False)",
+   "subm.to_csv('/work/seed_a/submission.csv', index=False)"
+  ],
+  [
+   "1000, watchlist, early_stopping_rounds=50, \\\n        feval=xgb_r2_score",
+   "1000, evals=watchlist, early_stopping_rounds=50, \\\n        custom_metric=xgb_r2_score"
+  ],
+  [
+   "700, watchlist, feval=xgb_r2_score",
+   "700, evals=watchlist, custom_metric=xgb_r2_score"
+  ]
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "competition": "allstate-claims-severity",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model — the published script never fits or predicts anything: it reads train/test, plots histograms (Fig0-Fig2), log1p-transforms numeric columns with skew > 0.75 in train and test separately (lines 64-85, which includes the target loss), one-hot encodes and median-fills each part apart (lines 104-108), casts X and y to int (lines 146-147, 189-190), runs an unseeded train_test_split and constructs RandomForestRegressor(n_estimators=500, random_state=42) (lines 199-201); every fit, predict, the RandomForestClassifier grid search, the learning-curve call and the submission are commented out (lines 161-180, 206-231), and plot_learning_curve is defined but never called; there is no prediction on held-out rows and no output, so an adapter would mean un-commenting code the author switched off (and choosing between the classifier grid search and the regressor)",
+  "rule": "hypothesis.md E70 exclusion reasons (transfer impossible); no vault decision names the no-model case explicitly"
+ }
+}

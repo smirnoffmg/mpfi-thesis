@@ -1,0 +1,48 @@
+{
+ "replace": [
+  [
+   "TRAIN_FILE = \"{0}/train.csv\".format(DATA_DIR)",
+   "TRAIN_FILE = \"/work/train_part.csv\""
+  ],
+  [
+   "TEST_FILE = \"{0}/test.csv\".format(DATA_DIR)",
+   "TEST_FILE = \"/work/test_part.csv\""
+  ],
+  [
+   "    'eval_metric': 'mae'\n}",
+   "    'eval_metric': 'mae',\n    'nthread': 4\n}"
+  ],
+  [
+   "xgb2_test.to_csv('xgb2_test.csv', index=0)",
+   "xgb2_test.to_csv('/work/out/xgb2_test.csv', index=0)"
+  ],
+  [
+   "from sklearn.cross_validation import KFold",
+   "from sklearn.model_selection import KFold"
+  ],
+  [
+   "kf = KFold(ntrain, n_folds=NFOLDS, shuffle=True, random_state=SEED)",
+   "kf = KFold(n_splits=NFOLDS, shuffle=True, random_state=SEED)"
+  ],
+  [
+   "    for i, (train_index, test_index) in enumerate(kf):",
+   "    for i, (train_index, test_index) in enumerate(kf.split(x_train)):"
+  ],
+  [
+   "y_train = np.log(train[TARGET]+shift).ravel()",
+   "y_train = np.log(train[TARGET]+shift).to_numpy().ravel()"
+  ],
+  [
+   "train_test[\"cont13\"] = np.log(preprocessing.minmax_scale(train_test[\"cont13\"]))\n",
+   "train_test[\"cont13\"] = np.log(preprocessing.minmax_scale(train_test[\"cont13\"]))\ntrain_test[\"cont13\"] = train_test[\"cont13\"].replace(-np.inf, np.finfo(np.float32).min)  # xgboost 1.4+ refuses inf\n"
+  ],
+  [
+   "verbose_eval=300,feval=xg_eval_mae, maximize=False)",
+   "verbose_eval=300,custom_metric=xg_eval_mae, maximize=False)"
+  ],
+  [
+   "xgb2 = XgbWrapper(seed=SEED, params=xgb2_params)",
+   "xgb2 = XgbWrapper(seed=2, params=xgb2_params)"
+  ]
+ ]
+}

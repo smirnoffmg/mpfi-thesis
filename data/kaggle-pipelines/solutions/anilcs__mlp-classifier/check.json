@@ -1,0 +1,26 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 1235), patches-noise.json (seed 1236)",
+ "holdout": "the competition's shared holdout, a fifth of the rows stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.80964,
+  "dummy": 0.5,
+  "note": "FLAG ces-fails: partial_missing (screening only) on each of var15, saldo_medio_var5_hace2, saldo_medio_var5_ult1 raises in MLPClassifier ('Input X contains NaN'), whatever rows are hit (probe with 10 % of rows set to None); the protocol perturbations mean_imputation, zero_fill and gaussian_noise at dose 1.0 run on all three columns (probe, AUC 0.72885-0.80588 at seed 0). All three MSS columns reach the model through StandardScaler; a column made constant by mean_imputation or zero_fill is dropped by the author's std == 0 step fitted on the training part (from reading the code). Seeds rule: the author's MLPClassifier random_state 1235 (which also draws the early-stopping split and the minibatch shuffle) is replaced by the run's seed; seed 1235 reproduces the author's run. 04.11 (j): the MLP hyperparameters (beta_1 0.6, beta_2 0.9, alpha 0.001, learning_rate_init 0.01, validation_fraction 0.3, max_iter 14000) are typed by the author, chosen outside the script. The constant and duplicate-column checks run on the training part only (330 of 370 columns kept after the constant step, 302 after the duplicate step, ID dropped after), as the author runs them on train; StandardScaler is fitted on training rows only. The author prints only the training AUC (0.81655 on our training part) and no validation score. warm_start and learning_rate='adaptive' have no effect (one fit, adam solver). Library drift (05.11 s): today's scikit-learn stratifies the early-stopping split by class; whether the author's did is unverified. Early stopping ended after 13 epochs at seed 1235."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.80964,
+  "noise_original": 0.0242,
+  "noise_adapter_pairs": {
+   "0-1": 0.0189,
+   "0-2": 0.0322,
+   "1-2": 0.0266
+  },
+  "threshold": 0.0322,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: the adapter's probabilities at seed 1235 (one extra fit of its own pipeline) against the original's submission read with float_precision='round_trip', max abs difference 0.0 over 15204 rows; 0 of 15204 labels differ. All 15204 holdout scores are nonzero (14602 distinct), 602 positive labels at the class share. Original seed 1236: AUC 0.80653."
+ }
+}

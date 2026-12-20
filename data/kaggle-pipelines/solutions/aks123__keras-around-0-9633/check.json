@@ -1,0 +1,7 @@
+{
+ "competition": "homesite-quote-conversion",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only model is a Keras Sequential MLP (Dense 128 with l2 0.0001, PReLU, BatchNormalization, dropout 0.5, softmax output; binary_crossentropy, Adadelta, batch 256, 2 epochs, lines 116-151); sklearn supplies only LabelEncoder, StandardScaler and train_test_split, there is no sklearn/xgboost/lightgbm/catboost model in the script"
+ }
+}

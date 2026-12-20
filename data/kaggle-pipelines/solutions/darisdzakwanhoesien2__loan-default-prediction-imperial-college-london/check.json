@@ -1,0 +1,25 @@
+{
+ "competition": "loan-default-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json and patches-noise.json",
+ "holdout": "shared holdout of the competition, regression, not stratified (20.10/2); parts given to the original with gaps written as NA, as in the competition's files",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 1.41871,
+  "dummy": 0.7696
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1.41871,
+  "noise_original": 0.0168,
+  "noise_adapter_pairs": {
+   "0-1": 0.0299,
+   "0-2": 0.0625,
+   "1-2": 0.0716
+  },
+  "threshold": 0.0716,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "match up to CSV printing: max absolute difference 2.1e-7, median relative 1.2e-8 at the author's seed 42; original seeds 42 and 1. Compatibility patch beyond eval_metric/early_stopping_rounds: values past float32 (f391, f627; inf fill means of the holdout's float16 columns) as +-FLT_MAX, since xgboost 3.4.1 refuses them and xgboost 1.1.1/1.2.1 accept them as +inf (probed in Docker linux/amd64). Early stopping ends at round 21, best iteration 1, for both. Dummy is the median (0) regressor on the same holdout (mean regressor 1.42532): the rmse regressor predicts near the mean loss, so its MAE is worse than the median's"
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "errrri/eu-biological-response",
+  "id_no": 49956274,
+  "title": "eu_Biological Response",
+  "code_file": "eu-biological-response.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bioresponse"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:618db94e0a0ecfecbf8f52abb510c5b9fb718f0f057a9f37988bebfc3051f849",
+  "machine_shape": "None"
+}

@@ -1,0 +1,8 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model — the notebook is a course exercise in preparation (DM week 06, 'pipelines') and never predicts IsBadBuy: it splits 80/20 with random_state=1 (cell 2), drops columns and fixes Transmission/Color codes (cells 3-4), screens features by coefficient of variation, mode share and distinct share (cells 6-7), defines a range check that writes to the global df instead of its argument (cells 8-9), groups Make/Color classes under 1% as OTHER (cells 10-12), drops IsolationForest outliers (unsupervised, contamination 0.01, random_state 42, cells 13-14), drops rows with 4+ missing prices or more than 5 missing fields and columns over 50% missing (cells 15-19), imputes by mode and median (cells 20-21), ChiMerge bins of VehBCost/WarrantyCost (cells 22-24), Box-Cox (cells 26-27), label encoding (cell 29) and z-scaling (cell 31), then selects three feature scenarios and writes them with y_train/y_test to CSV (cells 33-35); the only fit/predict is the IsolationForest, there is no classifier, no prediction on held-out rows and no submission, so building a pipeline would mean inventing the author's model",
+  "rule": "user decision 02.11 (d): no model -> transfer impossible"
+ }
+}

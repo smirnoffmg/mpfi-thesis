@@ -1,0 +1,52 @@
+{
+ "replace": [
+  [
+   "print(check_output([\"ls\", \"../input\"]).decode(\"utf8\"))",
+   ""
+  ],
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "rnd=12\n",
+   "rnd=13\n"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "                    clf=linear_model.LinearRegression(fit_intercept=False, normalize=True, copy_X=True, n_jobs=-1) \n                    clf.fit",
+   "                    clf=linear_model.LinearRegression(fit_intercept=False, copy_X=True, n_jobs=4) \n                    clf.fit"
+  ],
+  [
+   "scores.append(metrics.log_loss(y,clf.predict(train[elt2 + [elt]])))",
+   "scores.append(metrics.log_loss(y,np.clip(clf.predict(train[elt2 + [elt]]), 1e-15, 1 - 1e-15)))"
+  ],
+  [
+   "            clf=linear_model.LinearRegression(fit_intercept=False, normalize=True, copy_X=True, n_jobs=-1) \n            clf.fit",
+   "            clf=linear_model.LinearRegression(fit_intercept=False, copy_X=True, n_jobs=4) \n            clf.fit"
+  ],
+  [
+   "min_samples_leaf= 2, n_jobs = -1, random_state=rnd)",
+   "min_samples_leaf= 2, n_jobs = 4, random_state=rnd)"
+  ],
+  [
+   "submission=pd.read_csv('../input/sample_submission.csv')",
+   "submission=pd.DataFrame({'ID': id_test, 'PredictedProb': 0.5})"
+  ],
+  [
+   "submission.to_csv('./addNNLinearFt.csv', index=False)",
+   "submission.to_csv('/work/out/addNNLinearFt.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "submission.PredictedProb.hist(bins=30)",
+   ""
+  ]
+ ]
+}

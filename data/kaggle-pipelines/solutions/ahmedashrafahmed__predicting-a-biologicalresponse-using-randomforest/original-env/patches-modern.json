@@ -1,0 +1,51 @@
+{
+ "skip_cells": [
+  0,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  22,
+  24,
+  30,
+  32,
+  34,
+  36,
+  38,
+  44,
+  48
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/bioresponse/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/bioresponse/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "y_prob=RandomForestClassifierModel.predict_proba(test_data)",
+   "y_prob=RandomForestClassifierModel.predict_proba(test_data)\npd.DataFrame({'proba': y_prob[:, 1]}).to_csv('/work/out/proba.csv', index=False)"
+  ],
+  [
+   "submission.to_csv('1.csv')",
+   "submission.to_csv('/work/out/1.csv')"
+  ],
+  [
+   "pd.read_csv('1.csv',",
+   "pd.read_csv('/work/out/1.csv',"
+  ],
+  [
+   "submission.to_csv('/kaggle/working/svm_benchmark.csv')",
+   "submission.to_csv('/work/out/svm_benchmark.csv')"
+  ]
+ ]
+}

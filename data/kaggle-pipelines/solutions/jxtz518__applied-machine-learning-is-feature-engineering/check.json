@@ -1,0 +1,21 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seed 10), patches-noise.json (seed 11); patches.md",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.41086,
+  "note": "Submission: the row-wise mode of five 5-fold LightGBM averages (cells 134-143; s1 = s2 hyp1 with lr decay, s3 default params on RFECV features, s4 hyp3, counted twice), the only file the notebook writes. Preprocessing over train and holdout together (cell 15) is row-wise or per household; no statistic crosses households, so nothing is filled from holdout statistics. Author behaviour broken by our holdout (02.11 e), same minimal patch in adapter and original: num_over_18 (cell 102) aligns a boolean Series of individuals to head row labels; holdout head labels start at 2375 but the holdout has 1961 individuals, so labels past its end count as not selected and num_over_18 is 0 for all 598 holdout heads (mean 0.78 on the 2375 training heads). Also kept: the row index votes in the mode (cell 136-137, decides ties in holdout rows 1-4); the label fix of cell 45 never reaches data. Hand-typed choices (04.11 j/k/l): column groups of cells 76-78 and the default LightGBM params of model_gbm from willkoehrsen/a-complete-introduction-and-walkthrough (the author cites it); hyp1-hyp4 from LightGBM params others posted in the competition discussion, untuned (cell 126 markdown); lr decay schedule from others' sharing (cell 124 markdown); v2a1 gaps filled with tipovivi3 from the discussion (cell 64 markdown); rez_esc cap 5 and the 7-19 age window chosen by EDA (cells 67-73); correlation threshold raised from Will's 0.95 to 1 (cell 112), which drops no column here; the v14a/sanitario1 rule of cell 90 'from other notebook' is identical to the accepted skooch/xgboost; ratio features of cells 89, 99-101 are plain column arithmetic from Kaggle discussions (05.11 l). MSS columns: meaneduc kept (3 training and 2 holdout gaps filled with 0 row-wise, cell 110); SQBmeaned and SQBdependency are dropped by the author (cell 79 keeps no SQB column), so CES perturbations of them reach no model. Seeds: random_state=10 of the RFECV forest and of every LGBMClassifier is the model seed; fold seeds 103 and 101 stay fixed. The forest predicts on one thread in the adapter."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.41086,
+  "noise_original": 0.0903,
+  "noise_adapter": 0.0635,
+  "threshold": 0.0903,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match on the 598 holdout heads; adapter repeat at seed 10 identical; original noise run uses seed 11 for the forest and the LightGBM models"
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "suraj520/svm-with-rapidsml-cudf-know-fit-infer",
+  "id_no": 40352862,
+  "title": "[SVM with RapidsML cuDF]Know\ud83d\udcda, Fit\u2699\ufe0f & Infer\ud83e\uddd0",
+  "code_file": "svm-with-rapidsml-cudf-know-fit-infer.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "beginner",
+    "intermediate",
+    "tabular",
+    "svm",
+    "advanced"
+  ],
+  "dataset_sources": [
+    "suraj520/machine-learning-architecture-diagrams"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "forest-cover-type-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:46be4b76d45141f69af2ebc251b6603c4d3eed30045028e54eabb43c5e9e1795",
+  "machine_shape": "Gpu"
+}

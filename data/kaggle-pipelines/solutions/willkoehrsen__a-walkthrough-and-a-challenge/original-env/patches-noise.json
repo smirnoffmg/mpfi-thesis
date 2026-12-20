@@ -1,0 +1,130 @@
+{
+ "skip_cells": [
+  8,
+  17,
+  18,
+  20,
+  29,
+  31,
+  32,
+  38,
+  39,
+  43,
+  47,
+  48,
+  60,
+  63,
+  66,
+  77,
+  80,
+  81,
+  83,
+  101,
+  112,
+  130,
+  141,
+  143,
+  145,
+  147,
+  152,
+  162,
+  168,
+  172,
+  173,
+  174
+ ],
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv'",
+   "pd.read_csv('/work/train_part.csv'"
+  ],
+  [
+   "pd.read_csv('../input/test.csv'",
+   "pd.read_csv('/work/test_part.csv'"
+  ],
+  [
+   "\n\n# Bar plot of value counts\ndata['fare-bin'].value_counts().sort_index().plot.bar(color = 'b', edgecolor = 'k');\nplt.title('Fare Binned');",
+   ""
+  ],
+  [
+   "\nplot_data = data.sample(1_000_000, random_state = RSEED)",
+   ""
+  ],
+  [
+   "\n\n# Calculate distribution by each fare bin\nplt.figure(figsize = (12, 6))\nfor f, grouped in data.groupby('fare-bin'):\n    sns.kdeplot(grouped['manhattan'], label = f'{f}', color = list(grouped['color'])[0]);\n\nplt.xlabel('degrees'); plt.ylabel('density')\nplt.title('Manhattan Distance by Fare Amount');",
+   ""
+  ],
+  [
+   "\n\n# Calculate distribution by each fare bin\nplt.figure(figsize = (12, 6))\nfor f, grouped in data.groupby('fare-bin'):\n    sns.kdeplot(grouped['euclidean'], label = f'{f}', color = list(grouped['color'])[0]);\n\nplt.xlabel('degrees'); plt.ylabel('density')\nplt.title('Euclidean Distance by Fare Amount');",
+   ""
+  ],
+  [
+   "\n\nsns.distplot(sub['fare_amount'])\nplt.title('Distribution of Random Forest Predicted Fare Amount');",
+   ""
+  ],
+  [
+   "sub.to_csv('sub_rf_8_features.csv', index = False)\nsub['fare_amount'].plot.hist();",
+   "sub.to_csv('sub_rf_8_features.csv', index = False)"
+  ],
+  [
+   "sub.to_csv('sub_rf_tuned.csv', index = False)\nsub['fare_amount'].plot.hist();\nplt.title('Predicted Test Fare Distribution');",
+   "sub.to_csv('/work/out/sub_rf_tuned.csv', index = False, float_format='%.17g')"
+  ],
+  [
+   "bootstrap = True, verbose = 1, n_jobs = -1)",
+   "bootstrap = True, verbose = 1, n_jobs = 4)"
+  ],
+  [
+   "model = RandomForestRegressor(n_estimators = 20, max_depth = 20,\n                                           n_jobs = -1),",
+   "model = RandomForestRegressor(n_estimators = 20, max_depth = 20,\n                                           n_jobs = 4),"
+  ],
+  [
+   "rs = RandomizedSearchCV(estimator, param_grid, n_jobs = -1,",
+   "rs = RandomizedSearchCV(estimator, param_grid, n_jobs = 4,"
+  ],
+  [
+   "model.n_jobs = -1",
+   "model.n_jobs = 4"
+  ],
+  [
+   "# --- cell 88\n# Split data\nX_train, X_valid, y_train, y_valid = train_test_split(data, np.array(data['fare_amount']), \n                                                      stratify = data['fare-bin'],\n                                                      random_state = RSEED, test_size = 1_000_000)",
+   "# --- cell 88\n# Split data\nX_train, X_valid, y_train, y_valid = train_test_split(data, np.array(data['fare_amount']), \n                                                      stratify = data['fare-bin'],\n                                                      random_state = RSEED, test_size = 0.2)  # 02.11 (e): 1_000_000 of the 5_000_000 rows read in cell 3"
+  ],
+  [
+   "# --- cell 155\nX_train, X_valid, y_train, y_valid = train_test_split(data, np.array(data['fare_amount']), \n                                                      stratify = data['fare-bin'],\n                                                      random_state = RSEED, test_size = 1_000_000)",
+   "# --- cell 155\nX_train, X_valid, y_train, y_valid = train_test_split(data, np.array(data['fare_amount']), \n                                                      stratify = data['fare-bin'],\n                                                      random_state = RSEED, test_size = 0.2)  # 02.11 (e): 1_000_000 of the 5_000_000 rows read in cell 3"
+  ],
+  [
+   "import pandas as pd\nimport numpy as np\n",
+   "import pandas as pd\nimport numpy as np\npd.set_option(\"future.infer_string\", False)  # pandas 3: astype(str) of a cut as the author's pandas gave it (\"nan\", \"(5, 10]\")\n"
+  ],
+  [
+   "preds = lr.predict(test[['abs_lat_diff', 'abs_lon_diff', 'passenger_count']])",
+   "preds = lr.predict(test[['abs_lat_diff', 'abs_lon_diff', 'passenger_count']].fillna(0))  # 02.11 (e): holdout row without dropoff coordinates"
+  ],
+  [
+   "start_ref = pd.datetime(1900, 1, 1),",
+   "start_ref = pd.Timestamp(1900, 1, 1),"
+  ],
+  [
+   "        df[pre + n] = getattr(fld.dt, n.lower())",
+   "        df[pre + n] = fld.dt.isocalendar().week if n == \"Week\" else getattr(fld.dt, n.lower())  # pandas 2+: dt.week removed"
+  ],
+  [
+   "tune_data = data.sample(100_000, random_state = RSEED)",
+   "tune_data = data.sample(min(100_000, len(data)), random_state = RSEED)  # 02.11 (e), 05.11 (v): our part has fewer rows than the cap"
+  ],
+  [
+   "    'max_features': ['auto', 'sqrt', None]",
+   "    'max_features': [1.0, 'sqrt', None]"
+  ],
+  [
+   "estimator = RandomForestRegressor(random_state = RSEED)",
+   "estimator = RandomForestRegressor(random_state = RSEED + 1)"
+  ],
+  [
+   "n_iter = 100, verbose = 1, random_state=RSEED)",
+   "n_iter = 100, verbose = 1, random_state=RSEED + 1)"
+  ]
+ ]
+}

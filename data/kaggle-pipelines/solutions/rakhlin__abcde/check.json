@@ -1,0 +1,7 @@
+{
+ "competition": "flavours-of-physics",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: a neural network without an sklearn-compatible step (hypothesis.md, replacement reasons; 21.10/1). The only submitted model is a Keras Sequential net (original/abcde.py lines 10-13 imports, 46-54 model_factory: Dense 800 + PReLU + Dropout + softmax, rmsprop), fitted and used for the submission at lines 72-75 and 82-84; StandardScaler (line 9) is the only sklearn step and there is no sklearn, xgboost, lightgbm or catboost model in the script."
+ }
+}

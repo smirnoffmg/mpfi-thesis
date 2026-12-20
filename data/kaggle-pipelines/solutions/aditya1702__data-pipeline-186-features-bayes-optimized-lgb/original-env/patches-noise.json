@@ -1,0 +1,75 @@
+{
+ "skip_cells": [
+  4
+ ],
+ "replace": [
+  [
+   "from sklearn.grid_search import GridSearchCV, RandomizedSearchCV\n",
+   ""
+  ],
+  [
+   "from keras.layers import *\nfrom keras.optimizers import *\nfrom keras.callbacks import *\nfrom keras.models import Model, Sequential\n",
+   ""
+  ],
+  [
+   "import xgboost as xgb\nimport catboost as cb\nfrom bayes_opt import BayesianOptimization\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\", index_col = 0)",
+   "pd.read_csv(\"train_part.csv\", index_col = 0)"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\", index_col = 0)",
+   "pd.read_csv(\"test_part.csv\", index_col = 0)"
+  ],
+  [
+   "sub = pd.read_csv(\"../input/sample_submission.csv\", index_col = 0)",
+   "sub = pd.DataFrame({'Target': 0}, index = test.index)  # E71: the holdout's rows in place of sample_submission"
+  ],
+  [
+   "x_train = train_orig.drop('Target', 1)",
+   "x_train = train_orig.drop('Target', axis = 1)"
+  ],
+  [
+   "X = X.drop(['Target', 'parentesco1'], 1)",
+   "X = X.drop(['Target', 'parentesco1'], axis = 1)"
+  ],
+  [
+   "X = X.drop('parentesco1', 1)",
+   "X = X.drop('parentesco1', axis = 1)"
+  ],
+  [
+   "        grouped_df = grouped_df.agg(self.aggregate_features)\n",
+   "        grouped_df = grouped_df.agg(self.aggregate_features)\n        # pandas 3 refuses to join two-level columns to a flat frame (old pandas made them tuples);\n        # LightGBM 4 refuses commas and quotes in feature names. Same columns, same order.\n        grouped_df.columns = ['_'.join(c) for c in grouped_df.columns]\n"
+  ],
+  [
+   "pred_labels = predictions.reshape(len(np.unique(truth)), -1).argmax(axis = 0)",
+   "pred_labels = predictions.T.argmax(axis = 0)  # LightGBM 4: (n, classes), the old flat vector was class-major"
+  ],
+  [
+   "    fit_params={\"early_stopping_rounds\": 400, ",
+   "    fit_params={\"callbacks\": [lgb.early_stopping(400, verbose = False)],  # LightGBM 4: callbacks, no verbose\n                "
+  ],
+  [
+   "                'verbose': False,\n",
+   ""
+  ],
+  [
+   "sub_orig.to_csv('Pipeline_Base_LGB_'+ str(pipeline.named_steps['lgb'].cv_score_) + '.csv')",
+   "sub_orig.to_csv('out/Pipeline_Base_LGB.csv')"
+  ],
+  [
+   "                  'random_state': 0,\n",
+   "                  'random_state': 1,\n"
+  ],
+  [
+   "test_size = 0.1, random_state = 0)",
+   "test_size = 0.1, random_state = 1)"
+  ]
+ ]
+}

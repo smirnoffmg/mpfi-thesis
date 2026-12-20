@@ -1,0 +1,23 @@
+{
+  "id": "ogrellier/feature-scoring-vs-zeros",
+  "id_no": 1276318,
+  "title": "feature_scoring_vs_zeros",
+  "code_file": "feature-scoring-vs-zeros.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [
+    "johnfarrell/breaking-lb-fresh-start-with-lag-selection"
+  ],
+  "competition_sources": [
+    "santander-value-prediction-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:93d8dca0dec26d400c75e69c7177f4fae209d6d1971286b5bd7a75511d23c67e",
+  "machine_shape": "None"
+}

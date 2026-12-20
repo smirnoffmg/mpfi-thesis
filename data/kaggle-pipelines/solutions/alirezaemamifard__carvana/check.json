@@ -1,0 +1,8 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (decision 02.11 (d)); original/carvana.ipynb has 31 code cells (0-30) and never fits a predictor of IsBadBuy: cells 1-5 are EDA and a ydata_profiling report, cells 6-16 screen columns by CV, mode share and distinct share and write/read a cleaned csv, cell 17 makes a train/test split, cells 18-27 compute sigma and IQR outlier bounds, cell 28 fits only an IsolationForest (unsupervised outlier detector, contamination=0.01) whose labels cell 29 uses to drop training rows, and cell 30 counts missing values per row; there is no classifier, no predict on test rows and no submission",
+  "rule": "02.11 (d)"
+ }
+}

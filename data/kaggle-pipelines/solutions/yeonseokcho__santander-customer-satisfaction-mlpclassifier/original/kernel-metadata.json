@@ -1,0 +1,21 @@
+{
+  "id": "yeonseokcho/santander-customer-satisfaction-mlpclassifier",
+  "id_no": 30731705,
+  "title": "Santander Customer Satisfaction MLPClassifier",
+  "code_file": "santander-customer-satisfaction-mlpclassifier.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-customer-satisfaction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:d4b884ef1abc81f6bf39e555c295a3107ed7ec965f4aa17cb7bb3348b15cf881",
+  "machine_shape": "None"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "nanyoci/costa-rica-final-notebook",
+  "id_no": 19826151,
+  "title": "Costa Rica Final Notebook",
+  "code_file": "costa-rica-final-notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "lightgbm",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "sklearn",
+    "xgboost"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "costa-rican-household-poverty-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:a6241bd0d98e81ea21f4cfba26ef48fc159646b112fc4986113d5ab219c6c26f",
+  "machine_shape": "None"
+}

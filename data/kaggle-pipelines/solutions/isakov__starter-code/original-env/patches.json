@@ -1,0 +1,17 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"test_part.csv\")"
+  ],
+  [
+   "submission.to_csv('xgb_benchmark.csv')",
+   "submission.to_csv('out/xgb_benchmark.csv')"
+  ]
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "skip_cells": [
+  13,
+  21,
+  23,
+  24
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "pandas.read_csv(\"../input/train.csv\")",
+   "pandas.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pandas.read_csv(\"../input/test.csv\")",
+   "pandas.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "fig2=sm.qqplot(training['logloss'])",
+   ""
+  ],
+  [
+   "Predictors= training.ix[:,0:130]",
+   "Predictors= training.iloc[:,0:130]"
+  ],
+  [
+   "Predictors_test= testing.ix[:,0:130]",
+   "Predictors_test= testing.iloc[:,0:130]"
+  ],
+  [
+   "pandas.read_csv('../input/sample_submission.csv')",
+   "pandas.read_csv('/work/test_part.csv', usecols=['id']).assign(loss=0.0)"
+  ],
+  [
+   "submission.to_csv('sub_xgb.csv', index=None)",
+   "submission.to_csv('/work/out/sub_xgb.csv', index=None)"
+  ]
+ ]
+}

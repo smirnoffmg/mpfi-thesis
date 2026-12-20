@@ -1,0 +1,56 @@
+{
+ "skip_cells": [
+  11,
+  12,
+  16,
+  56,
+  86,
+  87
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "df[\"homepage\"]=df[\"homepage\"].fillna(0)",
+   "df[\"homepage\"]=df[\"homepage\"].fillna(0).infer_objects()  # pandas 3: fillna no longer downcasts object columns"
+  ],
+  [
+   "release_date=pd.to_datetime(df[\"release_date\"])",
+   "import dateutil.parser  # 06.11 (aj): the two-digit-year window fixed at 2026, as in the adapter\nclass YearWindow2026(dateutil.parser.parserinfo):\n    def __init__(self):\n        super().__init__()\n        self._year = 2026\n        self._century = 2000\nyear_window = YearWindow2026()\nrelease_date=pd.to_datetime(df[\"release_date\"].map(lambda value: dateutil.parser.parse(value, parserinfo=year_window), na_action=\"ignore\"))"
+  ],
+  [
+   "colsample_bylevel=0.50)",
+   "colsample_bylevel=0.50, n_jobs=4)"
+  ],
+  [
+   "use_best_model=True)",
+   "use_best_model=True, n_jobs=4)"
+  ],
+  [
+   "early_stopping_rounds=200)",
+   "early_stopping_rounds=200, thread_count=4)"
+  ],
+  [
+   "cat_pred=model_cat.predict(test)",
+   "cat_pred=model_cat.predict(test.values)  # catboost 1.2 refuses duplicate column names; the model was fitted on values"
+  ],
+  [
+   "sub.to_csv(\"my_submission.csv\",index=False)",
+   "sub.to_csv(\"/work/out/my_submission.csv\",index=False,float_format='%.17g')"
+  ]
+ ]
+}

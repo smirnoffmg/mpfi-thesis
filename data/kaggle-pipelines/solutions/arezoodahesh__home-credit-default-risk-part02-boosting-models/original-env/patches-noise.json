@@ -1,0 +1,72 @@
+{
+ "skip_cells": [
+  11,
+  33,
+  57,
+  79,
+  80,
+  81,
+  83,
+  84,
+  86,
+  87
+ ],
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)\n"
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "from matplotlib.pyplot import figure\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import statsmodels.api as sm \n",
+   ""
+  ],
+  [
+   "from xgboost import XGBClassifier\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/home-credit-default-risk/application_train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/home-credit-default-risk/application_test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "Q1 = train_new.quantile(0.25)",
+   "Q1 = train_new.quantile(0.25, numeric_only=True)"
+  ],
+  [
+   "Q3 = train_new.quantile(0.75)",
+   "Q3 = train_new.quantile(0.75, numeric_only=True)"
+  ],
+  [
+   "'n_jobs': -1,",
+   "'n_jobs': 4,"
+  ],
+  [
+   "scores = cross_validation(x_train, y, lgb)\nprint(scores)",
+   ""
+  ],
+  [
+   "output.to_csv('my_submission.csv', index=False)",
+   "output.to_csv('/work/out/my_submission.csv', index=False)"
+  ],
+  [
+   "'random_state':100})",
+   "'random_state':101})"
+  ]
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "skip_cells": [
+  4,
+  5,
+  7,
+  8,
+  10,
+  11,
+  15
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt ",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "submission = pd.read_csv('../input/sample_submission.csv')",
+   "submission = pd.DataFrame({'id': test_data['id'], 'loss': 0.0})"
+  ],
+  [
+   "category_labels[cat] = list(set(X[cat]))",
+   "category_labels[cat] = list(np.random.RandomState(1).permutation(sorted(set(X[cat]))))"
+  ],
+  [
+   "'seed':0,",
+   "'seed':1,"
+  ],
+  [
+   "submission.to_csv('vienna_kaggle_submission.csv', index=None)",
+   "submission.to_csv('/work/out/vienna_kaggle_submission.csv', index=None)"
+  ]
+ ]
+}

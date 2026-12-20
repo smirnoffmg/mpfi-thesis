@@ -1,0 +1,76 @@
+{
+ "skip_cells": [
+  4,
+  5,
+  6,
+  7,
+  9,
+  10
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "from matplotlib import pyplot as plt,cm\n",
+   ""
+  ],
+  [
+   "os.listdir(\"../input\")",
+   "os.listdir(\"/work/\")"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "sub1 = pd.read_csv('../input/sample_submission.csv')",
+   "sub1 = pd.read_csv('/work/sample_submission.csv')"
+  ],
+  [
+   "sub2 = pd.read_csv('../input/sample_submission.csv')",
+   "sub2 = pd.read_csv('/work/sample_submission.csv')"
+  ],
+  [
+   "sub3 = pd.read_csv('../input/sample_submission.csv')",
+   "sub3 = pd.read_csv('/work/sample_submission.csv')"
+  ],
+  [
+   "sub1.to_csv('lin_model_sub.csv',index=False)",
+   "sub1.to_csv('/work/other/lin_model_sub.csv',index=False)"
+  ],
+  [
+   "sub2.to_csv('knn_model_sub.csv',index=False)",
+   "sub2.to_csv('/work/other/knn_model_sub.csv',index=False)"
+  ],
+  [
+   "sub3.to_csv('rf_model_sub.csv',index=False)",
+   "sub3.to_csv('/work/seed_a/rf_model_sub.csv',index=False)"
+  ],
+  [
+   "train['runtime'] = train['runtime'].fillna(method='ffill')",
+   "train['runtime'] = train['runtime'].ffill()"
+  ],
+  [
+   "test['runtime'] = test.runtime.fillna(method='ffill')",
+   "test['runtime'] = test.runtime.ffill()"
+  ],
+  [
+   "train.status = pd.get_dummies(train.status)",
+   "train.status = pd.get_dummies(train.status).iloc[:, 0]"
+  ],
+  [
+   "X_test = test[['runtime','popularity','budget','status']]",
+   "X_test = test[['runtime','popularity','budget','status']].to_numpy(dtype=float)"
+  ],
+  [
+   "rf = RandomForestRegressor()",
+   "rf = RandomForestRegressor(random_state=0, n_jobs=4)"
+  ]
+ ]
+}

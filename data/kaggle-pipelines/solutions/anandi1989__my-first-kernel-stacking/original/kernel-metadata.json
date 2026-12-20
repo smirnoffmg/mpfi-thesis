@@ -1,0 +1,21 @@
+{
+  "id": "anandi1989/my-first-kernel-stacking",
+  "id_no": 1660192,
+  "title": "My First Kernel - Stacking",
+  "code_file": "my-first-kernel-stacking.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "costa-rican-household-poverty-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:9784f028e349eb16c0db263ac6d6aa9f75b79e4429c20da5e73879a88e219e39",
+  "machine_shape": "None"
+}

@@ -1,0 +1,47 @@
+{
+ "skip_cells": [
+  7,
+  11,
+  15,
+  19,
+  28
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/prudential-life-insurance-assessment/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/prudential-life-insurance-assessment/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "\n\n# display the discrete data\nplot_histgrams(discrete_data)",
+   ""
+  ],
+  [
+   "\n\nplt.plot(alphas, errors_dict)\nplt.xlabel(\"alpha\", fontsize=18)\nplt.ylabel(\"square root of MSE\", fontsize=18)\nplt.title('Ridge Regression Experiments', fontsize=18)\nplt.legend(errors_dict.columns)\nplt.xscale('log')\nplt.show()",
+   ""
+  ],
+  [
+   "df.to_csv('submit_ridge_1.csv', index=False)",
+   "df.to_csv('/work/seed_b/submit_ridge_1.csv', index=False)"
+  ],
+  [
+   "categorical_data = categorical_data.applymap(str)",
+   "categorical_data = categorical_data.map(str)"
+  ],
+  [
+   "    X_test = X[40000:50000]",
+   "    X_test = X[:len(y)][40000:50000]"
+  ],
+  [
+   "model = Ridge(alpha=10.0)",
+   "model = Ridge(alpha=10.0, random_state=1)"
+  ]
+ ]
+}

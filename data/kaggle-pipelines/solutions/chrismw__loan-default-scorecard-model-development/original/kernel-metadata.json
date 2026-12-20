@@ -1,0 +1,22 @@
+{
+  "id": "chrismw/loan-default-scorecard-model-development",
+  "id_no": 23574186,
+  "title": "Loan Default Scorecard Model Development",
+  "code_file": "loan-default-scorecard-model-development.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "home-credit-default-risk",
+    "loan-default-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:e8e4711f3eefd97688df1b282d8f08c95a346b1747722d677c2e82fd2bd94688",
+  "machine_shape": "None"
+}

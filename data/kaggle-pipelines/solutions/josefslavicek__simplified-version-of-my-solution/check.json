@@ -1,0 +1,22 @@
+{
+ "competition": "flavours-of-physics",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author run, seeds 1), patches-noise.json (noise run, seeds 2); inputs built by build_inputs.py with evaluation.py",
+ "holdout": "the competition's shared holdout, a stratified fifth (20.10/2): 54042 training rows, 13511 held out",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.98365,
+  "dummy": 0.5,
+  "note": "Submission (21.10/1): the loop of lines 292-299 writes ten files; the last, q = 1.00 (np.arange(0.1, 1.01, 0.1)[-1] is exactly 1.0), is transferred: 1.0*strong^256 + 0*weak, clipped; the weak model is fitted and blended with weight 0 as written. Seeds rule: the author fixes xgboost's seed to 1 (line 250), replaced by the run's model seed; random.sample of line 204 (the tenth left out of the PCA fit) is unseeded, seeded under 01.11 (a) with the model seed in the adapter and with 1 / 2 in the original's patches; one model seed (1) replays both of the author's seeds. 04.11 (j): hyperparameters (xgbParams, 350 and 13 rounds), exponent 256 and the q grid were chosen by the author on the full Kaggle train (the comment at line 265 says the exponent was found by trying); the feature list drops SPDhits by the positional slice columns[1:-5] (line 209), the author's choice for the agreement test. 05.11 (l): the four add_features formulas (lines 190-195) are plain arithmetic copied from justfor/flavours-of-physics/gridsearchcv-with-feature-in-xgboost (named at lines 7 and 189). Training-only columns production, mass, min_ANNmuon (12.10/12) are restored into the original's training.csv only so that the positional slice of line 209 cuts the same columns (builder original-env/build_inputs.py); the model never reads them, they are not in the adapter or MSS_COLUMNS. MSS columns IPSig, IP, dira all reach the model (raw in the weak booster, through the author's PCA in the strong one); none is dropped, encoded or filled on the holdout, none sets a filter; the PCA's np.cov / np.linalg.inv over every feature (lines 37-42) would turn NaN on a missing value in any MSS column (not run). No train+test preprocessing: the PCA is fitted on 90 % of the training part only. Binary: only 8292 of 13511 holdout scores are nonzero (strong^256 underflows to 0 in float32) against round(share*n) = 8335, so 43 labels at the class share are set by row order. The author's own validation prints a weighted ROC of 0.9991 (q 1.00, exponent 256, on the tenth left out of our training part), a different metric from the holdout ROC AUC 0.98365."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.98365,
+  "noise_original": 0.0237,
+  "noise_adapter": 0.0237,
+  "threshold": 0.0237,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match: labels at the class share differ in 0 of 13511 rows; scores of adapter seed 1 and original seed_a are equal to the last bit in float32 (max abs difference 0 after casting the CSV to float32). Adapter noise by pairs 0-1 0.0234, 0-2 0.0219, 1-2 0.0237; original seed_a vs seed_b 0.0237. Adapter seed 1 and original agree seed for seed (xgboost seed and random.sample seed both 1). Base run and repeat at seed 1 give identical predictions. Timing: adapter 4.1 s per full run, original 28.4 s."
+ }
+}

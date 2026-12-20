@@ -1,0 +1,48 @@
+{
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "train_test_split(X, y, test_size=0.20)",
+   "train_test_split(X, y, test_size=0.20, random_state=0)"
+  ],
+  [
+   "ExtraTreesClassifier(n_estimators=47,max_depth=47)",
+   "ExtraTreesClassifier(n_estimators=47,max_depth=47, random_state=0)"
+  ],
+  [
+   "xgb.XGBClassifier(n_estimators=100, nthread=-1, max_depth = 5)",
+   "xgb.XGBClassifier(n_estimators=100, nthread=2, max_depth = 5)"
+  ],
+  [
+   "plt.figure()\n",
+   ""
+  ],
+  [
+   "\tplt.plot(fpr, tpr, label=name)\n",
+   ""
+  ],
+  [
+   "plt.xlabel('False positive rate')\nplt.ylabel('True positive rate')\nplt.title('ROC curve')\nplt.legend(loc='best')\nplt.savefig('1.png')\nplt.show()",
+   ""
+  ],
+  [
+   "#probs = xgb.predict_proba(test)\n#submission = pd.DataFrame({\"ID\":test_id, \"TARGET\": probs[:,1]})\n#submission.to_csv(\"submission.csv\", index=False)",
+   "probs = clfs[names.index(\"xgb\")].predict_proba(test)\nsubmission = pd.DataFrame({\"ID\":test_id, \"TARGET\": probs[:,1]})\nsubmission.to_csv(\"/work/out/submission.csv\", index=False)"
+  ]
+ ]
+}

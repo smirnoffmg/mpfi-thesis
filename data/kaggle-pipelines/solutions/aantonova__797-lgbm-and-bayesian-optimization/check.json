@@ -1,0 +1,8 @@
+{
+ "competition": "home-credit-default-risk",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (decision 02.11 (d)). In original/797-lgbm-and-bayesian-optimization.ipynb every step that builds data or fits a predictor is commented out: the feature aggregation `#df = aggregate()` (cell 21), the cleaning `#df = clean_data(df)` (cell 25), the 5-fold LightGBM CV that writes the submission `#feature_importance, scor = cv_scores(df, 5, lgbm_params, ...)` (cell 34), the Bayesian optimization `#bo = BayesianOptimization(...)` / `#bo.maximize(...)` (cell 41) and the second CV with the optimized parameters (cell 44); the notebook only defines functions and parameter dicts (cells 10-20, 23-24, 28-29, 33, 40-41), so no predictor is ever fitted and no submission is written. Per 02.11 (d) the commented-out fit/predict is not un-commented. Exclusion reasons: experiments/2026-10-20-g-study-transfer/hypothesis.md, line 13-15 (transfer impossible).",
+  "note": "Cell 1 says the kernel cannot run on Kaggle for lack of memory and was run locally; the stored notebook nonetheless contains no executed model code. No environment was built and no run was made."
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: a neural network without an sklearn-compatible step (hypothesis.md, replacement reasons; 05.11 aa). Every submission the notebook writes is a blend that contains a plain PyTorch nn.Module: cell 202 writes submission.csv = 0.3 LightGBM + 0.4 NN + 0.3 'CatBoost', submission2.csv = 0.4/0.3/0.3 and submission3.csv = 0.3/0.3/0.4 (cell 199); the network is the class Classifier(nn.Module) of cell 182, trained by the hand-written SGD loop train() of cell 184 over 7 KFold folds in cell 185, with no skorch or other sklearn-compatible wrapper. Under 21.10/1 no submission is made only of models on the protocol's libraries (sklearn, xgboost, lightgbm, catboost), and 05.11 (aa) forbids dropping a part of a blend, so no submission can be transferred. Moreover, cell 197 builds predictions_cat from log_predictions_nn instead of log_predictions_cat, so the CatBoost share of every blend is the network's prediction again and the submitted values are 0.3/0.7, 0.4/0.6 and 0.3/0.7 LightGBM/NN (from reading the code, not run).",
+  "note": "Cell numbers are 0-based indices of the cells array of original/lgbm-pytorch-catboost.ipynb. Screened by reading the notebook only: no environment built, no run made. kernel-metadata.json has enable_gpu true; cell 181 moves the network to cuda when available and falls back to cpu, so 05.11 (u) does not decide the case; the exclusion is the network itself."
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "replace": [
+  [
+   "DATA_DIR = \"../input\"",
+   "DATA_DIR = \"input\""
+  ],
+  [
+   "train[\"StartTime\"] = -1\ntest[\"StartTime\"] = -1",
+   "train[\"StartTime\"] = -1.0\ntest[\"StartTime\"] = -1.0"
+  ],
+  [
+   "for tr, te in zip(pd.read_csv(TRAIN_DATE, chunksize=CHUNKSIZE), pd.read_csv(TEST_DATE, chunksize=CHUNKSIZE)):\n    feats = np.setdiff1d(tr.columns, [ID_COLUMN])\n\n    stime_tr = tr[feats].min(axis=1).values\n    stime_te = te[feats].min(axis=1).values\n\n    print(len(train.loc[train.Id.isin(tr.Id), 'StartTime']), len(stime_tr))\n    train.loc[train.Id.isin(tr.Id), 'StartTime'] = stime_tr\n    test.loc[test.Id.isin(te.Id), 'StartTime'] = stime_te\n",
+   "for tr in pd.read_csv(TRAIN_DATE, chunksize=CHUNKSIZE):\n    feats = np.setdiff1d(tr.columns, [ID_COLUMN])\n    stime_tr = tr[feats].min(axis=1).values\n    print(len(train.loc[train.Id.isin(tr.Id), 'StartTime']), len(stime_tr))\n    train.loc[train.Id.isin(tr.Id), 'StartTime'] = stime_tr\nfor te in pd.read_csv(TEST_DATE, chunksize=CHUNKSIZE):\n    feats = np.setdiff1d(te.columns, [ID_COLUMN])\n    stime_te = te[feats].min(axis=1).values\n    test.loc[test.Id.isin(te.Id), 'StartTime'] = stime_te\n"
+  ],
+  [
+   "train_test.to_csv('magic_featrues.csv')",
+   "train_test.to_csv('out/extra/magic_featrues.csv')"
+  ],
+  [
+   "y = train.Response.ravel()",
+   "y = train.Response.to_numpy().ravel()"
+  ],
+  [
+   "clf = xgb.XGBClassifier(seed=0, silent=1, learning_rate=0.7, objective='binary:logistic',\nmax_depth=4, min_child_weight=2, base_score=prior)\nclf.fit(X_train, y_train, eval_metric='auc')",
+   "clf = xgb.XGBClassifier(seed=0, silent=1, learning_rate=0.7, objective='binary:logistic',\nmax_depth=4, min_child_weight=2, base_score=prior, eval_metric='auc')\nclf.fit(X_train, y_train)\nprint('rounds', clf.get_booster().num_boosted_rounds())"
+  ],
+  [
+   "print(len(result))\nresult.to_csv('submission.csv', header=False)",
+   "print(len(result))\nresult.to_csv('out/extra/submission.csv', header=False)\npd.DataFrame({'Id': Id, 'proba': clf.predict_proba(X_test)[:, 1]}).to_csv('out/proba.csv', index=False)"
+  ]
+ ]
+}

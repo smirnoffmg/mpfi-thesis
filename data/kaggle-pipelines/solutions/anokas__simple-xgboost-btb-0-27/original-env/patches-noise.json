@@ -1,0 +1,33 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "params['max_depth'] = 6\n",
+   "params['max_depth'] = 6\nparams['nthread'] = 4  # thread cap: other runs share the machine\nparams['seed'] = 1  # noise run: the library default seed 0 replaced\n"
+  ],
+  [
+   "sub.to_csv('xgb1.csv', index=False)",
+   "sub.to_csv('/work/out/xgb1.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "feval=gini_xgb",
+   "custom_metric=gini_xgb"
+  ],
+  [
+   "dtype=np.float)",
+   "dtype=float)"
+  ]
+ ]
+}

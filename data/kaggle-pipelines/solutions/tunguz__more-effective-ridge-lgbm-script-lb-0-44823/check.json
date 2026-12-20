@@ -1,0 +1,21 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout (20.10/2), 20000 of 100000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.50704,
+  "dummy": 0.73539
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.50704,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "match to float rounding: median relative difference 0.0, max 2.1e-16 (adapter LightGBM on 1 thread, original on 4); no seed changes a prediction in either (LightGBM draws nothing, sag converges to the same weights), so both noises are exactly 0; a repeat of the adapter at seed 205 gives identical predictions. Transfer error fixed: the first check gave 0.0428 on bitwise-equal values — a dense passthrough shipping column made hstack go through COO and sort the column indices that the vectorizers leave unsorted, and LightGBM and sag follow storage order; shipping is now a CSR block and the matrix equals the author's in indptr, indices and data"
+ }
+}

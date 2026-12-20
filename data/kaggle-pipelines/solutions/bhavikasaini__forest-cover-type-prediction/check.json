@@ -1,0 +1,25 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "a fifth of the rows, stratified (20.10/2); the author's 75/25 split (cell 3, random_state 42) is made inside the training part and the forest is fitted on its 75 %, as in the notebook",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.84623,
+  "dummy": 0.14286
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.84623,
+  "noise_original": 0.0556,
+  "noise_adapter_pairs": {
+   "0-1": 0.0556,
+   "0-2": 0.0519,
+   "1-2": 0.0506
+  },
+  "threshold": 0.0556,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at seed 0; the author seeds no forest, so the original runs with random_state 0 and 1 (01.11 (a)); original at 1 and adapter at 1 both give accuracy 0.84590; two adapter runs at seed 0 give identical predictions, under 1 s per run"
+ }
+}

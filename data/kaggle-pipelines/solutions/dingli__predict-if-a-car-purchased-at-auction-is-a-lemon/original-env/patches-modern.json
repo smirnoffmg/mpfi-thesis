@@ -1,0 +1,67 @@
+{
+ "skip_cells": [
+  5,
+  6,
+  7,
+  9,
+  10,
+  11,
+  14,
+  17,
+  25,
+  28,
+  32,
+  33,
+  34
+ ],
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\nimport graphviz \n",
+   ""
+  ],
+  [
+   "from xgboost import XGBClassifier\n",
+   ""
+  ],
+  [
+   "import tensorflow as tf\nfrom tensorflow.keras.models import Sequential\nfrom tensorflow.keras.layers import Dense\nfrom tensorflow.keras import initializers\n",
+   ""
+  ],
+  [
+   "print(os.listdir(\"../input/DontGetKicked\"))\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/DontGetKicked/training.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/DontGetKicked/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "submissions_df.to_csv('Submissions_lgbm.csv',index=False)",
+   "submissions_df.to_csv('out/Submissions_lgbm.csv',index=False)"
+  ],
+  [
+   "    train_df[c].fillna('Unknown',inplace=True)\n    test_df[c].fillna('Unknown',inplace=True)",
+   "    train_df[c] = train_df[c].fillna('Unknown')\n    test_df[c] = test_df[c].fillna('Unknown')"
+  ],
+  [
+   "OneHotEncoder(sparse=False,handle_unknown='ignore')",
+   "OneHotEncoder(sparse_output=False,handle_unknown='ignore')"
+  ],
+  [
+   "encoder.get_feature_names(categorical_features)",
+   "encoder.get_feature_names_out(categorical_features)"
+  ],
+  [
+   "clr = lgbm.fit(train_df, targets)",
+   "lgbm = LGBMClassifier()\nclr = lgbm.fit(train_df, targets)"
+  ]
+ ]
+}

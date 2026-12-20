@@ -1,0 +1,46 @@
+{
+ "skip_cells": [
+  5,
+  16,
+  17,
+  40,
+  53,
+  54,
+  55,
+  56
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt #plotting\n",
+   ""
+  ],
+  [
+   "import seaborn as sns #plotting\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/train.csv',nrows=100000,dtype=types)",
+   "pd.read_csv('/work/train_part.csv',nrows=100000,dtype=types)"
+  ],
+  [
+   "train_test_split(X,y, test_size=0.2)",
+   "train_test_split(X,y, test_size=0.2, random_state=1)"
+  ],
+  [
+   "'objective':'reg:linear'",
+   "'objective':'reg:squarederror'"
+  ],
+  [
+   "ntree_limit = xgbm.best_ntree_limit",
+   "iteration_range = (0, xgbm.best_iteration + 1)"
+  ],
+  [
+   "submission.to_csv('XGBSubmission.csv',index=False)",
+   "import os\nos.makedirs('/work/seed_b', exist_ok=True)\nsubmission.to_csv('/work/seed_b/XGBSubmission.csv',index=False)"
+  ]
+ ]
+}

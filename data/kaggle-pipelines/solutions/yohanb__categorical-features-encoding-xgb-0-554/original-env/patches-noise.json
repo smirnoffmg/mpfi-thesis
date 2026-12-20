@@ -1,0 +1,50 @@
+{
+ "skip_cells": [
+  5,
+  13,
+  15,
+  16
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "from IPython.display import display, HTML\n",
+   ""
+  ],
+  [
+   "show_dataframe(df_new, 5)",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "print('First 5 predicted test values:', y_pred[:5])",
+   "print('First 5 predicted test values:', y_pred[:5])\noutput = pd.DataFrame({'id': test['ID'].astype(np.int32), 'y': y_pred})\noutput.to_csv('/work/out/subm.csv', index=False)"
+  ],
+  [
+   "if train[c].dtype == 'object':",
+   "if train[c].dtype == 'object' or pd.api.types.is_string_dtype(train[c]):"
+  ],
+  [
+   "feval=the_metric,",
+   "custom_metric=the_metric,"
+  ],
+  [
+   "'silent': 1\n}",
+   "'silent': 1,\n    'nthread': 4,\n    'seed': 1\n}"
+  ],
+  [
+   "show_stdv=False\n",
+   "show_stdv=False, seed=1\n"
+  ]
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "skip_cells": [
+  17
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "eps=0.001, n_alphas=100, fit_intercept=True, \n                        normalize=True, precompute='auto'",
+   "eps=0.001, alphas=100, fit_intercept=True, \n                        precompute='auto'"
+  ],
+  [
+   "cv_model.fit(train_X, train_y)",
+   "# scikit-learn 1.2+ has no normalize=True: its centring and l2 scaling (_preprocess_data,\n# _is_constant_feature of 1.1), fitted once on the training rows.\n_X = train_X.to_numpy(dtype=float)\n_mean, _var = _X.mean(axis=0), _X.var(axis=0)\n_eps = np.finfo(float).eps\n_scale = np.sqrt(_var * _X.shape[0])\n_scale[_var <= _X.shape[0] * _eps * _var + (_X.shape[0] * _mean * _eps) ** 2] = 1.0\ntrain_X = (train_X.astype(float) - _mean) / _scale\ntest_X = (test_X.astype(float) - _mean) / _scale\ncv_model.fit(train_X, train_y)"
+  ],
+  [
+   "fit_intercept=True, normalize = True)",
+   "fit_intercept=True)"
+  ],
+  [
+   "# preds = model.predict(test_X)\n# df_sub = pd.DataFrame({'ID': test_ids, 'y': preds})\n# df_sub.to_csv('elnet_submission_dummies.csv', index=False)",
+   "preds = model.predict(test_X)\ndf_sub = pd.DataFrame({'ID': test_ids, 'y': preds})\ndf_sub.to_csv('/work/out/elnet_submission_dummies.csv', index=False)"
+  ]
+ ]
+}

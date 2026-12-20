@@ -1,0 +1,25 @@
+{
+ "competition": "DontGetKicked",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run) and patches-noise.json (noise run), patches.md",
+ "holdout": "the competition's shared holdout, 20 % stratified (20.10/2), 14597 rows; training part 58386 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.678192,
+  "note": "FLAG ces-fails: VehOdo zero_fill raises (ValueError: Input X contains NaN; cell 53 divides each part by its own maximum, 0/0 = NaN reaches KNN): 1 of 21 protocol cells raise (probe.log); candidates partial_missing and partial_missing_mnar on VehOdo raise the same way (screening only); every other cell and candidate runs (probed, all ten candidates on all three columns). Cells that leave the column without information: Model all 7 (dropped by the author, cell 10), VehOdo mean_imputation (c/c = 1 in every row), WheelType mean_imputation and zero_fill (one dummy column, constant). FLAG ces-inert (partial): Model is dropped in cell 10 and never reaches the model (all 7 protocol cells churn 0; candidate churn 0 except column_swap, which moves WheelType). FLAG zero-noise: KNN draws nothing and the only seed is the author's split seed 42 (cell 75, kept fixed by the Seeds rule), so every model seed gives the same predictions; threshold 0. FLAG own-stat: every numeric column of the holdout is divided by the holdout's own maximum (cell 53; all 14597 holdout rows; e.g. VehOdo 115717 holdout vs 114184 training, VehBCost 19000 vs 45469, WarrantyCost 5913 vs 7498, VNZIP1 98064 vs 99224, VehYear 2009 vs 2010) and each part is one-hot coded on its own (cell 60; Make_HUMMER, Make_PLYMOUTH, Make_TOYOTA SCION are all zero in the holdout, added by cell 64); no statistic is shared, so a perturbation is not carried from one part into the other, and the per-part maximum damps a pure scale change (monotone_scale on VehOdo: churn 0, probed). MSS columns: VehOdo is divided by its per-part maximum (cell 53; zero_fill raises as above); WheelType is filled with 'WheelType_unk' (cell 29) and one-hot coded per part (cell 60), an unseen holdout string gets its own dummy column, added to training as zeros (cell 65), nothing raises on it (category_typo probed); Model is dropped (cell 10). No step is keyed on an exact value of an MSS column. Hard labels to a probability metric: the author submits KNN.predict labels (cells 80-83; 248 of 14597 positive on our holdout, 182 on the 10000-row smoke slice), the adapter returns predict_proba as rocklen does. 04.11 (j), chosen by the author on the full Kaggle train in the notebook: dropping Model, Trim, SubModel, WheelTypeID after value_counts (cells 9-14, 25-26), the eight MMR prices and PurchDate (cells 45-46), 'Manual'->'MANUAL' on training and AUCGUART 'AGREEN'->'GREEN' on training, 'ARED'->'RED' on test (cells 21-22, 43), the fill labels, n_neighbors=11 (cell 78). Seeds rule: train_test_split random_state 42 (cell 75) stays fixed. Code reused from the accepted DontGetKicked adapter chromerai__submission01 (copies.csv lists it as a copy of this kernel); MSS columns as there (20.10/4)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.678192,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: adapter predict_proba at seed 0 (the adapter's own pipeline, one extra fit) vs the original's proba.csv read with float_precision='round_trip': max difference 0.0 over 14597 rows; seed_a vs seed_b also 0.0; 0 of 14597 labels differ (compare.py). Threshold 0 because the pipeline has no randomness (KNN, split seed 42 fixed by the author): CES has no seed noise floor for it. Scores take 12 values (k/11); labels at the class share 0.12299 (1795 of 14597): 1024 rows tie at 3/11 on the boundary and 982 of them are labelled 1 by row order. Base run and repeat at seed 0 identical."
+ }
+}

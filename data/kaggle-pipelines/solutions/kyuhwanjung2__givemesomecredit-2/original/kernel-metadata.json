@@ -1,0 +1,21 @@
+{
+  "id": "kyuhwanjung2/givemesomecredit-2",
+  "id_no": 21269172,
+  "title": "GiveMeSomeCredit-2",
+  "code_file": "givemesomecredit-2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "GiveMeSomeCredit"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:b63dfd08465dfd0f7ca8682e200464e58aea199e4368c3096417cccf39c7803f",
+  "machine_shape": "None"
+}

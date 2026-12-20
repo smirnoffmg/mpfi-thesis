@@ -1,0 +1,77 @@
+{
+ "skip_cells": [
+  14,
+  16,
+  18
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/forest-cover-type-prediction/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "# --- cell 62\nforest_df_test = pd.read_csv('/kaggle/input/forest-cover-type-prediction/test.csv')",
+   "# --- cell 62\nforest_df_test = pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "# --- cell 63\nId = np.asarray(pd.read_csv('/kaggle/input/forest-cover-type-prediction/test.csv')['Id'])",
+   "# --- cell 63\nId = np.asarray(pd.read_csv('/work/test_part.csv')['Id'])"
+  ],
+  [
+   "# --- cell 65\nforest_df_test = pd.read_csv('/kaggle/input/forest-cover-type-prediction/test.csv')",
+   "# --- cell 65\nforest_df_test = pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "# --- cell 66\nId = np.asarray(pd.read_csv('/kaggle/input/forest-cover-type-prediction/test.csv')['Id'])",
+   "# --- cell 66\nId = np.asarray(pd.read_csv('/work/test_part.csv')['Id'])"
+  ],
+  [
+   "predictions_et_best_model_1.to_csv('et_best_model_1_predictions.csv', header=True, index=False)",
+   "predictions_et_best_model_1.to_csv('/work/et_best_model_1_predictions.csv', header=True, index=False, float_format='%.17g')"
+  ],
+  [
+   "predictions_et_best_model_2.to_csv('et_best_model_2_predictions.csv', header=True, index=False)",
+   "predictions_et_best_model_2.to_csv('/work/out/et_best_model_2_predictions.csv', header=True, index=False, float_format='%.17g')"
+  ],
+  [
+   "GridSearchCV(LogisticRegression(max_iter=2000, multi_class='multinomial'), param_grid=lr_params, scoring=\"accuracy\", cv=5, verbose=1)",
+   "GridSearchCV(LogisticRegression(max_iter=2000), param_grid=lr_params, scoring=\"accuracy\", cv=5, verbose=1, n_jobs=4)"
+  ],
+  [
+   "param_grid=dt_params, scoring=\"accuracy\", cv=5, verbose=1)",
+   "param_grid=dt_params, scoring=\"accuracy\", cv=5, verbose=1, n_jobs=4)"
+  ],
+  [
+   "param_grid=rf_params, scoring=\"accuracy\", cv=5, verbose=1)",
+   "param_grid=rf_params, scoring=\"accuracy\", cv=5, verbose=1, n_jobs=4)"
+  ],
+  [
+   "param_grid=knn_params, scoring=\"accuracy\", cv=5, verbose=1)",
+   "param_grid=knn_params, scoring=\"accuracy\", cv=5, verbose=1, n_jobs=4)"
+  ],
+  [
+   "param_grid=svc_params, scoring=\"accuracy\", cv=5, verbose=1)",
+   "param_grid=svc_params, scoring=\"accuracy\", cv=5, verbose=1, n_jobs=4)"
+  ],
+  [
+   "GridSearchCV(XGBClassifier(), param_grid=xgb_params, scoring = 'accuracy', cv = 5, verbose=1)",
+   "GridSearchCV(XGBClassifier(n_jobs=1), param_grid=xgb_params, scoring = 'accuracy', cv = 5, verbose=1, n_jobs=4)"
+  ],
+  [
+   "et_model_1 = GridSearchCV(ExtraTreesClassifier(), param_grid=et_params, scoring=\"accuracy\", cv=5, verbose=1)",
+   "et_model_1 = GridSearchCV(ExtraTreesClassifier(), param_grid=et_params, scoring=\"accuracy\", cv=5, verbose=1, n_jobs=4)"
+  ],
+  [
+   "et_model_2 = GridSearchCV(ExtraTreesClassifier(), param_grid=et_params, scoring=\"accuracy\", cv=5, verbose=1)",
+   "et_model_2 = GridSearchCV(ExtraTreesClassifier(), param_grid=et_params, scoring=\"accuracy\", cv=5, verbose=1, n_jobs=4)"
+  ],
+  [
+   "et_best_model_2 = ExtraTreesClassifier(n_estimators=200, criterion='entropy', max_depth=None, min_samples_leaf=1)",
+   "et_best_model_2 = ExtraTreesClassifier(n_estimators=200, criterion='entropy', max_depth=None, min_samples_leaf=1, random_state=0)"
+  ]
+ ]
+}

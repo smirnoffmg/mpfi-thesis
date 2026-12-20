@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/private/tmp/nikesh-svm/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/private/tmp/nikesh-svm/work/test_part.csv\")"
+  ],
+  [
+   "test_size=.2)",
+   "test_size=.2, random_state=0)"
+  ],
+  [
+   "gamma=0.0,",
+   "gamma='auto',"
+  ],
+  [
+   "preds.to_csv('Benchmark_SVM.csv')",
+   "preds.to_csv('/private/tmp/nikesh-svm/work/seed_a/Benchmark_SVM.csv')"
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "competition": "springleaf-marketing-response",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's run), patches-noise.json (noise run); make_inputs.py builds sample_submission.csv",
+ "holdout": "the competition's shared holdout (20.10/2): 20000 of 100000 rows, stratified, seed 20261020",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.64098,
+  "dummy": 0.5,
+  "note": "Hard labels to a ROC AUC competition: the author submits SVC.predict labels (cell 11); the adapter returns the SVC decision function as the score (probability=False, no probabilities), labels at the class share (20.10/5). Not a constant model (01.11 b): holdout labels 18219 zeros / 1781 ones in adapter and original, smoke slice 1842 / 158. No MSS column reaches the model: VAR_1082, VAR_1180, VAR_1081 are not among the 100 columns (VAR_0001-VAR_0137), so MSS churn is zero by construction. Column operations that raise: astype(uint16) of VAR_0002 and VAR_0003 (the author's dtype dict, cell 2) on a missing value; neither is an MSS column. 04.11 (j)/(k), chosen by hand outside the notebook: the drop lists mixCol, alphaCol, placeCol, dtCol (cell 3, from EDA of the full Kaggle train), VarianceThreshold 0.8*(1-0.8) and the SVC settings (C 1, linear, degree 10, gamma 1, tol 1e-3, cache 1000) taken, by markdown cell 0, 'almost as is' from the kernel harshsinha/rnadom-forest (not in the frame, solutions.csv); the cut to the first 100 columns (cell 4) and the training rows nrows=500 with skiprows=[107] (cell 6) are the author's own constants: the model learns from training rows 0-105 and 107-500 of our part (111 positives of 500, 22.2 %) and fits on 335 of them after the split; the rest of the 80000 training rows never reach it. Seeds rule: the split seed 42 (cell 6) is the author's and stays fixed; the SVC's random_state=None is ignored with probability=False, so the model seed changes nothing. Train/test preprocessing apart, as written: the holdout is standardised with its own mean and deviation (preprocessing.scale in cell 10): 100 % of holdout rows; over the 71 columns the variance filter keeps, |holdout mean - training-500 mean| / training-500 std has median 0.030 (max 0.093), holdout std / training-500 std median 1.031 (range 0.358-1.683); the l2 Normalizer is per row. The author's own validation score is ROC AUC of labels 0.49888 on 165 rows (printed in cell 8 of our original run); the holdout AUC of the decision function is 0.64098."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.64098,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "Compared on the SVC decision function, which the original writes next to its submission (output-only line in both patches files): compare.py on a work dir whose seed_a/seed_b hold decision.csv, column 'decision'. Labels at the share are identical (divergence 0); decision values differ by at most 2.2e-16; the original's submitted labels equal the adapter's predict labels on all 20000 rows. Comparing the submitted hard labels through compare.py directly would not work: 1781 rows have a nonzero label, fewer than round(share*n) = 4637, and the remaining labels would be set by row order. Threshold 0: the only seed the adapter moves is the SVC's random_state, which libsvm uses only for probability estimates (probability=False here); the split seed 42 is fixed by the author. Original runs seed_a (random_state=None, the author's default) and seed_b (random_state=1) gave bit-identical scores, and adapter seeds 0, 1, 2 identical predictions: this pipeline has no seed noise floor in CES. The author's seed is the library default; adapter seed 0 stands for it and agrees with the original seed for seed."
+ }
+}

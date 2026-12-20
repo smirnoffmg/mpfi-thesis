@@ -1,0 +1,25 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "the competition's shared holdout, 20 % of rows, stratified (20.10/2)",
+ "carried_over": "the random forest the author names as his final model (cell 81), fitted on every training row",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.853175
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.853175,
+  "noise_original": 0.0413,
+  "noise_adapter_pairs": {
+   "0-1": 0.0413,
+   "0-2": 0.0407,
+   "1-2": 0.0374
+  },
+  "threshold": 0.0413,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at seed 0; the author seeds no forest, the original is run with random_state 0 (author run) and 1 (noise run), decision 01.11 a"
+ }
+}

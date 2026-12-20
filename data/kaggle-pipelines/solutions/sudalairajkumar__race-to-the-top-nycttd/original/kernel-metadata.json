@@ -1,0 +1,28 @@
+{
+  "id": "sudalairajkumar/race-to-the-top-nycttd",
+  "id_no": 316633,
+  "title": "Race to the top - NYCTTD ",
+  "code_file": "race-to-the-top-nycttd.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "xgboost",
+    "geospatial analysis",
+    "ensembling",
+    "advanced"
+  ],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

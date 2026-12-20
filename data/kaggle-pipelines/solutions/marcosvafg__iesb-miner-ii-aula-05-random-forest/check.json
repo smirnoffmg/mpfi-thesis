@@ -1,0 +1,21 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 42), patches-noise.json (seed 43)",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.34453,
+  "note": "Transferred the last submission, rf2 with idhogar among the features (cells 44-51, 21.10/1). Open question: idhogar category codes are computed over train and test together (cell 44), as written, so holdout households take codes among the sorted ids of both parts. Gaps are filled with constants (-1, 0), not with statistics; no row filter; n_estimators 200 typed in, no search in the notebook."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.34453,
+  "noise_original": 0.0602,
+  "noise_adapter": 0.0719,
+  "threshold": 0.0719,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match on 598 heads of household"
+ }
+}

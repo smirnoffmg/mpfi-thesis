@@ -1,0 +1,78 @@
+{
+ "skip_cells": [
+  9,
+  12,
+  14,
+  15,
+  16,
+  19,
+  20,
+  30
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "plt.style.use('seaborn')\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/santander-customer-satisfaction/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/santander-customer-satisfaction/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "train_test_split(x_scaler, y, test_size=0.3)",
+   "train_test_split(x_scaler, y, test_size=0.3, random_state=1)"
+  ],
+  [
+   "smote = SMOTE()",
+   "smote = SMOTE(random_state=1)"
+  ],
+  [
+   "\ny_over.value_counts().plot(kind='bar',title='Count_target',color=['blue','orange'])",
+   ""
+  ],
+  [
+   "train_test_split(scaler_x_test, scaler_y_test, test_size=0.5)",
+   "train_test_split(scaler_x_test, scaler_y_test, test_size=0.5, random_state=1)"
+  ],
+  [
+   "    'n_jobs': -1\n}",
+   "    'n_jobs': 4,\n    'seed': 1\n}"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/santander-customer-satisfaction/sample_submission.csv')",
+   "pd.read_csv('/work/test_part.csv', usecols=['ID']).assign(TARGET=0)"
+  ],
+  [
+   "submission.to_csv('submission.csv', index=False)",
+   "submission.to_csv('/work/out/submission.csv', index=False)"
+  ],
+  [
+   "import missingno as msno\n",
+   ""
+  ],
+  [
+   "import plotly.express as px\n",
+   ""
+  ],
+  [
+   "import xgboost as xgb\n",
+   ""
+  ],
+  [
+   "early_stopping_rounds=300)",
+   "callbacks=[lgb.early_stopping(300)])"
+  ],
+  [
+   "train_df['var3'].replace(-999999,2,inplace=True)",
+   "train_df['var3'] = train_df['var3'].replace(-999999,2)"
+  ]
+ ]
+}

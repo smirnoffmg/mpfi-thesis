@@ -1,0 +1,26 @@
+{
+  "id": "yohanb/categorical-features-encoding-xgb-0-554",
+  "id_no": 286415,
+  "title": "Categorical features encoding -> xgb (~0.554)",
+  "code_file": "categorical-features-encoding-xgb-0-554.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "feature engineering",
+    "categorical",
+    "xgboost",
+    "data visualization"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercedes-benz-greener-manufacturing"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

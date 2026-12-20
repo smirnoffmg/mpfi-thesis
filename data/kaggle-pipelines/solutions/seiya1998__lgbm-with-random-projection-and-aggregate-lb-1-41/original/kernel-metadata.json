@@ -1,0 +1,24 @@
+{
+  "id": "seiya1998/lgbm-with-random-projection-and-aggregate-lb-1-41",
+  "id_no": 1231179,
+  "title": "LGBM with Random Projection and Aggregate[LB 1.41]",
+  "code_file": "lgbm-with-random-projection-and-aggregate-lb-1-41.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "beginner",
+    "feature engineering"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-value-prediction-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:c5dcb001b761de80cc002be9005b8611222a43088c2e3b2565764fd4c5c37235",
+  "machine_shape": "None"
+}

@@ -1,0 +1,124 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv', index_col = id_col)",
+   "pd.read_csv('/work/train_part.csv', index_col = id_col)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', index_col = id_col)",
+   "pd.read_csv('/work/test_part.csv', index_col = id_col)"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/sample_submission.csv')",
+   "pd.read_csv('/work/sample_submission.csv')"
+  ],
+  [
+   "    'zero_as_missing':True\n}",
+   "    'zero_as_missing':True,\n    'num_threads': 4  # thread cap (E71 runs share the machine)\n}"
+  ],
+  [
+   "ensemble.RandomForestRegressor(n_jobs = -1, random_state = 7)",
+   "ensemble.RandomForestRegressor(n_jobs = 4, random_state = 8)"
+  ],
+  [
+   "random_seed=17, allow_writing_files=False)",
+   "random_seed=18, allow_writing_files=False, thread_count=4)"
+  ],
+  [
+   "# Submit\nmean_sub.to_csv('lgb.csv'",
+   "# Submit\nos.makedirs('/work/aux_b', exist_ok=True)\nmean_sub.to_csv('/work/aux_b/lgb.csv'"
+  ],
+  [
+   "subm.to_csv('CB_PCA_and_stuff.csv', index=False)",
+   "subm.to_csv('/work/aux_b/CB_PCA_and_stuff.csv', index=False)"
+  ],
+  [
+   "subm.to_csv('lgb_cb.csv', index=False)",
+   "os.makedirs('/work/seed_b', exist_ok=True)\nsubm.to_csv('/work/seed_b/lgb_cb.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "    verbose_eval=50,\n    seed = 23,\n    early_stopping_rounds=75)",
+   "    seed = 23,\n    callbacks=[lgb.early_stopping(75), lgb.log_evaluation(50)])"
+  ],
+  [
+   "        verbose_eval=200,\n        seed = 23,\n        early_stopping_rounds=75)",
+   "        seed = 23,\n        callbacks=[lgb.early_stopping(75), lgb.log_evaluation(200)])"
+  ],
+  [
+   "\noptimal_rounds = np.argmin(lgb_cv['rmse-mean'])",
+   "\nlgb_cv = {k.removeprefix('valid '): v for k, v in lgb_cv.items()}  # LightGBM 4 names the history 'valid rmse-mean'\noptimal_rounds = np.argmin(lgb_cv['rmse-mean'])"
+  ],
+  [
+   "\n    optimal_rounds = np.argmin(lgb_cv['rmse-mean'])",
+   "\n    lgb_cv = {k.removeprefix('valid '): v for k, v in lgb_cv.items()}  # LightGBM 4 names the history 'valid rmse-mean'\n    optimal_rounds = np.argmin(lgb_cv['rmse-mean'])"
+  ],
+  [
+   "\nresults = results.append({",
+   "\nresults = pd.concat([results, pd.DataFrame([{"
+  ],
+  [
+   "\n                          \"Parameters\": lgbm_params}, ignore_index=True)",
+   "\n                          \"Parameters\": lgbm_params}])], ignore_index=True)  # pandas 2+: no DataFrame.append"
+  ],
+  [
+   "\n    results = results.append({",
+   "\n    results = pd.concat([results, pd.DataFrame([{"
+  ],
+  [
+   "\n                              \"Parameters\": lgbm_params}, ignore_index=True)",
+   "\n                              \"Parameters\": lgbm_params}])], ignore_index=True)  # pandas 2+: no DataFrame.append"
+  ],
+  [
+   "        num_boost_round = optimal_rounds + 1,\n        verbose_eval=200)",
+   "        num_boost_round = optimal_rounds + 1,\n        callbacks=[lgb.log_evaluation(200)])"
+  ],
+  [
+   "train.ix[trn_idx]",
+   "train.loc[trn_idx]"
+  ],
+  [
+   "train.ix[val_idx]",
+   "train.loc[val_idx]"
+  ],
+  [
+   "all_seeds = [27,22,300,401,7]",
+   "all_seeds = [28,23,301,402,8]"
+  ],
+  [
+   "lgb.cv(\n    params = lgbm_params,",
+   "lgb.cv(\n    params = {**lgbm_params, 'data_random_seed': 2, 'feature_fraction_seed': 3, 'bagging_seed': 4, 'drop_seed': 5, 'objective_seed': 6, 'extra_seed': 7},"
+  ],
+  [
+   "lgb.cv(\n        params = lgbm_params,",
+   "lgb.cv(\n        params = {**lgbm_params, 'data_random_seed': 2, 'feature_fraction_seed': 3, 'bagging_seed': 4, 'drop_seed': 5, 'objective_seed': 6, 'extra_seed': 7},"
+  ],
+  [
+   "PCA(n_components=N_COMP, random_state=17)",
+   "PCA(n_components=N_COMP, random_state=18)"
+  ],
+  [
+   "TruncatedSVD(n_components=N_COMP, random_state=17)",
+   "TruncatedSVD(n_components=N_COMP, random_state=18)"
+  ],
+  [
+   "FastICA(n_components=N_COMP, random_state=17)",
+   "FastICA(n_components=N_COMP, random_state=18)"
+  ],
+  [
+   "GaussianRandomProjection(n_components=N_COMP, eps=0.1, random_state=17)",
+   "GaussianRandomProjection(n_components=N_COMP, eps=0.1, random_state=18)"
+  ],
+  [
+   "SparseRandomProjection(n_components=N_COMP, dense_output=True, random_state=17)",
+   "SparseRandomProjection(n_components=N_COMP, dense_output=True, random_state=18)"
+  ]
+ ]
+}

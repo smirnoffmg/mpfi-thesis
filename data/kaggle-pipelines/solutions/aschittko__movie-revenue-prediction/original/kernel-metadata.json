@@ -1,0 +1,23 @@
+{
+  "id": "aschittko/movie-revenue-prediction",
+  "id_no": 22413330,
+  "title": "Movie Revenue Prediction",
+  "code_file": "movie-revenue-prediction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "movies and tv shows"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:7b500f6081e92f812db283da919abe5e305c17a7130d456ddd8ddbd7da786e50",
+  "machine_shape": "Gpu"
+}

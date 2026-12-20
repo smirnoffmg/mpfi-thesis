@@ -1,0 +1,92 @@
+{
+ "skip_cells": [
+  4,
+  5,
+  8,
+  11,
+  13,
+  16,
+  26,
+  36,
+  37,
+  38
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "print(os.listdir(\"../input\"))",
+   "print(os.listdir(\"/work\"))"
+  ],
+  [
+   "OneHotEncoder(sparse=False)",
+   "OneHotEncoder(sparse_output=False)"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "all_df = train_df.append(test_df, sort=False)",
+   "all_df = pd.concat([train_df, test_df], sort=False)"
+  ],
+  [
+   "object_flat = pd.melt(all_df, value_vars=object_cols)\ng = sns.FacetGrid(object_flat, col='variable', col_wrap=4, sharex=False, sharey=False)\ng = g.map(sns.countplot, 'value')\nplt.show()",
+   ""
+  ],
+  [
+   "onehot_arr[:9557, :]",
+   "onehot_arr[:len(train_df), :]"
+  ],
+  [
+   "onehot_arr[9557:, :]",
+   "onehot_arr[len(train_df):, :]"
+  ],
+  [
+   "compute_class_weight('balanced', np.sort(train_df['Target'].unique()), train_df['Target'].values)",
+   "compute_class_weight('balanced', classes=np.sort(train_df['Target'].unique()), y=train_df['Target'].values)"
+  ],
+  [
+   "thread_count=4, class_weights=class_weights)",
+   "thread_count=4, class_weights=class_weights, random_seed=0)"
+  ],
+  [
+   "class_weight='balanced')\nrfc_clf.fit",
+   "class_weight='balanced', random_state=0)\nrfc_clf.fit"
+  ],
+  [
+   "AdaBoostClassifier(n_estimators=70, learning_rate=0.3)",
+   "AdaBoostClassifier(n_estimators=70, learning_rate=0.3, random_state=0)"
+  ],
+  [
+   "early_stopping=True)",
+   "early_stopping=True, random_state=0)"
+  ],
+  [
+   "meta_clf = RidgeClassifier(normalize=True, class_weight='balanced')",
+   "# scikit-learn 1.2 removed normalize=True; this is what 0.20 did with it: centre by the\n# class-weighted mean, divide by each column's L2 norm about it (zero norms stay 1), fit the ridge.\nclass _NormalizedRidge:\n    def fit(self, X, y):\n        offset = np.average(X, axis=0, weights=compute_sample_weight('balanced', y))\n        self.scale = np.sqrt(((X - offset) ** 2).sum(axis=0))\n        self.scale[self.scale == 0] = 1\n        self.ridge = RidgeClassifier(class_weight='balanced').fit(X / self.scale, y)\n        return self\n    def predict(self, X):\n        return self.ridge.predict(X / self.scale)\nmeta_clf = _NormalizedRidge()"
+  ],
+  [
+   "meta_subm = pd.read_csv('../input/sample_submission.csv')",
+   "meta_subm = pd.DataFrame({'Id': test_df['Id'].values})"
+  ],
+  [
+   "sns.countplot(meta_subm['Target'])\nplt.show()",
+   ""
+  ],
+  [
+   "meta_subm.to_csv('Stack_1.csv', index=False)",
+   "meta_subm.to_csv('/work/out/Stack_1.csv', index=False)"
+  ]
+ ]
+}

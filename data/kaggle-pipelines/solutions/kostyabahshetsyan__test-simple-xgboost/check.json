@@ -1,0 +1,15 @@
+{
+ "competition": "bosch-production-line-performance",
+ "original_env": "adapter env, patches.json (author seed 1337) and patches-noise.json (seed 1338); inputs from build_inputs.py",
+ "holdout": "the competition's shared holdout (20.10/2), 20000 of 100000 rows; the model is fitted on the first 1000 rows of the training part, as the author reads nrows=1000",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.49904,
+  "note": "row filter nrows=1000 on the training files (l. 24-26), the AUC > 0.9 cut of the per-value target-mean selection (l. 50) and the XGBClassifier settings (l. 63) are typed by hand (04.11 j); the selection uses the training target only (02.11 c); 258 columns selected from 7 positives in 1000 rows; the author submits gbm.predict labels to an AUC competition, the adapter returns probabilities; the author prints no validation score; repeat at seed 1337 identical"
+ },
+ "e71": {
+  "status": "failed",
+  "note": "not run to the end: the author's selection loop does a frame-wide .loc per value (234374 lookups at about 19 ms) and takes about 73 min per original run; estimate adapter 26 s x 5 + original 73 min x 2 = about 2.5 h, over the 2 h limit; run A was stopped after 23 min"
+ }
+}

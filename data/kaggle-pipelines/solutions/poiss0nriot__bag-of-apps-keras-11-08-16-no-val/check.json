@@ -1,0 +1,7 @@
+{
+ "competition": "talkingdata-mobile-user-demographics",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only model is a Keras Sequential MLP on the sparse bag of apps, app categories, phone brand and device model (Dense 150 + PReLU + dropout 0.4, Dense 50 + PReLU + dropout 0.2, softmax 12; init normal, sparse_categorical_crossentropy, adadelta, fit_generator with batch 400, 16 epochs, lines 321-341); xgboost, KNeighborsClassifier, sklearn.ensemble, KerasClassifier and the feature selectors are imported but never used (the selection is commented out, lines 295-310), sklearn supplies only LabelEncoder and train_test_split; same kernel as robineast/bag-of-apps-keras-11-08-16-no-val-moo-5, excluded in E70 for the same reason (draws.csv, talkingdata candidate 4)"
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "skip_cells": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  7,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  34,
+  35,
+  36,
+  37,
+  38,
+  40,
+  41,
+  42,
+  43,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  73,
+  76,
+  81,
+  82,
+  84,
+  85
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/competitions/higgs-boson/training.zip\", compression='zip')",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"/kaggle/input/competitions/higgs-boson/test.zip\", compression='zip')",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "df_train['Label'] = df_train['Label'].map({'s': 1, 'b': 0})\n",
+   ""
+  ],
+  [
+   "df_train.drop(['EventId','Label','Weight'], axis=1)",
+   "df_train.drop(['EventId','Label'], axis=1)"
+  ],
+  [
+   "mutual_info = mutual_info_classif(X_train, y_train)",
+   "mutual_info = mutual_info_classif(X_train, y_train, random_state=42)"
+  ],
+  [
+   "plt.figure(figsize=(10,5))\nplt.plot(np.cumsum(pca_test.explained_variance_ratio_))\nplt.xlabel('Number of Components')\nplt.ylabel('Cumulative Explained Variance')\nplt.title('PCA Explained Variance')\nplt.axhline(y=0.99, color='r', linestyle='--', label='99% variance')\nplt.axhline(y=0.95, color='g', linestyle='--', label='95% variance')\nplt.legend()\nplt.grid(True)\nplt.show()\n\n",
+   ""
+  ],
+  [
+   "submission.to_csv('submission.csv', index=False)",
+   "submission['Prediction'] = y_proba_final\nsubmission.to_csv('/work/out/submission.csv', index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "skip_cells": [
+  3,
+  4,
+  7,
+  8,
+  12,
+  34,
+  35
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "from catboost import CatBoostRegressor",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "                      early_stopping_rounds=100, \n                      verbose_eval=50, \n                      evals_result=evals_result)",
+   "                      callbacks=[lgb.early_stopping(100), lgb.log_evaluation(50),\n                                 lgb.record_evaluation(evals_result)])"
+  ],
+  [
+   "xgb.train(params, tr_data, 2000, watchlist, maximize=False,",
+   "xgb.train(params, tr_data, 2000, evals=watchlist, maximize=False,"
+  ],
+  [
+   "ntree_limit=model_xgb.best_ntree_limit",
+   "iteration_range=(0, model_xgb.best_iteration + 1)"
+  ],
+  [
+   "pd.read_csv('../input/sample_submission.csv')",
+   "pd.read_csv('/work/test_part.csv', usecols=['ID'])"
+  ],
+  [
+   "sub_lgb.to_csv(\"sub_lgb.csv\", index=False)",
+   "sub_lgb.to_csv(\"/work/side/sub_lgb.csv\", index=False)"
+  ],
+  [
+   "sub_lgb.to_csv(\"sub_xgb.csv\", index=False)",
+   "sub_lgb.to_csv(\"/work/side/sub_xgb.csv\", index=False)"
+  ],
+  [
+   "sub.to_csv('sub_lgb_xgb.csv', index=False)",
+   "sub.to_csv('/work/out/sub_lgb_xgb.csv', index=False)"
+  ],
+  [
+   "PCA(n_components=N_COMP, random_state=17)",
+   "PCA(n_components=N_COMP, random_state=18)"
+  ],
+  [
+   "TruncatedSVD(n_components=N_COMP, random_state=17)",
+   "TruncatedSVD(n_components=N_COMP, random_state=18)"
+  ],
+  [
+   "FastICA(n_components=N_COMP, random_state=17)",
+   "FastICA(n_components=N_COMP, random_state=18)"
+  ],
+  [
+   "GaussianRandomProjection(n_components=N_COMP, eps=0.1, random_state=17)",
+   "GaussianRandomProjection(n_components=N_COMP, eps=0.1, random_state=18)"
+  ],
+  [
+   "SparseRandomProjection(n_components=N_COMP, dense_output=True, random_state=17)",
+   "SparseRandomProjection(n_components=N_COMP, dense_output=True, random_state=18)"
+  ],
+  [
+   "'alpha':0, 'silent': True, 'random_state':5}",
+   "'alpha':0, 'silent': True, 'random_state':6}"
+  ],
+  [
+   "    'zero_as_missing':True\n}",
+   "    'zero_as_missing':True,\n    'data_random_seed': 2, 'feature_fraction_seed': 3, 'bagging_seed': 4,\n    'drop_seed': 5, 'objective_seed': 6, 'extra_seed': 7\n}"
+  ]
+ ]
+}

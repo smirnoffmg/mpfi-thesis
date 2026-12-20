@@ -1,0 +1,72 @@
+{
+ "skip_cells": [
+  3,
+  5,
+  7,
+  8,
+  14,
+  17,
+  18,
+  21,
+  24,
+  26,
+  27,
+  29,
+  31,
+  32,
+  33,
+  38,
+  40,
+  43,
+  46,
+  49,
+  51,
+  55,
+  57,
+  60,
+  61,
+  62,
+  64,
+  66,
+  74,
+  76
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n\npalette = sns.color_palette('Paired', 10)\nplt.style.use('seaborn-darkgrid')\n",
+   ""
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: text as object, 'nan' for a missing fare bin, as the author's pandas\n"
+  ],
+  [
+   "pd.read_csv('../input/train.csv'",
+   "pd.read_csv('train_part.csv'"
+  ],
+  [
+   "data['fare-bin'].value_counts().sort_index().plot.bar(color = 'b', edgecolor = 'k')\nplt.title('Fare Binned');",
+   ""
+  ],
+  [
+   "plt.figure(figsize = (12, 6))\n\nfor f, grouped in data.groupby('fare-bin'):\n    sns.kdeplot(grouped['manhattan'], label = f'{f}')\n\nplt.xlabel('degrees')\nplt.ylabel('density')\nplt.title('Manhattan Distance by Fare Amount');",
+   ""
+  ],
+  [
+   "plt.figure(figsize = (12, 6))\nfor f, grouped in data.groupby('fare-bin'):\n    sns.kdeplot(grouped['euclidean'], label = f'{f}')\n\nplt.xlabel('degrees')\nplt.ylabel('density')\nplt.title('Euclidean Distance by Fare Amount');",
+   ""
+  ],
+  [
+   "plt.figure(figsize = (12, 6))\nfor f, grouped in data.groupby('fare-bin'):\n    sns.kdeplot(grouped['haversine'], label = f'{f}')\n\nplt.xlabel('distance')\nplt.ylabel('density')\nplt.title('Haversine Distance by Fare Amount');",
+   ""
+  ],
+  [
+   "evaluate(lr, ['abs_lat_diff', 'abs_lon_diff', 'passenger_count'], \n        X_train, X_valid, y_train, y_valid)",
+   "evaluate(lr, ['abs_lat_diff', 'abs_lon_diff', 'passenger_count'], \n        X_train, X_valid, y_train, y_valid)\ntest = pd.read_csv('test_part.csv', parse_dates = ['pickup_datetime']).drop(columns = 'key')\ntest['abs_lat_diff'] = (test['dropoff_latitude'] - test['pickup_latitude']).abs()\ntest['abs_lon_diff'] = (test['dropoff_longitude'] - test['pickup_longitude']).abs()\npd.DataFrame({'fare_amount': lr.predict(test[['abs_lat_diff', 'abs_lon_diff', 'passenger_count']].fillna(0))}).to_csv('out/submission.csv', index=False)\n"
+  ],
+  [
+   "RSEED = 42",
+   "RSEED = 43"
+  ]
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (seed_a, Ridge random_state 0), patches-noise.json (seed_b, Ridge random_state 1); patches.md",
+ "holdout": "the competition's shared holdout (20.10/2): 20000 of 100000 rows, training part 80000",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.52355,
+  "dummy": 0.73539,
+  "note": "FLAG own-stat: the author fits every encoder on train and test together (cells 62, 88-92): the CountVectorizer vocabularies of name (min_df 10) and category_name, the TF-IDF vocabulary (55000 terms) and idf of item_description, the LabelBinarizer classes of brand_name and the condition dummies are fitted on the training part and the holdout together, transferred as written; the step neither damps nor isolates a perturbation, it carries the holdout's values into the encoding the training rows get. FLAG ces-fails: partial_missing(name) (screening only) raises TypeError: 'NoneType' object is not iterable in remove_digits (cell 70; probe log), and does so whatever rows are hit, since any None in name raises. Probes (adapter, seed 0, whole column): mean_imputation, zero_fill and gaussian_noise at dose 1.0 on name (rmsle 0.54489, 0.54489, 0.56350), category_name (0.53791, 0.53792, 0.54029) and brand_name (0.53239, 0.53239, 0.53695) all run; partial_missing on category_name and brand_name runs (filled with 'missing'/'None'); category_typo runs and leaves rmsle at 0.52355 on name and category_name (lower-casing and punctuation removal undo swapcase and '~'), 0.52428 on brand_name. zero_fill of brand_name leaves LabelBinarizer one class, i.e. one all-zero column (brand drops out). All three MSS columns reach the model. Seeds rule: KFold(3, shuffle, random_state 12345) of cell 95 stays fixed; the Ridge is fitted on the training rows of the last fold (53334 of 80000), as the loop leaves them; the saga solver's unset random_state takes the run's seed (01.11 a). 04.11 (j): the Ridge chosen over LightGBM and XGBoost by the author's own fold scores on the full Kaggle train (cell 101); TF-IDF max_features 55000 and 1-2-grams, name min_df 10, fill values 'missing'/'None', Ridge fit_intercept False are hand-typed and transferred as written. library drift (05.11 s): the NLTK English stop-word list is the current corpus (198 words); the list of the author's time was shorter (unverified). Training rows with price 0 (51 of 80000) are kept, as the author keeps them."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.52355,
+  "noise_original": 6.64e-05,
+  "noise_adapter": 0.000115,
+  "threshold": 0.000115,
+  "divergence": 9.4e-16,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "compare.py prints threshold 0.0001 and divergence 0.0000 (equivalent); the values here are the same formula on the saved runs to more digits (adapter noise 0-1 6.64e-05, 0-2 0.000115, 1-2 8.81e-05). Not exact: adapter seed 0 vs original seed_a (read with float_precision round_trip) differ in 17210 of 20000 rows, max absolute difference 1.4e-12; adapter seed 1 vs original seed_b max 1.0e-12; cause not traced (below threshold). Ridge saga random_state is set by hand in the original (0 and 1, 01.11 a), so adapter seed and original seed agree seed for seed. Original runs 136.7 s and 138.6 s (user/real 1.9), adapter 15 s."
+ }
+}

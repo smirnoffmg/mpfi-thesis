@@ -1,0 +1,49 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "print(os.listdir(\"../input\"))",
+   "print(os.listdir(\".\"))"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "silent=1, n_jobs = -1, early_stopping_rounds = 14,",
+   "silent=1, n_jobs = -1,"
+  ],
+  [
+   "random_projection.SparseRandomProjection(n_components = NUM_OF_COM)",
+   "random_projection.SparseRandomProjection(n_components = NUM_OF_COM, random_state=1)"
+  ],
+  [
+   "score = rmsle_cv(model_xgb)\nprint(\"Xgboost score: {:.4f} ({:.4f})\\n\".format(score.mean(), score.std()))\nscore = rmsle_cv(model_lgb)\nprint(\"LGBM score: {:.4f} ({:.4f})\\n\" .format(score.mean(), score.std()))\naveraged_models = AveragingModels(models = (model_xgb, model_lgb))\nscore = rmsle_cv(averaged_models)\nprint(\"averaged score: {:.4f} ({:.4f})\\n\" .format(score.mean(), score.std()))",
+   "averaged_models = AveragingModels(models = (model_xgb, model_lgb))"
+  ],
+  [
+   "sub.to_csv('submission.csv',index=False)",
+   "sub.to_csv('out/submission.csv',index=False)"
+  ],
+  [
+   "test_size=0.20, random_state=5)",
+   "test_size=0.20, random_state=6)"
+  ],
+  [
+   "ensemble.RandomForestRegressor(n_jobs=-1, random_state=7)",
+   "ensemble.RandomForestRegressor(n_jobs=-1, random_state=8)"
+  ],
+  [
+   "random_state =7, nthread = -1)",
+   "random_state =8, nthread = -1)"
+  ],
+  [
+   "bagging_freq = 5, feature_fraction = 0.9)",
+   "bagging_freq = 5, feature_fraction = 0.9,\n                              data_random_seed=2, feature_fraction_seed=3, bagging_seed=4)"
+  ]
+ ]
+}

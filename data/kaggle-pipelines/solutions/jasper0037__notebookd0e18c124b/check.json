@@ -1,0 +1,24 @@
+{
+ "competition": "bioresponse",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "shared stratified fifth of the training rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.885442
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.885442,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10, 21.10/1",
+  "note": "exact match: same ROC AUC 0.8854422604422604, probabilities differ by at most 1.1e-16 (CSV round trip); the clipped LightGBM on the 300 most-split features of cell 6, the last submission and the one the author names best; with LightGBM's defaults (no bagging, no feature sampling) the seed changes nothing, so both noises are zero (seed 43 run of the original gives identical probabilities); 48 holdout rows clipped; no compatibility patches needed; original on 2 OpenMP threads, adapter on 1; two adapter runs at seed 42 give identical predictions"
+ }
+}

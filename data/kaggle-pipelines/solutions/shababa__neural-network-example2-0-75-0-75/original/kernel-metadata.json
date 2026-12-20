@@ -1,0 +1,21 @@
+{
+  "id": "shababa/neural-network-example2-0-75-0-75",
+  "id_no": 240319,
+  "title": "Neural Network Example2 0.75/0.75",
+  "code_file": "neural-network-example2-0-75-0-75.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "prudential-life-insurance-assessment"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

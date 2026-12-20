@@ -1,0 +1,23 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author run), original-env/patches-noise.json (noise run, seed 1)",
+ "holdout": "the competition's shared holdout (20.10/2): 20 000 of 100 000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmse",
+  "adapter": 5.15176,
+  "dummy": 10.00863,
+  "note": "Cell 23 filters the training rows by the min-max of the four coordinates of the test set (here the holdout's own features, set by run as model__test_bounds): transferred as written, an open question to the user. Holdout ranges: pickup_longitude -75.417..40.780, pickup_latitude -74.006..41.366, dropoff_longitude -75.417..40.791, dropoff_latitude -73.992..41.366, against training ranges -121.285..40.800, -3114.29..436.75, -121.285..40.833, -74.008..43.264; the filter drops 54 of 80 000 training rows (79 992 after fare >= 0 and dropna, 79 938 after the bounds). Hyperparameters of cell 41 are typed in by hand; the notebook shows no search (cell 40 calls them default values). The direction feature (cells 31-32) is computed on train_df, a frame never used again, so the model is trained without it; in the original LightGBM 4 needs predict_disable_shape_check to ignore the extra test column (unverified: LightGBM 2.2 had no such check).",
+  "review": "REVIEW: cell 9 drops training rows with fare_amount < 0, a threshold on the target typed in by hand after looking at describe() of the first 2M rows of the Kaggle train (cells 6-8, markdown cell 7); transferred as written by 02.11 (c). Cell 27-28 also type in external constants (50 and 69 miles per degree, 0.506 rad street angle)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 5.15176,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match (largest absolute difference 1.4e-14, the CSV round trip of the submission). Threshold 0: the seed changes nothing. The only random steps are LightGBM's: bagging_fraction 1 overrides its alias subsample 0.8 (LightGBM warns so), feature_fraction is 1 and the 71 944 fitting rows are fewer than bin_construct_sample_cnt (200 000), so no rows are sampled; the author's split for early stopping has a fixed random_state 123. Such a pipeline has no seed noise floor in CES. Author's seed: none (LightGBM default); the adapter's seed 0 was compared with it."
+ }
+}

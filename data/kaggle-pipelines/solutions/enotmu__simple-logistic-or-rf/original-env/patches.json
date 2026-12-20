@@ -1,0 +1,37 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "print(check_output([\"ls\", \"../input\"]).decode(\"utf8\"))",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"../train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"../test_part.csv\")"
+  ],
+  [
+   "train_file.drop([\"Name\", \"OutcomeSubtype\"], axis=1, inplace=True)",
+   "train_file.drop([\"Name\"], axis=1, inplace=True)"
+  ],
+  [
+   "test_id = test_file[[\"ID\"]]",
+   "test_id = test_file[[\"AnimalID\"]]"
+  ],
+  [
+   "test_file.drop([\"ID\"], axis=1, inplace=True)",
+   "test_file.drop([\"AnimalID\"], axis=1, inplace=True)"
+  ],
+  [
+   "results = pd.read_csv(\"../input/sample_submission.csv\")\n",
+   "results = pd.DataFrame({\"ID\": test_id[\"AnimalID\"].to_numpy()})\n"
+  ],
+  [
+   "results.to_csv(\"submission.csv\", index=False)",
+   "results[\"OutcomeType\"] = model.classes_[y_pred.argmax(axis=1)]\nresults.to_csv(\"submission.csv\", index=False)"
+  ]
+ ]
+}

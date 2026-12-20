@@ -1,0 +1,25 @@
+{
+  "competition": "allstate-claims-severity",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed run) and patches-noise.json (noise run), patches.md",
+  "holdout": "the competition's shared holdout (20.10/2): 20000 of 100000 rows, seed 20261020; training part 80000 rows",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "mae",
+    "adapter": 1132.94717,
+    "note": "FLAG ces-fails: partial_missing on each MSS column (cat80, cat79, cat100) raises TypeError in the sort key str.lower (l. 53, adapter and original alike: descriptor 'lower' for 'str' objects doesn't apply to a 'float' object, checked on a Series with None); zero_fill ('__ces_missing__', sorts after the letters), category_typo (swapcase plus '~', e.g. 'a~') and noise do not raise. FLAG own-stat: the categorical codes (l. 51-56) and the min-max scaling of cont columns (l. 64-75) are fitted on the training part and the holdout together, as the author concatenates train and test (l. 45), as in the accepted rahulpawade and eikedehling; the codes are ranks of sorted distinct values; a new category from category_typo ('a~', lower case) or zero_fill (the whole column becomes '__ces_missing__') sorts after the upper-case categories and takes the top code in both parts, so existing codes do not shift (corrected in agent review 28). No holdout statistic alone is used. MSS columns: all three reach the model as ordinal codes; none is dropped, filled or used as a filter. Seeds rule: the author's SEED = 1 (l. 23) seeds both KFold (l. 89) and the booster (l. 96, 146); the fold seed 1 stays fixed, the booster seed takes the run's model seed, so adapter seed 1 is the author's run. 04.11 (j): hyperparameters colsample_bytree 0.3085, subsample 0.993, eta 0.1, gamma 0.529, max_depth 7, min_child_weight 4.2922 (l. 127-138) and nrounds 493 (l. 143, comment 'LB 1117.65579', l. 141) were chosen by the author outside the script (leaderboard); the choice of square root for cont1, 4, 5, 8, 10, 11, 12 and log(x + 0.1) for cont6, 7, 9, 13 (l. 64-75) is a hand-typed EDA choice. 04.11 (k): the fold-averaging structure (XgbWrapper, get_oof) is copied from Faron's kernel mmueller/allstate-claims-severity/stacking-starter (l. 3-4). 05.11 (n): the cont14 constants 0.179722 and 0.665122 (l. 76) equal the min and max - min of cont14 (0.179722, 0.844844) on our 100000-row frame and on our training part; on the holdout alone min 0.18094, so no holdout row is cut at 0 by the shift."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 1132.94717,
+    "noise_original": 0.0333,
+    "noise_adapter_pairs": {
+      "0-1": 0.0317,
+      "0-2": 0.0328,
+      "1-2": 0.0333
+    },
+    "threshold": 0.0333,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "exact match: adapter seed 1 vs the original's author run (seed 1) max absolute difference of the losses 0.0 over 20000 rows (npz scores vs submission read with float_precision='round_trip'); adapter seed 2 vs the original's noise run (booster seed 2, folds seed 1) also 0.0, so adapter and original agree seed for seed. Original MAE 1132.94717 (seed 1) and 1135.52908 (seed 2). Base run and repeat at seed 1 identical. Full runs: adapter 19.9 s (user 31.1 s), original 20.0 s (user 31.9 s), 4 threads each."
+  }
+}

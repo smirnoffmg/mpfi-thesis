@@ -1,0 +1,21 @@
+{
+  "id": "javohirtoshqorgonov/taxi-fare-prediction",
+  "id_no": 35736837,
+  "title": "Taxi fare prediction",
+  "code_file": "taxi-fare-prediction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:3ddeed23c2c0b927c3c80d676e0fe5babcff0c0e429aa1c445ff268897f1a087",
+  "machine_shape": "None"
+}

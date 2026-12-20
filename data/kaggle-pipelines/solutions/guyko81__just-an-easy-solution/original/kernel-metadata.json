@@ -1,0 +1,21 @@
+{
+  "id": "guyko81/just-an-easy-solution",
+  "id_no": 104372,
+  "title": "Just an easy solution",
+  "code_file": "just-an-easy-solution.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "allstate-claims-severity"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

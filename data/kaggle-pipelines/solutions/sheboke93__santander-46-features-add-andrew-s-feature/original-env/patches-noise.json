@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv', nrows=None)",
+   "pd.read_csv('/work/train_part.csv', nrows=None)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv', nrows=None)",
+   "pd.read_csv('/work/test_part.csv', nrows=None)"
+  ],
+  [
+   "        'metric': 'rmse',\n",
+   "        'metric': 'rmse',\n        'num_threads': 4,\n"
+  ],
+  [
+   "            early_stopping_rounds=100,\n            verbose_eval=50\n",
+   "            callbacks=[lgb.early_stopping(100), lgb.log_evaluation(50)]\n"
+  ],
+  [
+   "to_csv('reduced_set_submission.csv', index=False)",
+   "to_csv('/work/out/reduced_set_submission.csv', index=False)"
+  ],
+  [
+   "        'seed': 3,\n",
+   "        'seed': 4,\n"
+  ]
+ ]
+}

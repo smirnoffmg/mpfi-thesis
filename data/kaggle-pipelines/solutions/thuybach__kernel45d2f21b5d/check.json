@@ -1,0 +1,27 @@
+{
+ "competition": "bosch-production-line-performance",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout, 20 % of rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.613184,
+  "dummy": 0.5,
+  "status": "excluded",
+  "reason": "02.11 (h): copy of dainq1594/kernel1e8a711495, the earliest frame solution with the same structure"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.61318,
+  "noise_original": 0.0008,
+  "noise_adapter_pairs": {
+   "0-1": 0.0008,
+   "0-2": 0.0012,
+   "1-2": 0.001
+  },
+  "threshold": 0.0012,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: holdout probabilities differ by at most 5e-9 (adapter num_threads 1, original default; the original's probabilities pass through CSV); the same faron id-order features as dainq1594/kernel1e8a711495 with gaps filled by 0 and 20 other numeric columns, Id among the features; xgb.train with the default 10 rounds; StartTime from train_date joined at load, the author's zip over train/test date chunks split into two loops in both; the unseeded train_test_split feeds only the MCC threshold of the submission, seeded 0/1 in the original (01.11 (a)), not carried over (20.10/5); repeat with seed 0 gives identical predictions; none of the MSS columns is among the author's 20 features"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env, no compatibility patches needed (20.10/7); patches.json (author run), patches-noise.json (noise run), patches.md",
+ "holdout": "the competition's shared holdout, 600 of 3000 rows (20.10/2); RMSLE on every holdout row",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 2.53184,
+  "dummy": 3.02499,
+  "note": "FLAG zero-noise: the pipeline has no random step at the run's seed: the only random step is the author's train_test_split(test_size=0.5, random_state=56) (cell 6), a fixed split seed kept as written under the Seeds rule, and KNeighborsRegressor (defaults, exact search) and the scalers are deterministic; seeds 0, 1, 2 give identical predictions. FLAG ces-inert (partial): MSS columns production_companies and cast never reach the model (cell 4 keeps budget, original_language, popularity, runtime, status); probes with the whole column perturbed in training and holdout (mean/mode, zero_fill, gaussian_noise, and partial_missing, category_typo (screening only)) change 0 of 600 predictions. FLAG own-stat: cell 4 one-hot encodes the training part and the holdout apart and aligns them with an outer join (fill 0), so the column set depends on the holdout's categories; on our holdout no language is unseen in training (0 rows) and status is Released only (training: Released 2396, Rumored 4); the step touches no MSS column, so it neither damps nor carries a perturbation. Training filter: the model is fitted on the first half of the fixed split (1200 of 2400 training rows); the other half is only the author's printed validation. MSS budget reaches the model (standard-scaled); nothing raises on it (probe log): mean_imputation and zero_fill (constant column, StandardScaler scale 1) rmsle 2.77215, gaussian_noise doses 0.01-1.0 rmsle 2.52529-2.64143, partial_missing (screening only, NaN then the author's fillna(0)) 2.60176. 04.11 (j): the five-column feature list, fillna(0), test_size 0.5 and KNN defaults are the author's hand choices in cells 4 and 6. Scores: author's validation RMSLE 2.48536 (cell 6, reproduced by the adapter's val_rmsle_ to the last digit), holdout 2.53184, constant exp(mean log revenue) 3.02499. pandas 3 get_dummies returns bool columns instead of uint8; same values."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.53184,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact: max abs difference 0.0 between the adapter's seed-0 predictions (.npz) and the original's submission read with float_precision='round_trip'. Threshold 0 because the seed has no effect: no estimator takes a seed and the author's split seed 56 is fixed, so the original's noise run differs from the author run only in its output folder (the two submissions are byte-identical); this pipeline has no seed noise floor in CES."
+ }
+}

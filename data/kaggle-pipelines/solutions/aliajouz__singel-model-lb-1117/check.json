@@ -1,0 +1,27 @@
+{
+ "competition": "allstate-claims-severity",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 1) and patches-noise.json (xgboost seed 2)",
+ "holdout": "the competition's shared holdout, 20 % of rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 1133.637083,
+  "dummy": 1761.10275,
+  "review": "REVIEW: author code fails on any data in today's xgboost and needs a repair chosen here. l. 62 log(minmax_scale(cont13)) gives -inf at the column minimum (125 of 100000 rows, 28 in the holdout), which xgboost 3.4.1 refuses (check added by PR #6742, 04.03.2021; release unverified). Closest rule: 20.10/7 with 02.11 (e) (broken by a newer library on any data is a compatibility patch), which settles that a patch goes in but not which: -inf was replaced by the least float32 in the adapter and the original alike, keeping it the smallest value; how the author's 2016 xgboost split on -inf is unverified. Alternatives: missing=-inf (rows routed by the default direction) or exclusion as a base-run failure.",
+  "note": "Preprocessing fitted on training and holdout rows together (l. 43-89), as in the accepted eikedehling and rahulpawade (open question to the user): min-max scaling of cont1-cont14 (no minimum or maximum is set by holdout rows alone) and category codes by rank among values present in both parts (7 columns have values only in the holdout, in 15 holdout rows; they shift the codes of training values too). Hand-typed choices made on the full Kaggle train, transferred as written (04.11 j): the power/root/exp/log transform of each cont column (l. 50-63, from the author's EDA, not shown), shift 200 (l. 28), xgboost parameters and 362 rounds (l. 148-163, from tuning not shown), 5 folds (l. 23). The script is based on Faron's stacking starter (l. 4-5); not REVIEW by 02.11 (h). The author's xgboost seed 1 is the run's model seed; the fold seed 1 stays fixed. The CV MAE printed by the author is on his own out-of-fold split of the full train, not comparable; condition 3 is E71."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1133.637076,
+  "noise_original": 0.033383,
+  "noise_adapter_pairs": {
+   "0-1": 0.03165,
+   "0-2": 0.032205,
+   "1-2": 0.033383
+  },
+  "threshold": 0.033383,
+  "divergence": 2.6e-07,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match up to the CSV printing of the original's submission (median relative difference 2.6e-7, max 1.6e-6); the adapter at seed 2 matches the original's noise run as closely; repeat at seed 1 identical"
+ }
+}

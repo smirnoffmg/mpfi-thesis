@@ -1,0 +1,27 @@
+{
+  "competition": "GiveMeSomeCredit",
+  "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author's seeds), original-env/patches-noise.json (noise run), original-env/patches.md",
+  "holdout": "shared holdout of the competition (20.10/2), 20000 of 100000 rows, stratified, seed 20261020",
+  "carried_over": "submit.csv of cell 55, the last submission (21.10/1): the best of six GridSearchCV models by ROC AUC on the author's 10 % split; result.csv of the 250-tree boosting (cell 38) is the earlier submission and is not carried over",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "roc_auc",
+    "adapter": 0.86439,
+    "model": "BestOfSix: on our part GradientBoostingClassifier wins (validation AUC 0.86387 vs AdaBoost 0.85626, DecisionTree 0.84027, RandomForest 0.83624, XGBoost 0.83399, LogisticRegression 0.82050)",
+    "note": "FLAG ces-fails: partial_missing on each of the three MSS columns makes the run raise (ValueError: Input X contains NaN; LogisticRegression, GradientBoostingClassifier and AdaBoostClassifier refuse NaN, and the author fills gaps only in MonthlyIncome and NumberOfDependents, cell 9); zero_fill and Gaussian noise on each MSS column pass (checked on the 10000-row slice; the selected model then is GradientBoosting or AdaBoost). FLAG zero-noise: the seed threshold is 0 (see e71.note): no seed noise floor at the label level. FLAG own-stat: the holdout's MonthlyIncome (20.01 % of holdout rows missing) and NumberOfDependents (2.76 %) are filled with the holdout's own median (5415 vs 5333 on the training part; 0 vs 0), as the author fills cs-test with its own median (cell 9); neither is an MSS column, so the step neither damps nor carries an MSS perturbation. MSS columns: RevolvingUtilizationOfUnsecuredLines reaches the models as is; NumberOfTimes90DaysLate and NumberOfTime30-59DaysPastDueNotWorse reach them only through total_past_due = 30-59 + 2*60-89 + 3*90 and are then dropped (cell 14); no step on them raises on 0 or noise. 04.11 (j), chosen by the author on the full Kaggle train and typed in: the weights 1/2/3 of total_past_due and dropping the three counts (after the VIF of cell 13), median filling (after the distribution plots of cell 8), test_size 0.1 of the validation split, the empty grids of five models (their grids commented out, cells 44-47) and max_depth 3-7 of the tree (cell 48), and model choice by validation AUC (cell 55). Seeds rule: the author fixes the split (random_state 1234, cell 35) and RandomOverSampler (random_state 21, cell 37), both kept; xgboost's library default seed 0 is replaced by the run seed; GradientBoosting, RandomForest, AdaBoost and DecisionTree are unseeded by the author and take the run seed (01.11 a); LogisticRegression uses none. A GridSearchCV with an empty grid is fitted directly (its best_estimator_ is the refit whatever the CV fits give). The submitted model's class is chosen inside fit and can change under a perturbation. The kernel's metadata enables a GPU but no cell sets a GPU option (not 05.11 u). The Keras network (cells 56-57) is fitted after the last submission and never submits; it runs in the original only. No training filter; no leakage: the validation split and oversampling stay inside the training part. Author's title AUC 0.86721 is his Kaggle score; adapter 0.86439 on our holdout."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.86439,
+    "noise_original": 0.0,
+    "noise_adapter_pairs": {
+      "0-1": 0.0,
+      "0-2": 0.0,
+      "1-2": 0.0
+    },
+    "threshold": 0.0,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "exact match: the adapter's own pipeline at seed 0 (one extra fit) gives the original seed_a's submit.csv (read with float_precision='round_trip') to the last bit, max score difference 0.0, 0 of 20000 labels differ; at seed 1 it matches seed_b with max difference 0.0 too. All six validation AUCs agree with the original's printout, GradientBoosting is chosen in both. One model seed replays the author's run: at seed 0 the author's xgboost default seed 0 and the fixed seeds 0 of the unseeded models coincide. Threshold 0: between seeds 0 and 1 the scores differ by up to 0.0231 (original and adapter alike), but no label at the class share (1342 of 20000 positive; all 20000 scores nonzero, 16813 distinct, range 0.0344-0.9757, one row at the boundary score) changes. The chosen GradientBoostingClassifier has subsample 1.0 and max_features None, so its random_state only orders features when splits tie; the XGBoost, AdaBoost, LogisticRegression and DecisionTree validation AUCs do not move with the seed at all. Such a pipeline has no seed noise floor in CES. Run times: original 373 s and 345 s (user/real 1.10), adapter 22 s."
+  }
+}

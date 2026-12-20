@@ -1,0 +1,122 @@
+{
+ "skip_cells": [
+  3,
+  6,
+  7,
+  8,
+  11,
+  12,
+  13,
+  15,
+  17,
+  19,
+  21,
+  23,
+  25,
+  28,
+  32,
+  34,
+  36,
+  38,
+  40,
+  41,
+  42,
+  44,
+  45,
+  46,
+  48,
+  49,
+  51,
+  52,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  62,
+  87
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "pd.read_csv(\"../input/sample_submission.csv\")",
+   "pd.read_csv('/work/test_part.csv', usecols=['ID']).assign(target=0.0)"
+  ],
+  [
+   "sample_submission.to_csv('simple_lgbm_1.csv', index=False)",
+   "sample_submission.to_csv('/work/extra/simple_lgbm_1.csv', index=False)"
+  ],
+  [
+   "sample_submission.to_csv('blended_submission_2.csv', index=False)",
+   "sample_submission.to_csv('/work/extra/blended_submission_2.csv', index=False)"
+  ],
+  [
+   "sample_submission.to_csv('blended_submission_3.csv', index=False)",
+   "sample_submission.to_csv('/work/extra/blended_submission_3.csv', index=False)"
+  ],
+  [
+   "sample_submission.to_csv('blended_submission_4.csv', index=False)",
+   "sample_submission.to_csv('/work/out/blended_submission_4.csv', index=False)"
+  ],
+  [
+   "        num_boost_round = 400,\n        verbose_eval=True)",
+   "        num_boost_round = 400)"
+  ],
+  [
+   "num_boost_round = 400,verbose_eval=True)\n    \n    total_preds += ",
+   "num_boost_round = 400)\n    \n    total_preds += "
+  ],
+  [
+   "num_boost_round = 400,verbose_eval=True)\n    \n    total_preds_2 += ",
+   "num_boost_round = 400)\n    \n    total_preds_2 += "
+  ],
+  [
+   "num_boost_round = 400,verbose_eval=True)\n    \n    total_preds_3 += ",
+   "num_boost_round = 400)\n    \n    total_preds_3 += "
+  ],
+  [
+   "num_boost_round = 400,verbose_eval=True)\n    \n    total_preds_4 += ",
+   "num_boost_round = 400)\n    \n    total_preds_4 += "
+  ],
+  [
+   "num_boost_round = 400,verbose_eval=True)\n    \n    total_preds_5 += ",
+   "num_boost_round = 400)\n    \n    total_preds_5 += "
+  ],
+  [
+   "num_boost_round = 400,verbose_eval=True)\n    \n    total_preds_6 += ",
+   "num_boost_round = 400)\n    \n    total_preds_6 += "
+  ],
+  [
+   "num_boost_round = 400,verbose_eval=True)\n    \n    total_preds_7 += ",
+   "num_boost_round = 400)\n    \n    total_preds_7 += "
+  ],
+  [
+   "xgb.train(params, train, 1000, watchlist, ",
+   "xgb.train(params, train, 1000, evals=watchlist, "
+  ],
+  [
+   "xgb.train(params, train, 1500, watchlist, ",
+   "xgb.train(params, train, 1500, evals=watchlist, "
+  ],
+  [
+   "total_preds_8 += clf.predict(dtest, ntree_limit=clf.best_ntree_limit)/nr_splits\n    pred_oof = clf.predict(val, ntree_limit=clf.best_ntree_limit)",
+   "total_preds_8 += clf.predict(dtest, iteration_range=(0, clf.best_iteration + 1))/nr_splits\n    pred_oof = clf.predict(val, iteration_range=(0, clf.best_iteration + 1))"
+  ],
+  [
+   "total_preds_9 += clf.predict(dtest, ntree_limit=clf.best_ntree_limit)/nr_splits\n    pred_oof = clf.predict(val, ntree_limit=clf.best_ntree_limit)",
+   "total_preds_9 += clf.predict(dtest, iteration_range=(0, clf.best_iteration + 1))/nr_splits\n    pred_oof = clf.predict(val, iteration_range=(0, clf.best_iteration + 1))"
+  ]
+ ]
+}

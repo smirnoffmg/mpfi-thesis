@@ -1,0 +1,8 @@
+{
+ "competition": "talkingdata-mobile-user-demographics",
+ "e70": {
+  "status": "excluded",
+  "reason": "leakage (condition 11, 12.10/5): the model's last feature is the row's position in the Kaggle file, original/sparse-xgboost-leaky.py lines 93-97 (nvtr = trainrow/trn, nvtst = testrow/tst, stacked into Xtrain and Xtest), which the kernel title calls 'Leaky'. The position is an artefact of how the organiser ordered gender_age_train.csv and gender_age_test.csv, not a property of the device, and it does not exist for a device seen at prediction time (the argument of 12.10/12). Measured on gender_age_train.csv (74645 rows): the female share is 0.415 in the first tenth of the file and 0.278 in the last; group shares over 50 position bins, fitted on the shared 80 % part (seed 20261020), give holdout mlogloss 2.4017 against 2.4279 for the prior. Apart from this feature the script is the gblinear sparse XGBoost of anokas/sparse-xgboost-starter-2-26857 (hypothesis.md, 'Ход переноса'), with the same parameters (lines 105-112).",
+  "evidence": "row-position check run on gender_age_train.csv.zip: first/last tenth female share 0.41519/0.27796; position-bin smoothed group shares (prior weight 40) mlogloss 2.40172 vs prior 2.42791 on the 20.10/2 holdout"
+ }
+}

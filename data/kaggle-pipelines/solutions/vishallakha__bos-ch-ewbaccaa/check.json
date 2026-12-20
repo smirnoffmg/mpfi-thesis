@@ -1,0 +1,26 @@
+{
+ "competition": "bosch-production-line-performance",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seed 0), patches-noise.json (seed 1); input files built by build_inputs.py; patches.md",
+ "holdout": "the competition's shared holdout (20.10/2): 20000 of 100000 frame rows, stratified; the frame joined with 7 train_categorical and 6 train_date columns, StartTime and mindate of each part's own row",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.68184,
+  "dummy": 0.5,
+  "note": "FLAG ces-inert: none of the three MSS columns (L1_S24_F1316, L1_S25_F2877, L1_S24_F1255) reaches the model: the author reads only 15 listed train_numeric columns (l. 333-342); probe of the whole column perturbed in training and holdout together, 3 columns x (mean_imputation, zero_fill, gaussian_noise at 0.01/0.03/0.1/0.3/1.0 and the nine numeric candidates): 48 runs, max |score difference| 0.0 in every one, nothing raises (probe.log); category_typo not applicable to these float columns. FLAG own-stat: test_1-test_4 (l. 565-577) and mindate_id_diff(_reverse) (l. 91-102) are Id differences over training part and holdout sorted together; values unseen by the visible half are filled by the mean of the encoded column over the same rows (l. 183), on the holdout its own: share of holdout rows filled and holdout vs blind-training fill: categorical 0.886-0.9998 (fill 0.0091 vs 0.0091 for L1_S24_F1510), dates 0.574-0.577 (0.0070 vs 0.0066), StartTime 0.752 (0.0048 vs 0.0058), test_1 0.159 (0.0055 vs 0.0059), test_3 0.983 (0.0080 vs 0.0055); with no MSS column in the model these steps carry no perturbation. FLAG row-coupled: a holdout row's test_1-test_4 and mindate diffs are Id differences to neighbouring rows, holdout rows among them, and its unseen-value fill is the mean over the holdout rows. 05.11 (v): StartTime is filled in a zip over pairs of 35000-row chunks of the train and test date files (l. 554), which stops with the shorter file; on Kaggle (1183747 train, 1183748 test rows, 34 chunks each) every row is reached, on our parts (80000 and 20000 rows) the zip stops after one chunk and 45000 of 80000 training rows keep StartTime -1 (all 20000 holdout rows get theirs; 17 training and 14 holdout rows have no date at all, NaN); transferred as written. Training filter: the model fits on the 40000 odd rows of the training part (245 positives); the 40000 even rows only give the target means (l. 408-421), so half the training rows never reach the booster as rows. 02.11 (c): leave-one-out style target means from the training part's even rows encode its odd rows and the holdout; no holdout label reaches the model. Hand-typed (04.11 j): the 7 categorical, 6 date and 15 numeric column lists (l. 321-342), eta 0.06 (over 0.021), max_depth 7, colsample_bytree 0.81, min_child_weight 3, base_score 0.005, 60 rounds, early stopping 20, thresholds 0.2/0.3/0.4, chunk size 35000, all chosen outside the notebook on the full Kaggle train; the same categorical and numeric lists stand in scirpus/loo-template-for-low-memory (id_no 100917, later than this kernel's 99416, so not a source by id_no). 05.11 (l): the mindate rule (first date column per station, all of stations 24 and 25, l. 13-41) is credited in the code to raddar ('per raddar', l. 13); the Id-difference features test_1-test_4 are the competition's 'magic' feature, plain arithmetic on Id and start time; source kernel not named in the code. Seeds: params['seed'] = i with i = 0 typed by the author (l. 463), the run's seed replaces it, seed 0 is the author's run. The author submits labels at 0.2, 0.3 and 0.4 (the last file 0.40) to a ROC AUC scored task: the adapter returns the probabilities behind them (hard labels to a probability metric rule); label counts at 0.40: full seed 0 run 5 of 20000 positive, seed 1 run 4; the 8000-row smoke slice gave a single class, 0 positives of 20000 at all three thresholds (max probability 0.0244). The author prints only an MCC on its own training rows (0.3233 at seed 0 in our run), no validation score. library drift (05.11 s): old xgboost (2016) replaced the default metric by feval and stopped on the printed 6-digit MCC, and grew trees with the exact or approx method rather than today's hist (unverified, not run); at our data the run uses all 60 trees (best_iteration 59)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.68184,
+  "noise_original": 0.0022,
+  "noise_adapter_pairs": {
+   "0-1": 0.0022,
+   "0-2": 0.0026,
+   "1-2": 0.0028
+  },
+  "threshold": 0.0028,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact: the adapter's scores at seed 0 and the original's proba.csv (read with float_precision='round_trip') differ by 0.0 on all 20000 holdout rows, and so do adapter seed 1 and the original's noise run (seed 1), so seeds agree seed for seed; base run and repeat at seed 0 give identical labels and metric; feature columns keep the files' column order of the author's read_csv(usecols), which colsample_bytree depends on; eight compatibility patches, each after an error (patches.md)"
+ }
+}

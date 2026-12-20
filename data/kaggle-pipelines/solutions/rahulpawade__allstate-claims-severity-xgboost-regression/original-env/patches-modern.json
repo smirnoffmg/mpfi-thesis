@@ -1,0 +1,35 @@
+{
+ "skip_cells": [
+  8
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/allstate-claims-severity/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/allstate-claims-severity/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "df = df.drop(columns=[\"id\",\"loss\"],axis=1)",
+   "df = df.drop(columns=[\"id\",\"loss\"])"
+  ],
+  [
+   "x_train = d.iloc[:188318,:]",
+   "x_train = d.iloc[:len(train),:]"
+  ],
+  [
+   "x_test = d.iloc[188318:,:]",
+   "x_test = d.iloc[len(train):,:]"
+  ],
+  [
+   "f.to_csv(\"submission.csv\",index=False)",
+   "f.to_csv(\"/work/out/submission.csv\",index=False)"
+  ]
+ ]
+}

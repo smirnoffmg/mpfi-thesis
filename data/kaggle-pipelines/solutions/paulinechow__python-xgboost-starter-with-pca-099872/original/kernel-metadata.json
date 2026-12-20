@@ -1,0 +1,21 @@
+{
+  "id": "paulinechow/python-xgboost-starter-with-pca-099872",
+  "id_no": 106754,
+  "title": "Python XGBoost Starter with PCA 099872",
+  "code_file": "python-xgboost-starter-with-pca-099872.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bosch-production-line-performance"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

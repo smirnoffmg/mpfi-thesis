@@ -1,0 +1,22 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's run), patches-noise.json (noise run)",
+ "holdout": "the shared 20 % of the 100000-row frame (20.10/2), 20000 rows, RMSE on all of them",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmse",
+  "adapter": 5.81441,
+  "dummy": 10.00863,
+  "note": "FLAG ces-fails: zero_fill of pickup_datetime raises in the strict format of cell 5 (probe: ValueError time data \"__ces_missing__\" doesn't match format \"%Y-%m-%d %H:%M\"); mean_imputation and zero_fill of dropoff_longitude and dropoff_latitude empty the training part through the author's box filter of cell 7 (column means -72.519 and 39.928 lie outside -75..-73 and 40..42; probe: ValueError With n_samples=0 ... train set will be empty, from train_test_split of cell 15). Nothing else raises in the probes (whole column): pickup_datetime mean_imputation, gaussian_noise at 0.1 and 1.0; the coordinates' gaussian_noise at 0.01, 0.1 and 1.0; partial_missing on all three (screening only); category_typo on pickup_datetime (screening only) changes nothing, since the 16-character cut of cell 5 removes the swapped 'utc~'. MSS columns: pickup_datetime is parsed with a strict format (cell 5) and sets the training NaT drop (cell 7); dropoff_longitude and dropoff_latitude set the training box filter (cell 7); all three reach the model. Seeds: train_test_split (cell 15) and BayesianOptimization (cell 18) unseeded by the author, seeded with the run's seed (01.11 a); xgboost's booster seed and xgb.cv's fold seed are library defaults (0), replaced by the run's seed, so seed 0 replays the author's defaults. 04.11 (j): the box of cell 7 (longitude -75..-73, latitude 40..42, passengers 0..8, fare 0..250), the search bounds and settings of cells 17-18 (max_depth 3-7, gamma 0-1, colsample_bytree 0.3-0.9, eta 0.1, subsample 0.8, 100 rounds, 3 folds, 3+5 points) and 250 rounds of cell 22, all chosen by the author on the Kaggle train; 05.11 (q): the centre and airport coordinates of cell 11 (NYC, JFK, EWR, LGA), typed external facts, the airport idea credited to the kernel breemen/nyc-taxi-fare-data-exploration. 05.11 (v): nrows=2_000_000 of cell 3 is a no-op on our 80000-row part (on Kaggle it read the first 2M of ~55M rows). The training filter keeps 78305 of 80000 rows (drops 2.1 %); the holdout is not filtered, as the author's test is not (19602 of 20000 holdout rows in the box: RMSE 4.400 there, 27.303 outside; the author's printed validation RMSE on the cleaned quarter is 4.117 here; a constant at the training mean gives 10.009). The final booster uses only the three searched settings (cell 20), every other one the xgboost default (eta 0.3): transferred as written. library drift (05.11 s): bayes_opt 3.4 replaces the author's 0.x (GP and acquisition optimiser) and xgboost 3.4 trains with tree_method hist where the 2018 default was exact/approx (unverified). kernel-metadata has enable_gpu, but no GPU setting is in the code: not 05.11 (u)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 5.81441,
+  "noise_original": 0.0465,
+  "noise_adapter": 0.0605,
+  "threshold": 0.0605,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact: adapter seed 0 and the original's author run agree to the last bit (max abs difference 0.0 on 20000 rows, submission read with float_precision='round_trip'); adapter seed 1 and the noise run also differ by 0.0, so adapter and original agree seed for seed. Repeat of seed 0: predictions identical. Timing slice (10000 training rows): adapter and original also identical, validation RMSE 4.32895 printed by both."
+ }
+}

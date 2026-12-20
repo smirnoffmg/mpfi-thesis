@@ -1,0 +1,29 @@
+{
+  "id": "anuragbagadi/detecting-the-higgs-boson-using-rnn",
+  "id_no": 14905463,
+  "title": "Detecting the Higgs Boson using RNN",
+  "code_file": "detecting-the-higgs-boson-using-rnn.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "rnn",
+    "deep learning",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn",
+    "tensorflow"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "higgs-boson"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:5831c200326312de2750f7baf9989ca02aec0850a65df0d8ce1a044c4e351aaf",
+  "machine_shape": "None"
+}

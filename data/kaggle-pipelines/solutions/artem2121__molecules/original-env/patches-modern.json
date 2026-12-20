@@ -1,0 +1,57 @@
+{
+ "skip_cells": [
+  3,
+  6,
+  11,
+  13,
+  16,
+  18,
+  20,
+  22,
+  23,
+  24,
+  25,
+  27,
+  28,
+  29,
+  30,
+  33,
+  34,
+  35,
+  36
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt #для визуализации\nimport seaborn as sns #для визуализации\n",
+   ""
+  ],
+  [
+   "plt.style.use('seaborn')",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/bioresponse/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/bioresponse/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "bm = pd.read_csv('/kaggle/input/bioresponse/svm_benchmark.csv')",
+   ""
+  ],
+  [
+   "model = linear_model.LogisticRegression(penalty=penalty,",
+   "model = linear_model.LogisticRegression(penalty=None if penalty == 'none' else penalty,"
+  ],
+  [
+   "linear_model.LogisticRegression(**study.best_params,random_state=random_state, )",
+   "linear_model.LogisticRegression(**{**study.best_params, 'penalty': None if study.best_params['penalty'] == 'none' else study.best_params['penalty']},random_state=random_state, )"
+  ],
+  [
+   "submit.to_csv('submit.csv', index=None)",
+   "submit.to_csv('/work/out/submit.csv', index=None)"
+  ]
+ ]
+}

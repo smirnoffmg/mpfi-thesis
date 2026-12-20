@@ -1,0 +1,7 @@
+{
+ "competition": "mercedes-benz-greener-manufacturing",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step (hypothesis.md, exclusion reasons; 05.11 aa). The only model, fitted and submitted, is a bare tensorflow.keras Sequential network (original/using-deep-learning.ipynb cells 26-31: Dense 16-8-1, MAE loss, adam, 18 epochs; predict in cell 36, submission in cells 38-40); there is no other model in the notebook and no sklearn-compatible wrapper such as skorch."
+ }
+}

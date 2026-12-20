@@ -1,0 +1,21 @@
+{
+  "id": "kinsiangchia/bnp-claim-mgmt-catb",
+  "id_no": 27849871,
+  "title": "BNP Claim Mgmt (CatB)",
+  "code_file": "bnp-claim-mgmt-catb.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bnp-paribas-cardif-claims-management"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:d9d5312f31b4a40782b19a219c8b2a3fef6f62863d330cae84fb1a5627cb137b",
+  "machine_shape": "None"
+}

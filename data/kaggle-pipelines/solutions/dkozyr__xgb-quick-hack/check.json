@@ -1,0 +1,25 @@
+{
+ "competition": "bnp-paribas-cardif-claims-management",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed), patches-noise.json (seed 1)",
+ "holdout": "the competition's shared holdout, 20 % of rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.76251,
+  "note": "Hand-typed lists: the 17 categorical columns (l. 9) are the table's text columns; v22 and v91 dropped by hand (l. 19-20), as in the accepted khaledfayed/xgb-quick-hack1 of the same competition. Hyperparameters typed in by hand (l. 71-82); the script shows no search. No preprocessing is fitted on the test rows: the mode and the DictVectorizer come from the training rows, gaps become -100 on both."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.76251,
+  "noise_original": 0.0412,
+  "noise_adapter_pairs": {
+   "0-1": 0.0412,
+   "0-2": 0.0409,
+   "1-2": 0.042
+  },
+  "threshold": 0.042,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match"
+ }
+}

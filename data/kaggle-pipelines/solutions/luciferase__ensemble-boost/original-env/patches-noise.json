@@ -1,0 +1,52 @@
+{
+ "replace": [
+  [
+   "sys.path.append('../input')",
+   "sys.path.append('/work/')"
+  ],
+  [
+   "pd.read_csv(\"../input/training.csv\")",
+   "pd.read_csv(\"/work/train_full.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "pd.read_csv('../input/check_agreement.csv')",
+   "pd.read_csv('/work/check_agreement.csv')"
+  ],
+  [
+   "pd.read_csv('../input/check_correlation.csv')",
+   "pd.read_csv('/work/check_correlation.csv')"
+  ],
+  [
+   "n_jobs=-1, criterion=\"entropy\", \n      oob_score",
+   "n_jobs=4, criterion=\"entropy\", \n      oob_score"
+  ],
+  [
+   "submission.to_csv(\"xgboost_submission.csv\", index=False)",
+   "submission.to_csv(\"/work/seed_b/xgboost_submission.csv\", index=False)"
+  ],
+  [
+   "submission.to_csv(\"ub_xgboost_submission.csv\", index=False)",
+   "submission.to_csv(\"/work/ub_b/ub_xgboost_submission.csv\", index=False)"
+  ],
+  [
+   "from sklearn.grid_search import GridSearchCV",
+   "from sklearn.model_selection import GridSearchCV"
+  ],
+  [
+   "from sklearn.cross_validation import *",
+   "from sklearn.model_selection import KFold, StratifiedKFold, cross_val_score, train_test_split"
+  ],
+  [
+   "class_weight = \"subsample\"",
+   "class_weight = \"balanced_subsample\""
+  ],
+  [
+   "\"seed\": 1}\n\nnum_trees=600",
+   "\"seed\": 2}\n\nnum_trees=600"
+  ]
+ ]
+}

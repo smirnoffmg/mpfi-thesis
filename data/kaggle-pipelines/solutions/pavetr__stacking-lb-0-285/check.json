@@ -1,0 +1,7 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step, and leakage (condition 11, 12.10/5; 02.11 (f)). The submission the author names (original/stacking-lb-0-285.ipynb, cells counted from 0: cell 24 '# The final submission', cell 25 writes rank_avg.csv.gz) is the rank average of cell 23 over seven models, so under 21.10/1 the named submission is transferred and none of its parts can be dropped. Part 'dnn' is a tensorflow tf.contrib.learn DNNClassifier, hidden_units [150,150,150], 40000 steps (cell 13), with no sklearn-compatible step. Part 'gp' (cell 10 heading names kernel scirpus/big-gp; cell 11, functions GPI and GPII on lines 17-826 of the cell) is a genetic program typed in as fixed formulas with evolved constants such as v['0'] = -3.274750. It was fitted outside the notebook on the full Kaggle train, which contains our holdout. An artefact fitted on data is (f) under 05.11 (l). Cell 1 also decodes ps_car_13 as (ps_car_13^2 * 48400).round(0), a reconstruction found by studying Kaggle data, which is (f) under 05.11 (l) too. Not run: excluded at screening."
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "replace": [
+  [
+   "        best_proba, best_mcc, y_pred = eval_mcc(train.Response,",
+   "        best_proba, best_mcc, y_pred = eval_mcc(train.Response.values,"
+  ],
+  [
+   "clf.predict(dvisibletrain, ntree_limit=limit)",
+   "clf.predict(dvisibletrain, iteration_range=(0, limit))"
+  ],
+  [
+   "clf.predict(dtest, ntree_limit=limit)",
+   "clf.predict(dtest, iteration_range=(0, limit))"
+  ],
+  [
+   "                        feval=mcc_eval,",
+   "                        custom_metric=mcc_eval,"
+  ],
+  [
+   "            blindtraindata.loc[:, col] = LeaveOneOut(",
+   "            blindtraindata[col] = LeaveOneOut("
+  ],
+  [
+   "            testdata.loc[:, col] = LeaveOneOut(",
+   "            testdata[col] = LeaveOneOut("
+  ],
+  [
+   "                 on=columnName,\n                 left_index=True)['Response']",
+   "                 on=columnName)['Response']"
+  ],
+  [
+   "    train[\"StartTime\"] = -1\n    test[\"StartTime\"] = -1\n    train[\"FinishTime\"] = -1\n    test[\"FinishTime\"] = -1\n    train[\"Duration\"] = -1\n    test[\"Duration\"] = -1\n",
+   "    train[\"StartTime\"] = -1.0\n    test[\"StartTime\"] = -1.0\n    train[\"FinishTime\"] = -1.0\n    test[\"FinishTime\"] = -1.0\n    train[\"Duration\"] = -1.0\n    test[\"Duration\"] = -1.0\n"
+  ],
+  [
+   "from sklearn.cross_validation import StratifiedKFold",
+   "from sklearn.model_selection import StratifiedKFold"
+  ],
+  [
+   "DATA_DIR = \"../input/\"",
+   "DATA_DIR = \"/work/input/\""
+  ],
+  [
+   "def get_date_features():\n    directory = '../input/'",
+   "def get_date_features():\n    directory = '/work/input/'"
+  ],
+  [
+   "def get_mindate():\n    directory = '../input/'",
+   "def get_mindate():\n    directory = '/work/input/'"
+  ],
+  [
+   "                  'train_ex.csv',",
+   "                  '/work/train_ex.csv',"
+  ],
+  [
+   "                 'test_ex.csv',",
+   "                 '/work/test_ex.csv',"
+  ],
+  [
+   "train.to_csv('train_ex.csv', Index=False)",
+   "train.to_csv('/work/train_ex.csv')"
+  ],
+  [
+   "test.to_csv('test_ex.csv', Index=False)",
+   "test.to_csv('/work/test_ex.csv')"
+  ],
+  [
+   "params['lambda'] = 5\n",
+   "params['lambda'] = 5\n    params['nthread'] = 4  # E71: thread cap, other runs share the machine\n"
+  ],
+  [
+   "        params['seed'] = i\n",
+   "        params['seed'] = i\n"
+  ],
+  [
+   "df[['Id', 'Response']].to_csv(\"{0}-{1}.csv\".format(filename, count1), index=False)",
+   "df[['Id', 'Response']].to_csv(\"/work/sub_a/{0}-{1}.csv\".format(filename, count1), index=False)"
+  ],
+  [
+   "    resultsToCsv('xgbsubmission20',",
+   "    pd.DataFrame({'Id': test.Id.values, 'proba': testpredictions/folds}).to_csv('/work/seed_a/proba.csv', index=False, float_format='%.17g')\n    resultsToCsv('xgbsubmission20',"
+  ]
+ ]
+}

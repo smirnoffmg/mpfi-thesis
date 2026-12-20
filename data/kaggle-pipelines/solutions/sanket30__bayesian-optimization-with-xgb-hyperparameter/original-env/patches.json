@@ -1,0 +1,31 @@
+{
+ "skip_cells": [
+  24
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv',nrows=2_000_000, usecols=[1,2,3,4,5,6,7])",
+   "pd.read_csv('train_part.csv',nrows=2_000_000, usecols=[1,2,3,4,5,6,7])"
+  ],
+  [
+   "from lightgbm import LGBMRegressor\nimport lightgbm as lgb\nfrom bayes_opt import BayesianOptimization\n",
+   ""
+  ],
+  [
+   "df['fare_amount'], test_size=0.25)",
+   "df['fare_amount'], test_size=0.25, random_state=0)"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "holdout.to_csv('submission.csv', index=False)",
+   "holdout.to_csv('out/submission.csv', index=False)"
+  ]
+ ]
+}

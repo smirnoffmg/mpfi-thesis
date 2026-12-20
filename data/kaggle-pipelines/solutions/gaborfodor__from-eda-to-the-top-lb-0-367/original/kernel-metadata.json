@@ -1,0 +1,28 @@
+{
+  "id": "gaborfodor/from-eda-to-the-top-lb-0-367",
+  "id_no": 316095,
+  "title": "From EDA to the Top (LB 0.367)",
+  "code_file": "from-eda-to-the-top-lb-0-367.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "advanced",
+    "xgboost",
+    "geospatial analysis",
+    "feature engineering"
+  ],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

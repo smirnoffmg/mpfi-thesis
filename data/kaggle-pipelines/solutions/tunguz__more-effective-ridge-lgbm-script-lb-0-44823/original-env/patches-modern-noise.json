@@ -1,0 +1,44 @@
+{
+ "replace": [
+  [
+   "pd.read_table('../input/train.tsv', engine='c')",
+   "pd.read_csv('/work/train_part.csv', engine='c')"
+  ],
+  [
+   "pd.read_table('../input/test.tsv', engine='c')",
+   "pd.read_csv('/work/test_part.csv', engine='c').rename(columns={'train_id': 'test_id'})"
+  ],
+  [
+   "submission.to_csv(\"submission_lgbm_ridge_5.csv\", index=False)",
+   "submission.to_csv(\"/work/out/submission_lgbm_ridge_5.csv\", index=False)"
+  ],
+  [
+   "    dataset['category_name'].fillna(value='missing', inplace=True)",
+   "    dataset['category_name'] = dataset['category_name'].fillna(value='missing')"
+  ],
+  [
+   "    dataset['brand_name'].fillna(value='missing', inplace=True)",
+   "    dataset['brand_name'] = dataset['brand_name'].fillna(value='missing')"
+  ],
+  [
+   "    dataset['item_description'].fillna(value='missing', inplace=True)",
+   "    dataset['item_description'] = dataset['item_description'].fillna(value='missing')"
+  ],
+  [
+   "                                          sparse=True).values)",
+   "                                          sparse=False).values.astype(float))"
+  ],
+  [
+   "num_boost_round=3200, verbose_eval=100)",
+   "num_boost_round=3200)"
+  ],
+  [
+   "        'metric': 'RMSE',\n    }",
+   "        'metric': 'RMSE',\n        'seed': 1,\n    }"
+  ],
+  [
+   "random_state=205)",
+   "random_state=206)"
+  ]
+ ]
+}

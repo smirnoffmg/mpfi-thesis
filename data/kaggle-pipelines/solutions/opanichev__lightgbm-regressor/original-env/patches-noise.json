@@ -1,0 +1,32 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('../train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('../test_part.csv')"
+  ],
+  [
+   "ss = pd.read_csv('../input/sample_submission.csv')\n",
+   ""
+  ],
+  [
+   "train.drop(['id', 'pickup_datetime', 'dropoff_datetime', 'store_and_fwd_flag', 'trip_duration'], axis=1)",
+   "train.drop(['id', 'pickup_datetime', 'store_and_fwd_flag', 'trip_duration'], axis=1)"
+  ],
+  [
+   "    'verbose': 0, \n    'early_stopping_round': 20}",
+   "    'verbose': 0}"
+  ],
+  [
+   "model = lgb.train(params, d_train, n_estimators, watchlist, verbose_eval=1)",
+   "model = lgb.train(params, d_train, n_estimators, watchlist, callbacks=[lgb.log_evaluation(1)])"
+  ],
+  [
+   "test_size=0.10, random_state=i)",
+   "test_size=0.10, random_state=i + 5)"
+  ]
+ ]
+}

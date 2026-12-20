@@ -1,0 +1,83 @@
+{
+ "skip_cells": [
+  2,
+  3,
+  4,
+  5,
+  7,
+  9,
+  10,
+  11,
+  12,
+  13,
+  16,
+  23,
+  24,
+  29,
+  30,
+  31,
+  32
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "print(check_output([\"ls\", \"../input\"]).decode(\"utf8\"))",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"../train_part.csv\")"
+  ],
+  [
+   "sns.countplot(y=\"OutcomeType\",data=df,hue=\"SexuponOutcome\")",
+   ""
+  ],
+  [
+   "plt.figure(figsize=(17,6))\ndf[\"OutcomeType\"].groupby(df[\"DateTime\"]).count().plot(kind=\"line\")",
+   ""
+  ],
+  [
+   "from __future__ import division",
+   ""
+  ],
+  [
+   "df.drop([\"OutcomeType\",\"OutcomeSubtype\",\"AgeuponOutcome\",\"AnimalID\",\"Name\"],axis=1)",
+   "df.drop([\"OutcomeType\",\"AgeuponOutcome\",\"AnimalID\",\"Name\"],axis=1)"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"../test_part.csv\")"
+  ],
+  [
+   "IDtest=tt[\"ID\"]",
+   "IDtest=tt[\"AnimalID\"]"
+  ],
+  [
+   "Xtest=tt.drop([\"ID\",\"Name\"],axis=1)",
+   "Xtest=tt.drop([\"AnimalID\",\"Name\"],axis=1)"
+  ],
+  [
+   "rf2 = RandomForestClassifier(n_estimators=1000)",
+   "rf2 = RandomForestClassifier(n_estimators=1000, random_state=0)"
+  ],
+  [
+   "Xtest2 = Xtest.drop([\"Breed\",\"Color\"],axis=1);",
+   "Xtest2 = Xtest.drop([\"Breed\",\"Color\"],axis=1).rename(columns={\"AgeCat\": \"Agecat\"});"
+  ],
+  [
+   "filewrite.writerow([\"ID\",\"Adoption\",\"Died\",\"Euthanasia\",\"Return_to_owner\",\"Transfer\"])",
+   "filewrite.writerow([\"ID\",\"Adoption\",\"Died\",\"Euthanasia\",\"Return_to_owner\",\"Transfer\",\"OutcomeType\"])"
+  ],
+  [
+   "ytestproba2[i,3],ytestproba2[i,4]])",
+   "ytestproba2[i,3],ytestproba2[i,4],yfin2[i]])"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "competition": "prudential-life-insurance-assessment",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the script's only model is a Keras Sequential network built by the author's NN wrapper (lines 10-43: Dense 128 + sigmoid + BatchNormalization + Dropout 0.75, Dense 64 + sigmoid + BatchNormalization + Dropout 0.75, Dense 1; glorot_normal init, MAE loss, adadelta, 5 epochs, batch 32; built at line 125, fitted at line 128), whose rounded and clipped output is the submission (lines 131-136); sklearn supplies only StandardScaler (pdStandardScaler, lines 45-58), there is no sklearn/xgboost/lightgbm/catboost model in the script; same reason as the Keras networks excluded in talkingdata (draws.csv)"
+ }
+}

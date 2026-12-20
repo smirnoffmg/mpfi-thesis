@@ -1,0 +1,8 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step (hypothesis.md, E70 exclusion reasons; 05.11 aa). The only submitted model is a Keras functional Model with Embedding inputs for 13 _cat columns plus a Dense branch for the rest (build_embedding_network, original/entity-embedding-neural-net.py lines 45-146), compiled and fitted directly with NN.fit on a list of per-column input arrays (lines 227-228), 8 folds x 3 runs averaged into NN_EntityEmbed_10fold-sub.csv (lines 241-247); no scikit-learn, xgboost, lightgbm or catboost model and no sklearn wrapper (skorch, KerasClassifier) anywhere, so no part of the submission can be transferred. Not run.",
+  "note": "Kernel metadata enables a GPU (NvidiaTeslaT4); StratifiedKFold(random_state=231) is the only sklearn step and is not a model."
+ }
+}

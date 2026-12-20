@@ -1,0 +1,56 @@
+{
+ "replace": [
+  [
+   "pd.read_table('../input/train.tsv', engine='c')",
+   "pd.read_table('train_part.tsv', engine='c')"
+  ],
+  [
+   "pd.read_table('../input/test.tsv', engine='c')",
+   "pd.read_table('test_part.tsv', engine='c')"
+  ],
+  [
+   "submission.to_csv(\"submission_wordbatch_ftrl_fm_lgb.csv\", index=False)",
+   "submission.to_csv(\"out/submission_wordbatch_ftrl_fm_lgb.csv\", index=False)"
+  ],
+  [
+   "    dataset['general_cat'].fillna(value='missing', inplace=True)",
+   "    dataset['general_cat'] = dataset['general_cat'].fillna(value='missing')"
+  ],
+  [
+   "    dataset['subcat_1'].fillna(value='missing', inplace=True)",
+   "    dataset['subcat_1'] = dataset['subcat_1'].fillna(value='missing')"
+  ],
+  [
+   "    dataset['subcat_2'].fillna(value='missing', inplace=True)",
+   "    dataset['subcat_2'] = dataset['subcat_2'].fillna(value='missing')"
+  ],
+  [
+   "    dataset['brand_name'].fillna(value='missing', inplace=True)",
+   "    dataset['brand_name'] = dataset['brand_name'].fillna(value='missing')"
+  ],
+  [
+   "    dataset['item_description'].fillna(value='missing', inplace=True)",
+   "    dataset['item_description'] = dataset['item_description'].fillna(value='missing')"
+  ],
+  [
+   "                                          sparse=True).values)",
+   "                                          sparse=False).values.astype(float))"
+  ],
+  [
+   "early_stopping_rounds=1000, verbose_eval=1000)",
+   "callbacks=[lgb.early_stopping(1000), lgb.log_evaluation(1000)])"
+  ],
+  [
+   "D_fm=200, e_noise=0.0001, iters=15, inv_link=\"identity\", threads=4)",
+   "D_fm=200, e_noise=0.0001, iters=15, inv_link=\"identity\", threads=4, seed=1)"
+  ],
+  [
+   "    model.fit(train_X, train_y)\n    print('[{}] Train ridge v2",
+   "    model.fit(train_X, train_y, seed=1)\n    print('[{}] Train ridge v2"
+  ],
+  [
+   "        'data_random_seed': 1,",
+   "        'data_random_seed': 2,\n        'feature_fraction_seed': 3,\n        'bagging_seed': 4,"
+  ]
+ ]
+}

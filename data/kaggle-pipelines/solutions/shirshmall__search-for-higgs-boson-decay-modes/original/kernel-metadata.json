@@ -1,0 +1,21 @@
+{
+  "id": "shirshmall/search-for-higgs-boson-decay-modes",
+  "id_no": 29721445,
+  "title": "Search for Higgs Boson Decay Modes",
+  "code_file": "search-for-higgs-boson-decay-modes.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "higgs-boson"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:ffbd8bdcbacbc07730641a7e29d358000805642a5408ced300093e9facfc427e",
+  "machine_shape": "None"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "scirpus/python-xgb-lb-41047",
+  "id_no": 53541,
+  "title": "Python XGB (LB 0.841047)",
+  "code_file": "python-xgb-lb-41047.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-customer-satisfaction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

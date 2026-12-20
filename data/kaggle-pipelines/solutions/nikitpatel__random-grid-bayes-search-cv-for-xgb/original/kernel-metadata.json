@@ -1,0 +1,26 @@
+{
+  "id": "nikitpatel/random-grid-bayes-search-cv-for-xgb",
+  "id_no": 1400645,
+  "title": "Random/Grid/Bayes -Search- CV for XGB  \u267b\ufe0f\u267b\ufe0f ",
+  "code_file": "random-grid-bayes-search-cv-for-xgb.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "xgboost",
+    "classification",
+    "feature engineering",
+    "social issues and advocacy"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "costa-rican-household-poverty-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:0d45942ef07f876f60dcac4ce82814354f7869e6cfb920caf8fc121ca930d281",
+  "machine_shape": "NvidiaTeslaT4"
+}

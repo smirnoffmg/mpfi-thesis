@@ -1,0 +1,16 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('../train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('../test_part.csv')"
+  ],
+  [
+   "if train[c].dtype == 'object':",
+   "if train[c].dtype == 'object' or pd.api.types.is_string_dtype(train[c]):"
+  ]
+ ]
+}

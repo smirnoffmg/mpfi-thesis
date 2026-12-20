@@ -1,0 +1,25 @@
+{
+ "competition": "prudential-life-insurance-assessment",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "a fifth of the rows, stratified by Response (20.10/2)",
+ "carried_over": "the notebook's only submission (cell 78): a LogisticRegression stack over out-of-fold probabilities of three ordinal models (SGD, XGBoost, skorch/torch MLP), each tuned by TuneSearchCV with hyperopt, after an IsolationForest outlier filter",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "quadratic_kappa",
+  "adapter": 0.52137
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.52137,
+  "noise_original": 0.2111,
+  "noise_adapter_pairs": {
+   "0-1": 0.2201,
+   "0-2": 0.3013,
+   "1-2": 0.2805
+  },
+  "threshold": 0.3013,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 2022 (config['random_state'] drives IsolationForest, every model, TuneSearchCV, the stack's KFold and the logistic regression); the original's noise run (random_state 2023) gives kappa 0.53290. Torch is unseeded by the author and is seeded before every network fit in both, per 01.11 (a). Compatibility shims, the same in adapter and original: tune-sklearn 0.5.0 on Ray 2.40 (stub for the removed ray.tune.search.skopt, fit_params -> params for cross_validate, Ray local mode), SGD loss 'log' -> 'log_loss', OMP_NUM_THREADS=1 (torch's and xgboost's two libomp copies segfault together on macOS), no plotly. The skipped random-forest search (cell 58) does not enter the stack. Preprocessing is fitted over training and holdout rows together, as the author concatenates train and test (unlabelled). Two adapter runs at seed 2022 give identical predictions; one run takes about 18-26 min on one core. The network is a torch MLP wrapped in skorch's sklearn-compatible NeuralNetClassifier, transferred because the E70 exclusion names only networks without an sklearn-compatible step."
+ }
+}

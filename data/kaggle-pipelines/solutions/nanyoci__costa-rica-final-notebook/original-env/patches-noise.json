@@ -1,0 +1,91 @@
+{
+ "skip_cells": [
+  34
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "train = pd.read_csv(\"../input/costa-rican-household-poverty-prediction/train.csv\")\ntest = pd.read_csv(\"../input/costa-rican-household-poverty-prediction/test.csv\")",
+   "train = pd.read_csv(\"/work/train_part.csv\")\ntest = pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "original_test = pd.read_csv(\"../input/costa-rican-household-poverty-prediction/test.csv\")",
+   "original_test = pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "test_final.to_csv(r'test_final_v1.csv', index = False)",
+   "test_final.to_csv(r'/work/out/test_final_v1.csv', index = False)"
+  ],
+  [
+   "train_final.to_csv(r'train_final_v1.csv', index = False)",
+   "train_final.to_csv(r'/work/out/train_final_v1.csv', index = False)"
+  ],
+  [
+   "train_test.to_csv(r'train_test.csv', index = False)",
+   "train_test.to_csv(r'/work/out/train_test.csv', index = False)"
+  ],
+  [
+   "submission.to_csv(\"submission.csv\", index = False)",
+   "submission.to_csv(\"/work/out/submission.csv\", index = False, float_format='%.17g')"
+  ],
+  [
+   "xgb.XGBClassifier(random_state=217, n_jobs=-1)",
+   "xgb.XGBClassifier(random_state=317, n_jobs=4)"
+  ],
+  [
+   "RandomForestClassifier(random_state=217, n_jobs=-1)",
+   "RandomForestClassifier(random_state=317, n_jobs=4)"
+  ],
+  [
+   "lgb.LGBMClassifier(random_state = 217, n_jobs=-1)",
+   "lgb.LGBMClassifier(random_state = 317, n_jobs=4)"
+  ],
+  [
+   "xgb.XGBClassifier(random_state=217+i, n_jobs=-1, **xgb_opt_parameters)",
+   "xgb.XGBClassifier(random_state=317+i, n_jobs=4, **xgb_opt_parameters)"
+  ],
+  [
+   "RandomForestClassifier(random_state=217+i, n_jobs=-1, **rf_opt_parameters)",
+   "RandomForestClassifier(random_state=317+i, n_jobs=4, **rf_opt_parameters)"
+  ],
+  [
+   "lgb.LGBMClassifier(random_state=217+i, n_jobs=-1, **lgb_opt_parameters)",
+   "lgb.LGBMClassifier(random_state=317+i, n_jobs=4, **lgb_opt_parameters)"
+  ],
+  [
+   "train_test = train.append(test, ignore_index = True)",
+   "train_test = pd.concat([train, test], ignore_index = True)"
+  ],
+  [
+   "train_test['num_over_18'] = train_test[train_test.age >= 18].groupby('idhogar').transform(\"count\")",
+   "train_test['num_over_18'] = train_test[train_test.age >= 18].groupby('idhogar').transform(\"count\").iloc[:, 0]"
+  ],
+  [
+   "xgb_fit_params={\"early_stopping_rounds\":500,",
+   "# xgboost 2+: early stopping and the metric are set on the estimator, and a custom metric takes\n# (y_true, y_pred); labels of multi:softmax become one-hot rows, so the author's argmax returns them.\nclass _Truth:\n    def __init__(self, y): self.y = y\n    def get_label(self): return self.y\ndef _xgb_metric(y_true, y_pred):\n    y_pred = np.asarray(y_pred)\n    if y_pred.ndim == 1:\n        y_pred = np.eye(4)[y_pred.astype(int)]\n    return evaluate_macroF1_xgb(y_pred, _Truth(np.asarray(y_true)))[1]\ndef _xgb_fit(estimator, *args, **fit_params):\n    fit_params = dict(fit_params)\n    fit_params.pop(\"eval_metric\")\n    estimator.set_params(early_stopping_rounds=fit_params.pop(\"early_stopping_rounds\"), eval_metric=_xgb_metric)\n    return estimator.fit(*args, **fit_params)\n\nxgb_fit_params={\"early_stopping_rounds\":500,"
+  ],
+  [
+   "model = xgb_.fit(train_X, train_y,",
+   "model = _xgb_fit(xgb_, train_X, train_y,"
+  ],
+  [
+   "\n    xgb_.fit(train_X, train_y,",
+   "\n    _xgb_fit(xgb_, train_X, train_y,"
+  ],
+  [
+   "lgb_fit_params={\"early_stopping_rounds\":500,",
+   "lgb_fit_params={\"callbacks\": [lgb.early_stopping(500, verbose=False)],  # LightGBM 4: early stopping as a callback"
+  ],
+  [
+   "\"eval_metric\" : evaluate_macroF1_lgb, \n                'verbose': False,\n",
+   "\"eval_metric\" : evaluate_macroF1_lgb,   # LightGBM 4: fit() no longer takes verbose\n"
+  ],
+  [
+   "np.random.seed(seed=217)",
+   "np.random.seed(seed=317)"
+  ]
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "data = train_df.append(test_df)",
+   "data = pd.concat([train_df, test_df])"
+  ],
+  [
+   "train_test_split(X, Y)",
+   "train_test_split(X, Y, random_state=1)"
+  ],
+  [
+   "XGBRegressor(nthread=-1)",
+   "XGBRegressor(nthread=4, random_state=1)"
+  ],
+  [
+   "joined.to_csv(\"mercedes.csv\", index=False)",
+   "joined.to_csv(\"/work/seed_b/mercedes.csv\", index=False, float_format='%.17g')"
+  ]
+ ]
+}

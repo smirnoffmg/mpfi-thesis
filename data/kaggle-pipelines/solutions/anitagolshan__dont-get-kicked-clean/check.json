@@ -1,0 +1,8 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (decision 02.11 (d)); the notebook (original/dont-get-kicked-clean.ipynb) is data cleaning and feature preparation only: it splits training.csv (cell 16), drops IsolationForest outliers (cells 19-20), imputes and encodes (cells 28, 35, 58-63), and fits only PCA, KernelPCA and LinearDiscriminantAnalysis on the training part for plots (cells 44-45, 51-52, 54-55); LDA is fit_transform-ed on training rows and never predicts new rows, X_test from cell 16 is never used, there is no predictor fitted for scoring and no submission; the notebook ends at cell 66 after building X_train/y_train for a feature selection that is never run",
+  "rule": "hypothesis.md (E70 exclusion reasons: transfer impossible), 02.11 (d)"
+ }
+}

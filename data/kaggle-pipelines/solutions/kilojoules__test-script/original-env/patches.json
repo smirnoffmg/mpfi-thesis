@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "rows = random.sample(",
+   "random.seed(0)  # the author's draw is unseeded (decision 01.11 a)\nrows = random.sample("
+  ],
+  [
+   "train_sample = train.ix[rows]",
+   "train_sample = train.loc[rows]"
+  ],
+  [
+   "BaggingClassifier(KNeighborsClassifier(),n_jobs=4)",
+   "BaggingClassifier(KNeighborsClassifier(),n_jobs=4,random_state=0)"
+  ],
+  [
+   "Y_pred = trees.predict(X_test)\n",
+   "Y_pred = trees.predict(X_test)\npd.DataFrame({'QuoteNumber': test['QuoteNumber'], 'proba': trees.predict_proba(X_test)[:, 1]}).to_csv('/work/out/proba.csv', index=False)\n"
+  ],
+  [
+   "submission.to_csv('forest_homesite.csv', index=False)",
+   "submission.to_csv('/work/out/forest_homesite.csv', index=False)"
+  ]
+ ]
+}

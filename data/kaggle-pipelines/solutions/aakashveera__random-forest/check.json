@@ -1,0 +1,26 @@
+{
+  "competition": "bosch-production-line-performance",
+  "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seed 11), patches-noise.json (noise run, seed 12); author input files from build_inputs.py; patches.md",
+  "holdout": "the competition's shared holdout, a stratified fifth of the frame (20.10/2): 80000 training rows, 20000 held out",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "roc_auc",
+    "adapter": 0.65967,
+    "note": "Seeds: the run seed goes to RandomForestClassifier.random_state (author 11) and to the two unseeded sample(frac=1) shuffles of cell 31 (01.11 a); train_test_split random_state=42 of cell 34 stays fixed, so the forest fits on the same stratified 70 % (56000 rows) of the training part in every run. 04.11 (j)/(k): the 40 numeric columns of cell 8 are typed in by hand, chosen per cell 7 by the author's other kernel ('the numericclassifier notebook', an XGBoost on the Kaggle train); the constant 400000 negatives of cell 31 is hand-typed; both transferred as written. On our training part (79521 negatives, 479 positives) the cap keeps every negative, so the undersampling only shuffles; no row is dropped and no patch is involved. Preprocessing over training and holdout rows together (as in the accepted dainq1594 id3/id4): min_Id and min_Id_rev of cell 15, Id differences after sorting every row by mindate and Id; the other features are row-wise, the date columns (one per station, 52) are chosen on the first 10000 training rows (cells 2, 9), gaps take the constant 0 (cell 25), no holdout statistic. Kept as written: cells 10-11 rename the chosen date columns positionally to the lexicographically sorted station names, so start_station/end_station carry mislabelled station numbers. 20.10/7: pandas 3 raises in idxmin/idxmax on the 49 rows with no chosen date (35 training, 14 holdout); the same NaN the author's pandas returned is restored in adapter and original, the author's lambda gives -1. MSS: none of L1_S24_F1316, L1_S25_F2877, L1_S24_F1255 is read by the author (not among the 100 features), so MSS churn is expected near zero. The author submits predict() labels (cell 42): 2 and 4 of 20000 holdout rows positive in the two original runs, near-constant but not constant (02.11 i); the adapter returns predict_proba for ROC AUC and labels at the class share (20.10/5).",
+    "review": "REVIEW (agent review 24): the author's cap of 400000 negatives cuts nothing on our 80000-row training part (79521 negatives), so the undersampling is a no-op, the emphymachine case of batch 23; predict() labels are near-constant (2 of 20000 positive on full runs, 0 on the 2k smoke), and the MSS columns are not read by the model."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.65967,
+    "noise_original": 0.0052,
+    "noise_adapter_pairs": {
+      "0-1": 0.0045,
+      "0-2": 0.0044,
+      "1-2": 0.004
+    },
+    "threshold": 0.0052,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "exact match; the original's score is predict_proba of the author's forest, written next to the submission by the output patch; 12354 of 20000 holdout rows have a nonzero score, more than the 120 labelled positive, so no label is set by row order; base run and repeat at seed 11 give identical predictions"
+  }
+}

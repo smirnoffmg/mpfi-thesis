@@ -1,0 +1,28 @@
+{
+ "skip_cells": [
+  1,
+  7
+ ],
+ "replace": [
+  [
+   "from xgboost import XGBClassifier\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/forest-cover-type-prediction/train.csv\")",
+   "pd.read_csv(\"train_part.csv\")"
+  ],
+  [
+   "pd.read_csv('../input/forest-cover-type-prediction/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "submission.to_csv('submission.csv')",
+   "submission.to_csv('out/submission.csv')"
+  ],
+  [
+   "RandomForestClassifier(n_estimators = 70)",
+   "RandomForestClassifier(n_estimators = 70, random_state=0)"
+  ]
+ ]
+}

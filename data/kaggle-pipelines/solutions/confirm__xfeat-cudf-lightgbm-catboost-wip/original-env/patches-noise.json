@@ -1,0 +1,46 @@
+{
+ "skip_cells": [
+  0,
+  2,
+  5,
+  7,
+  9,
+  11,
+  13,
+  15
+ ],
+ "replace": [
+  [
+   "import xfeat\nimport cudf\n",
+   "import sys\nsys.path.insert(0, \"/private/tmp/claude-501/-Users-m-my-masters/44e6c54a-ebd4-41c6-b35c-defe39f36e66/scratchpad/confirm_xfeat/xfeat-master\")  # xfeat master as the author's pip install (cell 2), commit b199c3c\nimport xfeat\n# The author ran the cuDF path of xfeat's target encoder (groupby mean on the GPU); its CPU\n# path computes the same means with one boolean mask per category, which over the 11-way\n# combinations (a category per row) does not finish. Same means through a pandas groupby.\nimport numpy as np\nimport xfeat.cat_encoder._target_encoder as _te\nfrom sklearn.utils.validation import column_or_1d as _c1d\ndef _mean_encoder_fit(self, X, y):\n    X = _c1d(X, warn=True)\n    y = _c1d(y, warn=True)\n    if not np.can_cast(X.dtype, np.int64):\n        X, uniques = pd.Series(X).factorize()\n        self._label_encoding_uniques = uniques\n    means = pd.Series(y).groupby(X).mean()\n    self.classes_ = np.append(means.index.to_numpy(), [means.index.max() + 1])\n    self.class_means_ = np.append(means.to_numpy(dtype=\"float64\"), [self.default_unseen_])\n    self.lut_ = np.hstack([self.classes_.reshape(-1, 1), self.class_means_.reshape(-1, 1)])\n_te._MeanEncoder.fit = _mean_encoder_fit\n"
+  ],
+  [
+   "encoder.fit_transform(cudf.from_pandas(df_train))",
+   "encoder.fit_transform(df_train)"
+  ],
+  [
+   "encoder.transform(cudf.from_pandas(df_test))",
+   "encoder.transform(df_test)"
+  ],
+  [
+   "pd.concat([df_train.to_pandas(), df_test.to_pandas()], sort=False)",
+   "pd.concat([df_train, df_test], sort=False)"
+  ],
+  [
+   "    \"verbose_eval\": 30,\n",
+   "    \"callbacks\": [lgb.log_evaluation(30)],  # LightGBM 4: verbose_eval removed\n"
+  ],
+  [
+   "\"random_seed\": 432013,",
+   "\"random_seed\": 432014,"
+  ],
+  [
+   "    \"seed\": 1,\n",
+   "    \"seed\": 2,\n"
+  ],
+  [
+   "random_state=111)",
+   "random_state=112)"
+  ]
+ ]
+}

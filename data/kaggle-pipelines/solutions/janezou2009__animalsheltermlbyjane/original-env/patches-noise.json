@@ -1,0 +1,72 @@
+{
+ "skip_cells": [
+  68,
+  69
+ ],
+ "replace": [
+  [
+   "from matplotlib import pyplot\n",
+   ""
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/train.csv.gz')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/shelter-animal-outcomes/test.csv.gz')",
+   "pd.read_csv('/work/test_part.csv').rename(columns={'AnimalID': 'ID'})"
+  ],
+  [
+   "RandomForestClassifier(n_estimators= 500 , criterion = 'entropy' , random_state = 42, bootstrap = True)",
+   "RandomForestClassifier(n_estimators= 500 , criterion = 'entropy' , random_state = 42, bootstrap = True, n_jobs=4)"
+  ],
+  [
+   "RandomForestClassifier(n_estimators= 1000 , criterion = 'entropy' , random_state = 42, bootstrap = True)",
+   "RandomForestClassifier(n_estimators= 1000 , criterion = 'entropy' , random_state = 42, bootstrap = True, n_jobs=4)"
+  ],
+  [
+   "RandomForestClassifier(n_estimators= 800 , criterion = 'entropy' , random_state = 42, bootstrap = True)",
+   "RandomForestClassifier(n_estimators= 800 , criterion = 'entropy' , random_state = 42, bootstrap = True, n_jobs=4)"
+  ],
+  [
+   "RandomForestClassifier(n_estimators=700  , criterion = 'entropy' , random_state = 42, bootstrap = True)",
+   "RandomForestClassifier(n_estimators=700  , criterion = 'entropy' , random_state = 42, bootstrap = True, n_jobs=4)"
+  ],
+  [
+   "RandomForestClassifier(n_estimators=600  , criterion = 'entropy' , random_state = 42, bootstrap = True)",
+   "RandomForestClassifier(n_estimators=600  , criterion = 'entropy' , random_state = 42, bootstrap = True, n_jobs=4)"
+  ],
+  [
+   "xgb.XGBClassifier(objective = 'multi:softmax', enable_categorical=True)",
+   "xgb.XGBClassifier(objective = 'multi:softmax', enable_categorical=True, n_jobs=4, early_stopping_rounds = 10, eval_metric = 'aucpr', random_state=1)"
+  ],
+  [
+   "results.to_csv('results.csv', index=False)",
+   "results.to_csv('/work/out/results.csv', index=False)\npd.DataFrame(xgm.predict_proba(test_encoded)).to_csv('/work/out/probabilities.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   " X['FirstColor'] = X['Color']",
+   "X['FirstColor'] = X['Color']"
+  ],
+  [
+   " test['FirstColor'] = test['Color']",
+   "test['FirstColor'] = test['Color']"
+  ],
+  [
+   "X = df.drop(['OutcomeType', 'OutcomeSubtype'], axis = 1)",
+   "X = df.drop(['OutcomeType'], axis = 1)"
+  ],
+  [
+   "import pandas as pd \n",
+   "import pandas as pd \npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "categories = \"auto\", sparse = False)",
+   "categories = \"auto\", sparse_output = False)"
+  ],
+  [
+   "verbose = True,\n        early_stopping_rounds = 10,\n        eval_metric = 'aucpr',\n        eval_set",
+   "verbose = True,\n        eval_set"
+  ]
+ ]
+}

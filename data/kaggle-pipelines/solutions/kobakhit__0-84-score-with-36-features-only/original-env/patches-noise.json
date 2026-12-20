@@ -1,0 +1,40 @@
+{
+ "replace": [
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "feat_imp = pd.Series(clf.feature_importances_, index = X_train.columns.values).sort_values(ascending=False)\nfeat_imp[:40].plot(kind='bar', title='Feature Importances according to ExtraTreesClassifier', figsize=(12, 8))\nplt.ylabel('Feature Importance Score')\nplt.subplots_adjust(bottom=0.3)\nplt.savefig('1.png')\nplt.show()\n",
+   ""
+  ],
+  [
+   "clf = ExtraTreesClassifier(random_state=1729)",
+   "clf = ExtraTreesClassifier(random_state=1730, n_jobs=4)"
+  ],
+  [
+   "m2_xgb = xgb.XGBClassifier(n_estimators=110, nthread=-1, max_depth = 4, \\\nseed=1729)",
+   "m2_xgb = xgb.XGBClassifier(n_estimators=110, nthread=4, max_depth = 4, \\\nseed=1730, eval_metric=\"auc\")"
+  ],
+  [
+   "submission.to_csv(\"submission.csv\", index=False)",
+   "submission.to_csv(\"/work/out/submission.csv\", index=False)"
+  ],
+  [
+   "m2_xgb.fit(X_train, y_train, eval_metric=\"auc\", verbose = False,",
+   "m2_xgb.fit(X_train, y_train, verbose = False,"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+{
+  "competition": "santander-value-prediction-challenge",
+  "e70": {
+    "status": "excluded",
+    "reason": "leakage (condition 11, 12.10/5 with 02.11 (f)): the submission is built on the Santander 'Giba' leak, which reconstructs target values from other rows' time-shifted columns. Cell 6 of original/leak-fe-ml-from-scratch-baseline.ipynb hand-types the 40-column time order ('features'), a decoding of the anonymised columns found by studying the Kaggle train and test outside the notebook (cell 0 names the source kernels dfrumkin/a-simple-way-to-use-giba-s-features, johnfarrell/giba-s-property-extended-result, titericz/the-property-by-giba); cells 16-19 (get_log_pred) take a row's target from the column value of the row whose shifted columns match its own, so on our split a holdout row's target is read from training rows' features and vice versa; cell 20 overwrites the predictions of test IDs d72fad286 and a304cde42 with hand-typed values from discussion 63931 and clips by constants from rsakata's 21st-place kernel; cell 31 adds Kaggle test rows labelled by the leak to the LightGBM training set, and cell 33 replaces the model's predictions by the leak values wherever the leak matched. The LightGBM model is therefore trained on and overwritten by reconstructed target values (05.11 (y): target values reconstructed from other rows are 12.10/5 with 02.11 (f)), and hand-typed test-ID values are test-label leakage under 12.10/5 even though no such ID is in our holdout. Not transferred; no adapter, env or runs were made."
+  }
+}

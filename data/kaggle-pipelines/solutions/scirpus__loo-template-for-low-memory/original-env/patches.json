@@ -1,0 +1,64 @@
+{
+ "replace": [
+  [
+   "    directory = '../input/'\n",
+   "    directory = '/work/input/'\n"
+  ],
+  [
+   "    params['silent'] = True\n",
+   "    params['silent'] = True\n    params['nthread'] = 4  # thread cap for the shared machine\n"
+  ],
+  [
+   "    outfile = open('xgb.fmap', 'w')\n",
+   "    outfile = open('/work/out_a/xgb.fmap', 'w')\n"
+  ],
+  [
+   "    importance = gbm.get_fscore(fmap='xgb.fmap')\n",
+   "    importance = gbm.get_fscore(fmap='/work/out_a/xgb.fmap')\n"
+  ],
+  [
+   "to_csv('rawtrainxgbsubmission'+str(folds)+'.csv',",
+   "to_csv('/work/out_a/rawtrainxgbsubmission'+str(folds)+'.csv',"
+  ],
+  [
+   "to_csv('rawxgbsubmission'+str(folds)+'.csv',",
+   "to_csv('/work/out_a/rawxgbsubmission'+str(folds)+'.csv',"
+  ],
+  [
+   "    submission[['Id', 'Response']].to_csv('xgbsubmission'+str(folds)+'.csv',\n                                          index=False)\n",
+   "    submission[['Id', 'Response']].to_csv('/work/out_a/xgbsubmission'+str(folds)+'.csv',\n                                          index=False)\n    pd.DataFrame({'Id': test.Id.values, 'proba': testpredictions/folds}).to_csv('/work/seed_a/proba.csv', index=False, float_format='%.17g')\n"
+  ],
+  [
+   "from sklearn.cross_validation import StratifiedKFold",
+   "from sklearn.model_selection import StratifiedKFold"
+  ],
+  [
+   "                 on=columnName,\n                 left_index=True)['Response']",
+   "                 on=columnName)['Response']"
+  ],
+  [
+   "            blindtraindata.loc[:, col] = LeaveOneOut(",
+   "            blindtraindata[col] = LeaveOneOut("
+  ],
+  [
+   "            testdata.loc[:, col] = LeaveOneOut(",
+   "            testdata[col] = LeaveOneOut("
+  ],
+  [
+   "                        feval=mcc_eval,",
+   "                        custom_metric=mcc_eval,"
+  ],
+  [
+   "            clf.predict(dvisibletrain, ntree_limit=limit)",
+   "            clf.predict(dvisibletrain, iteration_range=(0, limit))"
+  ],
+  [
+   "        predictions = clf.predict(dtest, ntree_limit=limit)",
+   "        predictions = clf.predict(dtest, iteration_range=(0, limit))"
+  ],
+  [
+   "    y_true_sort = y_true[idx]\n",
+   "    y_true_sort = y_true.reindex(idx).values if isinstance(y_true, pd.Series) else y_true[idx]\n"
+  ]
+ ]
+}

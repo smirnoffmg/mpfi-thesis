@@ -1,0 +1,23 @@
+{
+  "id": "mohammadnaserian/don-t-get-kicked-pipeline",
+  "id_no": 70762216,
+  "title": "Don't Get Kicked! Pipeline",
+  "code_file": "don-t-get-kicked-pipeline.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "DontGetKicked"
+  ],
+  "model_sources": [
+    ""
+  ],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:a16cda2c5d52fa988d413876f3ffad7a46cca58678514601feb175990dc187c0",
+  "machine_shape": "None"
+}

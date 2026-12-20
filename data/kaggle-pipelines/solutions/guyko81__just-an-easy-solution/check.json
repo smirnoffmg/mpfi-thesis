@@ -1,0 +1,24 @@
+{
+ "competition": "allstate-claims-severity",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 1143.546891
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1143.546891,
+  "noise_original": 0.013679,
+  "noise_adapter_pairs": {
+   "0-1": 0.013679,
+   "0-2": 0.014181,
+   "1-2": 0.014245
+  },
+  "threshold": 0.014245,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match (max abs difference 1.1e-13, float32 values equal); repeat with seed 0 identical; compare.py scores regression only by rmsle, so the same disagreement (median relative difference) was computed with MAE as quality in a scratch copy of its logic"
+ }
+}

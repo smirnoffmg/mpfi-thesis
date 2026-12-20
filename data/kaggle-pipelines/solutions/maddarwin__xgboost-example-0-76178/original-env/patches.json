@@ -1,0 +1,41 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/private/tmp/claude-501/maddarwin/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/private/tmp/claude-501/maddarwin/work/test_part.csv\")"
+  ],
+  [
+   "train = train.sample(n=40000)",
+   "train = train.sample(n=40000, random_state=0)"
+  ],
+  [
+   "clf = xgboost.train(param, dtrain, 20)",
+   "clf = xgb.train(param, dtrain, 20)"
+  ],
+  [
+   "step = len(submission)/10000",
+   "step = len(submission)//10000"
+  ],
+  [
+   "for rows in xrange(0, len(submission), step):",
+   "for rows in range(0, len(submission), step):"
+  ],
+  [
+   "submission.to_csv(\"xgboost_submission.csv\", index=False)",
+   "submission.to_csv(OUT + \"/xgboost_submission.csv\", index=False)"
+  ],
+  [
+   "import gc\n",
+   "import gc\nimport os\nOUT = os.environ[\"E71_OUT\"]\n"
+  ]
+ ]
+}

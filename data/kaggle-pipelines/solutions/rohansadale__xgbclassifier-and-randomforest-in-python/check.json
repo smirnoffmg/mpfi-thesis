@@ -1,0 +1,22 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 27) and patches-noise.json (seed 28)",
+ "holdout": "the competition's shared holdout, 20 % stratified (20.10/2): 5346 of 26729 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 0.75649,
+  "dummy": 1.24314,
+  "note": "FLAG ces-fails: 2 of 21 protocol cells raise, 0 cells drop a column (probe at seed 0, every cell run): DateTime zero_fill (ValueError: time data '__ces_missing__' does not match format '%Y-%m-%d %H:%M:%S', the author's strict strptime of cell 4) and SexuponOutcome zero_fill (KeyError: 1: str.split(' ', expand=True) gives one column when no value has a space, sex[1] fails); mean_imputation and all five gaussian_noise doses run on all three columns. Screening only, each probed with the crc32 row draw: DateTime partial_missing (TypeError: strptime() argument 1 must be str, not None), sentinel, category_typo and column_swap (with Name: NaN names, TypeError) raise; SexuponOutcome column_swap (partner DateTime gets 'Intact Female', ValueError) raises; Name runs all four, SexuponOutcome partial_missing, sentinel, category_typo run; the numeric candidates are not applicable to these three string columns (from reading the code). FLAG own-stat: cell 4 runs on train and holdout joined (as cell 1 appends test): age gaps filled by the mean of all rows (806.10 days; training 799.63, holdout 831.94), affecting 79 of 5346 holdout rows (1.48 %: 4 gaps and 75 'N days' ages that calculate_age does not handle and returns None for, author bug kept); Breed_1 and Color_1 label encoded over all rows (5 holdout rows have a first breed unseen in training); none of these is an MSS column, so the shared statistics neither damp nor carry an MSS perturbation into training. MSS columns: DateTime gives Year, Month, weekday and Hour through a strict format that raises on any non-date string; Name reaches the model only as HasName (0/1), so mean_imputation and zero_fill both make it 1 for every row (equal mlogloss 0.78793 in the probe); SexuponOutcome gives the Sterilized and Sex dummies, its one gap (a training row) filled by the hand-typed 'Neutered Male', which equals the column's mode (05.11 n; the author: 'assign it to maximum class'). 04.11 (j): the XGBoost hyperparameters of cell 9 are typed by the author; the typed row numbers 26728/26729/38185 of cell 5 (Kaggle train and test sizes) are replaced by the training part's length under 02.11 (e), the same in the original. The model is fitted on 70 % of the training part (cell 6, 14968 of 21383 rows), as written. Seeds: XGBClassifier seed 27 (typed) takes the run's seed, and seed 27 replays the author's run to the last bit; the cell 6 split keeps the author's random_state 0. The random forests of cells 7-8 are unseeded and not transferred (21.10/1: the last submission is cell 9's XGBClassifier); in the original they stay unseeded under 05.11 (p). library drift (05.11 s): the 'auto' cells of the cell 7 grid fail under scikit-learn 1.9 and score nan (print only); xgboost warns that scale_pos_weight is unused under multi:softprob. The notebook kept no outputs; the author's comment gives public LB 0.74264, our holdout 0.75649."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.75649,
+  "noise_original": 0.0329,
+  "noise_adapter": 0.0348,
+  "threshold": 0.0348,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "Compared by hand: compare.py has no mlogloss. Labels are the argmax of the five class probabilities, compared as compare.py compares multiclass labels; adapter runs at seeds 0, 1, 2, 27 stored by compare.py run. Original seed 27 mlogloss 0.75649, seed 28 0.75728; adapter seeds 0/1/2/27: 0.75486/0.75711/0.75744/0.75649. Noise original (seed 27 vs 28) 0.0329, adapter pairs 0-1 0.0340, 0-2 0.0311, 1-2 0.0348; divergence 0 of 5346 labels. Probabilities at seed 27 from the adapter's own pipeline (one extra fit, float32) against the original's xgbclassifier.csv read with float_precision='round_trip': max difference 0.0, exact. Repeat run at seed 27 identical. 5312 distinct probability rows: not constant. Seed noise of the original: max probability difference 0.199 between seeds 27 and 28."
+ }
+}

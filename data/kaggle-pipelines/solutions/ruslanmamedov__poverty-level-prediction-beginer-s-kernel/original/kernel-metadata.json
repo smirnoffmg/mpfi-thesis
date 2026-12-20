@@ -1,0 +1,21 @@
+{
+  "id": "ruslanmamedov/poverty-level-prediction-beginer-s-kernel",
+  "id_no": 1598129,
+  "title": "Poverty level prediction: Beginer's kernel",
+  "code_file": "poverty-level-prediction-beginer-s-kernel.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "costa-rican-household-poverty-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:74fbbd56ffb8726de028ad216c50fc973c49f568488dca66923564b6dbe71f15",
+  "machine_shape": "NvidiaTeslaK80"
+}

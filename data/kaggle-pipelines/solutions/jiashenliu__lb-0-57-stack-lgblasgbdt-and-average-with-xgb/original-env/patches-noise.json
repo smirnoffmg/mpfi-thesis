@@ -1,0 +1,64 @@
+{
+ "replace": [
+  [
+   "print(check_output([\"ls\", \"../input\"]).decode(\"utf8\"))",
+   "print(check_output([\"ls\", \"..\"]).decode(\"utf8\"))"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('../train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('../test_part.csv')"
+  ],
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\n# pandas 2+ removed DataFrame.append; the same row concatenation.\npd.DataFrame.append = lambda self, other, ignore_index=False: pd.concat([self, other], ignore_index=ignore_index)\n"
+  ],
+  [
+   "    if train[c].dtype == 'object':",
+   "    if train[c].dtype == 'object' or pd.api.types.is_string_dtype(train[c]):"
+  ],
+  [
+   "max_depth=4)\ngb1_train",
+   "max_depth=4,random_state=1)\ngb1_train"
+  ],
+  [
+   "TruncatedSVD(n_components=n_comp, random_state=420)",
+   "TruncatedSVD(n_components=n_comp, random_state=421)"
+  ],
+  [
+   "PCA(n_components=n_comp, random_state=420)",
+   "PCA(n_components=n_comp, random_state=421)"
+  ],
+  [
+   "FastICA(n_components=n_comp, random_state=420)",
+   "FastICA(n_components=n_comp, random_state=421)"
+  ],
+  [
+   "eps=0.1, random_state=420)",
+   "eps=0.1, random_state=421)"
+  ],
+  [
+   "dense_output=True, random_state=420)",
+   "dense_output=True, random_state=421)"
+  ],
+  [
+   "sample(frac=1,random_state=420)",
+   "sample(frac=1,random_state=421)"
+  ],
+  [
+   "'bagging_seed': 42,",
+   "'bagging_seed': 43,"
+  ],
+  [
+   "'feature_fraction_seed': 42,",
+   "'feature_fraction_seed': 43,"
+  ],
+  [
+   "'seed': 42,",
+   "'seed': 43,"
+  ]
+ ]
+}

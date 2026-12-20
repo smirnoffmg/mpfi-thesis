@@ -1,0 +1,24 @@
+{
+ "competition": "flavours-of-physics",
+ "original_env": "adapter env (with hep_ml 0.8.0) with compatibility patches (20.10/7), patches.json",
+ "holdout": "shared holdout of the competition (20.10/2), stratified a fifth of the rows; ROC AUC",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.949472
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.94947,
+  "noise_original": 0.0296,
+  "noise_adapter_pairs": {
+   "0-1": 0.0296,
+   "0-2": 0.029,
+   "1-2": 0.0289
+  },
+  "threshold": 0.0296,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match, 0 of 13511 labels differ at the author's seeds (369 for UGradientBoostingClassifier, 1 for xgboost = adapter seed 0); the noise run (370, 2) has the adapter's seed-1 ROC AUC, 0.94774; a repeat of the adapter at seed 0 gives identical predictions. Transferred the submission as written (line 157): rf (uGB) appears twice, 0.6 uGB + 0.4 XGBoost, the fitted random forest rf1 reaches only the diagnostics; mass, a training-only column, is joined back to the frame by id for the flatness loss only and is no feature (02.11 (c))"
+ }
+}

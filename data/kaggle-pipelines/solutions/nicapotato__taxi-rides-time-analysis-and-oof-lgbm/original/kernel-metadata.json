@@ -1,0 +1,24 @@
+{
+  "id": "nicapotato/taxi-rides-time-analysis-and-oof-lgbm",
+  "id_no": 1350027,
+  "title": "Taxi Rides Time Analysis and OOF LGBM",
+  "code_file": "taxi-rides-time-analysis-and-oof-lgbm.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "data visualization",
+    "gradient boosting"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:9a562542a7c7455627edde3fc1af98860949dbd95749cffb21d6e6ce44446234",
+  "machine_shape": "None"
+}

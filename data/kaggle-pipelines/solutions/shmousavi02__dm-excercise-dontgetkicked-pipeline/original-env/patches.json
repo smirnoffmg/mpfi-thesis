@@ -1,0 +1,39 @@
+{
+ "skip_cells": [
+  25,
+  33,
+  40,
+  41,
+  43,
+  44,
+  46,
+  47,
+  49
+ ],
+ "replace": [
+  [
+   "import pandas as pd\n\ndf = pd.read_csv('/kaggle/input/DontGetKicked/training.csv')",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n\ndf = pd.read_csv('/work/train_part.csv')\nhold = pd.read_csv('/work/test_part.csv').set_index('RefId')"
+  ],
+  [
+   "processed_data = processed_data.drop(columns=columns_list, axis=1)",
+   "processed_data = processed_data.drop(columns=columns_list)"
+  ],
+  [
+   "df_processed = initial_preproc(df)\n",
+   "df_processed = initial_preproc(df)\nX_hold = initial_preproc(hold.assign(IsBadBuy=0)).drop('IsBadBuy', axis=1)\n"
+  ],
+  [
+   "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.30, random_state=717)\n",
+   "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.30, random_state=717)\nn_author_test = len(X_test)\nX_test = pd.concat([X_test, X_hold])  # the holdout follows the author's X_test path\n"
+  ],
+  [
+   "X_test_transformed = pd.concat([ X_test[categorical_features],  X_test[transformed_features]], axis=1)\n",
+   "X_test_transformed = pd.concat([ X_test[categorical_features],  X_test[transformed_features]], axis=1)\nX_hold_transformed = X_test_transformed.iloc[n_author_test:]\nX_test_original = X_test_original.iloc[:n_author_test]\nX_test_discretized = X_test_discretized.iloc[:n_author_test]\nX_test_transformed = X_test_transformed.iloc[:n_author_test]\n"
+  ],
+  [
+   "print(\"F1_score_transformed:\", f_score_transformed)\n\npipe_1",
+   "print(\"F1_score_transformed:\", f_score_transformed)\n\npipe_1\npd.DataFrame({'RefId': X_hold_transformed.index, 'proba': pipe_1.predict_proba(X_hold_transformed)[:, 1]}).to_csv('/work/out/proba.csv', index=False)"
+  ]
+ ]
+}

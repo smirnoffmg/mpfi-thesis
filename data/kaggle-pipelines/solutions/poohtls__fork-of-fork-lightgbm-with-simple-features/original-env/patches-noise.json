@@ -1,0 +1,120 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "from lightgbm import LGBMClassifier\n",
+   "from lightgbm import LGBMClassifier, early_stopping, log_evaluation\n"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "df = pd.get_dummies(df, columns= categorical_columns, dummy_na= nan_as_category)",
+   "df = pd.get_dummies(df, columns= categorical_columns, dummy_na= nan_as_category, dtype=np.uint8)  # pandas 0.23 dummies were uint8"
+  ],
+  [
+   "df = df.append(test_df).reset_index()",
+   "df = pd.concat([df, test_df], sort=True).reset_index()"
+  ],
+  [
+   "df['DAYS_EMPLOYED'].replace(365243, np.nan, inplace= True)",
+   "df['DAYS_EMPLOYED'] = df['DAYS_EMPLOYED'].replace(365243, np.nan)"
+  ],
+  [
+   "df['NEW_LIVE_IND_SUM'] = df[live].sum(axis=1)",
+   "df['NEW_LIVE_IND_SUM'] = df[live].sum(axis=1, numeric_only=True)"
+  ],
+  [
+   "prev['DAYS_FIRST_DRAWING'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_FIRST_DRAWING'] = prev['DAYS_FIRST_DRAWING'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_FIRST_DUE'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_FIRST_DUE'] = prev['DAYS_FIRST_DUE'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_LAST_DUE_1ST_VERSION'] = prev['DAYS_LAST_DUE_1ST_VERSION'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_LAST_DUE'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_LAST_DUE'] = prev['DAYS_LAST_DUE'].replace(365243, np.nan)"
+  ],
+  [
+   "prev['DAYS_TERMINATION'].replace(365243, np.nan, inplace= True)",
+   "prev['DAYS_TERMINATION'] = prev['DAYS_TERMINATION'].replace(365243, np.nan)"
+  ],
+  [
+   "train_x, train_y = train_df[feats].iloc[train_idx], train_df['TARGET'].iloc[train_idx]",
+   "train_x, train_y = train_df[feats].iloc[train_idx].to_numpy(dtype=float), train_df['TARGET'].iloc[train_idx]"
+  ],
+  [
+   "valid_x, valid_y = train_df[feats].iloc[valid_idx], train_df['TARGET'].iloc[valid_idx]",
+   "valid_x, valid_y = train_df[feats].iloc[valid_idx].to_numpy(dtype=float), train_df['TARGET'].iloc[valid_idx]"
+  ],
+  [
+   "clf.predict_proba(test_df[feats], num_iteration=clf.best_iteration_)",
+   "clf.predict_proba(test_df[feats].to_numpy(dtype=float), num_iteration=clf.best_iteration_)"
+  ],
+  [
+   "eval_metric= 'auc', verbose= 100, early_stopping_rounds= 200)",
+   "eval_metric= 'auc', callbacks=[early_stopping(200), log_evaluation(100)])"
+  ],
+  [
+   "            silent=-1,\n",
+   ""
+  ],
+  [
+   "    display_importances(feature_importance_df)\n",
+   ""
+  ],
+  [
+   "submission_file_name = \"submission_kernel02.csv\"",
+   "submission_file_name = \"/private/tmp/pooh-lgb/work/seed_b/submission_kernel02.csv\""
+  ],
+  [
+   "'../input/application_train.csv'",
+   "'/private/tmp/pooh-lgb/work/application_train.csv'"
+  ],
+  [
+   "'../input/application_test.csv'",
+   "'/private/tmp/pooh-lgb/work/application_test.csv'"
+  ],
+  [
+   "'../input/bureau.csv'",
+   "'/private/tmp/pooh-lgb/work/bureau.csv'"
+  ],
+  [
+   "'../input/bureau_balance.csv'",
+   "'/private/tmp/pooh-lgb/work/bureau_balance.csv'"
+  ],
+  [
+   "'../input/previous_application.csv'",
+   "'/private/tmp/pooh-lgb/work/previous_application.csv'"
+  ],
+  [
+   "'../input/POS_CASH_balance.csv'",
+   "'/private/tmp/pooh-lgb/work/POS_CASH_balance.csv'"
+  ],
+  [
+   "'../input/installments_payments.csv'",
+   "'/private/tmp/pooh-lgb/work/installments_payments.csv'"
+  ],
+  [
+   "'../input/credit_card_balance.csv'",
+   "'/private/tmp/pooh-lgb/work/credit_card_balance.csv'"
+  ],
+  [
+   "folds = KFold(n_splits= num_folds, shuffle=True, random_state=47)",
+   "folds = KFold(n_splits= num_folds, shuffle=True, random_state=48)"
+  ],
+  [
+   "            verbose=-1,\n",
+   "            verbose=-1,\n            random_state=1,\n"
+  ]
+ ]
+}

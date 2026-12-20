@@ -1,0 +1,21 @@
+{
+  "id": "aantonova/797-lgbm-and-bayesian-optimization",
+  "id_no": 1400789,
+  "title": "[.797] LGBM and Bayesian Optimization",
+  "code_file": "797-lgbm-and-bayesian-optimization.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "home-credit-default-risk"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:fe4ecaad44ca540fbdd5d560aa0e47856e161e4bbcff4539d28f0fc4c578243e",
+  "machine_shape": "None"
+}

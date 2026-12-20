@@ -1,0 +1,7 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only model is a Keras Sequential MLP (Dense 256 relu with activity l1 0.01, then Dense 128/64/32/8 relu each followed by BatchNormalization, linear Dense 1; mse loss, Adam lr 0.001, batch 256, 50 epochs, cells 20 and 25); sklearn supplies only MinMaxScaler and train_test_split, there is no sklearn/xgboost/lightgbm/catboost model in the notebook"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's run, forest random_state 0) and patches-noise.json (noise run, random_state 1)",
+ "holdout": "the competition's shared holdout, a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "status": "failed",
+  "reason": "The original's nine GridSearchCV searches (cells 56-82, kept: model fits and cross-validation are not skipped) took 732 s on a 2000-row stratified slice of the training part; linearly to 12096 rows that is about 74 min per original run, 148 min for the two E71 runs, past the 2-hour limit; the adapter itself (ExtraTrees of cell 93) passes its base run and repeat.",
+  "estimate": "adapter 1.1 s x 5 (measured 0.38 s at 2000 and 0.85 s at 8000 training rows, 3.4 s wall for the full base run with imports) + original 4430 s x 2 (732 s measured at 2000 training rows, 1400 of them in the grid searches, x 6.05 linearly to 12096) = about 8860 s, 148 min",
+  "done": "original copied; adapter.py, requirements.txt, .python-version; env built; parts written (12096 training, 3024 holdout rows); patches.json, patches-noise.json, patches.md; smoke run of the original on 2000 training rows finished (real 732.08 s, user 1295.95 s, ratio 1.77; submission labels 413/347/431/461/484/431/457 over classes 1-7); adapter base run at seed 0 accuracy 0.89319 and its repeat identical (3024 of 3024 predictions equal). Not done: the two full original runs and compare.py.",
+  "metric": "accuracy",
+  "adapter": 0.89319,
+  "note": "Submission (21.10/1, 05.11 x): cell 98 loads etc_best_model_2_predictions.csv from the author's dataset ('made on local machine'); the notebook writes a file of that name from etc_best_model_2 (cells 93-95), so that model is carried over; the original reads the file its cell 95 writes. Hand-typed choices (04.11 j): ExtraTrees n_estimators=400, criterion='entropy', max_depth=None, min_samples_leaf=1 typed into cell 93 from the grid search of cells 80-82 on the full Kaggle train; the nine features of cell 43 are the author's arithmetic on columns, motivated by the jointplots of cells 32-38. Seeds: the author seeds nothing; the submitted forest takes the run's model seed (01.11 a), random_state 0 and 1 in the original's two patches files; the 70/30 split of cell 48 and all grid searches never reach the submission and stay unseeded (05.11 p). All three MSS columns (Elevation, Horizontal_Distance_To_Roadways, Horizontal_Distance_To_Fire_Points) reach the model raw and inside the cell-43 sums and differences; nothing is fitted on them before the forest, and ExtraTreesClassifier of scikit-learn 1.9.1 accepts NaN (checked), so partial_missing, zero_fill and noise do not raise. Nothing is fitted on the holdout."
+ }
+}

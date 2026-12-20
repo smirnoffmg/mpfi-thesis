@@ -1,0 +1,44 @@
+{
+ "replace": [
+  [
+   "sys.path.append('../input')\n",
+   "sys.path.append('/work/')\n"
+  ],
+  [
+   "import evaluation;\n",
+   "import evaluation;\nrandom.seed(2)  # 01.11 (a): random.sample of line 204 is unseeded; noise run\n"
+  ],
+  [
+   "slLoadCsv(\"../input/check_agreement.csv\", False)",
+   "slLoadCsv(\"/work/check_agreement.csv\", False)"
+  ],
+  [
+   "slLoadCsv(\"../input/check_correlation.csv\", False)",
+   "slLoadCsv(\"/work/check_correlation.csv\", False)"
+  ],
+  [
+   "slLoadCsv(\"../input/training.csv\", False)",
+   "slLoadCsv(\"/work/training.csv\", False)"
+  ],
+  [
+   "slLoadCsv(\"../input/test.csv\", False)",
+   "slLoadCsv(\"/work/test.csv\", False)"
+  ],
+  [
+   "          \"seed\": 1}",
+   "          \"seed\": 2,\n          \"nthread\": 4}"
+  ],
+  [
+   "    fname = (\"rf_xgboost_submission.%4.2f.csv\" % (q));",
+   "    fname = (\"/work/out_b/rf_xgboost_submission.%4.2f.csv\" % (q));"
+  ],
+  [
+   "sl_cv = train.ix[rows10];",
+   "sl_cv = train.loc[rows10];"
+  ],
+  [
+   "        w, v = np.linalg.eig(np.linalg.inv(sigma));\n",
+   "        w, v = np.linalg.eig(np.linalg.inv(sigma));\n        if np.all(w.imag == 0):  # numpy 2.5 returns complex arrays from eig; older numpy returned real ones when no eigenvalue was complex\n            w, v = w.real, v.real\n"
+  ]
+ ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "kuriyaman1002/reduce-features-140-85-keeping-f1-score",
+  "id_no": 1329456,
+  "title": "Reduce features 140 -> 85 (keeping F1 score)",
+  "code_file": "reduce-features-140-85-keeping-f1-score.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "data cleaning",
+    "gradient boosting",
+    "beginner",
+    "multiclass classification",
+    "software"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "costa-rican-household-poverty-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:93d8dca0dec26d400c75e69c7177f4fae209d6d1971286b5bd7a75511d23c67e",
+  "machine_shape": "None"
+}

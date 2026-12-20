@@ -1,0 +1,29 @@
+{
+  "id": "jagadeesh06/give-me-some-credit-eda-imputation-rf-xgb",
+  "id_no": 9257045,
+  "title": "Give_Me_Some_Credit_EDA_Imputation_RF_XGB",
+  "code_file": "give-me-some-credit-eda-imputation-rf-xgb.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "beginner",
+    "exploratory data analysis",
+    "data visualization",
+    "random forest",
+    "classification"
+  ],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "GiveMeSomeCredit"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:28e7c979dc2715314d8953eb8eb7ca9fadf650e8ac05cb1a33830a5333cb4c11",
+  "machine_shape": "None"
+}

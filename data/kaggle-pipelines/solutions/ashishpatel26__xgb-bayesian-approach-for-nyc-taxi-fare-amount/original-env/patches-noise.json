@@ -1,0 +1,58 @@
+{
+ "skip_cells": [
+  16,
+  21,
+  22,
+  48
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\nplt.style.use('fivethirtyeight')\n",
+   ""
+  ],
+  [
+   "print(os.listdir(\"../input\"))",
+   "print(os.listdir(\"/work/\"))"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\", nrows=20_00_000, low_memory=True)",
+   "pd.read_csv(\"/work/train_part.csv\", nrows=20_00_000, low_memory=True)"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\", nrows=20_00_000, low_memory=True)",
+   "pd.read_csv(\"/work/test_part.csv\", nrows=20_00_000, low_memory=True)"
+  ],
+  [
+   "train_test_split(X_train_, y_train_, test_size=0.1)",
+   "train_test_split(X_train_, y_train_, test_size=0.1, random_state=1)"
+  ],
+  [
+   " 'subsample': 1.0}",
+   " 'subsample': 1.0}\nparams['nthread'] = 4\nparams['seed'] = 1"
+  ],
+  [
+   "pd.read_csv(\"../input/sample_submission.csv\")",
+   "pd.read_csv(\"/work/sample_submission.csv\")"
+  ],
+  [
+   "sub.to_csv('submission.csv', index=False)",
+   "sub.to_csv('/work/out/submission.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "train['distance']=train[['pickup_longitude', 'pickup_latitude', 'dropoff_longitude', 'dropoff_latitude']].apply(lambda x: \n                                                                                                geopy.distance.VincentyDistance(",
+   "train['distance']=train[['pickup_longitude', 'pickup_latitude', 'dropoff_longitude', 'dropoff_latitude']].apply(lambda x: \n                                                                                                geopy.distance.geodesic("
+  ],
+  [
+   "test['distance']=test[['pickup_longitude', 'pickup_latitude', 'dropoff_longitude', 'dropoff_latitude']].apply(lambda x: \n                                                                                                geopy.distance.VincentyDistance(",
+   "test['distance']=test[['pickup_longitude', 'pickup_latitude', 'dropoff_longitude', 'dropoff_latitude']].apply(lambda x: \n                                                                                                geopy.distance.geodesic("
+  ],
+  [
+   "# --- cell 29\ntest['distance']=",
+   "# --- cell 29\n# 02.11 (e): geopy refuses a missing coordinate; the author fills only train (cell 11), with 0\ntest[['pickup_longitude', 'pickup_latitude', 'dropoff_longitude', 'dropoff_latitude']] = test[['pickup_longitude', 'pickup_latitude', 'dropoff_longitude', 'dropoff_latitude']].fillna(0)\ntest['distance']="
+  ]
+ ]
+}

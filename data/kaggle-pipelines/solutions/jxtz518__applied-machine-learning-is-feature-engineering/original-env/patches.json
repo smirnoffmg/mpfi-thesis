@@ -1,0 +1,119 @@
+{
+ "skip_cells": [
+  4,
+  7,
+  9,
+  13,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  33,
+  35,
+  36,
+  38,
+  40,
+  43,
+  49,
+  50,
+  54,
+  56,
+  58,
+  63,
+  66,
+  72,
+  84,
+  106,
+  119,
+  139
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   "pd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "plt.style.use('fivethirtyeight')\nplt.rcParams['font.size'] = 18\nplt.rcParams['patch.edgecolor'] = 'k'",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "data=train.append(test,ignore_index=True)",
+   "data=pd.concat([train, test], ignore_index=True)  # pandas 2: DataFrame.append removed"
+  ],
+  [
+   "\nplt.figure(figsize = (10, 8))\nsns.violinplot('Target', 'escolari/age', data = ind);",
+   ""
+  ],
+  [
+   "from sklearn.preprocessing import Imputer\n",
+   ""
+  ],
+  [
+   "astype(np.bool))",
+   "astype(bool))  # numpy 1.24: np.bool removed"
+  ],
+  [
+   "estimator = RandomForestClassifier(random_state = 10, n_estimators = 100,  n_jobs = -1)",
+   "estimator = RandomForestClassifier(random_state = 10, n_estimators = 100,  n_jobs = 4)"
+  ],
+  [
+   "selector = RFECV(estimator, step = 1, cv = 3, scoring= scorer, n_jobs = -1)",
+   "selector = RFECV(estimator, step = 1, cv = 3, scoring= scorer, n_jobs = 1)  # thread cap: forest on 4 threads, folds one by one"
+  ],
+  [
+   "    predictions = predictions.reshape(len(np.unique(labels)), -1 ).argmax(axis = 0)",
+   "    # LightGBM 4: a (n, classes) matrix instead of LightGBM 3's flat class-major vector\n    predictions = np.asarray(predictions).T.reshape(len(np.unique(labels)), -1 ).argmax(axis = 0)"
+  ],
+  [
+   "def model_gbm(features, labels, test_features, test_ids, \n              nfolds = 5, return_preds = False, hyp = None,random_state_int=101,early_stopping=300):\n    \"\"\"Model using the GBM and cross validation.\n       Trains with early stopping on each fold.\n       Hyperparameters probably need to be tuned.\"\"\"\n    \n    feature_names = list(features.columns)\n\n    # Option for user specified hyperparameters\n    if hyp is not None:\n        # Using early stopping so do not need number of esimators\n        if 'n_estimators' in hyp:\n            del hyp['n_estimators']\n        params = hyp\n    \n    else:\n        # Model hyperparameters\n        params = {\n                  'colsample_bytree': 0.88, \n                  'learning_rate': 0.028, \n                   'min_child_samples': 10, \n                   'num_leaves': 36, \n                  \n                   'subsample': 0.54, \n                   'class_weight': 'balanced'}\n    \n    # Build the model\n    model = lgb.LGBMClassifier(**params, objective = 'multiclass', \n                               n_jobs = 4, n_estimators = 10000,\n                               random_state = 10)\n    \n    # Using stratified kfold cross validation\n    strkfold = StratifiedKFold(n_splits = nfolds, shuffle = True, random_state= random_state_int)\n    \n    # Hold all the predictions from each fold\n    predictions = pd.DataFrame()\n    importances = np.zeros(len(feature_names))\n    \n    # Convert to arrays for indexing\n    features = np.array(features)\n    test_features = np.array(test_features)\n    labels = np.array(labels).reshape((-1 ))\n    \n    valid_scores = []\n    \n    # Iterate through the folds\n    for i, (train_indices, valid_indices) in enumerate(strkfold.split(features, labels)):\n        \n        # Dataframe for fold predictions\n        fold_predictions = pd.DataFrame()\n        \n        # Training and validation data\n        X_train = features[train_indices]\n        X_valid = features[valid_indices]\n        y_train = labels[train_indices]\n        y_valid = labels[valid_indices]\n        \n        # Train with early stopping\n        model.fit(X_train, y_train, early_stopping_rounds =early_stopping, \n                  eval_metric = macro_f1_score,\n                  eval_set = [(X_train, y_train), (X_valid, y_valid)],\n                  eval_names = ['train', 'valid'],\n                  callbacks=[lgb.reset_parameter(learning_rate=learning_rate_power_0997)])\n        \n        # Record the validation fold score\n        valid_scores.append(model.best_score_['valid']['macro_f1'])\n        \n        # Make predictions from the fold as probabilities\n        fold_probabilitites = model.predict_proba(test_features)\n        \n        # Record each prediction for each class as a separate column\n        for j in range(4):\n            fold_predictions[(j + 1)] = fold_probabilitites[:, j]\n            \n        # Add needed information for predictions \n        fold_predictions['idhogar'] = test_ids\n        fold_predictions['fold'] = (i+1)\n        \n        # Add the predictions as new rows to the existing predictions\n        predictions = predictions.append(fold_predictions)",
+   "def model_gbm(features, labels, test_features, test_ids, \n              nfolds = 5, return_preds = False, hyp = None,random_state_int=101,early_stopping=300):\n    \"\"\"Model using the GBM and cross validation.\n       Trains with early stopping on each fold.\n       Hyperparameters probably need to be tuned.\"\"\"\n    \n    feature_names = list(features.columns)\n\n    # Option for user specified hyperparameters\n    if hyp is not None:\n        # Using early stopping so do not need number of esimators\n        if 'n_estimators' in hyp:\n            del hyp['n_estimators']\n        params = hyp\n    \n    else:\n        # Model hyperparameters\n        params = {\n                  'colsample_bytree': 0.88, \n                  'learning_rate': 0.028, \n                   'min_child_samples': 10, \n                   'num_leaves': 36, \n                  \n                   'subsample': 0.54, \n                   'class_weight': 'balanced'}\n    \n    # Build the model\n    model = lgb.LGBMClassifier(**params, objective = 'multiclass', \n                               n_jobs = 4, n_estimators = 10000,\n                               random_state = 10)\n    \n    # Using stratified kfold cross validation\n    strkfold = StratifiedKFold(n_splits = nfolds, shuffle = True, random_state= random_state_int)\n    \n    # Hold all the predictions from each fold\n    predictions = pd.DataFrame()\n    importances = np.zeros(len(feature_names))\n    \n    # Convert to arrays for indexing\n    features = np.array(features)\n    test_features = np.array(test_features)\n    labels = np.array(labels).reshape((-1 ))\n    \n    valid_scores = []\n    \n    # Iterate through the folds\n    for i, (train_indices, valid_indices) in enumerate(strkfold.split(features, labels)):\n        \n        # Dataframe for fold predictions\n        fold_predictions = pd.DataFrame()\n        \n        # Training and validation data\n        X_train = features[train_indices]\n        X_valid = features[valid_indices]\n        y_train = labels[train_indices]\n        y_valid = labels[valid_indices]\n        \n        # Train with early stopping\n        model.fit(X_train, y_train, \n                  eval_metric = macro_f1_score,\n                  eval_set = [(X_train, y_train), (X_valid, y_valid)],\n                  eval_names = ['train', 'valid'],\n                  callbacks=[lgb.early_stopping(early_stopping), lgb.reset_parameter(learning_rate=learning_rate_power_0997)])\n        \n        # Record the validation fold score\n        valid_scores.append(model.best_score_['valid']['macro_f1'])\n        \n        # Make predictions from the fold as probabilities\n        fold_probabilitites = model.predict_proba(test_features)\n        \n        # Record each prediction for each class as a separate column\n        for j in range(4):\n            fold_predictions[(j + 1)] = fold_probabilitites[:, j]\n            \n        # Add needed information for predictions \n        fold_predictions['idhogar'] = test_ids\n        fold_predictions['fold'] = (i+1)\n        \n        # Add the predictions as new rows to the existing predictions\n        predictions = pd.concat([predictions, fold_predictions])"
+  ],
+  [
+   "from IPython.display import display\n\ndef model_gbm(",
+   "display = print  # IPython is not installed\n\ndef model_gbm("
+  ],
+  [
+   "def model_gbm_2(features, labels, test_features, test_ids, \n              nfolds = 5, return_preds = False, hyp = None,random_state_int=101,early_stopping=300):\n    \"\"\"Model using the GBM and cross validation.\n       Trains with early stopping on each fold.\n       Hyperparameters probably need to be tuned.\"\"\"\n    \n    feature_names = list(features.columns)\n\n    # Option for user specified hyperparameters\n    if hyp is not None:\n        # Using early stopping so do not need number of esimators\n        if 'n_estimators' in hyp:\n            del hyp['n_estimators']\n        params = hyp\n    \n    else:\n        # Model hyperparameters\n        params = {\n                  'colsample_bytree': 0.88, \n                  'learning_rate': 0.028, \n                   'min_child_samples': 10, \n                   'num_leaves': 36, \n                  \n                   'subsample': 0.54, \n                   'class_weight': 'balanced'}\n    \n    # Build the model\n    model = lgb.LGBMClassifier(**params, objective = 'multiclass', \n                               n_jobs = 4, n_estimators = 10000,\n                               random_state = 10)\n    \n    # Using stratified kfold cross validation\n    strkfold = StratifiedKFold(n_splits = nfolds, shuffle = True, random_state= random_state_int)\n    \n    # Hold all the predictions from each fold\n    predictions = pd.DataFrame()\n    importances = np.zeros(len(feature_names))\n    \n    # Convert to arrays for indexing\n    features = np.array(features)\n    test_features = np.array(test_features)\n    labels = np.array(labels).reshape((-1 ))\n    \n    valid_scores = []\n    \n    # Iterate through the folds\n    for i, (train_indices, valid_indices) in enumerate(strkfold.split(features, labels)):\n        \n        # Dataframe for fold predictions\n        fold_predictions = pd.DataFrame()\n        \n        # Training and validation data\n        X_train = features[train_indices]\n        X_valid = features[valid_indices]\n        y_train = labels[train_indices]\n        y_valid = labels[valid_indices]\n        \n        # Train with early stopping\n        model.fit(X_train, y_train, early_stopping_rounds =early_stopping, \n                  eval_metric = macro_f1_score,\n                  eval_set = [(X_train, y_train), (X_valid, y_valid)],\n                  eval_names = ['train', 'valid'],\n                  verbose = 200)\n        \n        # Record the validation fold score\n        valid_scores.append(model.best_score_['valid']['macro_f1'])\n        \n        # Make predictions from the fold as probabilities\n        fold_probabilitites = model.predict_proba(test_features)\n        \n        # Record each prediction for each class as a separate column\n        for j in range(4):\n            fold_predictions[(j + 1)] = fold_probabilitites[:, j]\n            \n        # Add needed information for predictions \n        fold_predictions['idhogar'] = test_ids\n        fold_predictions['fold'] = (i+1)\n        \n        # Add the predictions as new rows to the existing predictions\n        predictions = predictions.append(fold_predictions)",
+   "def model_gbm_2(features, labels, test_features, test_ids, \n              nfolds = 5, return_preds = False, hyp = None,random_state_int=101,early_stopping=300):\n    \"\"\"Model using the GBM and cross validation.\n       Trains with early stopping on each fold.\n       Hyperparameters probably need to be tuned.\"\"\"\n    \n    feature_names = list(features.columns)\n\n    # Option for user specified hyperparameters\n    if hyp is not None:\n        # Using early stopping so do not need number of esimators\n        if 'n_estimators' in hyp:\n            del hyp['n_estimators']\n        params = hyp\n    \n    else:\n        # Model hyperparameters\n        params = {\n                  'colsample_bytree': 0.88, \n                  'learning_rate': 0.028, \n                   'min_child_samples': 10, \n                   'num_leaves': 36, \n                  \n                   'subsample': 0.54, \n                   'class_weight': 'balanced'}\n    \n    # Build the model\n    model = lgb.LGBMClassifier(**params, objective = 'multiclass', \n                               n_jobs = 4, n_estimators = 10000,\n                               random_state = 10)\n    \n    # Using stratified kfold cross validation\n    strkfold = StratifiedKFold(n_splits = nfolds, shuffle = True, random_state= random_state_int)\n    \n    # Hold all the predictions from each fold\n    predictions = pd.DataFrame()\n    importances = np.zeros(len(feature_names))\n    \n    # Convert to arrays for indexing\n    features = np.array(features)\n    test_features = np.array(test_features)\n    labels = np.array(labels).reshape((-1 ))\n    \n    valid_scores = []\n    \n    # Iterate through the folds\n    for i, (train_indices, valid_indices) in enumerate(strkfold.split(features, labels)):\n        \n        # Dataframe for fold predictions\n        fold_predictions = pd.DataFrame()\n        \n        # Training and validation data\n        X_train = features[train_indices]\n        X_valid = features[valid_indices]\n        y_train = labels[train_indices]\n        y_valid = labels[valid_indices]\n        \n        # Train with early stopping\n        model.fit(X_train, y_train, \n                  eval_metric = macro_f1_score,\n                  eval_set = [(X_train, y_train), (X_valid, y_valid)],\n                  eval_names = ['train', 'valid'],\n                  callbacks=[lgb.early_stopping(early_stopping), lgb.log_evaluation(200)])\n        \n        # Record the validation fold score\n        valid_scores.append(model.best_score_['valid']['macro_f1'])\n        \n        # Make predictions from the fold as probabilities\n        fold_probabilitites = model.predict_proba(test_features)\n        \n        # Record each prediction for each class as a separate column\n        for j in range(4):\n            fold_predictions[(j + 1)] = fold_probabilitites[:, j]\n            \n        # Add needed information for predictions \n        fold_predictions['idhogar'] = test_ids\n        fold_predictions['fold'] = (i+1)\n        \n        # Add the predictions as new rows to the existing predictions\n        predictions = pd.concat([predictions, fold_predictions])"
+  ],
+  [
+   "from IPython.display import display\n\ndef model_gbm_2(",
+   "display = print  # IPython is not installed\n\ndef model_gbm_2("
+  ],
+  [
+   "(train['parentesco1']==1.0)]['Target'])",
+   "(train['parentesco1']==1.0)]['Target'].iloc[0])  # pandas 3: int() of a one-row Series refused"
+  ],
+  [
+   "ind_agg = ind.drop(columns = 'Target').groupby('idhogar').agg(['min', 'max', 'sum', 'count', 'std', range_])",
+   "# pandas 2: agg with a list no longer drops the columns a function fails on; pandas of 2018 dropped them\n_g = ind.drop(columns = 'Target').groupby('idhogar')\n_parts, _keys = [], []\nfor _c in [c for c in ind.columns if c not in ('Target', 'idhogar')]:\n    try:\n        _parts.append(_g[_c].agg(['min', 'max', 'sum', 'count', 'std', range_]))\n        _keys.append(_c)\n    except (TypeError, ValueError):\n        print('agg drops', _c)\nind_agg = pd.concat(_parts, axis=1, keys=_keys)"
+  ],
+  [
+   "train_set['num_over_18'] = train_set[train.age >= 18].groupby('idhogar').transform(\"count\")",
+   "train_set['num_over_18'] = train_set[train.age >= 18].groupby('idhogar').transform(\"count\").iloc[:, 0]  # pandas: one column, the first, as in the accepted skooch/xgboost"
+  ],
+  [
+   "test_set['num_over_18'] = test_set[test.age >= 18].groupby('idhogar').transform(\"count\")",
+   "# our holdout has fewer individuals than head positions: positions past its end count as not selected (02.11 e)\ntest_set['num_over_18'] = test_set[(test.age >= 18).reindex(test_set.index, fill_value=False)].groupby('idhogar').transform(\"count\").iloc[:, 0]  # pandas: one column, the first, as in the accepted skooch/xgboost"
+  ],
+  [
+   "suball=suball.merge(submission3, on='Id')",
+   "suball=suball.merge(submission3, on='Id', suffixes=('_4', '_3'))  # pandas 2: duplicate suffixed names refused"
+  ],
+  [
+   "final_res.to_csv('4_model_vote.csv',index=False)",
+   "final_res.to_csv('/work/seed_a/vote.csv',index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "tom111989/claim-severity-catboost-mae-1122",
+  "id_no": 23768896,
+  "title": "Claim Severity - CatBoost | MAE 1122",
+  "code_file": "claim-severity-catboost-mae-1122.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "allstate-claims-severity"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:f450ad1b403f0c99bc9ca891a547c279fbeca8f70023a99b805691552d112ebe",
+  "machine_shape": "Gpu"
+}

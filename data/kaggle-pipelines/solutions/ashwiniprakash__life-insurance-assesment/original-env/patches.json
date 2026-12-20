@@ -1,0 +1,99 @@
+{
+ "skip_cells": [
+  3,
+  4,
+  5,
+  8,
+  10,
+  11,
+  13,
+  14,
+  16,
+  17,
+  18,
+  20,
+  22,
+  26,
+  28,
+  30,
+  31,
+  33,
+  35,
+  38,
+  41
+ ],
+ "replace": [
+  [
+   "os.listdir(\"../input\")",
+   "os.listdir(\"/work/\")"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "train_test_split(X_train,y_train)",
+   "train_test_split(X_train,y_train,random_state=0)"
+  ],
+  [
+   "DT=DecisionTreeClassifier()",
+   "DT=DecisionTreeClassifier(random_state=0)"
+  ],
+  [
+   "n_jobs=-1",
+   "n_jobs=4"
+  ],
+  [
+   "output.to_csv('/Users/adityaprakash/Downloads/predictions.csv', index = False)",
+   "output.to_csv('/work/seed_a/predictions.csv', index = False)"
+  ],
+  [
+   "data_train['Employment_Info_1'].fillna(data_train['Employment_Info_1'].median(),inplace=True)",
+   "data_train['Employment_Info_1'] = data_train['Employment_Info_1'].fillna(data_train['Employment_Info_1'].median())"
+  ],
+  [
+   "data_test['Employment_Info_1'].fillna(data_test['Employment_Info_1'].median(),inplace=True)",
+   "data_test['Employment_Info_1'] = data_test['Employment_Info_1'].fillna(data_test['Employment_Info_1'].median())"
+  ],
+  [
+   "data_train['Employment_Info_4'].fillna(data_train['Employment_Info_4'].median(),inplace=True)",
+   "data_train['Employment_Info_4'] = data_train['Employment_Info_4'].fillna(data_train['Employment_Info_4'].median())"
+  ],
+  [
+   "data_test['Employment_Info_4'].fillna(data_test['Employment_Info_4'].median(),inplace=True)",
+   "data_test['Employment_Info_4'] = data_test['Employment_Info_4'].fillna(data_test['Employment_Info_4'].median())"
+  ],
+  [
+   "data_train['Employment_Info_6'].fillna(data_train['Employment_Info_6'].mean(),inplace=True)",
+   "data_train['Employment_Info_6'] = data_train['Employment_Info_6'].fillna(data_train['Employment_Info_6'].mean())"
+  ],
+  [
+   "data_test['Employment_Info_6'].fillna(data_test['Employment_Info_6'].mean(),inplace=True)",
+   "data_test['Employment_Info_6'] = data_test['Employment_Info_6'].fillna(data_test['Employment_Info_6'].mean())"
+  ],
+  [
+   "data_train['Medical_History_1'].fillna(data_train['Medical_History_1'].median(),inplace=True)",
+   "data_train['Medical_History_1'] = data_train['Medical_History_1'].fillna(data_train['Medical_History_1'].median())"
+  ],
+  [
+   "data_test['Medical_History_1'].fillna(data_test['Medical_History_1'].median(),inplace=True)",
+   "data_test['Medical_History_1'] = data_test['Medical_History_1'].fillna(data_test['Medical_History_1'].median())"
+  ],
+  [
+   "data_train['Insurance_History_5'].fillna(data_train['Insurance_History_5'].median(),inplace=True)",
+   "data_train['Insurance_History_5'] = data_train['Insurance_History_5'].fillna(data_train['Insurance_History_5'].median())"
+  ],
+  [
+   "data_test['Insurance_History_5'].fillna(data_test['Insurance_History_5'].median(),inplace=True)",
+   "data_test['Insurance_History_5'] = data_test['Insurance_History_5'].fillna(data_test['Insurance_History_5'].median())"
+  ]
+ ]
+}

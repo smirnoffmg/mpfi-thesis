@@ -1,0 +1,24 @@
+{
+ "competition": "flavours-of-physics",
+ "original_env": "adapter env, input and output patches with compatibility patches (20.10/7) and the submission column patch (02.11 (e)), patches.json",
+ "holdout": "shared holdout of the competition (20.10/2), stratified a fifth of the rows; ROC AUC of the SVC labels",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.628946
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.62895,
+  "noise_original": 0.0001,
+  "noise_adapter_pairs": {
+   "0-1": 0.0001,
+   "0-2": 0.0001,
+   "1-2": 0.0
+  },
+  "threshold": 0.0001,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match, 0 of 13511 labels differ at the author's shuffle seed 123; noises are 2 of 13511 labels (original 123 vs 369, adapter 0-1 and 0-2), 0 for adapter 1-2; a repeat of the adapter at seed 123 gives identical predictions; the script fails at the submission on an undefined test_probs, both sides use the SVC labels `predict` (02.11 (e)); the model gives labels only, so ROC AUC is that of the labels"
+ }
+}

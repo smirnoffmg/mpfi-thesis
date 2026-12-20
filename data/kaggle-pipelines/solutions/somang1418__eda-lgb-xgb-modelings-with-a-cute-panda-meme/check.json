@@ -1,0 +1,26 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 11) and patches-noise.json (seed 12)",
+ "holdout": "the shared 20 % of rows (20.10/2), 600 of 3000",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 1.99988,
+  "note": "Model: the last submission blend_lgb_xgb.csv (cell 94, 21.10/1): mean of 5-fold LightGBM and 5-fold xgboost on log1p revenue, expm1 of the average. Seeds: KFold random_state 42 (cell 91) fixed by the author and kept; the author's LightGBM bagging_seed 11 and xgboost seed 11 replaced by the run seed; LightGBM library default seeds (feature_fraction_seed 2, data_random_seed 1) replaced by the run seed (seed); the unseeded 80/20 split of cell 85 feeds only the eli5 display fit of cell 86 and is not transferred. 04.11 (j): LightGBM num_leaves 40, min_data_in_leaf 15, max_depth 4, lr 0.01 typed in cell 90 from a random search on the full Kaggle train (cell 88, commented out); the other LightGBM settings of cell 86 and the xgboost settings of cell 93 typed by hand; top-N sizes 15/30/25 (cells 42–74), the year > 2019 shift (cell 23) and the cell 79 rule (budget > 1000 and revenue < 100 -> revenue x 10^6, chosen by EDA). 02.11 (c): cell 79 rescales the training target, 7 of 2400 training rows; cell 19 corrects 5 training revenues by id. MSS columns: production_companies and cast are dropped after top-30 flags and counts whose lists come from the training part (cells 51, 66, 69); budget is corrected by id on training rows (cell 19) and sets the cell 79 target rescale. The by-year means of cell 81 are per-part statistics assigned by index alignment (row i gets the mean of year i): 86 of 2400 training rows get a value, 0 of 600 holdout rows (all NaN) — kept as written. Kept author bugs: language flags look for names in ISO codes; isTaglineNA is always 0; has_homepage is 1 when the homepage is missing; crew character flags use the cast's list. The mode fill of cell 24 is a no-op under pandas 3 CoW in the original but no release date is missing. The dataset kamalchhirang/tmdb-box-office-prediction-more-training-data listed in kernel-metadata.json is never read (cell 6 reads only the competition files).",
+  "review": "REVIEW: cell 19 hand-types corrected budgets (21 training ids, 10 Kaggle test ids) and revenues (5 training ids, the target) of real films, copied from B H's kernel zero92/stacking-xgb-lgbm-cat-new-variables (cell 18) — external facts typed in by hand; the closest rule is 04.11 (k) (constants copied from another kernel), which covers column lists and hyperparameters, not facts about the objects, and the brief keeps hand-typed external facts REVIEW; not 12.10/5 leakage of test labels, since the test lines set a feature (budget), not predictions, and no Kaggle test id is in our frame. Transferred as written: the train-id lines hit the training part only (ids 513 and 1112 fall in our holdout and stay uncorrected there, as in the original). Secondary: xgboost 3 refuses the inf the author's ratios produce; the repair (inf -> float32 max, 20.10/7) is my choice, the old xgboost behaviour is unverified."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1.99988,
+  "noise_original": 0.0478,
+  "noise_adapter_pairs": {
+   "0-1": 0.0294,
+   "0-2": 0.0437,
+   "1-2": 0.0333
+  },
+  "threshold": 0.0478,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "near-exact match: largest relative difference to the original 2.2e-16; feature matrices of adapter and original equal bitwise (train_new.csv/test_new.csv read with float_precision round_trip); base run and repeat at seed 11 identical"
+ }
+}

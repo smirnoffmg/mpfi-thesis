@@ -1,0 +1,16 @@
+{
+ "replace": [
+  [
+   "pd.read_table('../input/train.tsv', engine='c')",
+   "pd.read_table('train_part.tsv', engine='c')"
+  ],
+  [
+   "pd.read_table('../input/test.tsv', engine='c')",
+   "pd.read_table('test_part.tsv', engine='c')"
+  ],
+  [
+   "submission.to_csv(\"submission_wordbatch_ftrl_fm_lgb.csv\", index=False)",
+   "submission.to_csv(\"out/submission_wordbatch_ftrl_fm_lgb.csv\", index=False)"
+  ]
+ ]
+}

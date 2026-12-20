@@ -1,0 +1,21 @@
+{
+  "id": "phunter/gridsearchcv-with-feature-in-xgboost",
+  "id_no": 18042,
+  "title": "GridSearchCV with feature in xgboost",
+  "code_file": "gridsearchcv-with-feature-in-xgboost.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "flavours-of-physics"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

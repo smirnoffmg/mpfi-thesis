@@ -1,0 +1,7 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only model is a Keras functional GRU network (Keras Tokenizer sequences of item_description and name padded by pad_sequences to 75 and 10, cells 6, 13; embeddings of the two sequences, brand, category and item_condition; GRU 16 on the description, GRU 8 on the name; Dense 128 and Dense 64 with dropout 0.1, linear output; Adam, mse on the MinMaxScaler-scaled log1p price, 5 epochs, batch 20000, cells 14-15), and its predictions are the submission (cells 17-18); sklearn supplies only LabelEncoder, MinMaxScaler and train_test_split (cells 0, 5, 11, 12), there is no sklearn/xgboost/lightgbm/catboost model in the notebook; same reason as the Keras networks excluded in talkingdata (draws.csv)"
+ }
+}

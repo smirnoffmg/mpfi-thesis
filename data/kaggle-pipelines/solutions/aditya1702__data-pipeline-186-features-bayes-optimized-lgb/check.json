@@ -1,0 +1,25 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json and patches-noise.json",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.42557,
+  "dummy": 0.2001
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.42557,
+  "noise_original": 0.1572,
+  "noise_adapter_pairs": {
+   "0-1": 0.1572,
+   "0-2": 0.1789,
+   "1-2": 0.1873
+  },
+  "threshold": 0.1873,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 0 (598 heads); adapter seed 1 also gives the original seed_b's predictions (macro F1 0.37095); the author's seeds are LightGBM random_state 0 and the 90/10 train_test_split random_state 0, both moved by the model seed; the Bayesian search is not run, its result is hard-coded by the author; dart ignores early stopping, all 100 trees grow; a repeat of the adapter at seed 0 gives identical predictions, at 1 and 4 LightGBM threads alike (the original ran with n_jobs -1); about 1.5 s per adapter run"
+ }
+}

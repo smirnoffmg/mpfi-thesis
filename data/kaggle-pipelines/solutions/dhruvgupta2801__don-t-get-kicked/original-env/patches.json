@@ -1,0 +1,100 @@
+{
+ "replace": [
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\nimport sklearn.neighbors  # loads scikit-learn's OpenMP before the cap, so the cap reaches it\nfrom threadpoolctl import threadpool_limits\nthreadpool_limits(4)  # thread cap: other runs share the machine\n"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/DontGetKicked/training.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/DontGetKicked/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "predict=KNN.predict(test_data.drop('RefId',axis=1))",
+   "predict=KNN.predict(test_data.drop('RefId',axis=1))\nproba=KNN.predict_proba(test_data.drop('RefId',axis=1))[:, 1]\npd.DataFrame({'RefId': test_data['RefId'], 'proba': proba}).to_csv('/work/seed_a/proba.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "Submission.to_csv('Submission.csv')",
+   "Submission.to_csv('/work/out_a/Submission.csv')"
+  ],
+  [
+   "train_data['Color'].fillna(value='Color_Unknown',inplace=True)",
+   "train_data['Color'] = train_data['Color'].fillna(value='Color_Unknown')"
+  ],
+  [
+   "test_data['Color'].fillna(value='Color_Unknown',inplace=True)",
+   "test_data['Color'] = test_data['Color'].fillna(value='Color_Unknown')"
+  ],
+  [
+   "train_data['Transmission'].replace(\"Manual\",\"MANUAL\",inplace=True)",
+   "train_data['Transmission'] = train_data['Transmission'].replace(\"Manual\",\"MANUAL\")"
+  ],
+  [
+   "train_data['Transmission'].fillna(value=\"Transmission_unk\",inplace=True)",
+   "train_data['Transmission'] = train_data['Transmission'].fillna(value=\"Transmission_unk\")"
+  ],
+  [
+   "test_data['Transmission'].fillna(value=\"Transmission_unk\",inplace=True)",
+   "test_data['Transmission'] = test_data['Transmission'].fillna(value=\"Transmission_unk\")"
+  ],
+  [
+   "train_data['WheelType'].fillna(value='WheelType_unk',inplace=True)",
+   "train_data['WheelType'] = train_data['WheelType'].fillna(value='WheelType_unk')"
+  ],
+  [
+   "test_data['WheelType'].fillna(value='WheelType_unk',inplace=True)",
+   "test_data['WheelType'] = test_data['WheelType'].fillna(value='WheelType_unk')"
+  ],
+  [
+   "train_data['Nationality'].fillna(value='Nationality_unk',inplace=True)",
+   "train_data['Nationality'] = train_data['Nationality'].fillna(value='Nationality_unk')"
+  ],
+  [
+   "test_data['Nationality'].fillna(value='Nationality_unk',inplace=True)",
+   "test_data['Nationality'] = test_data['Nationality'].fillna(value='Nationality_unk')"
+  ],
+  [
+   "train_data['Size'].fillna(value='Size_unk',inplace=True)",
+   "train_data['Size'] = train_data['Size'].fillna(value='Size_unk')"
+  ],
+  [
+   "test_data['Size'].fillna(value=\"Size_unk\",inplace=True)",
+   "test_data['Size'] = test_data['Size'].fillna(value=\"Size_unk\")"
+  ],
+  [
+   "train_data['TopThreeAmericanName'].fillna(value='Top_unk',inplace=True)",
+   "train_data['TopThreeAmericanName'] = train_data['TopThreeAmericanName'].fillna(value='Top_unk')"
+  ],
+  [
+   "test_data['TopThreeAmericanName'].fillna(value='Top_unk',inplace=True)",
+   "test_data['TopThreeAmericanName'] = test_data['TopThreeAmericanName'].fillna(value='Top_unk')"
+  ],
+  [
+   "train_data['PRIMEUNIT'].fillna(value=\"Prime_unk\",inplace=True)",
+   "train_data['PRIMEUNIT'] = train_data['PRIMEUNIT'].fillna(value=\"Prime_unk\")"
+  ],
+  [
+   "test_data['PRIMEUNIT'].fillna(value=\"Prime_unk\",inplace=True)",
+   "test_data['PRIMEUNIT'] = test_data['PRIMEUNIT'].fillna(value=\"Prime_unk\")"
+  ],
+  [
+   "train_data['AUCGUART'].replace(\"AGREEN\",\"GREEN\",inplace=True)",
+   "train_data['AUCGUART'] = train_data['AUCGUART'].replace(\"AGREEN\",\"GREEN\")"
+  ],
+  [
+   "test_data['AUCGUART'].replace(\"ARED\",\"RED\",inplace=True)",
+   "test_data['AUCGUART'] = test_data['AUCGUART'].replace(\"ARED\",\"RED\")"
+  ],
+  [
+   "train_data['AUCGUART'].fillna(value=\"AUC_unk\",inplace=True)",
+   "train_data['AUCGUART'] = train_data['AUCGUART'].fillna(value=\"AUC_unk\")"
+  ],
+  [
+   "test_data['AUCGUART'].fillna(value=\"AUC_unk\",inplace=True)",
+   "test_data['AUCGUART'] = test_data['AUCGUART'].fillna(value=\"AUC_unk\")"
+  ]
+ ]
+}

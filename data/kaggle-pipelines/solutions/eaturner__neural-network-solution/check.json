@@ -1,0 +1,7 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step (hypothesis.md, exclusion reasons; 05.11 aa). The only submitted model is a bare keras Sequential network (original/neural-network-solution.ipynb cell 1 imports keras.models.Sequential and keras.layers.Dense; cell 15 builds Dense(n, relu) -> Dense(0.5n, relu) -> Dense(1, linear) compiled with mse/rmsprop; cell 16 fits it for 3 epochs; cell 19 predicts the test set; cell 23 writes expm1 of that prediction to submission.csv). No sklearn-compatible wrapper (skorch, KerasRegressor) and no other model is fitted, so there is nothing to transfer under 21.10/1."
+ }
+}

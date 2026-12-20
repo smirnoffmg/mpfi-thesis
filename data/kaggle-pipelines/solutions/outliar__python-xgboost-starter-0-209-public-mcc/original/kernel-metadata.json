@@ -1,0 +1,21 @@
+{
+  "id": "outliar/python-xgboost-starter-0-209-public-mcc",
+  "id_no": 98857,
+  "title": "Python XGBoost Starter (0.209 Public MCC)",
+  "code_file": "python-xgboost-starter-0-209-public-mcc.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bosch-production-line-performance"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

@@ -1,0 +1,138 @@
+{
+ "skip_cells": [
+  2,
+  6,
+  7,
+  8,
+  9,
+  10,
+  12,
+  13,
+  14,
+  17,
+  19,
+  20,
+  21,
+  23,
+  24,
+  26,
+  27,
+  29,
+  30,
+  32,
+  35,
+  37,
+  39,
+  40,
+  41,
+  42,
+  43,
+  45,
+  47,
+  49,
+  50,
+  55,
+  56,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  75,
+  77,
+  83,
+  84,
+  87,
+  89,
+  92,
+  93,
+  100,
+  101,
+  104,
+  109,
+  113,
+  114
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt #for plotting\nimport seaborn as sea #for visualization\n",
+   ""
+  ],
+  [
+   "plt.style.use('fivethirtyeight')\nplt.rcParams['font.size'] = 15\nplt.rcParams['patch.edgecolor'] = 'k'\n",
+   "# pandas 2: DataFrame.corr refuses text columns; the author's pandas correlated the numeric ones only\n_corr = pd.DataFrame.corr\npd.DataFrame.corr = lambda self, *args, **kwargs: _corr(self, *args, numeric_only=True, **kwargs)\n"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "train_df.fillna (train_df.mean(), inplace = True)",
+   "train_df.fillna (train_df.mean(numeric_only=True), inplace = True)"
+  ],
+  [
+   "test_df.fillna(test_df.mean(), inplace = True)",
+   "test_df.fillna(test_df.mean(numeric_only=True), inplace = True)"
+  ],
+  [
+   "data = train_df.append(test_df, sort = True)",
+   "data = pd.concat([train_df, test_df], sort = True)"
+  ],
+  [
+   "es.entity_from_dataframe(entity_id = 'data',",
+   "es.add_dataframe(dataframe_name = 'data',"
+  ],
+  [
+   "es.normalize_entity(base_entity_id='data', \n                    new_entity_id='household',",
+   "es.normalize_dataframe(base_dataframe_name='data', \n                    new_dataframe_name='household',"
+  ],
+  [
+   "additional_variables = hh_bool",
+   "additional_columns = hh_bool"
+  ],
+  [
+   "target_entity = 'household',",
+   "target_dataframe_name = 'household',"
+  ],
+  [
+   "n_jobs = -1,",
+   "n_jobs = 1,"
+  ],
+  [
+   ".astype(np.bool))",
+   ".astype(bool))"
+  ],
+  [
+   "train_df = train_df.select_dtypes(exclude=['object'])",
+   "train_df = train_df.select_dtypes(exclude=['object', 'string'])"
+  ],
+  [
+   "test_df = test_df.select_dtypes(exclude=['object'])",
+   "test_df = test_df.select_dtypes(exclude=['object', 'string'])"
+  ],
+  [
+   "random_state=None, silent=True,",
+   "random_state=0, verbose=-1,"
+  ],
+  [
+   "verbose=True, early_stopping_rounds=400)",
+   "callbacks=[lgb.early_stopping(400), lgb.log_evaluation(100)])"
+  ],
+  [
+   "print(plt.hist(y_pred))",
+   "print(np.unique(y_pred, return_counts=True))"
+  ],
+  [
+   "submit.to_csv('LGBClassification.csv', index = False)",
+   "submit.to_csv('/work/out/LGBClassification.csv', index = False)"
+  ]
+ ]
+}

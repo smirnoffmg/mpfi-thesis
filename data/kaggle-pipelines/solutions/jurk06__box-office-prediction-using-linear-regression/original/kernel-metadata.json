@@ -1,0 +1,25 @@
+{
+  "id": "jurk06/box-office-prediction-using-linear-regression",
+  "id_no": 14495614,
+  "title": "Box-Office Prediction-Using Linear Regression",
+  "code_file": "box-office-prediction-using-linear-regression.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "pandas",
+    "seaborn",
+    "sklearn"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:2cc4c643f0c893676265672dc23cda91bd7d694f4465a88f8382b257af6b650f",
+  "machine_shape": "Gpu"
+}

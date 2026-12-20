@@ -1,0 +1,25 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json; noise run patches-noise.json",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.10261,
+  "dummy": 0.2001
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.10261,
+  "noise_original": 0.3595,
+  "noise_adapter_pairs": {
+   "0-1": 0.3595,
+   "0-2": 0.3813,
+   "1-2": 0.0853
+  },
+  "threshold": 0.3813,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match on 598 heads of household; the noise run of the original equals the adapter at seed 1 exactly. The model predicts only classes 2 and 3 on the holdout and scores below the most-frequent Dummy (0.2001): target encoding of idhogar on the fold's rows is strong on the author's non-grouped folds (CV F1 0.669) and falls to the prior for unseen households; near-constant, kept (01.11 decision i). Original on the author's 6 LightGBM threads, adapter on 1, same result"
+ }
+}

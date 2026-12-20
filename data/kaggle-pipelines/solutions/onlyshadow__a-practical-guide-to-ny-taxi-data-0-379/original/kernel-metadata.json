@@ -1,0 +1,29 @@
+{
+  "id": "onlyshadow/a-practical-guide-to-ny-taxi-data-0-379",
+  "id_no": 336921,
+  "title": "A Practical Guide to NY Taxi Data (0.379)",
+  "code_file": "a-practical-guide-to-ny-taxi-data-0-379.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "feature engineering",
+    "geospatial analysis",
+    "xgboost"
+  ],
+  "dataset_sources": [
+    "",
+    "cabaki/knycmetars2016",
+    "pceccon/nyc2016holidays"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

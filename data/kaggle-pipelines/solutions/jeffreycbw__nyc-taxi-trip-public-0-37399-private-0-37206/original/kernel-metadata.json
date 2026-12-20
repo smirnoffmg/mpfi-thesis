@@ -1,0 +1,28 @@
+{
+  "id": "jeffreycbw/nyc-taxi-trip-public-0-37399-private-0-37206",
+  "id_no": 9359767,
+  "title": "NYC Taxi Trip - Public: 0.37399 Private: 0.37206",
+  "code_file": "nyc-taxi-trip-public-0-37399-private-0-37206.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "",
+    "selfishgene/historical-hourly-weather-data",
+    "jackcook/neighborhoods-in-new-york"
+  ],
+  "kernel_sources": [
+    "",
+    ""
+  ],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:3955da6976c9d10a271fb822aaf0170c57ca7c38d880549619669a735e12df2e",
+  "machine_shape": "None"
+}

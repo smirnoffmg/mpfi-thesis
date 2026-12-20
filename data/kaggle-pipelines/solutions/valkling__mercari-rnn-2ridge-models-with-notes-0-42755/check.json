@@ -1,0 +1,7 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the leading model is a Keras functional GRU network (embeddings of name/description token sequences, brand, condition, lengths and three subcategories; GRU 16 and GRU 8, Dense 512-256-128-64 with dropout 0.1, Adam with exponential lr decay 0.005 -> 0.001, mse, 2 epochs, batch 1536; cells 30-45), and every one of the four submissions (cells 66-69: best, mean, two variations) is a weighted blend RNN + RidgeCV + Ridge with the RNN weight fitted on the dev split (cell 61, 'mean' gives it 0.334); no submission is built from sklearn models alone, so 21.10/1 picks none; the two Ridge models on the CountVectorizer/TfidfVectorizer FeatureUnion (cells 51-53) are only a part of the blend. Open question for review: whether a blend whose sklearn part could be transferred with the network dropped counts as transferable — no decision covers transferring a sub-ensemble"
+ }
+}

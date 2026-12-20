@@ -1,0 +1,25 @@
+{
+ "competition": "loan-default-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json and patches-noise.json",
+ "holdout": "shared holdout of the competition, regression, not stratified (20.10/2); the forest's predicted loss class is the submitted loss",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mae",
+  "adapter": 0.76975,
+  "dummy": 0.7696
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.76975,
+  "noise_original": 0.0007,
+  "noise_adapter_pairs": {
+   "0-1": 0.0007,
+   "0-2": 0.0008,
+   "1-2": 0.00085
+  },
+  "threshold": 0.00085,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at seed 0 (max absolute difference 0; 7 nonzero predictions of 20000 in both); adapter seed 1 also matches the original's noise run exactly. compared by hand: the predictions are loss classes, mostly 0, in a regression competition, and compare.py's median relative difference is nan on zeros (its run printed nan for every noise, the threshold and the divergence, verdict not_equivalent by the nan comparison, and the MAE lines original seed_a 0.76975, seed_b 0.77035, adapter seeds 0/1/2 0.76975/0.77035/0.77035); share of differing predictions instead, adapter seeds 0, 1, 2, original RandomForestClassifier random_state 0 (author run, the author leaves it unseeded, 01.11 (a)) and 1. A repeat at seed 0 gives identical predictions. Cells 9 and 11 (fill numeric gaps with the training part's means, then drop the 1656 rows with gaps in the text columns) run in the adapter's run(), outside the pipeline, since a step cannot drop rows. The forest predicts a nonzero loss for 7-10 of 20000 rows, so it is not constant (01.11 (b)), but its MAE is just above the dummy's; dummy is the median (0) regressor on the same holdout (mean regressor 1.42532). The notebook is a copy of ma12492002/ml-loan-default-prediction (same cells, comments and typos) with gap handling added; kernel-metadata lists no kernel source. Compatibility patches: matplotlib/seaborn imports and eli5.show_weights removed (display only)"
+ }
+}

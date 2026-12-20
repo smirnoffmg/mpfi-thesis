@@ -1,0 +1,22 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run), patches-noise.json (noise run)",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.36329,
+  "review": "REVIEW: the ratio features of cell 8 (adult, dependency_count, dependency, child/elder/adult_percent, rent/male/female per bedroom, bedrooms_per_person_household, escolari_age) are formulas the author says he took from the kernel gaxxxx/exploratory-data-analysis-lightgbm (cell 8 comment). 04.11 (k) keeps a feature formula from another kernel under 02.11 (f), which excludes formulas derived outside the notebook on the full Kaggle train. They are label-free arithmetic on columns of the same row and household, with no constant or statistic fitted on data (the dependency formula restates the competition's own definition of that column), so it is unclear that they were derived from the Kaggle train at all. Transferred as written; exclude by (f) or keep as label-free arithmetic?",
+  "note": "Kept as written: (1) an author bug in cells 2/18 - TargetEncoder.fit_transform keeps a reference to the training fold, cell 18 then writes the encoded column into that frame, so transform() groups by encoded floats and every text category of the validation and test rows is filled with the fold's global label mean; the model predicts with these columns constant. The validation folds the original prints carry the same bug (fold F1 0.374-0.443 in the author-seed run, printed mean+std 0.442), the holdout gives 0.355 (original) and 0.363 (adapter), so no gap that points to the bug alone. (2) Train and test are concatenated for cells 6 and 8 (one-hot groups to text by idxmax per row, gaps filled with the constant -999, household aggregates by idhogar); no statistic crosses the parts because households are whole in either part (20.10/9). (3) Out-of-fold target encoding on the training fold's labels (02.11 c). (4) Hand-typed choices transferred under 04.11 (j), chosen by the author outside the notebook (no search in it): the drop list area2, tamhog, hhsize, agesq, SQB* ('duplicate and useless', cell 6), the household aggregate lists of cell 8, the LightGBM parameters of cell 16, smoothing alpha 5 and five folds (cells 2, 18). (5) The heads-of-household filter (cell 15) keeps 2375 of 7596 training rows, dropping more than a third. Seeds: LightGBM default seeds (the author passes none) replaced by the run seed; the fold seeds 1 stay fixed; the global seed 13 of cell 0 reaches no step. Not constant: 4/3/2/1 predicted for 402/91/86/19 of 598 heads at seed 1. The kernel title says ERRORED; on our data the notebook runs with the compatibility patches of patches.md alone."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.35496,
+  "noise_original": 0.0803,
+  "noise_adapter": 0.0936,
+  "threshold": 0.0936,
+  "divergence": 0.0669,
+  "rule": "20.10/6, 20.10/7",
+  "note": "compare.py at model seed 13 (the notebook's global seed) against the original's author run, which keeps LightGBM's default seeds, so the divergence is seed noise. With the same LightGBM seed the transfer is exact: adapter seed 1 against the original's noise run (random_state 1) differ in 0 of 598 heads (by hand from adapter_seed1.npz and seed_b/submission.csv, no re-run). Repeat at seed 13 gives identical predictions."
+ }
+}

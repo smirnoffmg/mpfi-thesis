@@ -1,0 +1,176 @@
+{
+ "skip_cells": [
+  10,
+  12,
+  14,
+  15,
+  16,
+  17,
+  22,
+  27,
+  28,
+  30,
+  32,
+  33,
+  37,
+  39,
+  43,
+  45,
+  46,
+  48,
+  52,
+  54,
+  63,
+  67,
+  72,
+  76,
+  77,
+  78
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "plt.style.use('ggplot')\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "import plotly.offline as py\n",
+   ""
+  ],
+  [
+   "py.init_notebook_mode(connected=True)\n",
+   ""
+  ],
+  [
+   "import plotly.graph_objs as go\n",
+   ""
+  ],
+  [
+   "import plotly.tools as tls\n",
+   ""
+  ],
+  [
+   "from mpl_toolkits.mplot3d import Axes3D\n",
+   ""
+  ],
+  [
+   "from nltk.corpus import stopwords\n",
+   ""
+  ],
+  [
+   "from wordcloud import WordCloud\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/tmdb-box-office-prediction/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/tmdb-box-office-prediction/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "sam_sub = pd.read_csv('../input/tmdb-box-office-prediction/sample_submission.csv')",
+   "sam_sub = test[['id']].copy()"
+  ],
+  [
+   "fig = plt.figure(figsize=(10, 6))\ndata=dict(most_common_genres)\nnames = list(data.keys())\nvalues = list(data.values())\n\nplt.barh(sorted(range(len(data)),reverse=True),values,tick_label=names,color='teal')\nplt.xlabel('Count')\nplt.title('Movie Genre Count')\nplt.show()",
+   ""
+  ],
+  [
+   "fig = plt.figure(figsize=(10, 6))\ndata=dict(most_common_companies)\nnames = list(data.keys())\nvalues = list(data.values())\n\nplt.barh(sorted(range(len(data)),reverse=True),values,tick_label=names,color='brown')\nplt.xlabel('Count')\nplt.title('Top 20 Production Company Count')\nplt.show()",
+   ""
+  ],
+  [
+   "fig = plt.figure(figsize=(10, 6))\ndata=dict(most_common_countries)\nnames = list(data.keys())\nvalues = list(data.values())\n\nplt.barh(sorted(range(len(data)),reverse=True),values,tick_label=names,color='purple')\nplt.xlabel('Count')\nplt.title('Country Count')\nplt.show()",
+   ""
+  ],
+  [
+   "fig = plt.figure(figsize=(10, 6))\ndata=dict(most_common_languages)\nnames = list(data.keys())\nvalues = list(data.values())\n\nplt.barh(sorted(range(len(data)),reverse=True),values,tick_label=names,color='gray')\nplt.xlabel('Count')\nplt.title('Language Count')\nplt.show()",
+   ""
+  ],
+  [
+   "fig = plt.figure(figsize=(10, 6))\ndata=dict(most_common_keywords)\nnames = list(data.keys())\nvalues = list(data.values())\n\nplt.barh(sorted(range(len(data)),reverse=True),values,tick_label=names,color='purple')\nplt.xlabel('Count')\nplt.title('Top 20 Most Common Keyword Count')\nplt.show()",
+   ""
+  ],
+  [
+   "            plt.figure(figsize=(16, 12));\n            sns.barplot(x=\"importance\", y=\"feature\", data=best_features.sort_values(by=\"importance\", ascending=False));\n            plt.title('LGB Features (avg over folds)');",
+   "            pass"
+  ],
+  [
+   "train_new.to_csv(\"train_new.csv\", index=False)",
+   "os.makedirs(\"/work/out/extra\", exist_ok=True)\ntrain_new.to_csv(\"/work/out/extra/train_new.csv\", index=False)"
+  ],
+  [
+   "test_new.to_csv(\"test_new.csv\", index=False)",
+   "test_new.to_csv(\"/work/out/extra/test_new.csv\", index=False)"
+  ],
+  [
+   "sam_sub.to_csv(\"lgb.csv\", index=False)",
+   "sam_sub.to_csv(\"/work/out/extra/lgb.csv\", index=False)"
+  ],
+  [
+   "sam_sub.to_csv(\"xgb.csv\", index=False)",
+   "sam_sub.to_csv(\"/work/out/extra/xgb.csv\", index=False)"
+  ],
+  [
+   "sam_sub.to_csv(\"blend_lgb_xgb.csv\", index=False)",
+   "sam_sub.to_csv(\"/work/out/blend_lgb_xgb.csv\", index=False)"
+  ],
+  [
+   "train_test_split(X, y, test_size=0.2)",
+   "train_test_split(X, y, test_size=0.2, random_state=1)"
+  ],
+  [
+   "\"bagging_seed\": 11,",
+   "\"bagging_seed\": 12,\n         \"seed\": 12,"
+  ],
+  [
+   "'seed': 11,",
+   "'seed': 12,\n              'nthread': 4,"
+  ],
+  [
+   "from pandas.io.json import json_normalize",
+   "from pandas import json_normalize"
+  ],
+  [
+   "import eli5\n",
+   ""
+  ],
+  [
+   "eli5.show_weights(lgb_model, feature_filter=lambda x: x != '<BIAS>')",
+   ""
+  ],
+  [
+   "verbose=1000, early_stopping_rounds=200)",
+   "callbacks=[lgb.early_stopping(200), lgb.log_evaluation(1000)])"
+  ],
+  [
+   "verbose=500, early_stopping_rounds=200)",
+   "callbacks=[lgb.early_stopping(200), lgb.log_evaluation(500)])"
+  ],
+  [
+   "train_data = xgb.DMatrix(data=X_train, label=y_train)",
+   "train_data = xgb.DMatrix(data=np.nan_to_num(X_train, nan=np.nan, posinf=np.finfo(np.float32).max, neginf=-np.finfo(np.float32).max), label=y_train)"
+  ],
+  [
+   "valid_data = xgb.DMatrix(data=X_valid, label=y_valid)",
+   "valid_data = xgb.DMatrix(data=np.nan_to_num(X_valid, nan=np.nan, posinf=np.finfo(np.float32).max, neginf=-np.finfo(np.float32).max), label=y_valid)"
+  ],
+  [
+   "model.predict(xgb.DMatrix(X_valid), ntree_limit=model.best_ntree_limit)",
+   "model.predict(xgb.DMatrix(np.nan_to_num(X_valid, nan=np.nan, posinf=np.finfo(np.float32).max, neginf=-np.finfo(np.float32).max)), iteration_range=(0, model.best_iteration + 1))"
+  ],
+  [
+   "model.predict(xgb.DMatrix(X_test.values), ntree_limit=model.best_ntree_limit)",
+   "model.predict(xgb.DMatrix(np.nan_to_num(X_test.values, nan=np.nan, posinf=np.finfo(np.float32).max, neginf=-np.finfo(np.float32).max)), iteration_range=(0, model.best_iteration + 1))"
+  ]
+ ]
+}

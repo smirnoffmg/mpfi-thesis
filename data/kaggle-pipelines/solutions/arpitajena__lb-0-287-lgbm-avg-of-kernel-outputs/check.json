@@ -1,0 +1,7 @@
+{
+ "competition": "porto-seguro-safe-driver-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data — the only submission (cell 7, sub.csv.gz) is the geometric mean of six test-set predictions, five of which (stacked_1.csv, xgb_submit_1.csv, Froza_and_Pascal.csv, rgf_submit.csv, gpari.csv) are read from the non-competition dataset arpitajena/input-datasets (kernel-metadata dataset_sources) as precomputed outputs of other kernels; they exist only for Kaggle's test ids, not for the shared holdout, and cannot be refitted on our training part. The author's own LightGBM stack (cells 2-6, sub_1) is one of the six terms and is never written as a submission, so 21.10/1 does not apply"
+ }
+}

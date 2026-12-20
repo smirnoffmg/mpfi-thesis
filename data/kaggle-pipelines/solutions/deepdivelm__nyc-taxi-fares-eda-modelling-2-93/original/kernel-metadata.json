@@ -1,0 +1,23 @@
+{
+  "id": "deepdivelm/nyc-taxi-fares-eda-modelling-2-93",
+  "id_no": 12070356,
+  "title": "NYC Taxi Fares - EDA + Modelling (2.93)",
+  "code_file": "nyc-taxi-fares-eda-modelling-2-93.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:af3e19d6210754b09d3ae97d30210712ff183877ab6d0fa71485a0dd7c1f33b3",
+  "machine_shape": "None"
+}

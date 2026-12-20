@@ -1,0 +1,21 @@
+{
+  "id": "linhndg/kernel189dc31ddd",
+  "id_no": 2188648,
+  "title": "kernel189dc31ddd",
+  "code_file": "kernel189dc31ddd.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:73a9abfa5306e065bf0be3a7875ff2ec0318bc8174164148b340348042f7af63",
+  "machine_shape": "None"
+}

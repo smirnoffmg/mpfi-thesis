@@ -1,0 +1,21 @@
+{
+  "id": "rshah4/combining-modes-xgboost-rf",
+  "id_no": 7762,
+  "title": "Combining Models: xgboost & rf - 0.37568",
+  "code_file": "combining-modes-xgboost-rf.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "liberty-mutual-group-property-inspection-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

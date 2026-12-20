@@ -1,0 +1,21 @@
+{
+  "id": "anastasia484/predicting-a-biological-response",
+  "id_no": 7822086,
+  "title": " Predicting a Biological Response",
+  "code_file": "predicting-a-biological-response.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bioresponse"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:a5670b307027887b0e820939129f7d8f1f201240fb50eef086b89d3f973c4397",
+  "machine_shape": "None"
+}

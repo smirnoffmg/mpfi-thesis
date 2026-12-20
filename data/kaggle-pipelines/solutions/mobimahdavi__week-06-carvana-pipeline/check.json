@@ -1,0 +1,7 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (user decision 02.11 (d)); the notebook only preprocesses, runs RFECV feature selection with a DecisionTreeClassifier as the internal estimator (cell 41) and writes X_train_wrapper/X_test_wrapper/y_train/y_test CSVs (cell 42); no predictor is fitted to predict new rows"
+ }
+}

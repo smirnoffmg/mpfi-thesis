@@ -1,0 +1,22 @@
+{
+ "competition": "homesite-quote-conversion",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's run, random_state 0) and patches-noise.json (noise run, random_state 1)",
+ "holdout": "the competition's shared holdout (20.10/2): 20 % of the 100 000-row frame, stratified; 80 000 training rows, 20 000 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.95823,
+  "dummy": 0.5,
+  "note": "FLAG ces-inert (conditional): the MSS columns reach the model only through the mean-importance selection inside fit; SalesField8, SalesField5 and Field7 are all picked at seeds 0, 1 and 2 (81, 80 and 85 columns kept). FLAG model-switch: the column set is picked by forest importance inside fit (81/80/85 columns at seeds 0/1/2, every MSS column in each). FLAG own-stat: text columns are label-encoded over training and holdout values together (lines 41-46), transferred as written; 4 of 20000 holdout rows carry a text value absent from training; the MSS columns are numeric and never pass through the encoder, so the step neither damps nor carries their perturbations. The author submits rf.predict labels to a ROC AUC competition; the adapter returns the forest's probabilities (labels at the class share for churn); the original's labels at the author's seed are 17264 zeros and 2736 ones (not constant). Seeds rule: the author seeds neither forest (lines 56, 100); both take the run's seed (01.11 a), random_state 0 in the author's run of the original and 1 in the noise run. Hand-typed choices (04.11 j): gaps filled with -1, 500 trees in the final forest, the keep-above-mean importance rule. library drift (05.11 s): the selector RandomForestClassifier() now grows 100 trees; the author's scikit-learn (before 0.20, it imports sklearn.cross_validation) grew 10 by default (scikit-learn 0.22 changelog, unverified, not run), so the author's selection was noisier. No step on an MSS column raises: probes on a 12 500-row subset at seed 0 with mean_imputation, zero_fill and gaussian_noise at dose 1.0 over the whole column, and partial_missing on 10 % of rows (screening only), all ran (AUC 0.938-0.943, base 0.943); every gap is filled with -1 before the forests. No training filter."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.95823,
+  "noise_original": 0.0144,
+  "noise_adapter": 0.0144,
+  "threshold": 0.0144,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact: the adapter's probabilities at seed 0 (one extra fit of its own pipeline) equal the original's seed_a column proba read with float_precision='round_trip' to the last bit (max abs difference 0.0 over 20000 rows); labels at the class share 0 of 20000 differ. Adapter seed and original agree seed for seed: adapter seed 1 and the original's noise run (random_state 1) both give ROC AUC 0.95832. Repeat of the base run at seed 0 gives identical labels and metric. Noise adapter pairs 0-1 0.0144, 0-2 0.0141, 1-2 0.0143. Times: adapter full run 31 s real (user 102 s), original 30 s and 26 s real (user 102 s and 88 s). Estimate before full runs measured at 10 000 training rows: adapter 3.3 s, original 6.1 s real (2 000 rows: 4.0 s)."
+ }
+}

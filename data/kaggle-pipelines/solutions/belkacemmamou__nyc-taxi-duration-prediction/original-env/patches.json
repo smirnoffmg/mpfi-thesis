@@ -1,0 +1,44 @@
+{
+ "skip_cells": [
+  13,
+  15,
+  29,
+  30,
+  31,
+  33
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/nyc-taxi-trip-duration/train.zip')",
+   "pd.read_csv('/work/train_author.csv')"
+  ],
+  [
+   "pd.read_csv('../input/nyc-taxi-trip-duration/test.zip')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "# Visualize Distance Outliers\nvisualize_outliers(train, 'distance')\n",
+   ""
+  ],
+  [
+   "# Visualize Speed Feature\nvisualize_outliers(train, 'speed')\n",
+   ""
+  ],
+  [
+   "'nthread': 3 ",
+   "'nthread': 4 "
+  ],
+  [
+   "submission.to_csv('submission.csv', index=False)",
+   "submission.to_csv('/work/out/submission.csv', index=False)"
+  ]
+ ]
+}

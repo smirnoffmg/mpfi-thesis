@@ -1,0 +1,90 @@
+{
+ "skip_cells": [
+  20,
+  31,
+  34,
+  38,
+  52,
+  123,
+  126,
+  132
+ ],
+ "replace": [
+  [
+   "import pandas as pd\nimport matplotlib",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\nimport matplotlib"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pd.read_csv(file, parse_dates=True, keep_date_col=True)",
+   "pd.read_csv(file, parse_dates=True)"
+  ],
+  [
+   "import_data('../input/home-credit-default-risk/application_train.csv')",
+   "import_data('/work/train_part.csv')"
+  ],
+  [
+   "import_data('../input/home-credit-default-risk/application_test.csv')",
+   "import_data('/work/test_part.csv')"
+  ],
+  [
+   "application_train['DAYS_EMPLOYED'].replace(365243,np.nan,inplace=True)",
+   "application_train['DAYS_EMPLOYED'] = application_train['DAYS_EMPLOYED'].replace(365243,np.nan)"
+  ],
+  [
+   "application_test['DAYS_EMPLOYED'].replace(365243,np.nan,inplace=True)",
+   "application_test['DAYS_EMPLOYED'] = application_test['DAYS_EMPLOYED'].replace(365243,np.nan)"
+  ],
+  [
+   "application_train['CODE_GENDER'].replace('XNA',np.nan,inplace=True)",
+   "application_train['CODE_GENDER'] = application_train['CODE_GENDER'].replace('XNA',np.nan)"
+  ],
+  [
+   "application_test['CODE_GENDER'].replace('XNA',np.nan,inplace=True)",
+   "application_test['CODE_GENDER'] = application_test['CODE_GENDER'].replace('XNA',np.nan)"
+  ],
+  [
+   "xgb = XGBClassifier(n_estimators=100, subsample=0.4, random_state=1, ",
+   "xgb = XGBClassifier(n_estimators=100, subsample=0.4, random_state=1, n_jobs=4, "
+  ],
+  [
+   "rfc_100 = RandomForestClassifier(n_estimators=100, random_state=0)",
+   "rfc_100 = RandomForestClassifier(n_estimators=100, random_state=0, n_jobs=4)"
+  ],
+  [
+   "    verbose=0,# Evaluation metric\n    n_jobs=cpu_count(),",
+   "    verbose=0,# Evaluation metric\n    n_jobs=4,"
+  ],
+  [
+   "                            verbose=True,\n                            n_jobs=cpu_count())",
+   "                            verbose=True,\n                            n_jobs=4)"
+  ],
+  [
+   "best_gbc = gbc.best_estimator_\nprint(\"Best parameter (CV score=%0.3f):\" % search.best_score_)\nprint(search.best_params_)",
+   "best_gbc = gbc.best_estimator_"
+  ],
+  [
+   "imputed_features_train.drop('NAME_INCOME_TYPE_Maternity leave',axis=1,inplace=True)",
+   "imputed_features_train.drop('NAME_INCOME_TYPE_Maternity leave',axis=1,inplace=True,errors='ignore')"
+  ],
+  [
+   "imputed_features_train.drop('NAME_FAMILY_STATUS_Unknown',axis=1,inplace=True)",
+   "imputed_features_train.drop('NAME_FAMILY_STATUS_Unknown',axis=1,inplace=True,errors='ignore')"
+  ],
+  [
+   "submit = application_test[['SK_ID_CURR']]",
+   "submit = SK_ID_CURR.to_frame()"
+  ],
+  [
+   "best_LR.predict_proba(imputed_features_test)[:,1]",
+   "best_LR.predict_proba(imputed_features_test.reindex(columns=imputed_features_train.columns, fill_value=0))[:,1]"
+  ],
+  [
+   "submit.to_csv('submission_LR.csv', index = False)",
+   "submit.to_csv('/work/out/submission_LR.csv', index = False)"
+  ]
+ ]
+}

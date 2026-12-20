@@ -1,0 +1,53 @@
+{
+ "skip_cells": [
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42
+ ],
+ "replace": [
+  [
+   "pd.read_csv('/kaggle/input/costa-rican-household-poverty-prediction/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/costa-rican-household-poverty-prediction/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "test[['Id', 'Target']].to_csv('submission.csv', index=False)",
+   "test[['Id', 'Target']].to_csv('/work/seed_a/submission.csv', index=False)"
+  ],
+  [
+   "df_all = df.append(test)",
+   "df_all = pd.concat([df, test])"
+  ],
+  [
+   "df_all['v2a1'].fillna(-1, inplace=True)",
+   "df_all['v2a1'] = df_all['v2a1'].fillna(-1)"
+  ],
+  [
+   "df_all['v18q1'].fillna(0, inplace=True)",
+   "df_all['v18q1'] = df_all['v18q1'].fillna(0)"
+  ],
+  [
+   "df_all['SQBmeaned'].fillna(-1, inplace=True)",
+   "df_all['SQBmeaned'] = df_all['SQBmeaned'].fillna(-1)"
+  ],
+  [
+   "df_all['meaneduc'].fillna(-1, inplace=True)",
+   "df_all['meaneduc'] = df_all['meaneduc'].fillna(-1)"
+  ],
+  [
+   "df_all['rez_esc'].fillna(-1, inplace=True)",
+   "df_all['rez_esc'] = df_all['rez_esc'].fillna(-1)"
+  ],
+  [
+   "rf2 = RandomForestClassifier(n_jobs=-1, n_estimators=200, random_state=42)",
+   "rf2 = RandomForestClassifier(n_jobs=4, n_estimators=200, random_state=42)"
+  ]
+ ]
+}

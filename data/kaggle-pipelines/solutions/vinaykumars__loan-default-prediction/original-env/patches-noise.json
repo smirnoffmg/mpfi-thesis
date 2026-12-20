@@ -1,0 +1,36 @@
+{
+ "skip_cells": [
+  68,
+  69
+ ],
+ "replace": [
+  [
+   "pd.read_csv('/kaggle/input/loan-default-prediction/train_v2.csv.zip')",
+   "pd.read_csv('/private/tmp/vinay-loan/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/loan-default-prediction/test_v2.csv.zip')",
+   "pd.read_csv('/private/tmp/vinay-loan/work/test_part.csv')"
+  ],
+  [
+   ".astype(np.bool)",
+   ".astype(bool)"
+  ],
+  [
+   "os.chdir(r'/kaggle/working')",
+   "os.chdir(r'/private/tmp/vinay-loan/work/seed_b')"
+  ],
+  [
+   "submission.to_csv(r'SUBMISSION.csv',index=False)",
+   "submission.to_csv(r'/private/tmp/vinay-loan/work/seed_b_full_SUBMISSION.csv',index=False)"
+  ],
+  [
+   "RFC = RandomForestClassifier(n_estimators = 15, random_state=42)",
+   "RFC = RandomForestClassifier(n_estimators = 15, random_state=1)"
+  ],
+  [
+   "RFC_imp = RandomForestClassifier(n_estimators = 15, random_state=42)",
+   "RFC_imp = RandomForestClassifier(n_estimators = 15, random_state=1)"
+  ]
+ ]
+}

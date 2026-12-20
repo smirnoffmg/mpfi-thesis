@@ -1,0 +1,7 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only submission (cell 42, rnn_ridge_submission.csv) is a fixed blend 0.63 RNN + 0.37 Ridge (aggregate_predicts, cell 40); the RNN is a Keras functional GRU network (Keras Tokenizer sequences of item_description and name padded to 75 and 10, cells 15-18; embeddings of the two sequences, brand and category; GRU 16 on the description, GRU 8 on the name; Dense 256-128-64 with elu, linear output; Adam with exponential lr decay 0.007 -> 0.0005, mse on log1p price, 2 epochs, batch 1024, cells 20-22) and carries 63% of the blend; Ridge on the CountVectorizer/TfidfVectorizer FeatureUnion (cells 32-34) never forms a submission of its own, so 21.10/1 leaves no submission built only from allowed libraries"
+ }
+}

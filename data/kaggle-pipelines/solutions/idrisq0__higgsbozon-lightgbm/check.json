@@ -1,0 +1,25 @@
+{
+ "competition": "higgs-boson",
+ "original_env": "adapter env with compatibility patches (20.10/7)",
+ "holdout": "a fifth of the rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.89481,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.89538,
+  "noise_original": 0.012,
+  "noise_adapter_pairs": {
+   "0-1": 0.0207,
+   "0-2": 0.027,
+   "1-2": 0.0177
+  },
+  "threshold": 0.027,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 42 (adapter roc_auc 0.89538 = original); the Optuna study is unseeded by the author and gets TPESampler(seed) = model seed in the adapter, 42 in the original's author run and 1 in its noise run (01.11 (a)); LightGBM seed 42 and fold seed 42 of the author kept; Weight, a training-only column, is joined by EventId and used only as fit and early-stopping weights on the training part, as the author does (02.11 (c)); both runs on 2 threads (OMP_NUM_THREADS=2, CES_N_JOBS=2); a repeat of the adapter at seed 0 gives identical predictions (roc_auc 0.89481); one run takes about 33-35 min on 2 threads"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "competition": "costa-rican-household-poverty-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seeds), patches-noise.json (noise run)",
+ "holdout": "a fifth of the households, whole (20.10/9); scored on heads of household",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "macro_f1",
+  "adapter": 0.34981,
+  "note": "Model: 0.5/0.5 average of LightGBM multiclass and xgboost multi:softprob probabilities, argmax + 1 (cells 29-35), fitted on every training row (all household members); predictions and metric on heads of household (20.10/9). Seeds rule: the author fixes xgboost seed 44 (cell 33) and leaves LightGBM on its library default seeds; in the adapter both take the run seed (library default seed replaced by the run seed). Preprocessing on train and test together (cell 27): LabelEncoder of idhogar, dependency, edjefe, edjefa fitted on training part + holdout, transferred as written (adapter encodes the training part and the holdout in one pass); idhogar, the household key, enters both models as a numeric code. No filling of the holdout, no training filter. 04.11 (j): hand-typed hyperparameters of LightGBM (max_depth 5, 31 leaves, lr 0.05, feature_fraction 0.9, bagging_fraction 0.6/freq 5, lambda_l2 1, 500 rounds; cell 30-31) and xgboost (lr 0.1, max_depth 5, min_child_weight 1, subsample 0.9, colsample_bytree 0.84, 500 rounds; cell 33), blend weights 0.5/0.5 (cell 35); the notebook shows no search, where they were chosen is not stated. MSS columns meaneduc, SQBmeaned, SQBdependency reach both models unchanged (not dropped, encoded or filled; NaN is accepted by LightGBM and xgboost; no operation on them raises). Predicted labels of every run hold all four classes (adapter seed 44 on 598 heads: 15/69/49/465)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.35195,
+  "noise_original": 0.0652,
+  "noise_adapter": 0.0619,
+  "threshold": 0.0652,
+  "divergence": 0.0518,
+  "rule": "20.10/6, 20.10/7",
+  "note": "No single model seed replays the author's run (xgboost 44, LightGBM library defaults), so compare.py's verdict at seed 44 is taken. Exact-match check: the adapter with xgboost seed 44 and LightGBM without a seed, as in the original, gives macro F1 0.35195 and 0 of 598 rows different from seed_a; the adapter at seed 1 equals the noise run seed_b (xgboost and LightGBM seed 1) on 0 of 598 rows different. Adapter seeds and original agree seed for seed where the seeds are set alike."
+ }
+}

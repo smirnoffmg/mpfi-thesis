@@ -1,0 +1,21 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json; noise run patches-noise.json",
+ "holdout": "a fifth of the rows, stratified by OutcomeType (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 0.84819,
+  "dummy": 1.24314
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.84819,
+  "noise_original": 0.0047,
+  "noise_adapter": 0.012,
+  "threshold": 0.012,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "compared by hand: compare.py has no single-column comparison for mlogloss. Labels (class of highest probability) on all 5346 holdout rows; the author seeds nothing, so seed_a gives the forests of cells 48 and 52 and the grid shuffle of cell 47 random_state 0, seed_b 1; adapter seed 0 equals seed_a and seed 1 equals seed_b (0 labels differ; mlogloss 0.84819 and 0.84981), largest probability difference 3.3e-16 (CSV round trip); both pick max_depth 7, min_samples_leaf 4 with 750 (seed 0) and 850 (seed 1) trees. Adapter noise by pair 0-1 0.0047, 0-2 0.0120, 1-2 0.0114; adapter mlogloss at seed 2 0.85158. Dummy is the training part's class shares. Kept as written: the holdout is encoded on its own (category codes and the 50 age bins of cell 16 mode='test'), so its codes do not match the training codes. Two adapter runs at seed 0 give identical labels and metric; probabilities differ by up to 2.2e-16 at CES_N_JOBS=4 (the forest sums trees across threads), about 100 s per run at 4 jobs"
+ }
+}

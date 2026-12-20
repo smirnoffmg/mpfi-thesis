@@ -1,0 +1,25 @@
+{
+  "id": "shivamb/dataset-decomposition-techniques",
+  "id_no": 1180002,
+  "title": "Dataset Decomposition Techniques",
+  "code_file": "dataset-decomposition-techniques.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "dimensionality reduction",
+    "feature engineering",
+    "beginner"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-value-prediction-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:c5dcb001b761de80cc002be9005b8611222a43088c2e3b2565764fd4c5c37235",
+  "machine_shape": "None"
+}

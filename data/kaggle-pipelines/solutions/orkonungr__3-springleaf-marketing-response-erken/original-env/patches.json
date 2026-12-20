@@ -1,0 +1,17 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "pd.read_csv(\"../input/train.csv.zip\", nrows=10000, low_memory=False)",
+   "pd.read_csv(\"train_part.csv\", nrows=10000, low_memory=False)"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv.zip\", nrows=10000, low_memory=False)",
+   "pd.read_csv(\"test_part.csv\", low_memory=False)"
+  ],
+  [
+   "submission.to_csv('xgb_benchmark2.csv')",
+   "submission.to_csv('out/xgb_benchmark2.csv')"
+  ]
+ ]
+}

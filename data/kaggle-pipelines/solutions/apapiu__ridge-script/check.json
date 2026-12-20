@@ -1,0 +1,22 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author run), original-env/patches-noise.json (noise run, Ridge random_state=1); original-env/patches.md",
+ "holdout": "the competition's shared holdout, 20 % of rows, seed 20261020 (20.10/2); 80000 training rows, 20000 holdout rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.51122,
+  "dummy": 0.73539,
+  "note": "FLAG own-stat: the author fits the top-2500 brand list, both CountVectorizers, the TF-IDF vocabulary and idf and the LabelBinarizer on training and test rows together (l. 24, 37-61), transferred as written (as in the accepted eikedehling and rahulpawade): a perturbation of an MSS column on holdout rows enters the vocabularies and brand list the training rows are encoded with, and a perturbation of training rows reaches the holdout's encoding; nothing is filled with a statistic (the fills are constants). Threshold 0: the only model is Ridge(solver lsqr, fit_intercept False), which draws nothing at random (random_state is used by sag/saga only); the author sets no seed and the adapter at seeds 0, 1, 2 and the original with and without random_state=1 give bitwise equal predictions, so this pipeline has no seed noise floor in CES. All three MSS columns reach the model: name (word counts, min_df 10), category_name (word counts, a missing value becomes 'Other'), brand_name (one-hot, missing 'unknown', outside the 2500 most frequent 'Other'). name gets no fillna from the author: a missing name raises in CountVectorizer ('np.nan is an invalid document'); unseen strings cannot fail because every encoder is fitted on all rows. Hand-typed choices (04.11 j), chosen by the author on the full Kaggle data: NUM_BRANDS 2500, NAME_MIN_DF 10, MAX_FEAT_DESCP 50000, TF-IDF 1-3-grams with English stop words (l. 15-17, 54-56), Ridge defaults with lsqr and no intercept (l. 77). Our smaller part (05.11 v): NUM_BRANDS 2500 is above the 1990 distinct brands (with 'unknown') of our 100000 rows, so the brand cap is a no-op here; on Kaggle train+test (2175894 rows, 5290 distinct) it sent 6119 rows to 'Other'. Rows priced 0 (51 in the training part) are kept, as by the author (log1p(0) = 0). No row filter, no seeded step, no fold seed. user/real of full runs: original 10.55/10.86 s, adapter 8.53/9.60 s."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.51122,
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact to the last bit: the adapter's saved predictions at seed 0 against the original's submission read with float_precision='round_trip' differ by max 0.0 over 20000 rows; feature matrices of adapter and original are bitwise equal (data, indices, indptr). Transfer error fixed (attempt 1): the first adapter passed shipping as a dense block, which sent ColumnTransformer's stack through COO and sorted the CSR indices, while the author's all-CSR scipy.sparse.hstack keeps each vectorizer's own index order; on equal values lsqr then summed in another order and the median relative difference was 0.0023. Threshold 0 because lsqr has no random step (see e70.note); adapter seed 0 and the original's author run agree seed for seed, max score difference 0.0."
+ }
+}

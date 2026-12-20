@@ -1,0 +1,27 @@
+{
+  "id": "nityeshaga/detailed-analysis-with-a-focus-on-preprocessing",
+  "id_no": 1326603,
+  "title": "Detailed Analysis with a focus on Preprocessing",
+  "code_file": "detailed-analysis-with-a-focus-on-preprocessing.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "data visualization",
+    "beginner",
+    "exploratory data analysis",
+    "feature engineering",
+    "energy"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "costa-rican-household-poverty-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:d42856638327d1dc96b76dd0aa3aacd68d814269bd57047a6184d95aa2ea5c46",
+  "machine_shape": "None"
+}

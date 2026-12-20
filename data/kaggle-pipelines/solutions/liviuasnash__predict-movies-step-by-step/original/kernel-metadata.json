@@ -1,0 +1,25 @@
+{
+  "id": "liviuasnash/predict-movies-step-by-step",
+  "id_no": 2957163,
+  "title": "Predict Movies - step by step",
+  "code_file": "predict-movies-step-by-step.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "movies and tv shows"
+  ],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "tmdb-box-office-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:f02613d3dc3818f8d579d92231ba61a30db377409fde665922641570b6c448d5",
+  "machine_shape": "None"
+}

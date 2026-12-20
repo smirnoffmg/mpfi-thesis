@@ -1,0 +1,58 @@
+{
+ "skip_cells": [
+  16,
+  17,
+  21,
+  51,
+  64,
+  70,
+  72,
+  74,
+  76,
+  77,
+  83,
+  102
+ ],
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "import matplotlib.pyplot as plt\nimport matplotlib.gridspec as gridspec\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "sns.set()",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('test_part.csv')"
+  ],
+  [
+   "np.max(x[['edjefa','edjefe']])",
+   "np.max(x[['edjefa','edjefe']], axis=0)"
+  ],
+  [
+   "smote_tomek.fit_sample(x_, target)",
+   "smote_tomek.fit_resample(x_, target)"
+  ],
+  [
+   "submission.to_csv('submissions.csv', index=False)",
+   "submission.to_csv('out/submissions.csv', index=False)"
+  ],
+  [
+   "from sklearn.ensemble import RandomForestClassifier\nimport xgboost as xgb",
+   "from sklearn.ensemble import RandomForestClassifier"
+  ],
+  [
+   "import xgboost as xgb\nimport lightgbm as lgb",
+   "import lightgbm as lgb"
+  ]
+ ]
+}

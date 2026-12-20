@@ -1,0 +1,29 @@
+{
+  "id": "deadskull7/78th-place-solution-private-lb-0-55282-top-2",
+  "id_no": 1248260,
+  "title": "\u266678th Place Solution (Private LB:0.55282 \u2666 Top 2%)",
+  "code_file": "78th-place-solution-private-lb-0-55282-top-2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "feature engineering",
+    "exploratory data analysis",
+    "data cleaning",
+    "data visualization",
+    "xgboost"
+  ],
+  "dataset_sources": [
+    ""
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercedes-benz-greener-manufacturing"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:0d45942ef07f876f60dcac4ce82814354f7869e6cfb920caf8fc121ca930d281",
+  "machine_shape": "NvidiaTeslaT4"
+}

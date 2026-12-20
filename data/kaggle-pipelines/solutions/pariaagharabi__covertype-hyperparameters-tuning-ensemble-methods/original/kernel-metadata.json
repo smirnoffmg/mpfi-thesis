@@ -1,0 +1,25 @@
+{
+  "id": "pariaagharabi/covertype-hyperparameters-tuning-ensemble-methods",
+  "id_no": 10957768,
+  "title": "CoverType:Hyperparameters Tuning+Ensemble methods",
+  "code_file": "covertype-hyperparameters-tuning-ensemble-methods.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "beginner",
+    "data visualization",
+    "classification"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "forest-cover-type-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:c30b1345120ac9a8a275bfeb1b9b7ff11c95dd00c57a612211c0fbcaf8f5ba87",
+  "machine_shape": "None"
+}

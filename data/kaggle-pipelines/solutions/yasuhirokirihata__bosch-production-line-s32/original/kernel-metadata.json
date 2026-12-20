@@ -1,0 +1,21 @@
+{
+  "id": "yasuhirokirihata/bosch-production-line-s32",
+  "id_no": 19943084,
+  "title": "Bosch Production Line - S32",
+  "code_file": "bosch-production-line-s32.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "bosch-production-line-performance"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:648f97c8be132f304cff3d397339f2d815de79721f3695f43c08a6aec3bc0a5d",
+  "machine_shape": "None"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "isaienkov/1d-convolutional-neural-network-starter",
+  "id_no": 430944,
+  "title": "1D convolutional neural network starter",
+  "code_file": "1d-convolutional-neural-network-starter.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

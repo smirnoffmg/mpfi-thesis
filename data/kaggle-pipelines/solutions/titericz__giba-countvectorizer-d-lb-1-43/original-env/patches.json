@@ -1,0 +1,33 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "train = train.append(test).reset_index()",
+   "train = pd.concat([train, test], sort=True).reset_index()  # pandas 2+: no append; sort=True as pandas 0.23 sorted a non-aligned axis"
+  ],
+  [
+   "criterion='mse', max_depth=10, max_features=0.51, n_jobs=-1)",
+   "criterion='squared_error', max_depth=10, max_features=0.51, n_jobs=4, random_state=0)"
+  ],
+  [
+   "rd.fit( train[:4459,:], y )",
+   "rd.fit( train[:len(y),:], y )"
+  ],
+  [
+   "rd.predict( train[4459:,:] ) ).astype(np.int)",
+   "rd.predict( train[len(y):,:] ) ).astype(int)"
+  ],
+  [
+   "sub.to_csv( 'giba-rf-1.csv', index=False )",
+   "sub.to_csv( '/work/seed_a/giba-rf-1.csv', index=False )"
+  ]
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "rionelslovesky/predicting-creditworthiness-a-glassbox-attempt",
+  "id_no": 51794120,
+  "title": "Predicting Creditworthiness: A Glassbox Attempt",
+  "code_file": "predicting-creditworthiness-a-glassbox-attempt.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "GiveMeSomeCredit"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:fd7fc0a352fc3bf80e4dd2232feb5fafe4183c2b46fb22f1ecb54c934b293875",
+  "machine_shape": "None"
+}

@@ -1,0 +1,25 @@
+{
+ "competition": "bosch-production-line-performance",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout, 20 % of rows, stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.531840,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.53184,
+  "noise_original": 0.0,
+  "noise_adapter_pairs": {
+   "0-1": 0.0,
+   "0-2": 0.0,
+   "1-2": 0.0
+  },
+  "threshold": 0.0,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: holdout probabilities differ by at most 2e-8 (adapter num_threads 1, original default; the original's probabilities pass through CSV), the four id-order features equal the original's magic_featrues.csv exactly; the seed changes nothing because no subsample or colsample is set, so both noises are zero; XGBClassifier with the default 100 rounds at learning_rate 0.7 on the four faron id-order features of dainq1594/kernel1e8a711495 alone (no Id, StartTime or numeric column); StartTime from train_date joined at load, the author's zip over train/test date chunks split into two loops in both; compatibility: StartTime placeholder -1 -> -1.0 (pandas 3 refuses the silent upcast to float), Series.ravel -> to_numpy().ravel(), eval_metric from fit to the constructor; the author's decision at 0.5 (clf.predict) not carried over (20.10/5); repeat with seed 0 gives identical predictions; none of the MSS columns is among the author's four features"
+ }
+}

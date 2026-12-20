@@ -1,0 +1,21 @@
+{
+  "id": "xieyufish/neural-network-on-talkingdata",
+  "id_no": 136744,
+  "title": "Neural Network on Talkingdata",
+  "code_file": "neural-network-on-talkingdata.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "talkingdata-mobile-user-demographics"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

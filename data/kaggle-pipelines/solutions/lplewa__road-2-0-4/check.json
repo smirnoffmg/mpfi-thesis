@@ -1,0 +1,8 @@
+{
+ "competition": "bosch-production-line-performance",
+ "e70": {
+  "status": "excluded",
+  "reason": "REVIEW: author code that fails on any data and needs a repair we would have to choose; closed by the closest rule, transfer impossible: no model (decision 02.11 d). The script fits xgb.train on the training features (four Id-difference features and StartTime, l. 53-84) but builds the test matrix from the raw `test` frame (Id and StartTime only, l. 81: xgb.DMatrix(test, label=y)), so the prediction never uses the features the model was trained on: xgboost of 2016 rejects it (feature_names mismatch), xgboost 3.4.1 silently scores Id and StartTime as the first two features; then res.to_csv on a numpy array (l. 89) and cv_mean from the commented-out xgb.cv (l. 91) crash on any data, so no submission was ever written. Making it predict means writing the test feature step ourselves (train_test.iloc[ntrain:][features]), which 02.11 (d) forbids; on our split (frame of 100000 rows: 80000 training, 20000 holdout, both under NROWS) DMatrix(test, label=y) also fails on the label length (xgboost 3.4.1: Invalid size for `label`).",
+  "rule": "hypothesis.md (transfer impossible, base run fails), decision 02.11 (d), (e)"
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "competition": "home-credit-default-risk",
+ "e70": {
+  "status": "excluded",
+  "reason": "leakage (condition 11, 12.10/5): cell 11 of original/base-model-with-0-804-auc-on-home-credit.ipynb (0-based cell index) reads ../input/homecredit-best-subs/df_subs_3.csv, the author's earlier submission scores for the Kaggle test IDs (column '23'), turns them into labels by np.where(df_sub.TARGET > 0.75, 1, 0) and appends the so-labelled test rows to the training set three times before the 5-fold LightGBM fit: predicted values for Kaggle test IDs from outside the notebook act as test labels; the same input is external data (transfer impossible, hypothesis.md), absent for our holdout rows. In addition, cell 10 replaces the commented-out ligthgbm_feature_selection by the list ../input/homecredit-best-subs/removed_cols_lgbm.csv, a feature selection the author ran outside the notebook on the full Kaggle train (comment in cell 10), 02.11 (f). How df_subs_3.csv was produced (the author's blend kernel, chosen by leaderboard score) is unverified: the dataset was not fetched."
+ }
+}

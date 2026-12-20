@@ -1,0 +1,21 @@
+{
+ "competition": "talkingdata-mobile-user-demographics",
+ "original_env": "adapter env with compatibility patches (20.10/7)",
+ "holdout": "the competition's shared holdout (20.10/2) in place of the Kaggle test; the author's one-fold StratifiedKFold scoring (cells 22-28) only picks C and is not carried over",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 2.26816,
+  "dummy": 2.42791
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.26816,
+  "divergence": 0.0,
+  "note": "compared by hand: compare.py has no comparison for mlogloss (it exits); deterministic model (lbfgs), argmax labels of adapter seed 0 and the original identical, largest probability difference 2.0e-5 (lbfgs stops at max_iter 100 unconverged in both; the original carries extra all-zero columns of brands/apps no training device has). Noises are argmax-label disagreement: original run twice (no seed in the kept code), max probability difference 0; adapter seed pairs 0-1, 0-2, 1-2 all 0; repeat of the adapter at seed 0 identical",
+  "noise_original": 0.0,
+  "noise_adapter": 0.0,
+  "threshold": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10"
+ }
+}

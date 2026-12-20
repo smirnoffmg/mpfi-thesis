@@ -1,0 +1,26 @@
+{
+  "id": "phylliswanjikugitu/streamlining-life-insurance-applications",
+  "id_no": 44031230,
+  "title": "Streamlining Life Insurance Applications",
+  "code_file": "streamlining-life-insurance-applications.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "multiclass classification",
+    "data storytelling",
+    "model comparison",
+    "optimization"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "prudential-life-insurance-assessment"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:06be44bb0cdd920e11adfa5aac1927b61741655325d2d62aa18a300c7cc2e8e8",
+  "machine_shape": "None"
+}

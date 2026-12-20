@@ -1,0 +1,21 @@
+{
+  "id": "shikhar1/base-random-forest-lb-532",
+  "id_no": 448007,
+  "title": "Base Random Forest (LB: .532)",
+  "code_file": "base-random-forest-lb-532.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercari-price-suggestion-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

@@ -1,0 +1,60 @@
+{
+ "skip_cells": [
+  40,
+  44
+ ],
+ "replace": [
+  [
+   "def get_station_ohe():\n    directory = '../input/'",
+   "def get_station_ohe():\n    directory = '/work/input/'"
+  ],
+  [
+   "def get_date_features():\n    directory = '../input/'",
+   "def get_date_features():\n    directory = '/work/input/'"
+  ],
+  [
+   "def create_new_feats():\n    directory = '../input/'",
+   "def create_new_feats():\n    directory = '/work/input/'"
+  ],
+  [
+   "# --- cell 19\ndirectory = '../input/'",
+   "# --- cell 19\ndirectory = '/work/input/'"
+  ],
+  [
+   "df_mindate_chunk['min_time_station'] =  chunk[features].idxmin(axis = 1).apply(lambda s: int(s.split('_')[1][1:]) if s is not np.nan else -1)\n        df_mindate_chunk['max_time_station'] =  chunk[features].idxmax(axis = 1).apply(lambda s: int(s.split('_')[1][1:]) if s is not np.nan else -1)\n\n        \n        if subset is None:",
+   "df_mindate_chunk['min_time_station'] =  chunk[features].dropna(how='all').idxmin(axis = 1).reindex(chunk.index).apply(lambda s: int(s.split('_')[1][1:]) if s is not np.nan else -1)\n        df_mindate_chunk['max_time_station'] =  chunk[features].dropna(how='all').idxmax(axis = 1).reindex(chunk.index).apply(lambda s: int(s.split('_')[1][1:]) if s is not np.nan else -1)\n\n        \n        if subset is None:"
+  ],
+  [
+   "df_mindate_chunk['min_time_station'] =  chunk[features].idxmin(axis = 1).apply(lambda s: int(s.split('_')[1][1:]) if s is not np.nan else -1)\n        df_mindate_chunk['max_time_station'] =  chunk[features].idxmax(axis = 1).apply(lambda s: int(s.split('_')[1][1:]) if s is not np.nan else -1)\n        \n        subset = pd.concat([subset, df_mindate_chunk])",
+   "df_mindate_chunk['min_time_station'] =  chunk[features].dropna(how='all').idxmin(axis = 1).reindex(chunk.index).apply(lambda s: int(s.split('_')[1][1:]) if s is not np.nan else -1)\n        df_mindate_chunk['max_time_station'] =  chunk[features].dropna(how='all').idxmax(axis = 1).reindex(chunk.index).apply(lambda s: int(s.split('_')[1][1:]) if s is not np.nan else -1)\n        \n        subset = pd.concat([subset, df_mindate_chunk])"
+  ],
+  [
+   "                 on=columnName,\n                 left_index=True)['Response']",
+   "                 on=columnName)['Response']"
+  ],
+  [
+   "                    blindtraindata.Response,\n                    silent=True)",
+   "                    blindtraindata.Response)"
+  ],
+  [
+   "        xgb.DMatrix(testdata[features],\n                    silent=True)",
+   "        xgb.DMatrix(testdata[features])"
+  ],
+  [
+   "                        feval=mcc_eval,",
+   "                        custom_metric=mcc_eval,"
+  ],
+  [
+   "clf.predict(dvisibletrain, ntree_limit=limit)",
+   "clf.predict(dvisibletrain, iteration_range=(0, limit))"
+  ],
+  [
+   "clf.predict(dtest, ntree_limit=limit)",
+   "clf.predict(dtest, iteration_range=(0, limit))"
+  ],
+  [
+   "submission[['Id', 'Response']].to_csv('xgbsubmission'+str(folds)+'.csv',",
+   "pd.DataFrame({'Id': testdata.Id.values, 'proba': testpredictions/folds}).to_csv('/work/out/proba.csv', index=False)\nsubmission[['Id', 'Response']].to_csv('/work/xgbsubmission'+str(folds)+'.csv',"
+  ]
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "competition": "talkingdata-mobile-user-demographics",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: a neural network without an sklearn-compatible step (hypothesis.md, E70 exclusion reasons)",
+  "note": "Cell numbers count code and markdown cells of original/neural-network-on-talkingdata.ipynb from 0. The only model the code fits and submits is a hand-built TensorFlow 1.x network (tf.placeholder, tf.Variable, two ReLU layers 100 and 30, AdamOptimizer 1e-4, minibatches by unseeded np.random.choice): built in cell 25, trained in cell 26, predicted on the Kaggle test in cell 27, written to testnew_nn.csv in cell 30. The scikit-learn models (LogisticRegression cells 14-16, RandomForestClassifier cells 17-18, 20-21, GradientBoostingClassifier cells 22-23) sit in markdown cells, so they are not code that runs; by 02.11 (d) they are not un-commented, and 21.10/1 does not apply because no submission from an allowed library is written by running code. No adapter, environment or run was made."
+ }
+}

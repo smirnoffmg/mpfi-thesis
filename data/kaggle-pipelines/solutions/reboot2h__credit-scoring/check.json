@@ -1,0 +1,26 @@
+{
+ "competition": "GiveMeSomeCredit",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed 0) and patches-noise.json (seed 1)",
+ "holdout": "the competition's shared 20 % holdout (20.10/2), stratified, seed 20261020",
+ "carried_over": "hyperopt-tuned XGBClassifier (cells 13-17), the notebook's only written submission; the baseline (cells 9-11) and the gap-fill experiments (cells 20-30) have their submissions commented out",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.86604,
+  "note": "hyperparameter search over a fixed XGBClassifier (hyperopt TPE, 20 evaluations, 5-fold ROC AUC) transferred inside fit (02.11 g); fmin unseeded by the author, seeded with the run seed (01.11 a); xgboost's library default seed 0 replaced by the run seed. Hand-typed author choices transferred as written (04.11 j): the search space bounds and max_evals 20 (cells 13-14) and the 80/20 split with random_state 42 (cell 8), the tuned model fitted on the 80 % part only (cell 16). No preprocessing over train and test together, no training filter; gaps stay gaps (xgboost's missing-value handling)."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.86604,
+  "noise_original": 0.0031,
+  "noise_adapter_pairs": {
+   "0-1": 0.0031,
+   "0-2": 0.0081,
+   "1-2": 0.0061
+  },
+  "threshold": 0.0081,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at seed 0 (ROC AUC 0.86604 both); original noise run with fmin rstate 1 and XGBClassifier random_state 1"
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "arpitajena/lb-0-287-lgbm-avg-of-kernel-outputs",
+  "id_no": 450809,
+  "title": "LB (0.287)-LGBM+avg of kernel outputs",
+  "code_file": "lb-0-287-lgbm-avg-of-kernel-outputs.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "arpitajena/input-datasets"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

@@ -1,0 +1,26 @@
+{
+ "competition": "DontGetKicked",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author run, sample seed 42) and patches-noise.json (noise run, sample seed 43), patches.md",
+ "holdout": "the competition's shared holdout, 20 % of rows stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.761919,
+  "review": "REVIEW: the dropped column lists are typed in by hand after EDA on the full Kaggle train: the correlation matrix of cells 23-24 leads to the drop list of cell 32 (six MMR prices and VehYear), the category counts of cell 20 to the drop list of cell 30 (Model, Trim, SubModel, VNZIP1, VNST, Make, Color); transferred as written.",
+  "note": "Final model LGBMClassifier with defaults (cells 66-69, named final by the author; 21.10/1), logistic regression (cells 60-64) not transferred. Training rows oversampled: the bad buys drawn with replacement up to the good ones (cell 55, unseeded, seeded by 01.11 a), 58386 training rows become 102410. Category codes (cell 49) and one-hot columns (cell 51) are built on each table apart, not together: on our parts both tables have the same categories, so the columns line up. The holdout gaps are filled with the training medians (cell 37); fillna(train.mode()) (cell 38) aligns by row label, so it fills only the first row of each table with the training mode (holdout row 0: PRIMEUNIT NO, AUCGUART GREEN instead of 'Unkown'). RefId stays a feature."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.76192,
+  "noise_original": 0.0384,
+  "noise_adapter_pairs": {
+   "0-1": 0.0341,
+   "0-2": 0.0351,
+   "1-2": 0.0358
+  },
+  "threshold": 0.0384,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's run (sample seed 42): labels at the class share identical, ROC AUC 0.76192 both; repeat of the adapter at seed 42 identical. Noise run of the original (seed 43) 0.76426."
+ }
+}

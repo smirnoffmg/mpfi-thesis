@@ -1,0 +1,25 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "shared holdout of the competition (20.10/2), stratified a fifth of the rows; ROC AUC",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.82365,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.82365,
+  "noise_original": 0.0224,
+  "noise_adapter_pairs": {
+   "0-1": 0.0224,
+   "0-2": 0.0258,
+   "1-2": 0.0232
+  },
+  "threshold": 0.0258,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match on labels; adapter seed 1 also reproduces the original's noise run (0.82452). The script writes no submission: the commented-out one calls predict_proba on the xgboost module, so it was restored with the loop's XGBClassifier (100 trees, depth 5) through the author's selector, and the five other classifiers of the loop are not carried over. The author's train_test_split (80/20) and the selector's ExtraTreesClassifier(47, depth 47) are unseeded; both take the model seed in the adapter and random_state 0 / 1 in the original's runs (patches-modern.json / patches-noise.json). Shapes agree: 301 features after constant and duplicate removal, 64 selected at seed 0 (63 at seed 1), fitted on 48652 rows. Base run 6 s; seed 0 repeated: identical labels"
+ }
+}

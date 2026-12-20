@@ -1,0 +1,7 @@
+{
+ "competition": "prudential-life-insurance-assessment",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: the only model is a Keras neural network (Sequential Dense 128-64 with BatchNormalization and Dropout, Adadelta, MAE loss) without an sklearn-compatible step (hypothesis.md, E70 replacement reasons)"
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "snehagilada/nyc-taxi-fare-eda-random-forest",
+  "id_no": 39837452,
+  "title": "NYC Taxi Fare: EDA & Random Forest",
+  "code_file": "nyc-taxi-fare-eda-random-forest.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:b51f8a2e75060c2e8d99e7856b15cb9a663f50a2751ba494d8329367e6e2db65",
+  "machine_shape": "None"
+}

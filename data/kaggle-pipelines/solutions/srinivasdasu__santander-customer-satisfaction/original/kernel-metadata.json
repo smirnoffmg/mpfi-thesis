@@ -1,0 +1,23 @@
+{
+  "id": "srinivasdasu/santander-customer-satisfaction",
+  "id_no": 10986053,
+  "title": "Santander_customer_satisfaction",
+  "code_file": "santander-customer-satisfaction.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "santander-customer-satisfaction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:84b56ef815c83bf31b44c03a056c45fe71e61087219b75879882aaa5c24ddc90",
+  "machine_shape": "NvidiaTeslaK80"
+}

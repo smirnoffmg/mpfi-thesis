@@ -1,0 +1,7 @@
+{
+ "competition": "home-credit-default-risk",
+ "e70": {
+  "status": "excluded",
+  "reason": "REVIEW: transfer impossible: no model (closest rule 02.11/d). The notebook only ranks features: LightGBM in RF mode fitted on the whole application_train with the real target and 80 times with a shuffled one (cells 6-11), scored on its own training rows (trn_score); cell 28 then runs lgb.cv with early stopping for 12 thresholds x 2 importance types and prints CV AUC. No model is fitted for prediction on unseen rows, test is never read, no submission is written and no threshold is chosen, so a pipeline would have to invent the selected feature set and the final number of rounds. Question: does a notebook that fits models only for feature-importance/CV analysis count as 'no model' under 02.11/d?"
+ }
+}

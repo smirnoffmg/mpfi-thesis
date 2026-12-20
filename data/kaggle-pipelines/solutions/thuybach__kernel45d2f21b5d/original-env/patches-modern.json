@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "print(os.listdir(\"../input\"))\nos.chdir(\"../input\")\nDATA_DIR = \"../input\"",
+   "DATA_DIR = \"/private/tmp/thuybach/work\""
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "plt.plot(threshold,mcc)\n",
+   ""
+  ],
+  [
+   "for tr, te in zip(pd.read_csv(train_date, chunksize=CHUNKSIZE), pd.read_csv(test_date, chunksize=CHUNKSIZE)):\n    feats = np.setdiff1d(tr.columns, ['Id'])\n\n    stime_tr = tr[feats].min(axis=1).values\n    stime_te = te[feats].min(axis=1).values\n\n    train.loc[train.Id.isin(tr.Id), 'StartTime'] = stime_tr\n    test.loc[test.Id.isin(te.Id), 'StartTime'] = stime_te\n",
+   "for tr in pd.read_csv(train_date, chunksize=CHUNKSIZE):\n    feats = np.setdiff1d(tr.columns, ['Id'])\n    train.loc[train.Id.isin(tr.Id), 'StartTime'] = tr[feats].min(axis=1).values\nfor te in pd.read_csv(test_date, chunksize=CHUNKSIZE):\n    feats = np.setdiff1d(te.columns, ['Id'])\n    test.loc[test.Id.isin(te.Id), 'StartTime'] = te[feats].min(axis=1).values\n"
+  ],
+  [
+   "train_test_split(train_x,train_y,test_size=0.3)",
+   "train_test_split(train_x,train_y,test_size=0.3,random_state=0)"
+  ],
+  [
+   "my_submission.to_csv(os.path.join('/kaggle/working','submission.csv'),index=False)",
+   "my_submission.to_csv(os.path.join(DATA_DIR,'submission.csv'),index=False)\npd.DataFrame({'Id': test_data['Id'].to_numpy(), 'proba': ypred2}).to_csv(os.environ['E71_OUT'], index=False)"
+  ]
+ ]
+}

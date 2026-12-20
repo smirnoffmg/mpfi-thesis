@@ -1,0 +1,21 @@
+{
+  "id": "zgo2016/claims-prediction",
+  "id_no": 121475,
+  "title": "Claims-Prediction",
+  "code_file": "claims-prediction.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "allstate-claims-severity"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

@@ -1,0 +1,37 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "print(check_output([\"ls\", \"../input\"]).decode(\"utf8\"))",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "sample_submission=pd.read_csv('../input/sample_submission.csv')",
+   "sample_submission=pd.DataFrame({'id': test['id']})"
+  ],
+  [
+   "filename='stacking_demonstration.csv.gz'\nsubmission.to_csv(filename,compression='gzip', index=False)",
+   "submission.to_csv('/work/out/stacking_demonstration.csv', index=False)"
+  ],
+  [
+   "freq.columns=[[col,col_freq]]",
+   "freq.columns=[col,col_freq]"
+  ],
+  [
+   "bst.predict(d_val_kf, ntree_limit=bst.best_ntree_limit)",
+   "bst.predict(d_val_kf, iteration_range=(0, bst.best_iteration + 1))"
+  ],
+  [
+   "                        early_stopping_rounds=30,\n                        verbose_eval=verbose_eval)",
+   "                        callbacks=[lgb.early_stopping(30)])"
+  ]
+ ]
+}

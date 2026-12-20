@@ -1,0 +1,22 @@
+{
+ "competition": "flavours-of-physics",
+ "original_env": "adapter env with compatibility patches (20.10/7): patches.json (author's seed 1), patches-noise.json (seed 2); author input files built by build_inputs.py",
+ "holdout": "the competition's shared holdout, 20 % stratified (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.9538,
+  "dummy": 0.5,
+  "note": "Two submissions, none named as chosen: by 21.10/1 the XGBoost one (lines 232-235) is carried over, the later ub_xgboost_submission.csv comes from hep_ml UGradientBoostingClassifier, outside the protocol's libraries. Hand-typed choices transferred as written (04.11 j): the filter_out column list (line 54, chosen by the author on the agreement check, 'Eliminate SPDhits, which makes the agreement check fail'), the XGBoost hyperparameters and 600 rounds (lines 101-112, earlier settings left commented). The five add_features formulas (lines 38-45) are plain arithmetic on columns (05.11 l), from the script lineage the header names (Ben Hamner's script modified by Harshaneel Gokhale and Justfor). The author's xgboost seed 1 is the library seed replaced by the run seed. MSS columns IPSig, IP, dira: none dropped by the author, none filled or encoded on the holdout, no training filter (IP and dira also enter NEW_IP_dira). No preprocessing fitted on train and test together. mass, production and min_ANNmuon are training-only and not in the frame; the author drops them from the features."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.9538,
+  "noise_original": 0.0409,
+  "noise_adapter": 0.0409,
+  "threshold": 0.0409,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match; the original needs mass and min_ANNmuon (UGradientBoosting fit and printed AUC only) and check_agreement/evaluation.py (printing only), rebuilt by original-env/build_inputs.py"
+ }
+}

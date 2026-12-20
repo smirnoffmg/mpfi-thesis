@@ -1,0 +1,56 @@
+{
+ "skip_cells": [
+  13,
+  14
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import tensorflow as tf\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/nyc-taxi-trip-duration/train.zip',compression='zip')",
+   "pd.read_csv('/private/tmp/priyanka13-nyc/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/nyc-taxi-trip-duration/test.zip',compression='zip')",
+   "pd.read_csv('/private/tmp/priyanka13-nyc/work/test_part.csv')"
+  ],
+  [
+   "holidays=pd.read_csv('../input/nyc2016holidays/NYC_2016Holidays.csv')\n",
+   ""
+  ],
+  [
+   "weather=pd.read_csv('../input/knycmetars2016/KNYC_Metars.csv')\n",
+   ""
+  ],
+  [
+   "nyc_weather=pd.read_csv('../input/weather-data-in-new-york-city-2016/weather_data_nyc_centralpark_2016(1).csv')",
+   ""
+  ],
+  [
+   "XGBRegressor(n_estimators=200,learning_rate=0.05)",
+   "XGBRegressor(n_estimators=200,learning_rate=0.05,early_stopping_rounds=10)"
+  ],
+  [
+   "taxi_trip_model.fit(X_train,Y_train,early_stopping_rounds=10,",
+   "taxi_trip_model.fit(X_train,Y_train,"
+  ],
+  [
+   "pred_test = taxi_trip_model.predict(X_test, ntree_limit=taxi_trip_model.best_ntree_limit)",
+   "pred_test = taxi_trip_model.predict(X_test)"
+  ],
+  [
+   "predtest =  taxi_trip_model.predict(test_features,ntree_limit=taxi_trip_model.best_ntree_limit)",
+   "predtest =  taxi_trip_model.predict(test_features)"
+  ],
+  [
+   "output.to_csv('submission_xgb_best.csv', index=False)",
+   "output.to_csv('/private/tmp/priyanka13-nyc/work/out/submission_xgb_best.csv', index=False)"
+  ]
+ ]
+}

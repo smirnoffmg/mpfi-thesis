@@ -1,0 +1,25 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows stratified by class (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "accuracy",
+  "adapter": 0.89153,
+  "dummy": 0.14286
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.8879,
+  "noise_original": 0.0099,
+  "noise_adapter_pairs": {
+   "0-1": 0.0089,
+   "0-2": 0.0122,
+   "1-2": 0.0093
+  },
+  "threshold": 0.0122,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match at the author's seed 123 (accuracy 0.88790 both); the last submission (21.10/1) is transferred; Soil_Type25, constant in our training part, is dropped from test as cell 7 drops it from train, and cell 80 (KeyError on any data, a no-op) is skipped, both per 02.11 (e)"
+ }
+}

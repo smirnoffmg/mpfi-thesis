@@ -1,0 +1,21 @@
+{
+  "id": "alazark/allstateclaims",
+  "id_no": 109617,
+  "title": "AllStateClaims",
+  "code_file": "allstateclaims.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "allstate-claims-severity"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

@@ -1,0 +1,25 @@
+{
+ "competition": "bosch-production-line-performance",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "shared holdout of the competition, a fifth of the rows stratified by Response (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.644336,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.64434,
+  "noise_original": 0.0102,
+  "noise_adapter_pairs": {
+   "0-1": 0.0102,
+   "0-2": 0.0098,
+   "1-2": 0.0097
+  },
+  "threshold": 0.0102,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: holdout probabilities differ by at most 3e-8 (adapter n_jobs 1, original default); every train_date column joined to the frame by Id at load; the author's unseeded 5 % sample and PCA seeded with the model seed in the adapter and SEED 0 / 1 in the original (01.11 (a)); both keep 95 columns at seed 0; cell 8 (CV print only) skipped; the MCC threshold of cell 13 sees preds of ones (the out-of-fold loop is commented out by the author) and is not carried over, labels at the class share (20.10/5)"
+ }
+}

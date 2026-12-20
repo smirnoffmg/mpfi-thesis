@@ -1,0 +1,22 @@
+{
+  "competition": "springleaf-marketing-response",
+  "original_env": "adapter env with compatibility patches (20.10/7), OMP_NUM_THREADS=4; patches.json (author run, seed 0), patches-noise.json (noise run, seed 1)",
+  "holdout": "shared holdout of the competition (20.10/2): 20 % of the capped 100000 rows, stratified",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "roc_auc",
+    "adapter": 0.75577,
+    "dummy": 0.5,
+    "review": "REVIEW: (1) the author's code fails on any data at the submission (cell 85 predicts on all 1828 test columns, but the model was trained on 250; xgboost raises a feature_names mismatch), repaired by cutting the test to the 250 chosen columns in both the adapter and the original; (2) the dropped-column lists (94 'mixed' columns, 11 columns more than half empty) were typed by hand from the full Kaggle train's dtypes and null shares; they are kept as typed because they are unsupervised and no label reaches the model. Otherwise the transfer is exact (divergence 0.0 at threshold 0.1391): the negative sample is seeded per 01.11/a, the whole holdout is predicted instead of a 38000-row test sample per 02.11/e, and the evaluation-only cells were skipped, including cell 74, which hits a NameError."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.75577,
+    "noise_original": 0.1353,
+    "noise_adapter": 0.1391,
+    "threshold": 0.1391,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7",
+    "note": "exact match; original repaired at cell 85 (test cut to the 250 chosen columns) and cell 81 (whole holdout instead of a 38000-row sample, 02.11/e), the negative sample seeded (01.11/a), the same in the adapter"
+  }
+}

@@ -1,0 +1,64 @@
+{
+ "skip_cells": [
+  3,
+  5,
+  15,
+  16,
+  18,
+  21
+ ],
+ "replace": [
+  [
+   "check_output([\"ls\", \"../input\"])",
+   "check_output([\"ls\", \"/work\"])"
+  ],
+  [
+   "import matplotlib.pyplot as plt # for plotting\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "train.ix[:,'cat1':'cat116']",
+   "train.loc[:,'cat1':'cat116']"
+  ],
+  [
+   "train.ix[:,'cont1':'cont14']",
+   "train.loc[:,'cont1':'cont14']"
+  ],
+  [
+   "X_test1 = test.ix[:,'cont1':'cont14']",
+   "X_test1 = test.loc[:,'cont1':'cont14']"
+  ],
+  [
+   "test_cat = test.ix[:,'cat1':'cat101']",
+   "test_cat = test.loc[:,'cat1':'cat101']"
+  ],
+  [
+   "test_cont = test.ix[:,'cont1':'cont14']",
+   "test_cont = test.loc[:,'cont1':'cont14']"
+  ],
+  [
+   "X_train = train_cat.ix[:,'cat1':'cat101']",
+   "X_train = train_cat.loc[:,'cat1':'cat101']"
+  ],
+  [
+   "pd.get_dummies(train_cat.ix[:,'cat1':'cat101'])",
+   "pd.get_dummies(train_cat.loc[:,'cat1':'cat101'])"
+  ],
+  [
+   "submission7.to_csv('sample_submission6.csv', index=False)",
+   "submission7.to_csv('/work/out/sample_submission6.csv', index=False)"
+  ],
+  [
+   "RandomForestRegressor(n_estimators=190, random_state=50)",
+   "RandomForestRegressor(n_estimators=190, random_state=51)"
+  ]
+ ]
+}

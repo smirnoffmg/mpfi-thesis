@@ -1,0 +1,40 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\nimport sys\n"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\", parse_dates=['Original_Quote_Date'])",
+   "pd.read_csv(\"/private/tmp/claude-501/gustavodemari/work/train_part.csv\", parse_dates=['Original_Quote_Date'])"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\", parse_dates=['Original_Quote_Date'])",
+   "pd.read_csv(\"/private/tmp/claude-501/gustavodemari/work/test_part.csv\", parse_dates=['Original_Quote_Date'])"
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "from sklearn.grid_search import RandomizedSearchCV",
+   "from sklearn.model_selection import RandomizedSearchCV"
+  ],
+  [
+   "clf = xgb.XGBClassifier()",
+   "clf = xgb.XGBClassifier(n_jobs=4)"
+  ],
+  [
+   "                                   verbose=1)",
+   "                                   cv=3,\n                                   verbose=1,\n                                   random_state=0)"
+  ],
+  [
+   "predictions = random_search.predict(test[x_cols])",
+   "predictions = random_search.predict_proba(test[x_cols])[:, 1]"
+  ],
+  [
+   "submission.to_csv(PREDICTIONS_FILENAME, index = False)",
+   "submission.to_csv(sys.argv[1] + '/' + PREDICTIONS_FILENAME, index = False)"
+  ]
+ ]
+}

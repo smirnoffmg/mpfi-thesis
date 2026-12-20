@@ -1,0 +1,21 @@
+{
+  "id": "arezoodahesh/home-credit-default-risk-part02-boosting-models",
+  "id_no": 27252180,
+  "title": "Home credit default risk |Part02 |Boosting models",
+  "code_file": "home-credit-default-risk-part02-boosting-models.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "home-credit-default-risk"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:2526686e2bde6b3af5288661aa6e5c0c5b470412eaf284a0017a4c73c6a9bd89",
+  "machine_shape": "None"
+}

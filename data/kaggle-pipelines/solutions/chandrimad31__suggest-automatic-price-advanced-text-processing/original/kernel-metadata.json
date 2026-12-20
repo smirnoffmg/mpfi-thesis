@@ -1,0 +1,26 @@
+{
+  "id": "chandrimad31/suggest-automatic-price-advanced-text-processing",
+  "id_no": 11422522,
+  "title": "Suggest Automatic Price: Advanced Text Processing",
+  "code_file": "suggest-automatic-price-advanced-text-processing.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "subject",
+    "text",
+    "nlp",
+    "beginner"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercari-price-suggestion-challenge"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:594cecd4f19def128c340b6c07f17a7ab67a0c74305e27eef4dc96a818fc7d88",
+  "machine_shape": "None"
+}

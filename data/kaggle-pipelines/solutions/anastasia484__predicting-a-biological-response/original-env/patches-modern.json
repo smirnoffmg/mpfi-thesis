@@ -1,0 +1,20 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/bioresponse/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/bioresponse/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "search = GridSearchCV(pipe, param_grid, n_jobs=-1)",
+   "search = GridSearchCV(pipe, param_grid, n_jobs=2)"
+  ],
+  [
+   "test_df.to_csv('test_predictions', index=False)",
+   "test_df.to_csv('/work/out/test_predictions', index=False)\npd.DataFrame({'MoleculeId': test_df['MoleculeId'], 'proba': test_predictions[:, 1]}).to_csv('/work/out/proba.csv', index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "competition": "santander-value-prediction-challenge",
+ "e70": {
+  "status": "excluded",
+  "reason": "leakage (condition 11, 12.10/5; 02.11 (f)): cells 4 and 20 read train_leak.csv / test_leak.csv (column compiled_leak) from the kernel johnfarrell/breaking-lb-fresh-start-with-lag-selection (kernel-metadata kernel_sources), target values reconstructed outside the notebook from time-lagged columns of the full Kaggle train and test (which contain our holdout); log_leak is a feature of the feature-scoring XGBoost (cell 6) and of the final LightGBM (cell 22), and the leak value overwrites the prediction wherever it is known (cells 22, 24); the file is also external data, so the transfer is impossible without it"
+ }
+}

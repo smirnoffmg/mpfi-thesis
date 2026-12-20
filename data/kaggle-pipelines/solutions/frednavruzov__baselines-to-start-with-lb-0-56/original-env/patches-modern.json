@@ -1,0 +1,24 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "    if train[c].dtype == 'object':",
+   "    if train[c].dtype == 'object' or pd.api.types.is_string_dtype(train[c]):"
+  ],
+  [
+   "# --- cell 7\n ()# mmm",
+   "# --- cell 7\n()# mmm"
+  ],
+  [
+   "output.to_csv('xgboost-depth{}-pca-ica.csv'",
+   "output.to_csv('/work/out/xgboost-depth{}-pca-ica.csv'"
+  ]
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "skip_cells": [],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\n",
+   "import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n"
+  ],
+  [
+   "warnings.filterwarnings('ignore')",
+   "warnings.filterwarnings('ignore')\nfrom threadpoolctl import threadpool_limits\nfrom joblib import parallel_config\nthreadpool_limits(1)\nparallel_config(backend='loky', inner_max_num_threads=1)"
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "from sklearn.grid_search import GridSearchCV, RandomizedSearchCV",
+   "from sklearn.model_selection import GridSearchCV, RandomizedSearchCV"
+  ],
+  [
+   "rfc = GridSearchCV(RandomForestClassifier(), param_grid=rf_para, cv = 10, n_jobs=-1)",
+   "rfc = GridSearchCV(RandomForestClassifier(), param_grid=rf_para, cv = 10, n_jobs=4)"
+  ],
+  [
+   "rfc.grid_scores_",
+   "rfc.cv_results_"
+  ],
+  [
+   "                             n_jobs=-1)",
+   "                             n_jobs=4)"
+  ],
+  [
+   "plot_learning_curve(model,title,X_train, y_train, n_jobs=-1,ylim=None,cv=cv)",
+   "plot_learning_curve(model,title,X_train, y_train, n_jobs=4,ylim=None,cv=cv)"
+  ],
+  [
+   "from sklearn.cross_validation import StratifiedKFold",
+   "from sklearn.model_selection import StratifiedKFold"
+  ],
+  [
+   "cv = StratifiedKFold(y_train, n_folds=10, shuffle=True)",
+   "cv = StratifiedKFold(n_splits=10, shuffle=True)"
+  ],
+  [
+   "max_depth=10,gamma=0.5,nthread=-1,",
+   "max_depth=10,gamma=0.5,nthread=4,"
+  ],
+  [
+   "XGBC.fit(x_data, y_data, early_stopping_rounds=100, eval_set=eval_set, eval_metric='merror', verbose=True)",
+   "XGBC.set_params(early_stopping_rounds=100, eval_metric='merror')\nXGBC.fit(x_data, y_data - 1, eval_set=[(x_test_data, y_test_data - 1)], verbose=True)"
+  ],
+  [
+   "pred = XGBC.predict(x_test_data)",
+   "pred = XGBC.predict(x_test_data) + 1"
+  ],
+  [
+   "xgbc_pred= XGBC.predict(X_test)",
+   "xgbc_pred= XGBC.predict(X_test) + 1"
+  ],
+  [
+   "solution.to_csv('Xgboost_sol.csv', index=False)",
+   "solution.to_csv('/work/out/Xgboost_sol.csv', index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "competition": "DontGetKicked",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: no model (02.11 d; hypothesis.md, exclusion reason 'перенос невозможен'). The notebook is a data-cleaning exercise: it splits training.csv (cell 9), nulls out-of-range values (cell 13), groups rare Color/Make levels (cell 21), screens features (cells 24-28), runs chi-square/Fisher tests (cells 33-38), drops outliers with an IsolationForest (cells 44-45; the only fitted estimator, an outlier filter, never a predictor of IsBadBuy), filters and imputes missing values (cells 53-57) and writes the cleaned training frame to train_outprep_no_missing_fix.csv (cell 59). No predictor of the target is fitted anywhere, test.csv is never read and no submission is produced (cell numbers 0-based over the stored original/dm-exercise-week02-data-cleaning.ipynb)."
+ }
+}

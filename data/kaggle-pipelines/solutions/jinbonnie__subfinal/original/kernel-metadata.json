@@ -1,0 +1,23 @@
+{
+  "id": "jinbonnie/subfinal",
+  "id_no": 12445362,
+  "title": "subfinal",
+  "code_file": "subfinal.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "xgboost"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:a5275e61744eea414cf20f7188839b454cb4e9abfaaba6693bfb2ffb58fb4d2c",
+  "machine_shape": "Gpu"
+}

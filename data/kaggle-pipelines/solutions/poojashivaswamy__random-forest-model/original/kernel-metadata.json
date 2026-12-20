@@ -1,0 +1,24 @@
+{
+  "id": "poojashivaswamy/random-forest-model",
+  "id_no": 17002750,
+  "title": "random_forest_model",
+  "code_file": "random-forest-model.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "numpy",
+    "pandas"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "loan-default-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:da8df81cfa243148eed7af89d88ab85a88419749938682aa3d380cf04de90034",
+  "machine_shape": "None"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "kosarahmadian/fork-of-dm-excercise-week06-carvana-pipelines",
+  "id_no": 82604479,
+  "title": "Fork of DM-Excercise-Week06: Carvana Pipelines",
+  "code_file": "fork-of-dm-excercise-week06-carvana-pipelines.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "DontGetKicked"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:24ca49e254f48e56cb9b636f989b4237af10a8dcb54f94ebb78d92bdcf7bea3e",
+  "machine_shape": "None"
+}

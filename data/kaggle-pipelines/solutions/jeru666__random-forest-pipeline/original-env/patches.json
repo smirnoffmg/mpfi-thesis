@@ -1,0 +1,72 @@
+{
+ "skip_cells": [
+  13,
+  23,
+  24,
+  26,
+  27,
+  70
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport missingno as msno\n",
+   ""
+  ],
+  [
+   "from matplotlib import pyplot as plt\n",
+   ""
+  ],
+  [
+   "from ggplot import *\n",
+   ""
+  ],
+  [
+   "df_train = pd.read_csv('../input/train.csv')",
+   "df_train = pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "df_test = pd.read_csv('../input/test.csv')",
+   "df_test = pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "df_sample = pd.read_csv('../input/sample_submission.csv')",
+   "df_sample = pd.read_csv('/work/test_part.csv', usecols=['id'])"
+  ],
+  [
+   "submission = pd.read_csv('../input/test.csv')",
+   "submission = pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "result.to_csv('random_forest.csv', index=False)",
+   "result.to_csv('/work/out/random_forest.csv', index=False)"
+  ],
+  [
+   "cols_to_delete.append(bin_cols[col])\n            \n    pp.plot.bar()\n    plt.show()",
+   "cols_to_delete.append(bin_cols[col])\n"
+  ],
+  [
+   "df_train = df_train.replace(-1, np.NaN)",
+   "df_train = df_train.replace(-1, np.nan)"
+  ],
+  [
+   "df_test = df_test.replace(-1, np.NaN)",
+   "df_test = df_test.replace(-1, np.nan)"
+  ],
+  [
+   "(df_train[c].values > d_median[c]).astype(np.int)",
+   "(df_train[c].values > d_median[c]).astype(int)"
+  ],
+  [
+   "(df_train[c].values > d_mean[c]).astype(np.int)",
+   "(df_train[c].values > d_mean[c]).astype(int)"
+  ],
+  [
+   "(df_test[c].values > dt_median[c]).astype(np.int)",
+   "(df_test[c].values > dt_median[c]).astype(int)"
+  ],
+  [
+   "(df_test[c].values > dt_mean[c]).astype(np.int)",
+   "(df_test[c].values > dt_mean[c]).astype(int)"
+  ]
+ ]
+}

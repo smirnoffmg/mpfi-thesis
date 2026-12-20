@@ -1,0 +1,27 @@
+{
+  "competition": "forest-cover-type-prediction",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed) and patches-noise.json (XGBoost random_state 1)",
+  "holdout": "the competition's shared holdout, a fifth of the rows stratified by Cover_Type (20.10/2): 12096 training rows, 3024 held out",
+  "carried_over": "XGBClassifier(max_depth=7) of cells 157 and 180, the notebook's only submission (cell 181)",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "accuracy",
+    "adapter": 0.230159,
+    "note": "author's slips kept as written: the scaler output is written one column to the right (Elevation holds the scaled Id ... dist_hydr the scaled Horizontal_Distance_To_Fire_Points, Id stays raw as a feature; cells 125-130); the rows predicted on are not scaled at all, and their dist_hydr is the training rows' unscaled dist_hydr matched by row position (cell 120: test row i gets training row i; on Kaggle's test only the first 15120 of its rows got a value, the rest NaN; on our holdout all 3024 rows get one, from training rows 0-3023). Open question to the user: the holdout's features are on another scale than the training features, so the holdout accuracy (0.230) is far below the author's validation (0.875 typed in cell 175; 0.8587 in our original run), which is scored on scaled rows. The model is not constant (holdout classes 1:153, 2:1194, 3:85, 5:1, 7:1591). Hand-typed choices kept (04.11 j): max_depth 7 (cell 157), test_size 0.2 with random_state 4 (cell 133), chosen by the author on the full Kaggle train. xgboost's library default seed (0) is replaced by the run seed.",
+    "review": "REVIEW (added by the batch 21 review): author bugs (holdout rows never scaled, scaler output shifted one column, holdout dist_hydr copied from training rows by position, cells 120-130) put the holdout accuracy at 0.230 against the author's validation 0.875; transferred as written, but the positional dist_hydr makes predictions depend on training row order under CES perturbations."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.230159,
+    "noise_original": 0.0,
+    "noise_adapter_pairs": {
+      "0-1": 0.0,
+      "0-2": 0.0,
+      "1-2": 0.0
+    },
+    "threshold": 0.0,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "exact match on all 3024 holdout rows; the repeat at seed 0 gives identical predictions. Threshold 0: the seed changes nothing, because XGBClassifier's defaults draw no rows or columns (subsample and colsample_* 1), and the only random step of the submission path, the author's 80/20 split, is fixed by the author (random_state 4); this pipeline has no seed noise floor in CES."
+  }
+}

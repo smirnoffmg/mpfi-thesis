@@ -1,0 +1,21 @@
+{
+  "id": "altersystem/my-classification",
+  "id_no": 12631841,
+  "title": "My Classification",
+  "code_file": "my-classification.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "prudential-life-insurance-assessment"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:3f5b8e4a4b582370ae83b80ed5e6d51a42fe532b7ee1c0d79aff14392a7195d0",
+  "machine_shape": "None"
+}

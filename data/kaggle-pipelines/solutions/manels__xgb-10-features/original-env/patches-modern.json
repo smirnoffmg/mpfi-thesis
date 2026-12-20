@@ -1,0 +1,20 @@
+{
+ "replace": [
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   ".to_csv('script1.csv',index=False)",
+   ".to_csv('/work/out/script1.csv',index=False)"
+  ],
+  [
+   "params['silent'] = 1\n",
+   "params['nthread'] = 1\n"
+  ]
+ ]
+}

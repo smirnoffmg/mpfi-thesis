@@ -1,0 +1,26 @@
+{
+  "id": "poposkygyq/scorecard",
+  "id_no": 1618042,
+  "title": "scorecard",
+  "code_file": "scorecard.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "",
+    "fernandol/countries-of-the-world",
+    "mlg-ulb/creditcardfraud",
+    "uciml/default-of-credit-card-clients-dataset"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "GiveMeSomeCredit"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:eb205ed4e52306e4871fcc42aeabda57584b6339be949647c94fa19a46775180",
+  "machine_shape": "None"
+}

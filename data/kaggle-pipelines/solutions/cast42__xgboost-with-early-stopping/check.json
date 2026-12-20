@@ -1,0 +1,25 @@
+{
+ "competition": "santander-customer-satisfaction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "shared holdout of the competition (20.10/2), stratified a fifth of the rows; ROC AUC",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "roc_auc",
+  "adapter": 0.84495,
+  "dummy": 0.5
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.8452,
+  "noise_original": 0.0168,
+  "noise_adapter_pairs": {
+   "0-1": 0.0053,
+   "0-2": 0.0066,
+   "1-2": 0.0082
+  },
+  "threshold": 0.0168,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match on labels; adapter at the author's seed 1301 gives the original's AUC 0.84520; noise run of the original changes only the xgboost seed (1301 -> 1302, patches-noise.json), the author's 60/40 early-stopping split stays at 1301 in both. Kept as written: -999999 replaced in the training table only, PCA refitted on the test rows, scale_pos_weight = positives/negatives, ntree_limit = best_iteration (one tree short of the best round). The author's printed AUC is on all training rows, not a validation; adapter seed 0 is 0.84495, repeat with the same seed identical"
+ }
+}

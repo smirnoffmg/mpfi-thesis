@@ -1,0 +1,21 @@
+{
+  "id": "debayan/3xpreds1-plus-7xpreds2",
+  "id_no": 8401,
+  "title": "3xpreds1 plus 7xpreds2",
+  "code_file": "3xpreds1-plus-7xpreds2.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "liberty-mutual-group-property-inspection-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

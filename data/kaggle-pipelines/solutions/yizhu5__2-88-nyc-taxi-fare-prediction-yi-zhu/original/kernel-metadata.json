@@ -1,0 +1,25 @@
+{
+  "id": "yizhu5/2-88-nyc-taxi-fare-prediction-yi-zhu",
+  "id_no": 1644856,
+  "title": "2.88 - NYC taxi fare prediction - Yi Zhu",
+  "code_file": "2-88-nyc-taxi-fare-prediction-yi-zhu.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "exploratory data analysis",
+    "data cleaning",
+    "feature engineering"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "new-york-city-taxi-fare-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:03c5982f9838ebb10948c16ea06ea11858efa133fae04c4fa45daf813e31d003",
+  "machine_shape": "None"
+}

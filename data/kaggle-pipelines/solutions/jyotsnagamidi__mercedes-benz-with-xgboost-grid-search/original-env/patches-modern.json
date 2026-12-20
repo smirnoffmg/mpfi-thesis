@@ -1,0 +1,64 @@
+{
+ "skip_cells": [
+  23,
+  24,
+  30,
+  35,
+  38,
+  42,
+  43,
+  46,
+  47,
+  56,
+  62,
+  63,
+  66,
+  69
+ ],
+ "replace": [
+  [
+   "import pandas as pd",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them"
+  ],
+  [
+   "/kaggle/input/mercedes-benz-greener-manufacturing/train.csv.zip",
+   "train_part.csv"
+  ],
+  [
+   "/kaggle/input/mercedes-benz-greener-manufacturing/test.csv.zip",
+   "test_part.csv"
+  ],
+  [
+   "merc_test_pred.to_csv('Mercedes_TestData_Predictions.csv',index=False)",
+   "merc_test_pred.to_csv('out/Mercedes_TestData_Predictions.csv',index=False,float_format='%.17g')"
+  ],
+  [
+   "merc_test.drop(columns=['X297', 'X11', 'X290', 'X293', 'X268', 'X233', 'X93', 'X289', 'X235', 'X107', 'X330', 'X347'],inplace=True)",
+   "merc_test.drop(columns=['X11', 'X93', 'X107', 'X207', 'X233', 'X235', 'X259', 'X260', 'X268', 'X289', 'X290', 'X293', 'X297', 'X330', 'X347'],inplace=True)"
+  ],
+  [
+   "var_df=pd.DataFrame(df.var(),",
+   "var_df=pd.DataFrame(df.var(numeric_only=True),"
+  ],
+  [
+   "var_df=pd.DataFrame(merc_train.var(),",
+   "var_df=pd.DataFrame(merc_train.var(numeric_only=True),"
+  ],
+  [
+   "df['X0'].replace(to_replace=x0_grp[x0_grp['ID']<100]['X0'].values\n                            ,value='OT'\n                            ,inplace=True)",
+   "df['X0']=df['X0'].replace(to_replace=x0_grp[x0_grp['ID']<100]['X0'].values\n                            ,value='OT')"
+  ],
+  [
+   "df['X1'].replace(to_replace=x1_grp[x1_grp['ID']<100]['X1'].values\n                            ,value='OT'\n                            ,inplace=True)",
+   "df['X1']=df['X1'].replace(to_replace=x1_grp[x1_grp['ID']<100]['X1'].values\n                            ,value='OT')"
+  ],
+  [
+   "df['X4'].replace(to_replace=df[df.X4!='d']['X4'].values\n                    ,value='~d'\n                    ,inplace=True)",
+   "df['X4']=df['X4'].replace(to_replace=df[df.X4!='d']['X4'].values\n                    ,value='~d')"
+  ],
+  [
+   "df['X5'].replace(to_replace=x5_grp[x5_grp['ID']<100]['X5'].values\n                    ,value='OT'\n                    ,inplace=True)",
+   "df['X5']=df['X5'].replace(to_replace=x5_grp[x5_grp['ID']<100]['X5'].values\n                    ,value='OT')"
+  ]
+ ]
+}

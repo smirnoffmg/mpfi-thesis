@@ -1,0 +1,80 @@
+{
+ "replace": [
+  [
+   "date_chunks = pd.read_csv(\"../input/train_date.csv\"",
+   "date_chunks = pd.read_csv(\"/work/train_date.csv\""
+  ],
+  [
+   "num_chunks = pd.read_csv(\"../input/train_numeric.csv\"",
+   "num_chunks = pd.read_csv(\"/work/train_numeric.csv\""
+  ],
+  [
+   "y = pd.read_csv(\"../input/train_numeric.csv\", index_col=0, usecols=[0,969]",
+   "y = pd.read_csv(\"/work/train_numeric.csv\", index_col=0, usecols=[0,969]"
+  ],
+  [
+   "    pd.read_csv(\"../input/train_date.csv\", index_col=0, dtype=np.float32,\n",
+   "    pd.read_csv(\"/work/train_date.csv\", index_col=0, dtype=np.float32,\n"
+  ],
+  [
+   "    pd.read_csv(\"../input/train_numeric.csv\", index_col=0, dtype=np.float32,\n",
+   "    pd.read_csv(\"/work/train_numeric.csv\", index_col=0, dtype=np.float32,\n"
+  ],
+  [
+   "y = pd.read_csv(\"../input/train_numeric.csv\", index_col=0, dtype=np.float32, usecols=[0,969])",
+   "y = pd.read_csv(\"/work/train_numeric.csv\", index_col=0, dtype=np.float32, usecols=[0,969])"
+  ],
+  [
+   "pd.read_csv(\"../input/test_date.csv\"",
+   "pd.read_csv(\"/work/test_date.csv\""
+  ],
+  [
+   "pd.read_csv(\"../input/test_numeric.csv\"",
+   "pd.read_csv(\"/work/test_numeric.csv\""
+  ],
+  [
+   "pd.read_csv(\"../input/sample_submission.csv\", index_col=0)",
+   "pd.read_csv(\"/work/sample_submission.csv\", index_col=0)"
+  ],
+  [
+   "sub.to_csv(\"submission.csv.gz\", compression=\"gzip\")",
+   "sub.to_csv(\"/work/out/submission.csv.gz\", compression=\"gzip\")\npd.DataFrame({\"Id\": sub.index, \"proba\": clf.predict_proba(X)[:, 1]}).to_csv(\"/work/out/proba.csv\", index=False)"
+  ],
+  [
+   "import matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "import seaborn as sns\n",
+   ""
+  ],
+  [
+   "plt.hist(clf.feature_importances_[clf.feature_importances_>0])\n",
+   ""
+  ],
+  [
+   "plt.plot(thresholds, mcc)\n",
+   ""
+  ],
+  [
+   ".sample(frac=0.05)",
+   ".sample(frac=0.05, random_state=1)"
+  ],
+  [
+   "clf = XGBClassifier(base_score=0.005)",
+   "clf = XGBClassifier(base_score=0.005, n_jobs=4, random_state=1)"
+  ],
+  [
+   "clf = XGBClassifier(max_depth=5, base_score=0.005)",
+   "clf = XGBClassifier(max_depth=5, base_score=0.005, n_jobs=4, random_state=1)"
+  ],
+  [
+   "from sklearn.cross_validation import cross_val_score, StratifiedKFold",
+   "from sklearn.model_selection import cross_val_score, StratifiedKFold"
+  ],
+  [
+   "cv = StratifiedKFold(y, n_folds=3)",
+   "cv = StratifiedKFold(n_splits=3).split(X, y)"
+  ]
+ ]
+}

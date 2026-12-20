@@ -1,0 +1,36 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "        train[colname].fillna(nas[colname],inplace=True)",
+   "        train[colname] = train[colname].fillna(nas[colname])"
+  ],
+  [
+   "        test[colname].fillna(nas[colname],inplace=True)",
+   "        test[colname] = test[colname].fillna(nas[colname])"
+  ],
+  [
+   "    vec_data.columns = vectorizer.get_feature_names()\n    #vec_data.rename",
+   "    vec_data.columns = vectorizer.get_feature_names_out()\n    #vec_data.rename"
+  ],
+  [
+   "    vec_data.columns = vectorizer.get_feature_names()\n    vec_data.index = test.index",
+   "    vec_data.columns = vectorizer.get_feature_names_out()\n    vec_data.index = test.index"
+  ],
+  [
+   "to_csv('submission_quick_xgb.csv',index=False)",
+   "to_csv('/work/out/submission_quick_xgb.csv',index=False)"
+  ],
+  [
+   "params[\"silent\"] = 0\n",
+   "params[\"silent\"] = 0\nparams[\"nthread\"] = 4\nparams[\"seed\"] = 1\n"
+  ]
+ ]
+}

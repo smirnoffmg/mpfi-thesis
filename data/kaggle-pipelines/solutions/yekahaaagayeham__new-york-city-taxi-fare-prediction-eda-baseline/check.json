@@ -1,0 +1,26 @@
+{
+ "competition": "new-york-city-taxi-fare-prediction",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author seed run), patches-noise.json (noise run, final XGBRegressor random_state 1); build_sample_submission.py writes the author's sample_submission.csv for the holdout",
+ "holdout": "the competition's shared holdout (20.10/2): 20000 of the 100000-row frame, seed 20261020; RMSE in dollars",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmse",
+  "adapter": 7.89384,
+  "dummy": 10.00863,
+  "note": "Submission: xgb_tuned_submission.csv (cells 143-146), the last of five submissions (21.10/1); linear, ridge, RF and default XGBoost submissions are not transferred. Seeds rule: the author's fixed seeds stay fixed whatever the run seed: random.seed(7) on the 20 % row sample of train.csv (cell 25, skiprows=skip_row; emulated row by row with random.Random(7), checked against pandas' callable skiprows order) and train_test_split random_state=42 (cell 88, valid_seed); the run seed replaces random_state=42 of the final XGBRegressor (cell 143). Our smaller part: the author reads 20 % of the 55.4 M Kaggle rows (about 11 M by his comment in cell 23); here 20 % of the 80000-row training part gives 15949 rows, the same fraction, no no-op. 04.11 (j): outlier ranges typed in cell 47 after the EDA of the full Kaggle train (fare_amount 1-500 on the training target, longitudes -75..-72, latitudes 40..42, passenger_count 1-6) drop 382 of 15949 read training rows (2.4 %); the holdout is not filtered (2.32 % of its rows lie outside these ranges); the 16 input columns (cell 92) and the final hyperparameters (500 trees, max_depth 5, learning_rate 0.1, subsample 0.8, colsample_bytree 0.8; cell 143, partly from the curves of cells 136-141 on the author's validation of the Kaggle sample) are typed by hand. 05.11 (q): landmark coordinates of JFK, LGA, EWR, the Met and the WTC (cell 44) are hand-typed external facts, source not named in the notebook. The author's dtype dict (cell 25) casts training coordinates to float32 except dropoff_latitude (float64) and passenger_count to uint8, while test.csv is read with default float64/int64 (cell 17): transferred as written. MSS columns: pickup_datetime is parsed (read_csv parse_dates in the original, pd.to_datetime in the adapter) and its .dt parts feed the model; a string that does not parse as a date makes the run fail (the adapter raises in pd.to_datetime, the original's .dt on an object column); dropoff_longitude and dropoff_latitude set the training filter (a training row outside the ranges or with a missing value is dropped) and feed trip_distance and the five landmark distances; on the holdout XGBoost takes a missing value as missing. One holdout row (frame row with no dropoff coordinates; none in the training part) makes Ridge and LinearRegression refuse predict in the original: 02.11 (e) guard on those two non-transferred submissions, see patches.md; the transferred XGBoost predicts it. The notebook stores no outputs, so there is no printed author score to compare; holdout RMSE 7.89384 against 10.00863 for the training mean."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 7.89384,
+  "noise_original": 0.0391,
+  "noise_adapter_pairs": {
+   "0-1": 0.0391,
+   "0-2": 0.0387,
+   "1-2": 0.0381
+  },
+  "threshold": 0.0391,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: the adapter's float32 predictions equal the original's submission read back as float32 (max difference 0); read as float64 from the CSV text they differ by at most 3.7e-6 (float32 printing). Seed for seed: adapter seed 1 equals the original noise run (random_state=1) in the same way (RMSE 7.07289 both, max difference 0 as float32). Base run and repeat at seed 42 are identical (max difference 0)."
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "skip_cells": [
+  36,
+  37,
+  39,
+  40,
+  43,
+  45,
+  47,
+  49
+ ],
+ "replace": [
+  [
+   "import matplotlib as mpl\nimport matplotlib.pyplot as plt\nimport matplotlib.pylab as pylab\nimport seaborn as sns\n\nmpl.style.use('ggplot')\nsns.set_style('white')\npylab.rcParams['figure.figsize'] = 12,8\n",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "feature_df.plot.barh(x='feature', y='importance', figsize=(12, 12))\nplt.title('Feature Importance by Univariate Selection')\n",
+   ""
+  ],
+  [
+   "feature_df.plot.barh(x='feature', y='importance', figsize=(10, 12))\nplt.title('Feature Importance by RFECV & random forest regressor')    \n",
+   ""
+  ],
+  [
+   "    model = RandomForestRegressor()\n",
+   "    model = RandomForestRegressor(n_jobs=4)\n"
+  ],
+  [
+   "model = ExtraTreesRegressor()\n",
+   "model = ExtraTreesRegressor(n_jobs=4)\n"
+  ],
+  [
+   "scoring=\"explained_variance\", verbose=False, n_jobs=-1)\n    return np.mean",
+   "scoring=\"explained_variance\", verbose=False, n_jobs=4)\n    return np.mean"
+  ],
+  [
+   "# --- cell 77\nsubmit = pd.DataFrame({'id': test.id, 'revenue':np.expm1(predict)})\nsubmit.to_csv('submission.csv', index=False)",
+   "# --- cell 77\nsubmit = pd.DataFrame({'id': test.id, 'revenue':np.expm1(predict)})\nsubmit.to_csv('/work/first_submission.csv', index=False)"
+  ],
+  [
+   "from mlxtend.plotting import plot_sequential_feature_selection as plot_sfs\n",
+   ""
+  ],
+  [
+   "fig = plot_sfs(sfs.get_metric_dict(), kind='std_err')\nplt.title('Sequential Forward Selection (w. StdErr)')\nplt.grid()\nplt.show()\n",
+   ""
+  ],
+  [
+   "n_estimators=110, random_state=1)",
+   "n_estimators=110, random_state=1)"
+  ],
+  [
+   "predict = model.predict(test[sfs_fatures])\n\nsubmit = pd.DataFrame({'id': test.id, 'revenue':np.expm1(predict)})\nsubmit.to_csv('submission.csv', index=False)",
+   "predict = model.predict(test[sfs_fatures])\n\nsubmit = pd.DataFrame({'id': test.id, 'revenue':np.expm1(predict)})\nsubmit.to_csv('/work/seed_a/submission.csv', index=False, float_format='%.17g')"
+  ],
+  [
+   "for idx, val in train.genres.iteritems():",
+   "for idx, val in train.genres.items():"
+  ],
+  [
+   "    model = GradientBoostingRegressor(criterion='mse', max_depth=6",
+   "    model = GradientBoostingRegressor(criterion='squared_error', max_depth=6"
+  ],
+  [
+   "# --- cell 76\nmodel = GradientBoostingRegressor(criterion='mse'",
+   "# --- cell 76\nmodel = GradientBoostingRegressor(criterion='squared_error'"
+  ],
+  [
+   "X, y = train[candidates], train['revenue']\n\nmodel = GradientBoostingRegressor(criterion='mse'",
+   "X, y = train[candidates], train['revenue']\n\nmodel = GradientBoostingRegressor(criterion='squared_error'"
+  ],
+  [
+   "sfs.fit(X, y, custom_feature_names=candidates)",
+   "sfs.fit(X, y)"
+  ]
+ ]
+}

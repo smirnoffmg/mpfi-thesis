@@ -1,0 +1,40 @@
+{
+ "replace": [
+  [
+   "from ml_metrics import quadratic_weighted_kappa\n",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"test_part.csv\")"
+  ],
+  [
+   "all_data = train.append(test)",
+   "all_data = pd.concat([train, test])"
+  ],
+  [
+   "model = xgb.train(plst, xgtrain, xgb_num_rounds, learning_rates=eta_list)",
+   "model = xgb.train(plst, xgtrain, xgb_num_rounds)"
+  ],
+  [
+   "test_preds = model.predict(xgtest, ntree_limit=model.best_iteration)",
+   "test_preds = model.predict(xgtest, iteration_range=(0, model.num_boosted_rounds() - 1))"
+  ],
+  [
+   "preds_out = pd.DataFrame({\"Id\": test['Id'].values, \"Response\": test_preds})",
+   "preds_out = pd.DataFrame({\"Id\": test['Id'].values, \"Response\": test_preds})\npreds_out['Class'] = np.clip(np.round(test_preds), 1, 8).astype(int)"
+  ],
+  [
+   "preds_out.to_csv('xgb_offset_submission.csv')",
+   "preds_out.to_csv('out/xgb_offset_submission.csv')"
+  ],
+  [
+   "params[\"max_depth\"] = 6\n",
+   "params[\"max_depth\"] = 6\n    params[\"seed\"] = 1\n"
+  ]
+ ]
+}

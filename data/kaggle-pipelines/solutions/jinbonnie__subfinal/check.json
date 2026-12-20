@@ -1,0 +1,21 @@
+{
+ "competition": "nyc-taxi-trip-duration",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json",
+ "holdout": "the competition's shared holdout, a fifth of the rows (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.416,
+  "dummy": 0.88493
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.416,
+  "noise_original": 0.0511,
+  "noise_adapter": 0.0515,
+  "threshold": 0.0515,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7",
+  "note": "exact match up to the float32 rounding of the submission csv (median relative difference 1.0e-08, max 5.8e-08); all the author's seeds are set (splits random_state 1, xgboost default seed 0), so the original is repeatable; the speed filter of cell 15 uses trip_duration but drops training rows only; the dummy is DummyRegressor (mean of trip_duration) on the training part"
+ }
+}

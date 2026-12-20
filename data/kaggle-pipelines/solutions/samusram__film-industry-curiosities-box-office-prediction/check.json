@@ -1,0 +1,8 @@
+{
+ "competition": "tmdb-box-office-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: external data (hypothesis.md, exclusion reasons; 12.10/5 with 02.11 (f)). The submitted LightGBM + CatBoost blend (cells 169-186 of original/film-industry-curiosities-box-office-prediction.ipynb, 0-based cell index) is trained on the frame `data` that cell 92 replaces wholesale with the author's Kaggle dataset samusram/tmdb-preprocessed/data_tmdb_enriched_with_popularities.h5; its start, train_kamal.h5/test_kamal.h5 (cell 4), is another kernel's preprocessing of the full Kaggle train and test plus movies added by the community (cells 3, 7-10), and the enrichment fills budget (cell 36), a third popularity (cell 74) and cast, crew, keywords, genres, companies, countries and languages (cell 92) by querying the TMDB web API with a private key. None of these inputs exist in the competition data our training part comes from, the API path cannot run without the author's key and network, and the stored files were built on the full Kaggle train that contains our holdout.",
+  "note": "Not transferred at all: no adapter, no runs. Screened at step 2 before any code was written; the FFM part (cells 159-164) also needs a C++ command-line tool (libffm-regression via git clone and make), but its submission write is commented out (cell 164) and it is not part of the submitted blend."
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "competition": "talkingdata-mobile-user-demographics",
+ "original_env": "adapter env with compatibility patches (20.10/7): original-env/patches.json (author's seed), original-env/patches-noise.json (noise run); inputs built by original-env/build_inputs.py",
+ "holdout": "shared holdout of the competition (20.10/2), a fifth of the rows, stratified; 59716 training rows, 14929 held out",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 2.3916,
+  "note": "Seeds rule: the author's train_test_split random_state 42 for early stopping (line 89) stays fixed; the booster's 'random_state': 42 (line 81) is the model seed (xgboost 3.4.1 takes it as seed, its log names only 'silent' as unused; whether the 2016 xgboost honoured it is unverified). Train and test encoded together: both LabelEncoders (brand, lines 28-30; brand+model string, lines 31-33) are fitted by the author on the whole phone_brand_device_model table of Kaggle, here on the training part and the holdout together; codes keep the strings' order, the trees split alike (E71 exact). MSS columns: phone_brand and device_model are encoded over the training part and the holdout together; n_events of a device without events becomes -1 (constant fill, lines 45/53); none is dropped, filled with holdout statistics or used as a filter. 04.11 (j): eta 0.1, max_depth 7, colsample_bytree 0.8, subsample 0.8, 500 rounds, early stopping 20, validation share 0.2 (lines 69-88), typed by hand, where chosen not stated; the prediction keeps best_iteration rounds (ntree_limit = best_iteration, lines 102/107), one fewer than the best, transferred as written. Not constant: the holdout argmax spans 12 groups. The author's own validation log loss in our run is 2.39287 against 2.39160 on the holdout."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 2.3916,
+  "noise_original": 0.148,
+  "noise_adapter": 0.1695,
+  "threshold": 0.1695,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "compared by hand from compare.py's saved .npz runs (seeds 42, 0, 1, 2; compare.py has no mlogloss), measure as in compare.py for multiclass: share of holdout rows whose argmax group differs; the original's group is the argmax of its 12 submitted probability columns. Adapter seed 42 vs original seed_a: 0 of 14929 rows differ, mlogloss 2.39160 both; the noise run of the original (booster seed 1) equals adapter seed 1 (mlogloss 2.39025). Adapter noise pairs 0-1 0.1248, 0-2 0.1695, 1-2 0.1419; original noise seed 42 vs 1 0.1480."
+ }
+}

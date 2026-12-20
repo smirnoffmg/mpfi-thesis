@@ -1,0 +1,21 @@
+{
+  "id": "rezatir/dm-exercise-week02-data-cleaning",
+  "id_no": 100745713,
+  "title": "\ud83e\uddf9 DM-Exercise-Week02: Data Cleaning",
+  "code_file": "dm-exercise-week02-data-cleaning.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "DontGetKicked"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:24ca49e254f48e56cb9b636f989b4237af10a8dcb54f94ebb78d92bdcf7bea3e",
+  "machine_shape": "None"
+}

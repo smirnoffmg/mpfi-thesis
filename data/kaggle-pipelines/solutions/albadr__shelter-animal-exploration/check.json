@@ -1,0 +1,20 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json; noise run patches-noise.json",
+ "holdout": "a fifth of the rows, stratified by OutcomeType (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 1.82541
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 1.82541,
+  "noise_original": 0.0402,
+  "noise_adapter": 0.0402,
+  "threshold": 0.0402,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10, 21.10/1",
+  "note": "compared by hand: compare.py has no single-column comparison for mlogloss. Labels (class of highest probability) on all 5346 holdout rows; the author seeds nothing, so seed_a gives rf2 random_state 0 and seed_b 1; adapter seed 0 equals seed_a and seed 1 equals seed_b (0 labels differ; mlogloss 1.82541 and 1.81951), largest probability difference 1.1e-16 (CSV round trip). Adapter noise by pair 0-1 0.0402, 0-2 0.0393, 1-2 0.0363. Last submission carried over (rf2 without Breed and Color, 21.10/1). Kept as written: holdout label encoders refitted on the holdout, holdout dates taken from the training rows by row number (cell 27 uses xdt, not xtt), hence the high log loss; two adapter runs at seed 0 give identical predictions, about 10 s per run"
+ }
+}

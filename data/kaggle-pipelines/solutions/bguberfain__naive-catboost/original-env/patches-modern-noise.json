@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "pd.read_csv('../input/train.tsv', sep='\\t', index_col='train_id')",
+   "pd.read_csv('/work/train_part.csv', index_col='train_id')"
+  ],
+  [
+   "pd.read_csv('../input/test.tsv', sep='\\t', index_col='test_id')",
+   "pd.read_csv('/work/test_part.csv', index_col='train_id')"
+  ],
+  [
+   "to_csv('submission.csv', index=True)",
+   "to_csv('/work/out/submission.csv', index=True)"
+  ],
+  [
+   "ptrain = cboost.Pool(df_x_train, df_y_log, cat_features=np.arange(len(categorical_features)),\n                     column_description=categorical_features)",
+   "ptrain = cboost.Pool(df_x_train.astype(int), df_y_log, cat_features=np.arange(len(categorical_features)))"
+  ],
+  [
+   "ptest = cboost.Pool(df_x_test, cat_features=np.arange(len(categorical_features)),\n                     column_description=categorical_features)",
+   "ptest = cboost.Pool(df_x_test.astype(int), cat_features=np.arange(len(categorical_features)))"
+  ],
+  [
+   "    'depth': 11,\n",
+   "    'depth': 11,\n    'random_seed': 1,\n"
+  ]
+ ]
+}

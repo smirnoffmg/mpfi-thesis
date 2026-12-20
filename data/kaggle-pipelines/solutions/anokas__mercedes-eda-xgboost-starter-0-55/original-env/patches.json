@@ -1,0 +1,46 @@
+{
+ "skip_cells": [
+  5,
+  7,
+  13,
+  14
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "pal = sns.color_palette()\n",
+   ""
+  ],
+  [
+   "print('# File sizes')\nfor f in os.listdir('../input'):\n    if 'zip' not in f:\n        print(f.ljust(30) + str(round(os.path.getsize('../input/' + f) / 1000000, 2)) + 'MB')",
+   ""
+  ],
+  [
+   "pd.read_csv('../input/train.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('../input/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "usable_columns = list(set(df_train.columns) - set(['ID', 'y']))",
+   "usable_columns = [str(c) for c in np.random.RandomState(0).permutation(sorted(set(df_train.columns) - set(['ID', 'y'])))]  # 01.11 (a): the set's order, seeded"
+  ],
+  [
+   "params['max_depth'] = 4\n",
+   "params['max_depth'] = 4\nparams['nthread'] = 4  # thread cap: other runs share the cores\n"
+  ],
+  [
+   "feval=xgb_r2_score",
+   "custom_metric=xgb_r2_score"
+  ],
+  [
+   "sub.to_csv('xgb.csv', index=False)",
+   "sub.to_csv('/work/out/xgb.csv', index=False)"
+  ]
+ ]
+}

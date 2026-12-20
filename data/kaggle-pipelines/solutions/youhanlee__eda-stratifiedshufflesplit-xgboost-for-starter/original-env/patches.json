@@ -1,0 +1,77 @@
+{
+ "skip_cells": [
+  12,
+  27,
+  28,
+  29,
+  32,
+  40,
+  41
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport matplotlib\n",
+   ""
+  ],
+  [
+   "import seaborn as sns # visualization\nimport missingno as msno\n",
+   ""
+  ],
+  [
+   "sns.set(style='white', context='notebook', palette='deep')\n",
+   ""
+  ],
+  [
+   "import missingno as msno\n\ntrain_null = train",
+   "train_null = train"
+  ],
+  [
+   "msno.matrix(df=train_null.iloc[:, :], figsize=(20, 14), color=(0.8, 0.5, 0.2))",
+   ""
+  ],
+  [
+   "msno.matrix(df=test_null.iloc[:, :], figsize=(20, 14), color=(0.8, 0.5, 0.2))",
+   ""
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/private/tmp/youhanlee/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/private/tmp/youhanlee/work/test_part.csv\")"
+  ],
+  [
+   "train_null = train_null.replace(-1, np.NaN)",
+   "train_null = train_null.replace(-1, np.nan)"
+  ],
+  [
+   "test_null = test_null.replace(-1, np.NaN)",
+   "test_null = test_null.replace(-1, np.nan)"
+  ],
+  [
+   "# For train\nfor feature in train_null_columns:\n    if 'cat' in feature or 'bin' in feature:\n        # For categorical and binary features with postfix, substitue null values with the most frequent value to avoid float number.\n        train_null[feature].fillna(train_null[feature].value_counts().idxmax(), inplace=True)\n    elif feature in etc_continuous_features:\n        train_null[feature].fillna(train_null[feature].median(), inplace=True)\n    elif feature in etc_ordianal_features:\n        # For categorical and binary features which was assumed, substitue null values with the most frequent value to avoid float number.\n        train_null[feature].fillna(train_null[feature].value_counts().idxmax(), inplace=True)\n    else:\n        print(feature)",
+   "# For train\nfor feature in train_null_columns:\n    if 'cat' in feature or 'bin' in feature:\n        # For categorical and binary features with postfix, substitue null values with the most frequent value to avoid float number.\n        train_null[feature] = train_null[feature].fillna(train_null[feature].value_counts().idxmax())\n    elif feature in etc_continuous_features:\n        train_null[feature] = train_null[feature].fillna(train_null[feature].median())\n    elif feature in etc_ordianal_features:\n        # For categorical and binary features which was assumed, substitue null values with the most frequent value to avoid float number.\n        train_null[feature] = train_null[feature].fillna(train_null[feature].value_counts().idxmax())\n    else:\n        print(feature)"
+  ],
+  [
+   "# For test\nfor feature in test_null_columns:\n    if 'cat' in feature or 'bin' in feature:\n        # For categorical and binary features with postfix, substitue null values with the most frequent value to avoid float number.\n        test_null[feature].fillna(test_null[feature].value_counts().idxmax(), inplace=True)\n    elif feature in etc_continuous_features:\n        test_null[feature].fillna(test_null[feature].median(), inplace=True)\n    elif feature in etc_ordianal_features:\n        # For categorical and binary features which was assumed, substitue null values with the most frequent value to avoid float number.\n        test_null[feature].fillna(test_null[feature].value_counts().idxmax(), inplace=True)\n    else:\n        print(feature)",
+   "# For test\nfor feature in test_null_columns:\n    if 'cat' in feature or 'bin' in feature:\n        # For categorical and binary features with postfix, substitue null values with the most frequent value to avoid float number.\n        test_null[feature] = test_null[feature].fillna(test_null[feature].value_counts().idxmax())\n    elif feature in etc_continuous_features:\n        test_null[feature] = test_null[feature].fillna(test_null[feature].median())\n    elif feature in etc_ordianal_features:\n        # For categorical and binary features which was assumed, substitue null values with the most frequent value to avoid float number.\n        test_null[feature] = test_null[feature].fillna(test_null[feature].value_counts().idxmax())\n    else:\n        print(feature)"
+  ],
+  [
+   "dtype=np.float)",
+   "dtype=float)"
+  ],
+  [
+   "n_split = 3\nSSS",
+   "from sklearn.model_selection import StratifiedShuffleSplit\nn_split = 3\nSSS"
+  ],
+  [
+   "model = xgb.train(params, d_train, 2000, watchlist, \n                      early_stopping_rounds=100, feval=gini_xgb, maximize=True, verbose_eval=100)",
+   "model = xgb.train(params, d_train, 2000, evals=watchlist, \n                      early_stopping_rounds=100, custom_metric=gini_xgb, maximize=True, verbose_eval=100)"
+  ],
+  [
+   "# sub.to_csv('stratifiedShuffleSplit_xgboost.csv', index=False)",
+   "sub.to_csv('stratifiedShuffleSplit_xgboost.csv', index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "skip_cells": [
+  2,
+  17,
+  20,
+  23
+ ],
+ "replace": [
+  [
+   "check_output([\"ls\", \"../input\"])",
+   "check_output([\"ls\", \"/work\"])"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/work/test_part.csv\")"
+  ],
+  [
+   "    d.drop([\"Name\"])\n",
+   ""
+  ],
+  [
+   "min_samples_split=1, random_state=234",
+   "min_samples_split=2, random_state=1"
+  ],
+  [
+   "id=test.ID",
+   "id=test.AnimalID"
+  ],
+  [
+   "submission.to_csv(\"submission.csv\",index=False)",
+   "submission.to_csv(\"/work/out/submission.csv\",index=False)"
+  ]
+ ]
+}

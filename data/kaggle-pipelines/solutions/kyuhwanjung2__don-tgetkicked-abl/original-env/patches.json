@@ -1,0 +1,28 @@
+{
+ "replace": [
+  [
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\n",
+   "import pandas as pd # data processing, CSV file I/O (e.g. pd.read_csv)\npd.set_option('future.infer_string', False)  # pandas 3: strings as object, as the author's pandas read them\n"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/DontGetKicked/training.csv')",
+   "pd.read_csv('/work/train_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/DontGetKicked/test.csv')",
+   "pd.read_csv('/work/test_part.csv')"
+  ],
+  [
+   "pd.read_csv('/kaggle/input/DontGetKicked/example_entry.csv')",
+   "pd.read_csv('/work/test_part.csv', usecols=['RefId'])"
+  ],
+  [
+   "model = RandomForestClassifier(n_jobs = -1)",
+   "model = RandomForestClassifier(n_jobs = 4, random_state = 0)"
+  ],
+  [
+   "sub.to_csv('base.csv', index = 0)",
+   "sub.to_csv('/work/seed_a/base.csv', index = 0)"
+  ]
+ ]
+}

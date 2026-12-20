@@ -1,0 +1,24 @@
+{
+  "competition": "shelter-animal-outcomes",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 0) and patches-noise.json (seed 1); author inputs from build_inputs.py",
+  "holdout": "shared stratified fifth of the training table (20.10/2)",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "accuracy",
+    "adapter": 0.43098,
+    "dummy": 0.4029,
+    "note": "FLAG author-bug: the author's own validation accuracy of the vote is 0.8569 (cell 10, 20 % split of our training part, seed_a run) against 0.43098 on the holdout (constant Adoption: 0.4029): the one-hot of the training-only OutcomeSubtype (cell 7) names the class on training rows (Partner -> Transfer, Suffering -> Euthanasia; missing subtype: 7031 Adoption, 3829 Return_to_owner, 16 other of 10892) and is all zero on test rows, so the holdout gets only Adoption and Return_to_owner (4271/1075 at seed 0, 4273/1073 at seed 1, 4268/1078 at seed 2; smoke run 4397/948/1 Died); transferred as written (05.11 r, w). FLAG own-stat: pd.get_dummies runs over training and holdout rows together (cells 5, 7, 8), as in the accepted eikedehling and rahulpawade; 165 of 5346 holdout rows (3.1 %) have a Breed (144) or Color (26) value absent from training, whose columns are zero on every training row; the step neither damps nor carries a perturbation: a new category on perturbed rows simply adds its own column. Submission (05.11 x, 21.10/1): the notebook writes no file (the only write, for the forest, is commented out, cell 10); the hard VotingClassifier is its last test prediction and is transferred; XGBClassifier, LGBMClassifier and CatBoostClassifier are fitted and scored but never predict the test, so they stay in the original only. Training-only column (05.11 w, 02.11 c): OutcomeSubtype is read on training rows only; the competition frame drops it (12.10/12), so load_frame joins it back from train.csv.gz by AnimalID and run() blanks it on the holdout; it is not among MSS_COLUMNS. MSS columns: DateTime is deleted (cell 8) and Name dropped (cell 9; its fillna and regex feed nothing), so neither reaches the model; SexuponOutcome reaches it as one-hot over training and holdout rows together; a missing value gets no column and nothing raises on a missing value or an unseen string. Seeds: train_test_split random_state=0 (cell 9) stays fixed; SVC, DecisionTreeClassifier and GradientBoostingClassifier random_state=0 typed by the author take the run seed like every estimator; the forest, LinearSVC and SGDClassifier are unseeded in the notebook (01.11 a). Hand-typed (04.11 j): n_neighbors=3, max_depth=3, test_size=0.2, the seven-model vote list and the label codes Adoption 0 ... Transfer 4 (cells 8-10), chosen in the notebook without a recorded source.",
+    "review": "REVIEW: the competition scores multiclass log loss and 05.11 (x) asks hard labels sent to a probability metric to be scored as probabilities, but the submitted hard VotingClassifier has no predict_proba (LinearSVC, hinge SGDClassifier and SVC without probability=True give none), so probabilities would need a changed model (soft voting); the adapter returns the vote's labels and is scored by accuracy, the score the author prints. Closest rule: 05.11 (x); it does not settle this because it presumes probabilities exist.",
+    "decision": "User decision 06.11 (ag): metric is accuracy."
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 0.43098,
+    "noise_original": 0.0052,
+    "noise_adapter": 0.0062,
+    "threshold": 0.0062,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "0 of 5346 labels differ between adapter seed 0 and original seed_a, and 0 of 5346 between adapter seed 1 and original seed_b: adapter and original agree seed for seed; the hard vote outputs labels only, so there are no scores to compare. Accuracy compared by compare.py. Original runs 812 s each (user/real 1.12), adapter 155 s (user/real 1.53)."
+  }
+}

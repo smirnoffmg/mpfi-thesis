@@ -1,0 +1,23 @@
+{
+  "id": "muonneutrino/nyc-taxis-eda-and-mapping-position-to-borough",
+  "id_no": 325864,
+  "title": "NYC Taxis: EDA and Mapping Position to Borough",
+  "code_file": "nyc-taxis-eda-and-mapping-position-to-borough.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "muonneutrino/new-york-city-census-data"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "nyc-taxi-trip-duration"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

@@ -1,0 +1,21 @@
+{
+ "competition": "mercari-price-suggestion-challenge",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches-modern.json",
+ "holdout": "the competition's shared holdout (20.10/2), 20000 of 100000 rows",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "rmsle",
+  "adapter": 0.61542,
+  "dummy": 0.73539
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.61542,
+  "noise_original": 0.1386,
+  "noise_adapter": 0.1475,
+  "threshold": 0.1475,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "exact match: the adapter's prices rounded to 5 digits equal the original's submission on all 20000 rows (adapter CatBoost on 1 thread, original on all cores); the author sets no seed, CatBoost's default 0 is the author run and random_seed 1 the noise run (01.11 (a)); a repeat of the adapter at seed 0 gives identical predictions. Compatibility patches only: column_description dropped from the Pools, the factorized codes cast to int for CatBoost 1.2"
+ }
+}

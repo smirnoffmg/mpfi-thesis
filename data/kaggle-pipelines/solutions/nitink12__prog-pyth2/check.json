@@ -1,0 +1,26 @@
+{
+  "competition": "allstate-claims-severity",
+  "original_env": "adapter env with compatibility patches (20.10/7), patches.json (author's seed run) and patches-noise.json (noise run)",
+  "holdout": "the competition's shared holdout, 20 % of rows (20.10/2): 80000 training rows, 20000 held out",
+  "e70": {
+    "conditions_1_3": "pass",
+    "metric": "mae",
+    "adapter": 1136.65252,
+    "note": "Encoding and scaling over training and holdout rows together, as written (l. 41-78): every cat column coded by its place among the sorted values of all rows, min-max scaling of cont1, 4-13 over all rows; the MSS columns cat80, cat79, cat100 are coded this way over both parts, none is dropped, filled on the holdout alone or used in a filter. Hand-typed choices made outside the notebook on the full Kaggle data (04.11 j, k; 05.11 l): the whole script is copied from zfturbo/singel-model-lb-1117 (the XgbWrapper/get_oof scaffolding from mmueller/stacking-starter) - xgboost settings (colsample_bytree 0.3085, subsample 0.993, eta 0.05, gamma 0.629, max_depth 10, min_child_weight 4.2922) and 634 rounds (comment 'LB 1117.65579', l. 144-146), the cont15/cont16 arithmetic, which cont columns get sqrt or log, and the cont14 constants 0.179722 and 0.665122 (l. 78). cont16 is overwritten by cont15 ** (1/14) right after the product (l. 63-64): kept. Fold seed 1 (the author's SEED) stays fixed; the xgboost seed, also SEED 1, is the run's model seed. Training target log(loss) only, no filter.",
+    "review": "the hand-typed cont14 constants 0.179722 and 0.665122 (adapter l. 78) are exactly min(cont14) and max-min(cont14) of the full Kaggle train, a statistic fitted on data outside the script: (j) as a hand-typed choice, or (f) as under 05.11 (l) (agent review 05.11)"
+  },
+  "e71": {
+    "status": "equivalent",
+    "original": 1136.65252,
+    "noise_original": 0.0281,
+    "noise_adapter_pairs": {
+      "0-1": 0.0282,
+      "0-2": 0.0279,
+      "1-2": 0.0281
+    },
+    "threshold": 0.0282,
+    "divergence": 0.0,
+    "rule": "20.10/6, 20.10/7, 20.10/10",
+    "note": "exact match: median relative difference 0, largest 2.2e-16 (CSV round trip of the original's submission); base run and repeat at seed 1 identical"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "jyotsnagamidi/mercedes-benz-with-xgboost-grid-search",
+  "id_no": 13314238,
+  "title": "Mercedes_Benz_With XGBoost, Grid Search",
+  "code_file": "mercedes-benz-with-xgboost-grid-search.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "mercedes-benz-greener-manufacturing"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:00a659cc16b91a6956ef066063a9083b6a70859e5882046f3251632f4927149e",
+  "machine_shape": "None"
+}

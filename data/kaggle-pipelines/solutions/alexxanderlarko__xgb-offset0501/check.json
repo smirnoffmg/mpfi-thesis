@@ -1,0 +1,27 @@
+{
+ "competition": "prudential-life-insurance-assessment",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json; noise run patches-noise.json",
+ "holdout": "a fifth of the rows, stratified by Response (20.10/2)",
+ "carried_over": "the script's only model: xgb.train regression with per-bin offsets fitted by fmin_powell (xgb_offset_submission0501.csv)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "quadratic_kappa",
+  "adapter": 0.64436,
+  "status": "excluded",
+  "reason": "02.11 (h): copy of janekk/xgboost-with-optimized-offsets, the earliest frame solution with the same structure"
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.64475,
+  "noise_original": 0.2975,
+  "noise_adapter_pairs": {
+   "0-1": 0.341,
+   "0-2": 0.2977,
+   "1-2": 0.3284
+  },
+  "threshold": 0.341,
+  "divergence": 0.2187,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "the author's feature `Split` = np.random.randint(5) (line 57) is drawn from unseeded numpy and is never dropped, so it is a model input; the adapter draws it from RandomState(model seed). The divergence 0.2187 is that column plus the offsets' sensitivity (both noises are about 0.3). Diagnostic outside the protocol: with np.random.seed(0) inserted before line 57 the original gives kappa 0.64436 and divergence 0.0000 from the adapter at seed 0. Two adapter runs at seed 0 give identical predictions."
+ }
+}

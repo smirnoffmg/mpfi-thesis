@@ -1,0 +1,68 @@
+{
+ "replace": [
+  [
+   "from sklearn.cross_validation import StratifiedKFold",
+   "from sklearn.model_selection import StratifiedKFold"
+  ],
+  [
+   "                 on=columnName,\n                 left_index=True)['Response']",
+   "                 on=columnName)['Response']"
+  ],
+  [
+   "            blindtraindata.loc[:, col] = LeaveOneOut(",
+   "            blindtraindata[col] = LeaveOneOut("
+  ],
+  [
+   "            testdata.loc[:, col] = LeaveOneOut(",
+   "            testdata[col] = LeaveOneOut("
+  ],
+  [
+   "    outfile = open('xgb.fmap', 'w')",
+   "    outfile = open('/work/xgb.fmap', 'w')"
+  ],
+  [
+   "gbm.get_fscore(fmap='xgb.fmap')",
+   "gbm.get_fscore(fmap='/work/xgb.fmap')"
+  ],
+  [
+   "    directory = '../input/'",
+   "    directory = '/work/'"
+  ],
+  [
+   "        best_proba, best_mcc, y_pred = eval_mcc(train.Response,\n                                                predictions,",
+   "        best_proba, best_mcc, y_pred = eval_mcc(train.Response.values,\n                                                predictions,"
+  ],
+  [
+   "    best_proba, best_mcc, y_pred = eval_mcc(train.Response,\n                                            trainpredictions/folds,",
+   "    best_proba, best_mcc, y_pred = eval_mcc(train.Response.values,\n                                            trainpredictions/folds,"
+  ],
+  [
+   "                        feval=mcc_eval,",
+   "                        custom_metric=mcc_eval,"
+  ],
+  [
+   "clf.predict(dvisibletrain, ntree_limit=limit)",
+   "clf.predict(dvisibletrain, iteration_range=(0, limit))"
+  ],
+  [
+   "clf.predict(dtest, ntree_limit=limit)",
+   "clf.predict(dtest, iteration_range=(0, limit))"
+  ],
+  [
+   "to_csv('rawtrainxgbsubmission'",
+   "to_csv('/work/rawtrainxgbsubmission'"
+  ],
+  [
+   "to_csv('rawxgbsubmission'",
+   "to_csv('/work/out/rawxgbsubmission'"
+  ],
+  [
+   "to_csv('xgbsubmission'",
+   "to_csv('/work/xgbsubmission'"
+  ],
+  [
+   "        params['seed'] = i\n",
+   "        params['seed'] = i + 1\n"
+  ]
+ ]
+}

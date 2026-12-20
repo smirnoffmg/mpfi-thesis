@@ -1,0 +1,21 @@
+{
+  "id": "edezhath/nnet-lasagne-simple",
+  "id_no": 16960,
+  "title": "NNet Lasagne simple",
+  "code_file": "nnet-lasagne-simple.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "springleaf-marketing-response"
+  ],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "None"
+}

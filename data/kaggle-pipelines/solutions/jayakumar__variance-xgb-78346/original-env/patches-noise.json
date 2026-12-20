@@ -1,0 +1,56 @@
+{
+ "replace": [
+  [
+   "import pandas as pd\n",
+   "import pandas as pd\npd.set_option('future.infer_string', False)  # pandas 3: text as object, as the author's pandas read it\n"
+  ],
+  [
+   "from sklearn.cross_validation import train_test_split",
+   "from sklearn.model_selection import train_test_split"
+  ],
+  [
+   "psutil.Process(os.getpid()).get_memory_info()",
+   "psutil.Process(os.getpid()).memory_info()"
+  ],
+  [
+   "date_parser=lambda t: pd.to_datetime(t, format='%d%b%y:%H:%M:%S'))",
+   "date_format='%d%b%y:%H:%M:%S')"
+  ],
+  [
+   "def get_train_X_df(train_csv_path='../input/train.csv'",
+   "def get_train_X_df(train_csv_path='/work/train_part.csv'"
+  ],
+  [
+   "def get_train_y_values(train_csv_path='../input/train.csv'",
+   "def get_train_y_values(train_csv_path='/work/train_part.csv'"
+  ],
+  [
+   "def get_test_X_df(test_csv_path='../input/test.csv'",
+   "def get_test_X_df(test_csv_path='/work/test_part.csv'"
+  ],
+  [
+   "def get_test_id_df(test_csv_path='../input/test.csv'",
+   "def get_test_id_df(test_csv_path='/work/test_part.csv'"
+  ],
+  [
+   "train_test_split(X, y, test_size=dev_set_size_rate)",
+   "train_test_split(X, y, test_size=dev_set_size_rate, random_state=1)"
+  ],
+  [
+   "min_child_weight=0, seed=1337)",
+   "min_child_weight=0, seed=1338, eval_metric='logloss')"
+  ],
+  [
+   "eval_set=[(X_dev, y_dev)], eval_metric='logloss',",
+   "eval_set=[(X_dev, y_dev)],"
+  ],
+  [
+   "    def fit(self, X, y=None):\n        return self\n",
+   "    def fit(self, X, y=None):\n        return self\n\n    def __sklearn_is_fitted__(self):  # sklearn 1.3+: a stateless step must say it is fitted\n        return True\n"
+  ],
+  [
+   "prediction_df.to_csv('submission_xgb_a",
+   "prediction_df.to_csv('/work/out/submission_xgb_a"
+  ]
+ ]
+}

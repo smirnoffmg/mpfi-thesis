@@ -1,0 +1,30 @@
+{
+  "id": "sudhirnl7/simple-logistic-model-porto",
+  "id_no": 395778,
+  "title": "Simple logistic model - PORTO",
+  "code_file": "simple-logistic-model-porto.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "logistic regression",
+    "beginner",
+    "data visualization",
+    "classification",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "porto-seguro-safe-driver-prediction"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:0d45942ef07f876f60dcac4ce82814354f7869e6cfb920caf8fc121ca930d281",
+  "machine_shape": "NvidiaTeslaK80"
+}

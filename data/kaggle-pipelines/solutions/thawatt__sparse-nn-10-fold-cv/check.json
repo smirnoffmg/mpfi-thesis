@@ -1,0 +1,7 @@
+{
+ "competition": "talkingdata-mobile-user-demographics",
+ "e70": {
+  "status": "excluded",
+  "reason": "transfer impossible: neural network without an sklearn-compatible step — the only model is a Keras Sequential MLP on the sparse one-hot of brand, model, installed apps and app categories (Dense 150 + PReLU + dropout 0.4, Dense 50 + PReLU + dropout 0.2, softmax 12; init normal, sparse_categorical_crossentropy, adadelta, fit_generator with batch 400 over 10 stratified folds and batch 800 for the submission model, 15 epochs, lines 132-148, 245-276); the feature selection is off (feature_select_method 'none', line 23), sklearn supplies only LabelEncoder, StratifiedKFold, train_test_split and log_loss; same model as alexxanderlarko/bag-of-apps-keras-11-08-16 and the other Keras MLPs excluded in talkingdata (draws.csv)"
+ }
+}

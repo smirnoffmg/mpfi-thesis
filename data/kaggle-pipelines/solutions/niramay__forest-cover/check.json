@@ -1,0 +1,8 @@
+{
+ "competition": "forest-cover-type-prediction",
+ "e70": {
+  "status": "excluded",
+  "reason": "leakage: the target is among the features — cell 10 (0-based cell index of original/forest-cover.ipynb) builds X = df_train.drop(['Id'],axis=1), which keeps Cover_Type (the last of train.csv's 56 columns; cell 7 drops only Soil_Type7/15), and the submitted model, ExtraTreesClassifier(n_estimators=500, random_state=0) of cell 15, is fit on X_train with Cover_Type as a feature; cell 16 then predicts df_test, which has no Cover_Type but keeps Id (its drop is commented out), so the columns line up only by position (Id in the slot of Elevation, Soil_Type40 in the slot of Cover_Type); the random forest (cell 12) and LightGBM (cell 14) are fit on the same leaked X_train and are not submitted; under 02.11 (c) a target among the features is leakage, excluded by condition 11 (12.10/5)",
+  "rule": "hypothesis.md E70 exclusion reasons (leakage, condition 11), decision 12.10/5, user decision 02.11 (c)"
+ }
+}

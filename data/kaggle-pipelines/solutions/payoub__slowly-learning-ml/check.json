@@ -1,0 +1,21 @@
+{
+ "competition": "shelter-animal-outcomes",
+ "original_env": "adapter env with compatibility patches (20.10/7), patches.json (seed 0), patches-noise.json (seed 1)",
+ "holdout": "a fifth of the rows, stratified by OutcomeType (20.10/2)",
+ "e70": {
+  "conditions_1_3": "pass",
+  "metric": "mlogloss",
+  "adapter": 0.81039,
+  "note": "Seeds: the author seeds neither forest (lines 51, 83); the run's model seed goes to the forest (01.11 a), the original runs with random_state 0 and 1; GridSearchCV cv=5 is an unshuffled stratified split, no seed. 04.11 (j): n_estimators 400 and max_features 'auto' typed in by hand at line 83 (the grid of lines 52-55, run by the author on the full Kaggle train, prints the same choice here); the gender codes and the outcome codes are fixed dictionaries (lines 16, 18). The test is munged on its own (lines 71-72): AgeInDays gaps filled with the median of the table munged, 4 of 5346 holdout rows (0.07 %), median 365 days on the holdout and 365 on the training part. MSS columns: Name only feeds HasName (missing or not) and is then dropped (lines 9-11, 48); DateTime is cut into year, month, day, hour and minute and then dropped (lines 38-42, 48); SexuponOutcome is mapped to codes by a fixed dictionary (line 19); none is encoded on the holdout alone or sets a training filter. The author submits predict_proba; the adapter scores mlogloss on the probabilities and returns the most probable class for churn, as gouxute1. The grid search (lines 50-59, 80) only prints its best parameters and is not carried over."
+ },
+ "e71": {
+  "status": "equivalent",
+  "original": 0.81039,
+  "noise_original": 0.0365,
+  "noise_adapter": 0.0365,
+  "threshold": 0.0365,
+  "divergence": 0.0,
+  "rule": "20.10/6, 20.10/7, 20.10/10",
+  "note": "compare.py has no mlogloss: compared by hand from its saved .npz files (adapter seeds 0, 1, 2 via compare.py run) and the original's predictions.csv, as compare.py does for multiclass: the original's most probable class against the adapter's labels. Adapter seed 0 vs original seed 0: 0 of 5346 labels differ, mlogloss 0.81039 both; feature matrices of adapter and original equal on both parts. Noise: original seed 0 vs 1 0.0365; adapter 0-1 0.0365, 0-2 0.0359, 1-2 0.0363. Base run and repeat at seed 0 identical."
+ }
+}

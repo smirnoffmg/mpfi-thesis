@@ -1,0 +1,60 @@
+{
+ "skip_cells": [
+  18,
+  19,
+  20,
+  21,
+  22,
+  24
+ ],
+ "replace": [
+  [
+   "import seaborn as sns\nimport matplotlib.pyplot as plt\n",
+   ""
+  ],
+  [
+   "from plotly.offline import init_notebook_mode, iplot\nimport plotly.graph_objs as go\nfrom plotly import tools\n",
+   ""
+  ],
+  [
+   "'../input/bosch-production-line-performance/train_categorical.csv.zip'",
+   "'input/train_categorical.csv'"
+  ],
+  [
+   "'../input/bosch-production-line-performance/train_date.csv.zip'",
+   "'input/train_date.csv'"
+  ],
+  [
+   "'../input/bosch-production-line-performance/test_categorical.csv.zip'",
+   "'input/test_categorical.csv'"
+  ],
+  [
+   "'../input/bosch-production-line-performance/test_numeric.csv.zip'",
+   "'input/test_numeric.csv'"
+  ],
+  [
+   "'../input/bosch-production-line-performance/test_date.csv.zip'",
+   "'input/test_date.csv'"
+  ],
+  [
+   "train_num = pd.read_csv('../input/bosch-production-line-performance/train_numeric.csv.zip'",
+   "train_num = pd.read_csv('input/train_numeric.csv'"
+  ],
+  [
+   "            evals_result=evals_result,\n",
+   "            callbacks=[lgbm.record_evaluation(evals_result)],\n"
+  ],
+  [
+   "df_test_out = pd.DataFrame()\ni=0\nj=0",
+   "df_test_out = pd.DataFrame()\nall_proba = []\ni=0\nj=0"
+  ],
+  [
+   "predict_proba = model.predict(test_df, num_iteration=model.best_iteration)\n",
+   "predict_proba = model.predict(test_df, num_iteration=model.best_iteration)\n            all_proba.append(predict_proba)\n"
+  ],
+  [
+   "df_test_out.to_csv(\"submission.csv\", index=False)",
+   "df_test_out.to_csv(\"out/submission.csv\", index=False)\npd.DataFrame({'Id': df_test_out['Id'].to_numpy(), 'proba': np.concatenate(all_proba)}).to_csv('out/proba.csv', index=False)"
+  ]
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "skip_cells": [
+  1,
+  3,
+  4,
+  28,
+  29
+ ],
+ "replace": [
+  [
+   "import matplotlib.pyplot as plt\nimport seaborn as sns\n",
+   ""
+  ],
+  [
+   "import xgboost as xgb\n",
+   ""
+  ],
+  [
+   "import os\n",
+   "import os\nimport sys\nOUT = sys.argv[1]\n"
+  ],
+  [
+   "pd.read_csv(\"../input/train.csv\")",
+   "pd.read_csv(\"/private/tmp/gravix/work/train_part.csv\")"
+  ],
+  [
+   "pd.read_csv(\"../input/test.csv\")",
+   "pd.read_csv(\"/private/tmp/gravix/work/test_part.csv\")"
+  ],
+  [
+   "vectorizer.get_feature_names()",
+   "vectorizer.get_feature_names_out()"
+  ],
+  [
+   "    vectorized_features_sparse = pd.SparseDataFrame([ pd.SparseSeries(vectorized_features[i].toarray().ravel()) \n                              for i in np.arange(vectorized_features.shape[0]) ], columns = vectorized_features_names)\n\n    train = pd.concat",
+   "    vectorized_features_sparse = pd.DataFrame(vectorized_features.toarray(), columns = vectorized_features_names)\n\n    train = pd.concat"
+  ],
+  [
+   "    vectorized_features_sparse = pd.SparseDataFrame([ pd.SparseSeries(vectorized_features[i].toarray().ravel()) \n                              for i in np.arange(vectorized_features.shape[0]) ], columns = vectorized_features_names)\n\n    test = pd.concat",
+   "    vectorized_features_sparse = pd.DataFrame(vectorized_features.toarray(), columns = vectorized_features_names)\n\n    test = pd.concat"
+  ],
+  [
+   "lg.fit(x_train, y_train.values, eval_set=[(x_train, y_train), (x_validate, y_validate)])",
+   ""
+  ],
+  [
+   "submission.to_csv(\"submission.csv\", index = False)",
+   "submission.to_csv(OUT + \"/submission.csv\", index = False)"
+  ]
+ ]
+}
