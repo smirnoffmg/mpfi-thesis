@@ -1,61 +1,74 @@
 # kaggle-pipelines
 
-Kaggle solutions of the thesis sample (MPFI/CES, MIPT), each kept three ways: the
-notebook as downloaded, the same notebook runnable in the environment of its time,
-and its re-expression as a scikit-learn Pipeline (the adapter) that the CES runner
-disturbs. Evidence that the last two behave alike sits next to them.
+Решения Kaggle из выборки диссертации (MPFI, мера CES, МФТИ). Каждое решение хранится в трёх видах:
 
-## Layout
+- ноутбук в том виде, в каком его опубликовал автор на Kaggle;
+- тот же ноутбук, запускаемый в окружении своего времени на наших данных;
+- адаптер: то же решение, переписанное как `Pipeline` из scikit-learn, которое возмущает раннер CES.
+
+Рядом лежат доказательства, что адаптер ведёт себя как оригинал: критерий переноса (E70) и дифференциальная сверка (E71).
+
+Каталог перенесён снимком из закрытого репозитория `kaggle-pipelines` (ветка `main`, коммит `01fb50c`, 34 коммита). Историю коммитов не переносили: в одном из промежуточных коммитов лежал API-ключ Kaggle стороннего автора (см. «Что изменено в оригиналах»).
+
+## Структура
 
 ```
-solutions/<owner>__<kernel>/
-  original/        notebook and kernel-metadata.json, untouched
-  original-env/    what had to change to run the original on our data: input and
-                   output paths only (patches.json, read by tools/to_script.py; patches.md)
-  adapter.py       load_frame, build_pipeline, run — the contract of ces_runner.adapter
-  requirements.txt pinned environment of the adapter
-  check.json       transfer criterion (E70) and differential check (E71)
-envs/              Dockerfiles and requirement sets for the originals' environments
-tools/             parts.py, to_script.py, compare.py — the E71 check
+solutions/<автор>__<ноутбук>/
+  original/          ноутбук (.ipynb) или скрипт (.py) и kernel-metadata.json, скачанные с Kaggle
+  original-env/      что пришлось поменять, чтобы запустить оригинал на наших данных: только пути
+                     ввода и вывода (patches.json читает tools/to_script.py; пояснения в patches.md)
+  vendor/            исходники библиотеки, которой нет в PyPI для нужной версии (только wordbatch 1.3.0)
+  adapter.py         load_frame, build_pipeline, run — контракт ces_runner.adapter
+  requirements.txt   зафиксированное окружение адаптера
+  check.json         критерий переноса (E70) и дифференциальная сверка (E71)
+envs/                Dockerfile и наборы зависимостей для окружений оригиналов
+tools/               parts.py, to_script.py, compare.py — сверка E71 и её тесты
+LICENSES/            тексты лицензий Apache 2.0 и GNU GPL 2.0
+solutions.md         таблица решений со ссылками на ноутбуки и их авторов
 ```
 
-Folders are flat because the runner finds an adapter at
-`$CES_ADAPTERS/<slug>/adapter.py`; the competition is in `check.json`.
+Каталоги решений лежат плоско, потому что раннер ищет адаптер по пути `$CES_ADAPTERS/<slug>/adapter.py`; соревнование записано в `check.json`.
 
-## The differential check (E71)
+В снимке 640 решений, у 495 из них есть адаптер. 477 решений прошли критерий переноса E70 и сверку E71 (`equivalent`). У остальных 163 вердикт записан в `check.json`: 150 исключены на E70, 7 не прошли E70, одно не прошло E71, одно отложено (нужен GPU), у четырёх вердикта E70 нет.
 
-1. `tools/parts.py <slug> <dir>` writes the competition's training part and its
-   holdout without the target — the shared split of decision 20.10/2, held out by
-   whole groups when the adapter sets `GROUP` (20.10/9).
-2. `tools/to_script.py <notebook> <dir>/original.py <patches.json>` turns the notebook
-   into a script with only input and output changed.
-3. Run it twice in the environment from `envs/`, with the author's seed and with
-   another one; the second run measures the original's own noise.
-4. `tools/compare.py <slug> <seed> <dir> <column>` compares the adapter with the
-   original: the adapter passes if it differs from the original no more than the
-   larger of two seed noises — the original's (one pair of seeds) and the adapter's (the
-   largest over seed pairs 0–1, 0–2, 1–2; decisions 20.10/6 and 20.10/10;
-   in old library versions a seed may change almost nothing, so the original's
-   noise alone can be near zero). It runs the adapter at the author's seed and at
-   0, 1, 2, computes both noises and the threshold, and prints the verdict. Binary
-   scores are compared as labels at the class share, multiclass and ordinal as labels,
-   regression by median relative difference; an adapter that scores a subset of the
-   holdout (heads of household) is compared on that subset. Metrics: roc_auc, rmsle,
-   rmse, mae, r2, accuracy, macro_f1, quadratic_kappa, normalized_gini; any other (mlogloss) is
-   compared by hand and noted in `check.json`. With a fifth argument `SAVED_DIR` it reuses
-   the adapter runs stored there instead of running them again and stores the new ones;
-   `tools/compare.py run <slug> <seed> <SAVED_DIR>` stores one run (the base run), so a heavy
-   adapter is not run twice at the same seed. The measure is the same either way.
-   Tests: `uv run --project ~/my/masters/scripts pytest ~/my/kaggle-pipelines/tools`.
+## Сверка E71
 
-Shared data, holdout and MSS columns come from `ces_runner.kaggle` in
-`masters/scripts`; the data itself is not kept here.
+1. `tools/parts.py <slug> <dir>` записывает обучающую часть соревнования и отложенную часть без целевой переменной. Разбиение общее для всех решений соревнования (решение 20.10/2); если адаптер задаёт `GROUP`, откладываются целые группы (20.10/9).
+2. `tools/to_script.py <notebook> <dir>/original.py <patches.json>` превращает ноутбук в скрипт, меняя только ввод и вывод.
+3. Скрипт запускается дважды в окружении из `envs/`: с зерном автора и с другим. Второй запуск измеряет собственный шум оригинала.
+4. `tools/compare.py <slug> <seed> <dir> <column>` сравнивает адаптер с оригиналом. Адаптер проходит, если отличается от оригинала не больше, чем на больший из двух шумов: шум оригинала (одна пара зёрен) и шум адаптера (максимум по парам зёрен 0–1, 0–2, 1–2; решения 20.10/6 и 20.10/10). Скрипт запускает адаптер с зерном автора и с зёрнами 0, 1, 2, считает оба шума и порог и печатает вердикт. Бинарные оценки сравниваются как метки при доле класса, многоклассовые и порядковые — как метки, регрессия — по медиане относительной разницы. Метрики: roc_auc, rmsle, rmse, mae, r2, accuracy, macro_f1, quadratic_kappa, normalized_gini; остальные (mlogloss) сравнивались вручную, итог записан в `check.json`. С пятым аргументом `SAVED_DIR` скрипт берёт сохранённые прогоны адаптера, а `tools/compare.py run <slug> <seed> <SAVED_DIR>` сохраняет один прогон.
 
-## Running with the CES runner
+Общие данные, отложенная часть и столбцы MSS берутся из пакета `ces_runner.kaggle` (каталог `scripts` репозитория `masters`).
 
-```sh
-CES_ADAPTERS=~/my/kaggle-pipelines/solutions uv run ces push <slug> --host <host>
-```
+## Данные соревнований
 
-The notebooks are other people's code from public Kaggle kernels. This repository is
-private until their licences are checked.
+Данных соревнований в репозитории нет. Их скачивают с Kaggle после того, как участник принял правила соревнования; имя соревнования каждого решения записано в `check.json` и в `solutions.md`. Пути к данным в `original-env/patches*.json` указывают на локальную копию автора диссертации и при запуске на другой машине их нужно заменить.
+
+В выводах ячеек оригинальных ноутбуков встречаются фрагменты данных соревнований (первые строки таблиц, графики). Они сохранены в том виде, в каком авторы опубликовали их на Kaggle.
+
+## Источник и лицензии
+
+### Оригиналы
+
+Каталоги `original/` содержат код других людей: публичные ноутбуки и скрипты Kaggle. Владелец ноутбука — первая часть имени каталога: `solutions/<автор>__<ноутбук>` соответствует странице `https://www.kaggle.com/code/<автор>/<ноутбук>`. Полный список со ссылками на ноутбуки и профили авторов — в [`solutions.md`](solutions.md).
+
+На странице публичного ноутбука Kaggle пишет: «This Notebook has been released under the Apache 2.0 open source license» (пример: <https://www.kaggle.com/code/aakashveera/random-forest>, раздел License). В выборке оригиналов 423 ноутбука (`.ipynb`) и 217 старых ядер-скриптов Kaggle (`.py`). Проверены страницы 89 из них (декабрь 2026): у всех 50 проверенных ноутбуков пометка Apache 2.0 есть, у всех 39 проверенных скриптов раздела License на странице нет, и явной лицензии они не несут.
+
+Условия использования Kaggle (<https://www.kaggle.com/terms>, раздел 9) дают другим пользователям лицензию на публичные материалы только «as permitted by the functionality of the Services». Поэтому для ноутбуков действует Apache 2.0 со страницы ноутбука. Скрипты без пометки опубликованы здесь как материалы исследования с указанием автора и ссылкой на исходную страницу.
+
+Отдельные случаи:
+
+- `ivarvb__notebookte1`: автор указал в коде `__license__ = "MIT"` и `Copyright 2024 Ivar Vargas Belizario`.
+- `anttip__wordbatch-ftrl-fm-lgb-lbl-0-42555/vendor/` и `eashish__wordbatch-with-fm-ftrl/vendor/`: исходники библиотеки wordbatch 1.3.0 (Antti Puurula), лицензия GNU GPL 2.0 (`PKG-INFO`, `README.rst`); текст лицензии — `LICENSES/GPL-2.0.txt`. Файлы `.c` в первом из них сгенерированы Cython при сборке.
+
+Атрибуция по Apache 2.0 (раздел 4): копия лицензии — `LICENSES/Apache-2.0.txt`; авторство и ссылка на исходный ноутбук — `solutions.md` и `kernel-metadata.json` в каждом `original/`; изменения перечислены ниже.
+
+### Что изменено в оригиналах
+
+Оригиналы скачаны без правок, за одним исключением. В `solutions/snehagilada__nyc-taxi-fare-eda-random-forest/original/nyc-taxi-fare-eda-random-forest.ipynb` автор оставил в коде свой API-ключ Kaggle (`os.environ['KAGGLE_KEY']`). В этой копии значение ключа заменено на `<redacted>`; больше в файле ничего не менялось.
+
+Изменения, нужные для запуска на наших данных, в оригиналы не вносятся: они лежат отдельно в `original-env/patches.json` и применяются при сборке скрипта.
+
+### Адаптеры и инструменты
+
+`adapter.py`, `check.json`, `original-env/`, `envs/` и `tools/` написал автор диссертации, Смирнов М. Г. Адаптер — производная работа от оригинала: он воспроизводит решение автора ноутбука в виде `Pipeline` из scikit-learn. Адаптер распространяется на условиях лицензии своего оригинала (Apache 2.0, для `ivarvb__notebookte1` — MIT); авторство оригинала указано в `solutions.md`.
